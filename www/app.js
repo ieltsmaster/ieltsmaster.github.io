@@ -512,11 +512,12 @@ function rSpelling(){
 
 
 /* ---------- Vocabulary Builder (design 1: card list, flashcard, quiz) ---------- */
-var VF={f:'all',q:'',n:40};
+var VF={f:'all',q:'',n:50,s:null},VSZ=50;
+function vbase(D){var N=Math.ceil(D.length/VSZ);if(VF.s===null){var m=LS.get('vmast',{}),k=0;for(var i=0;i<N;i++){var a=D.slice(i*VSZ,(i+1)*VSZ);if(a.some(function(x){return !m[x.w]})){k=i+1;break}}VF.s=k||1}if(VF.s>N)VF.s=1;return VF.s>0&&!VF.q.trim()?D.slice((VF.s-1)*VSZ,VF.s*VSZ):D}
 var SPSVG='<svg viewBox="0 0 24 24" style="width:%spx;height:%spx;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 function spkb(sz,solid,attr){return '<button class="ib" type="button" '+attr+' aria-label="Listen" style="width:'+sz+'px;height:'+sz+'px;border-radius:50%;border:0;flex:none;'+(solid?'background:var(--pr);color:var(--pt)':'background:var(--pl);color:var(--pr)')+'">'+SPSVG.replace(/%s/g,Math.round(sz*.5))+'</button>'}
 function hlw(e,w){var i=e.toLowerCase().indexOf(w.toLowerCase());if(i<0)return esc(e);return esc(e.slice(0,i))+'<b style="color:var(--pr)">'+esc(e.slice(i,i+w.length))+'</b>'+esc(e.slice(i+w.length))}
-function vpool(D){var m=LS.get('vmast',{}),h=LS.get('vhard',{});return D.filter(function(x){return VF.f==='all'||(VF.f==='new'&&!m[x.w])||(VF.f==='done'&&m[x.w])||(VF.f==='hard'&&h[x.w])}).filter(function(x){var q=VF.q.trim().toLowerCase();return !q||x.w.toLowerCase().indexOf(q)>=0||(x.m||'').indexOf(q)>=0})}
+function vpool(D){var m=LS.get('vmast',{}),h=LS.get('vhard',{});return vbase(D).filter(function(x){return VF.f==='all'||(VF.f==='new'&&!m[x.w])||(VF.f==='done'&&m[x.w])||(VF.f==='hard'&&h[x.w])}).filter(function(x){var q=VF.q.trim().toLowerCase();return !q||x.w.toLowerCase().indexOf(q)>=0||(x.m||'').indexOf(q)>=0})}
 function rVocab(){
  if(gl([]))return;
  var s=$('#s-sub');s.innerHTML='<div class="in">'+head('Vocabulary','')+SKH+'</div>';wireBack(s);
@@ -525,6 +526,7 @@ function rVocab(){
   var chips=[['all','All'],['new','New'],['done','Learned ✓'],['hard','Hard ★']];
   s.innerHTML='<div class="in">'+head('Vocabulary',window.D_vocab_sample?'Sample words · real words from your PDF':bn(mc)+' / '+bn(D.length)+' learned')+'<div class="pb"><i style="width:'+(D.length?mc/D.length*100:0)+'%;background:var(--lc)"></i></div>'+
   '<div class="cd" style="display:flex;gap:10px;align-items:center;padding:8px 14px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--mu)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="ki" id="vq" placeholder="শব্দ বা বাংলা অর্থ খুঁজুন" value="'+esc(VF.q)+'" style="border:0;background:transparent;padding:6px 0"></div>'+
+  '<div class="chips" id="vsets" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px">'+[0].concat(Array.apply(null,Array(Math.ceil(D.length/VSZ))).map(function(_,i){return i+1})).map(function(k){var a=k?D.slice((k-1)*VSZ,k*VSZ):D,c=a.filter(function(x){return m[x.w]}).length;return '<div class="chip'+(VF.s===k?' on':'')+'" data-set="'+k+'" style="flex:none;white-space:nowrap">'+(k?'Day '+k+' · '+c+'/'+a.length:'All')+'</div>'}).join('')+'</div>'+
   '<div class="chips">'+chips.map(function(c){return '<div class="chip'+(VF.f===c[0]?' on':'')+'" data-f="'+c[0]+'">'+c[1]+'</div>'}).join('')+'</div>'+
   '<div style="display:flex;gap:10px"><button class="btn" id="vfc" type="button" style="flex:1">Flashcards</button><button class="btn o" id="vqz" type="button" style="flex:1">Quiz</button></div>'+
   (shown.length?shown.map(function(x){return '<div class="cd" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;font-size:22px;font-weight:800;word-break:break-word">'+esc(x.w)+'</div>'+(m[x.w]?'<span style="color:var(--lc);font-weight:800">✓</span>':'')+'<button class="ib" type="button" data-star="'+esc(x.w)+'" aria-label="Hard" style="width:38px;height:38px;border-radius:50%;color:'+(h[x.w]?'#F59E0B':'var(--mu)')+'">'+(h[x.w]?'★':'☆')+'</button>'+spkb(42,false,'data-s="'+esc(x.w)+'"')+'</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="background:var(--pl);color:var(--pr);border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px">'+esc(x.p)+'</span><span style="font-size:16px;font-weight:700">'+esc(x.m)+'</span></div><div style="font-size:14px;line-height:1.5;color:var(--mu);border-left:3px solid var(--ln);padding-left:10px;display:flex;gap:8px;align-items:flex-start"><span style="flex:1">'+hlw(x.e,x.w)+'</span>'+spkb(32,false,'data-e="'+esc(x.w)+'"')+'</div></div>'}).join(''):'<div class="empty">No words found.</div>')+
@@ -534,9 +536,10 @@ function rVocab(){
   $$('[data-s]',s).forEach(function(b){b.onclick=function(){speak(b.dataset.s)}});
   $$('[data-e]',s).forEach(function(b){b.onclick=function(){speak(byw[b.dataset.e].e)}});
   $$('[data-star]',s).forEach(function(b){b.onclick=function(){var w=b.dataset.star;if(h[w])delete h[w];else h[w]=1;LS.set('vhard',h);rVocab()}});
-  $$('.chip',s).forEach(function(c){c.onclick=function(){VF.f=c.dataset.f;VF.n=40;rVocab()}});
-  var q=$('#vq',s);q.oninput=function(){VF.q=q.value;VF.n=40;clearTimeout(q.t);q.t=setTimeout(function(){rVocab();var n=$('#vq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},350)};
-  var mo=$('#vmore',s);if(mo)mo.onclick=function(){VF.n+=40;rVocab()};
+  $$('[data-set]',s).forEach(function(c){c.onclick=function(){VF.s=+c.dataset.set;VF.n=50;rVocab()}});var on=$('#vsets .on',s);if(on&&on.scrollIntoView)try{$('#vsets',s).scrollLeft=on.offsetLeft-20}catch(e){}
+  $$('.chip[data-f]',s).forEach(function(c){c.onclick=function(){VF.f=c.dataset.f;VF.n=50;rVocab()}});
+  var q=$('#vq',s);q.oninput=function(){VF.q=q.value;VF.n=50;clearTimeout(q.t);q.t=setTimeout(function(){rVocab();var n=$('#vq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},350)};
+  var mo=$('#vmore',s);if(mo)mo.onclick=function(){VF.n+=50;rVocab()};
   $('#vfc',s).onclick=function(){if(!P.length)return toast('No words');sub(function(){rVCard(0)},1)};
   $('#vqz',s).onclick=function(){if(D.length<4)return toast('At least 4 words are needed for the quiz');sub(function(){rVQuiz(null)},1)};
  }).catch(function(e){toast(e.message)});
@@ -560,7 +563,7 @@ function rVQuiz(reset){
  var s=$('#s-sub');if(reset===null){VQ.n=0;VQ.ok=0;VQ.log=[]}
  loadJS('vocab').then(function(D){
   if(VQ.n>=VQ.total){s.innerHTML='<div class="in">'+head('Quiz complete','')+'<div class="cd" style="text-align:center;padding:30px"><div class="note">Your score</div><div style="font-size:44px;font-weight:800;color:var(--pr)">'+bn(VQ.ok)+' / '+bn(VQ.total)+'</div></div><button class="btn f" id="ag" type="button">Play again</button></div>';wireBack(s);$('#ag',s).onclick=function(){show('sub',false,function(){rVQuiz(null)},1)};addHist({mod:'Vocabulary',title:'Vocabulary Quiz',sub:'Vocabulary · '+VQ.ok+'/'+VQ.total,correct:VQ.ok,total:VQ.total,wrong:VQ.total-VQ.ok,qa:VQ.log.slice(),ts:Date.now()});return}
-  var x=D[Math.floor(Math.random()*D.length)],opts=[x];while(opts.length<4){var y=D[Math.floor(Math.random()*D.length)];if(opts.indexOf(y)<0)opts.push(y)}
+  var QD=vbase(D);if(QD.length<4)QD=D;var x=QD[Math.floor(Math.random()*QD.length)],opts=[x];while(opts.length<4){var y=QD[Math.floor(Math.random()*QD.length)];if(opts.indexOf(y)<0)opts.push(y)}
   opts.sort(function(){return Math.random()-.5});var L=VQ.t==='listen';
   s.innerHTML='<div class="in">'+head('Quiz','Listen, then choose · '+bn(VQ.n+1)+' / '+bn(VQ.total))+'<div class="chips"><div class="chip'+(L?' on':'')+'" data-t="listen">Listen & pick meaning</div><div class="chip'+(L?'':' on')+'" data-t="word">Meaning to word</div></div>'+
   '<div class="cd" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px"><div class="note">'+(L?'Listen to the word':'Which word has this meaning?')+'</div>'+(L?spkb(76,true,'id="qs"'):'<div style="font-size:24px;font-weight:800;text-align:center">'+esc(x.m)+'</div>')+'</div>'+
