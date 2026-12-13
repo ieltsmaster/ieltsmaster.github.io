@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>IELTS Listening – October 2026 Test 7</title>
+<style>
+:root{--primary:#2563eb;--success:#16a34a;--success-bg:#dcfce7;--danger:#dc2626;--danger-bg:#fee2e2;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-300:#cbd5e1;--gray-500:#64748b;--gray-700:#334155;--gray-900:#0f172a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#fff;color:var(--gray-900);line-height:1.45;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;padding:8px 12px;height:48px}
+.exit-btn{background:var(--gray-100);border:none;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--gray-700);cursor:pointer}
+.clear-top-btn{background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;color:#be123c;cursor:pointer;margin-left:6px}
+.timer{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+.timer .dot{width:8px;height:8px;background:#22c55e;border-radius:50%}
+.audio-bar{background:#f0f7ff;border-bottom:1px solid #dbeafe;padding:8px 12px;position:sticky;top:48px;z-index:90}
+.audio-row{display:flex;align-items:center;gap:8px}
+.part-label{font-weight:600;font-size:14px;white-space:nowrap}
+.play-btn{width:34px;height:34px;border-radius:50%;border:none;background:var(--primary);color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.time-display{font-size:12px;color:var(--gray-500);min-width:72px;white-space:nowrap}
+.progress-wrap{flex:1;height:5px;background:#bfdbfe;border-radius:3px;position:relative;cursor:pointer;min-width:40px}
+.progress-fill{height:100%;background:var(--primary);border-radius:3px;width:0%}
+.speed-btn{background:var(--gray-100);border:none;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600;cursor:pointer}
+.audio-load-row{margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.audio-load-row label{font-size:12px;color:var(--primary);font-weight:600;cursor:pointer;background:#eff6ff;padding:4px 10px;border-radius:6px;border:1px solid #bfdbfe}
+.audio-status{font-size:11px;color:var(--gray-500)}
+.split-wrap{display:flex;flex-direction:column;height:calc(100vh - 160px)}
+.split-top{overflow-y:auto;background:#fafafa;border-bottom:2px solid var(--gray-200);padding:12px 16px;font-size:13px;line-height:1.55;color:var(--gray-700);max-height:38vh;min-height:80px}
+.split-handle{height:14px;background:var(--gray-100);cursor:ns-resize;display:flex;align-items:center;justify-content:center;border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);user-select:none;flex-shrink:0}
+.split-handle::before{content:'';width:40px;height:4px;background:var(--gray-300);border-radius:2px}
+.split-bottom{flex:1;overflow-y:auto;padding:12px 16px 120px}
+.transcript-line{margin-bottom:5px;cursor:pointer;border-radius:4px;padding:4px 6px}
+.transcript-line:hover{background:#f1f5f9}
+.transcript-line.active-line{background:#dbeafe;outline:1px solid #93c5fd}
+.transcript-line.has-answer{background:#f0fdf4;border-left:3px solid #16a34a;padding:6px 8px;margin:6px 0}
+.answer-evidence{background:#bbf7d0;color:#14532d;border-radius:3px;padding:1px 2px}
+.answer-evidence strong{font-weight:800;text-decoration:underline}
+.q-evidence-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:10px;background:#16a34a;color:#fff;font-size:11px;font-weight:700;vertical-align:middle}
+.main{max-width:680px;margin:0 auto;padding:16px 16px 130px}
+.section-title{font-size:16px;font-weight:700;margin-bottom:4px}
+.section-meta{font-size:13px;color:var(--gray-500);margin-bottom:10px}
+.practice-badge{background:#eff6ff;color:var(--primary);font-size:11px;font-weight:600;padding:2px 8px;border-radius:12px}
+.instructions{font-size:14px;color:var(--gray-700);margin-bottom:14px;line-height:1.5}
+.instructions strong{color:var(--gray-900)}
+.notes-card{background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.notes-card .heading{font-weight:700;font-size:15px;margin-bottom:12px}
+.notes-card .subheading{font-weight:600;font-size:14px;margin:14px 0 8px;color:var(--gray-700)}
+.note-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:10px 0;font-size:14.5px;line-height:1.6}
+.q-box{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 5px;background:var(--gray-900);color:#fff;font-size:12px;font-weight:700;border-radius:4px;margin:0 3px}
+.blank{display:inline-block;border:1.5px solid var(--gray-300);border-radius:6px;padding:5px 10px;min-width:110px;max-width:170px;font-size:14px;outline:none;background:#fff}
+.blank:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.blank.correct{border-color:var(--success);background:var(--success-bg);color:#166534;font-weight:600}
+.blank.incorrect{border-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.correct-tag{display:inline-block;font-size:12px;color:var(--success);font-weight:600;margin-left:6px}
+.map-wrap{margin:12px 0;text-align:center}
+.map-wrap img{max-width:100%;height:auto;border:1px solid var(--gray-200);border-radius:8px}
+.map-q-row{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+.map-q-row .label{font-size:14px;min-width:90px}
+.letter-opts{display:flex;gap:6px;flex-wrap:wrap}
+.letter-btn{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--gray-300);background:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.letter-btn.selected{background:var(--primary);color:#fff;border-color:var(--primary)}
+.letter-btn.correct{background:var(--success);color:#fff;border-color:var(--success)}
+.letter-btn.wrong{background:var(--danger);color:#fff;border-color:var(--danger)}
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fff;border-top:1px solid var(--gray-200);padding:8px 10px 10px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.bottom-inner{display:flex;align-items:center;gap:6px;max-width:720px;margin:0 auto}
+.nav-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--gray-200);background:#fff;font-size:15px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.nav-btn:disabled{opacity:.3}
+.q-numbers{display:flex;flex-wrap:nowrap;gap:3px;flex:1;overflow-x:auto;padding:2px 0;-webkit-overflow-scrolling:touch}
+.q-num-btn{width:26px;height:26px;border-radius:6px;flex-shrink:0;border:1px solid var(--gray-200);background:#fff;font-size:10px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-700)}
+.q-num-btn.answered{background:var(--gray-700);color:#fff;border-color:var(--gray-700)}
+.q-num-btn.correct{background:var(--success);color:#fff;border-color:var(--success)}
+.q-num-btn.wrong{background:var(--danger);color:#fff;border-color:var(--danger)}
+.q-num-btn.current{outline:2px solid var(--primary);outline-offset:1px}
+.submit-btn{background:#16a34a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.results-page{display:none;max-width:680px;margin:0 auto;padding:22px 16px 40px;color:#111827}
+.results-page.show{display:block}
+.report-heading{font-size:20px;font-weight:750;padding:0 2px 16px;border-bottom:1px solid #e5e7eb;margin-bottom:18px}
+.report-summary{display:grid;grid-template-columns:174px 1fr;gap:18px;align-items:center;margin-bottom:22px}
+.band-circle{width:150px;height:150px;border-radius:50%;border:8px solid #e2e8f0;border-right-color:#2563eb;border-top-color:#2563eb;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#111827;margin:0}
+.band-circle small{font-size:13px;font-weight:500;color:#64748b}
+.report-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.report-pill{background:#eff6ff;color:#1d4ed8;border-radius:18px;padding:7px 13px;font-size:13px;font-weight:650}
+.report-pill.exam{background:#f1f5f9;color:#475569}
+.results-title{text-align:left;font-size:25px;font-weight:800;margin-bottom:7px}
+.results-sub{text-align:left;font-size:15px;color:#64748b;line-height:1.45;margin:0}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 22px;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;background:#fff}
+.stat-card{background:#fff;border-right:1px solid #e5e7eb;padding:17px 18px;text-align:left}
+.stat-card:last-child{border-right:0}
+.stat-card .val{font-size:25px;font-weight:800;color:#111827}
+.stat-card .lbl{font-size:14px;color:#64748b;margin-top:2px}
+.answer-review-title{font-size:22px;font-weight:800;margin:26px 0 12px}
+.results-actions-mid{display:flex;gap:10px;margin:0 0 16px}
+.results-actions-mid button{flex:1;padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:none}
+.btn-details{background:var(--primary);color:#fff}
+.btn-exit{background:var(--gray-100);color:var(--gray-700)}
+.btn-result{background:#0f172a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.review-tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding:6px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:17px}
+.review-tab{flex:1;white-space:nowrap;padding:12px 14px;border-radius:12px;border:0;font-size:14px;font-weight:700;background:transparent;color:#475569;cursor:pointer}
+.review-tab.active{background:#111827;color:#fff}
+.answer-item{background:#fff;border:1px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:8px}
+.answer-item.wrong-item{border-color:#fecaca;background:#fff5f5}
+.answer-item.skip-item{border-color:#fde68a;background:#fffbeb}
+.answer-item .q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.answer-item .num{font-weight:700;font-size:14px}
+.badge-correct{background:var(--success-bg);color:#166534;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.badge-wrong{background:var(--danger-bg);color:#991b1b;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.badge-skip{background:#fef3c7;color:#92400e;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.ans-row{display:flex;gap:8px;flex-wrap:wrap}
+.ans-box{flex:1;min-width:120px;background:var(--gray-50);border-radius:8px;padding:8px 10px}
+.ans-box .lbl{font-size:10px;color:var(--gray-500);text-transform:uppercase;font-weight:600;margin-bottom:2px}
+.ans-box .val{font-size:14px;font-weight:500}
+.ans-box.correct-ans{background:var(--success-bg)}
+.ans-box.wrong-ans{background:var(--danger-bg)}
+.review-banner{display:none;background:#fef3c7;color:#92400e;text-align:center;padding:8px;font-size:13px;font-weight:600;position:sticky;top:0;z-index:95}
+.review-banner.show{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.hidden{display:none!important}
+.part-panel{display:none}
+.part-panel.active{display:block}
+::highlight(learner-yellow){background-color:#fde047;color:inherit}
+.selection-menu{position:fixed;z-index:9999;display:flex;align-items:stretch;gap:0;padding:5px;background:#050505;border:1px solid #111;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.selection-menu.hidden{display:none!important}
+.selection-menu button{border:0;border-radius:5px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer;background:#050505;color:#fff}
+.selection-divider{width:1px;background:#737373;margin:3px 4px}
+.markable{user-select:text;-webkit-user-select:text}
+.no-hl{user-select:none;-webkit-user-select:none}
+@media(max-width:520px){.report-summary{grid-template-columns:118px 1fr;gap:12px}.band-circle{width:112px;height:112px;border-width:7px;font-size:29px}.results-title{font-size:21px}}
+.match-row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}.match-label{font-size:14px;min-width:100px}
+.drop-zone{border:1.5px dashed var(--gray-300);border-radius:8px;padding:8px 12px;min-width:150px;min-height:38px;font-size:13.5px;color:var(--gray-500);display:flex;align-items:center;gap:6px;cursor:pointer;background:#fafafa}
+.drop-zone.active-target{outline:2px solid var(--primary);background:#eff6ff}.drop-zone.has-value{border-style:solid;border-color:var(--primary);background:#eff6ff;color:var(--gray-900);font-weight:500}
+.drop-zone.correct{border-color:var(--success);background:var(--success-bg);color:#166534}.drop-zone.incorrect{border-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.options-pool{margin-top:14px;background:var(--gray-50);border-radius:12px;padding:12px;border:1px solid var(--gray-200)}.options-pool .hint{font-size:12px;color:var(--gray-500);margin-bottom:8px}
+.opt-chip{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--gray-200);border-radius:8px;padding:10px 14px;margin:5px 0;font-size:14px;cursor:grab;user-select:none;-webkit-user-select:none}
+.opt-chip:hover{border-color:var(--primary);background:#eff6ff}.opt-chip.picked{background:#dbeafe;border-color:var(--primary)}.opt-chip.used{opacity:.35;pointer-events:none}
+.ftable{width:100%;border-collapse:collapse;font-size:14px}.ftable th,.ftable td{border:1px solid #e2e8f0;padding:7px 8px;text-align:left;vertical-align:top}.ftable th{background:#f1f5f9;font-size:13px}.ftable .blank{min-width:64px!important;width:84px;font-size:14px;padding:5px 7px}.ftable .q-box{margin:0 3px}/* MCQ */
+.mcq-block { margin-bottom: 22px; }
+.mcq-q { font-size: 14.5px; font-weight: 500; margin-bottom: 10px; display: flex; gap: 8px; align-items: flex-start; }
+.mcq-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; margin: 4px 0; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.mcq-option:hover { background: var(--gray-50); }
+.mcq-option .letter {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--gray-300);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: var(--gray-500); flex-shrink: 0;
+}
+.mcq-option.selected .letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+.mcq-option.correct-opt { background: var(--success-bg); border-color: #86efac; }
+.mcq-option.correct-opt .letter { background: var(--success); border-color: var(--success); color: #fff; }
+.mcq-option.wrong-opt { background: var(--danger-bg); border-color: #fca5a5; }
+.mcq-option.wrong-opt .letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+.mcq-option .text { font-size: 14px; }
+.multi-block { margin-bottom: 24px; }
+.multi-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; margin: 4px 0; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.multi-option:hover { background: var(--gray-50); }
+.multi-option .check {
+  width: 22px; height: 22px; border-radius: 5px; border: 2px solid var(--gray-300);
+  display: flex; align-items: center; justify-content: center; font-size: 12px;
+  flex-shrink: 0; color: transparent;
+}
+.multi-option.selected .check { background: var(--primary); border-color: var(--primary); color: #fff; }
+.multi-option.correct-opt { background: var(--success-bg); border-color: #86efac; }
+.multi-option.correct-opt .check { background: var(--success); border-color: var(--success); color: #fff; }
+.multi-option.wrong-opt { background: var(--danger-bg); border-color: #fca5a5; }
+.multi-option.wrong-opt .check { background: var(--danger); border-color: var(--danger); color: #fff; }
+/* mock mode */
+.audio-load-row label{display:none!important}.audio-row{display:none!important}#audioStatus{font-weight:700}#mkStartAudio{display:none;margin:6px auto;background:#2563EB;color:#fff;border:0;border-radius:12px;padding:10px 20px;font-size:15px;font-weight:700}.audio-load-row{justify-content:center}
+/* computer screens: full width, bigger text */
+@media (min-width:900px){html{zoom:1.3}.topbar,.audio-bar{max-width:none}}
+@media (min-width:1500px){html{zoom:1.55}}
+
+</style>
+</head>
+<body>
+<div class="review-banner" id="reviewBanner">Detailed Report · Green sentences = answers · Click line to play audio</div>
+<div class="topbar" id="topbar">
+  <div style="display:flex;align-items:center"><span style="font-weight:800;font-size:13px;opacity:.9">MOCK · Listening</span></div>
+  <div class="timer"><span class="dot"></span> <span id="timerText">32:00</span></div>
+  <div style="width:60px"></div>
+</div>
+<div class="audio-bar" id="audioBar">
+  <div class="audio-row">
+    <span class="part-label" id="audioPartLabel">Part 1:</span>
+    <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+    <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+    <div class="progress-wrap" id="progressWrap" onclick="seekAudio(event)"><div class="progress-fill" id="progressFill"></div></div>
+    <button class="speed-btn" id="speedBtn" onclick="cycleSpeed()">1x</button>
+  </div>
+  <div class="audio-load-row" id="audioLoadRow">
+    <label>📁 Load Audio File<input type="file" accept="audio/*,.mp3" id="audioFileInput" style="display:none" onchange="loadAudioFile(this)"></label>
+    <span class="audio-status" id="audioStatus">Loading audio…</span>
+  </div>
+  <button id="mkStartAudio" type="button">▶ Start audio</button><audio id="audio" preload="metadata"></audio>
+</div>
+
+<div id="testArea">
+<div class="main" id="testMain">
+
+<div class="part-panel active" id="part1">
+<div class="section-title">Questions 1–10</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Complete the notes below.<br>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</div><div class="notes-card markable"><div class="heading">Camp Sites</div><div class="subheading">Westerly Campsite</div><div class="note-line">Campsite for families with children under 12</div><div class="note-line">• Location: near the <span class="q-box">1</span><input class="blank" data-q="1" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">• Special attraction for children: the <span class="q-box">2</span><input class="blank" data-q="2" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">• A local farmer sells <span class="q-box">3</span><input class="blank" data-q="3" type="text" autocomplete="off" spellcheck="false">.</div><div class="note-line">• Campers are allowed to have a <span class="q-box">4</span><input class="blank" data-q="4" type="text" autocomplete="off" spellcheck="false">.</div><div class="note-line">• Cost per night: £ <span class="q-box">5</span><input class="blank" data-q="5" type="text" autocomplete="off" spellcheck="false"> for a family</div><div class="subheading">Snetton Forest Campsite</div><div class="note-line">• Cost per night: £5 per adult (children free)</div><div class="note-line">• Recommended for people who like <span class="q-box">6</span><input class="blank" data-q="6" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">• Campers can hire a <span class="q-box">7</span><input class="blank" data-q="7" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">• Activity organised for children: <span class="q-box">8</span><input class="blank" data-q="8" type="text" autocomplete="off" spellcheck="false"></div><div class="subheading">Trent Valley Campsite</div><div class="note-line">• Better month for families to go: <span class="q-box">9</span><input class="blank" data-q="9" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">• Has an outdoor <span class="q-box">10</span><input class="blank" data-q="10" type="text" autocomplete="off" spellcheck="false"></div></div>
+</div>
+
+<div class="part-panel" id="part2">
+<div class="section-title">Questions 11–12</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Complete the sentences below.<br>Write <strong>ONE WORD ONLY</strong> for each answer.</div><div class="notes-card markable"><div class="note-line">The program is made for travelers to make <span class="q-box">11</span><input class="blank" data-q="11" type="text" autocomplete="off" spellcheck="false">.</div><div class="note-line">The program operates in cooperation with the <span class="q-box">12</span><input class="blank" data-q="12" type="text" autocomplete="off" spellcheck="false">.</div></div><div class="section-title" style="margin-top:22px">Questions 13–16</div><div class="instructions markable">What is the internship stipulation of each country below?<br>Choose <strong>FOUR</strong> answers from the box and write the correct letter, <strong>A–F</strong>, next to Questions 13–16.</div><div class="match-block" data-block="m1"><div class="match-area"><div class="match-row markable"><span class="match-label"><span class="q-box">13</span> USA</span><div class="drop-zone" data-q="13" onclick="selectDrop(13)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">14</span> Australia</span><div class="drop-zone" data-q="14" onclick="selectDrop(14)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">15</span> South Africa</span><div class="drop-zone" data-q="15" onclick="selectDrop(15)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">16</span> India</span><div class="drop-zone" data-q="16" onclick="selectDrop(16)">Drop answer here</div></div></div><div class="options-pool"><div class="hint">Tap an option first, then tap a blank above — or drag an option into a blank</div><div class="opt-chip" data-val="A" draggable="true" onclick="pickChip(this,'A')">A. home stay</div><div class="opt-chip" data-val="B" draggable="true" onclick="pickChip(this,'B')">B. no summer program</div><div class="opt-chip" data-val="C" draggable="true" onclick="pickChip(this,'C')">C. minimum time requirement</div><div class="opt-chip" data-val="D" draggable="true" onclick="pickChip(this,'D')">D. formal report required</div><div class="opt-chip" data-val="E" draggable="true" onclick="pickChip(this,'E')">E. specific time period</div><div class="opt-chip" data-val="F" draggable="true" onclick="pickChip(this,'F')">F. agriculture</div></div></div><div class="section-title" style="margin-top:22px">Questions 17–20</div><div class="instructions markable">Choose the correct letter, <strong>A, B or C</strong>.</div><div class="mcq-block" data-q="17"><div class="mcq-q"><span class="q-box">17</span> What should you do to get the Global Travel Certificate?</div><label class="mcq-option" onclick="selectMCQ(this,17,'A')"><span class="letter">A</span><span class="text">record activity everyday</span></label><label class="mcq-option" onclick="selectMCQ(this,17,'B')"><span class="letter">B</span><span class="text">formal report</span></label><label class="mcq-option" onclick="selectMCQ(this,17,'C')"><span class="letter">C</span><span class="text">talk the experience with the assessor</span></label></div><div class="mcq-block" data-q="18"><div class="mcq-q"><span class="q-box">18</span> You can apply for the certificate</div><label class="mcq-option" onclick="selectMCQ(this,18,'A')"><span class="letter">A</span><span class="text">only after you come back.</span></label><label class="mcq-option" onclick="selectMCQ(this,18,'B')"><span class="letter">B</span><span class="text">while on the trip.</span></label><label class="mcq-option" onclick="selectMCQ(this,18,'C')"><span class="letter">C</span><span class="text">before you leave.</span></label></div><div class="mcq-block" data-q="19"><div class="mcq-q"><span class="q-box">19</span> When should you pay the final installment?</div><label class="mcq-option" onclick="selectMCQ(this,19,'A')"><span class="letter">A</span><span class="text">the day before you leave</span></label><label class="mcq-option" onclick="selectMCQ(this,19,'B')"><span class="letter">B</span><span class="text">one month before you return</span></label><label class="mcq-option" onclick="selectMCQ(this,19,'C')"><span class="letter">C</span><span class="text">before you get your plane ticket</span></label></div><div class="mcq-block" data-q="20"><div class="mcq-q"><span class="q-box">20</span> Before your application, you need</div><label class="mcq-option" onclick="selectMCQ(this,20,'A')"><span class="letter">A</span><span class="text">to take a health check.</span></label><label class="mcq-option" onclick="selectMCQ(this,20,'B')"><span class="letter">B</span><span class="text">to attend the workshop.</span></label><label class="mcq-option" onclick="selectMCQ(this,20,'C')"><span class="letter">C</span><span class="text">to meet people with whom you will work.</span></label></div>
+</div>
+
+<div class="part-panel" id="part3">
+<div class="section-title">Questions 21–26</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Choose the correct letter, <strong>A, B or C</strong>.</div><div class="mcq-block" data-q="21"><div class="mcq-q"><span class="q-box">21</span> What part of Kathy’s dissertation has the tutor just read?</div><label class="mcq-option" onclick="selectMCQ(this,21,'A')"><span class="letter">A</span><span class="text">her results section</span></label><label class="mcq-option" onclick="selectMCQ(this,21,'B')"><span class="letter">B</span><span class="text">her introductory chapter</span></label><label class="mcq-option" onclick="selectMCQ(this,21,'C')"><span class="letter">C</span><span class="text">her review of the literature</span></label></div><div class="mcq-block" data-q="22"><div class="mcq-q"><span class="q-box">22</span> What did the tutor like about Kathy’s work?</div><label class="mcq-option" onclick="selectMCQ(this,22,'A')"><span class="letter">A</span><span class="text">the organisation</span></label><label class="mcq-option" onclick="selectMCQ(this,22,'B')"><span class="letter">B</span><span class="text">the style of writing</span></label><label class="mcq-option" onclick="selectMCQ(this,22,'C')"><span class="letter">C</span><span class="text">the use of resources</span></label></div><div class="mcq-block" data-q="23"><div class="mcq-q"><span class="q-box">23</span> Kathy and the tutor agree that she needs to</div><label class="mcq-option" onclick="selectMCQ(this,23,'A')"><span class="letter">A</span><span class="text">do some more library research.</span></label><label class="mcq-option" onclick="selectMCQ(this,23,'B')"><span class="letter">B</span><span class="text">record more data.</span></label><label class="mcq-option" onclick="selectMCQ(this,23,'C')"><span class="letter">C</span><span class="text">narrow down her topic.</span></label></div><div class="mcq-block" data-q="24"><div class="mcq-q"><span class="q-box">24</span> Why does the tutor give an example from his own experience?</div><label class="mcq-option" onclick="selectMCQ(this,24,'A')"><span class="letter">A</span><span class="text">to show how successful he has become</span></label><label class="mcq-option" onclick="selectMCQ(this,24,'B')"><span class="letter">B</span><span class="text">to illustrate how times have changed</span></label><label class="mcq-option" onclick="selectMCQ(this,24,'C')"><span class="letter">C</span><span class="text">to encourage Kathy to do something similar</span></label></div><div class="mcq-block" data-q="25"><div class="mcq-q"><span class="q-box">25</span> Kathy would like the tutor to advise her on her</div><label class="mcq-option" onclick="selectMCQ(this,25,'A')"><span class="letter">A</span><span class="text">layout.</span></label><label class="mcq-option" onclick="selectMCQ(this,25,'B')"><span class="letter">B</span><span class="text">bibliography.</span></label><label class="mcq-option" onclick="selectMCQ(this,25,'C')"><span class="letter">C</span><span class="text">appendices.</span></label></div><div class="mcq-block" data-q="26"><div class="mcq-q"><span class="q-box">26</span> What is Kathy going to do next?</div><label class="mcq-option" onclick="selectMCQ(this,26,'A')"><span class="letter">A</span><span class="text">try out some software</span></label><label class="mcq-option" onclick="selectMCQ(this,26,'B')"><span class="letter">B</span><span class="text">go to a seminar</span></label><label class="mcq-option" onclick="selectMCQ(this,26,'C')"><span class="letter">C</span><span class="text">design a new type of pump</span></label></div><div class="section-title" style="margin-top:22px">Questions 27–30</div><div class="instructions markable">How will Kathy benefit from doing each of the following activities?<br>Choose <strong>FOUR</strong> answers from the box and write the correct letter, <strong>A–F</strong>, next to Questions 27–30.</div><div class="match-block" data-block="m2"><div class="match-area"><div class="match-row markable"><span class="match-label"><span class="q-box">27</span> going to Mechanical Engineers’ Society meetings</span><div class="drop-zone" data-q="27" onclick="selectDrop(27)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">28</span> visiting different workplaces</span><div class="drop-zone" data-q="28" onclick="selectDrop(28)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">29</span> getting some work experience abroad</span><div class="drop-zone" data-q="29" onclick="selectDrop(29)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">30</span> attending an international conference</span><div class="drop-zone" data-q="30" onclick="selectDrop(30)">Drop answer here</div></div></div><div class="options-pool"><div class="hint">Tap an option first, then tap a blank above — or drag an option into a blank</div><div class="opt-chip" data-val="A" draggable="true" onclick="pickChip(this,'A')">A. broadens practical experience of the field</div><div class="opt-chip" data-val="B" draggable="true" onclick="pickChip(this,'B')">B. chance to publicise own work</div><div class="opt-chip" data-val="C" draggable="true" onclick="pickChip(this,'C')">C. effective way of keeping up-to-date</div><div class="opt-chip" data-val="D" draggable="true" onclick="pickChip(this,'D')">D. looks good on a CV</div><div class="opt-chip" data-val="E" draggable="true" onclick="pickChip(this,'E')">E. provides useful access to resources</div><div class="opt-chip" data-val="F" draggable="true" onclick="pickChip(this,'F')">F. way to make useful contacts</div></div></div>
+</div>
+
+<div class="part-panel" id="part4">
+<div class="section-title">Questions 31–40</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Complete the notes below.<br>Write <strong>NO MORE THAN TWO WORDS</strong> for each answer.</div><div class="notes-card markable"><div class="heading">British Music History</div><div class="subheading">In the 18th century</div><div class="note-line">During the Industrial Revolution, people moved to cities to work in the <span class="q-box">31</span><input class="blank" data-q="31" type="text" autocomplete="off" spellcheck="false">.</div><div class="note-line">In the 1850s, the culture was influenced greatly by <span class="q-box">32</span><input class="blank" data-q="32" type="text" autocomplete="off" spellcheck="false"> from different countries.</div><div class="note-line">Originally music reflected the work life of different <span class="q-box">33</span><input class="blank" data-q="33" type="text" autocomplete="off" spellcheck="false"> in those days.</div><div class="note-line">Different songs were created in the same <span class="q-box">34</span><input class="blank" data-q="34" type="text" autocomplete="off" spellcheck="false"> although people were from a variety of nations.</div><div class="note-line">The songs written by the workers during this period mainly came from their feelings about harsh <span class="q-box">35</span><input class="blank" data-q="35" type="text" autocomplete="off" spellcheck="false">.</div><div class="note-line">Some small musical works were composed by people who were protesting against difficult living conditions.</div><div class="note-line">The musical trends were led by <span class="q-box">36</span><input class="blank" data-q="36" type="text" autocomplete="off" spellcheck="false"> performers.</div><div class="subheading">In the 19th century</div><div class="note-line">During this period, some musical groups had expanded their popularity among <span class="q-box">37</span><input class="blank" data-q="37" type="text" autocomplete="off" spellcheck="false">.</div><div class="note-line">In the late 1870s, the <span class="q-box">38</span><input class="blank" data-q="38" type="text" autocomplete="off" spellcheck="false"> came into contact with these flourishing musical traditions.</div><div class="note-line">Some music produced by these groups is still preserved in museums.</div><div class="subheading">Nowadays</div><div class="note-line">These musical genres still exert an influence on <span class="q-box">39</span><input class="blank" data-q="39" type="text" autocomplete="off" spellcheck="false"> culture.</div><div class="note-line">Enthusiastic fans are still collecting and keeping the <span class="q-box">40</span><input class="blank" data-q="40" type="text" autocomplete="off" spellcheck="false"> of music from those days.</div></div>
+</div>
+
+</div></div>
+
+<div class="bottom-bar" id="bottomBar">
+  <div class="bottom-inner">
+    <button class="nav-btn" id="prevBtn" onclick="changePart(-1)">←</button>
+    <button class="nav-btn" id="nextBtn" onclick="changePart(1)">→</button>
+    <div class="q-numbers" id="qNumbers"></div>
+    <button class="submit-btn" id="submitBtn" onclick="mockSubmit()">Submit ✈</button>
+    <button class="btn-result hidden" id="resultBtn" onclick="backToResults()">Result</button>
+  </div>
+</div>
+
+<div class="results-page" id="resultsPage">
+  <div class="report-heading">October 2026 Test 7 · Listening Report</div>
+  <div class="report-summary">
+    <div><div class="band-circle"><span id="bandVal">0.0</span><small>Band score</small></div></div>
+    <div>
+      <div class="report-pills"><span class="report-pill">Listening</span><span class="report-pill exam">Full test</span></div>
+      <div class="results-title">Test complete</div>
+      <div class="results-sub" id="resultsSub">Review your answers below.</div>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="val" id="statCorrect">0 / 40</div><div class="lbl">Correct</div></div>
+    <div class="stat-card"><div class="val" id="statAccuracy">0%</div><div class="lbl">Accuracy</div></div>
+    <div class="stat-card"><div class="val" id="statTime">0 min</div><div class="lbl">Time</div></div>
+  </div>
+  <div class="answer-review-title">Answer review</div>
+  <div class="results-actions-mid">
+    <button class="btn-details" onclick="showDetailedReport()">Detailed Report</button>
+    <button class="btn-exit" onclick="location.reload()">Listening Home</button>
+  </div>
+  <div class="review-tabs">
+    <button class="review-tab active" onclick="filterReview('all',this)">All 40</button>
+    <button class="review-tab" onclick="filterReview('correct',this)">Correct <span id="tabCorrect">0</span></button>
+    <button class="review-tab" onclick="filterReview('wrong',this)">Wrong <span id="tabWrong">0</span></button>
+    <button class="review-tab" onclick="filterReview('skip',this)">Skipped <span id="tabSkip">0</span></button>
+  </div>
+  <div id="answerList"></div>
+</div>
+
+<div id="selectionMenu" class="selection-menu hidden">
+  <button id="hlBtn" type="button">Highlight</button>
+  <div class="selection-divider"></div>
+  <button id="rmBtn" type="button">Remove</button>
+</div>
+
+<script>
+const ANSWERS={
+  1:['sea'],2:['animals','animal'],3:['eggs','egg'],4:['fire'],5:['15.75','1575'],6:['fishing'],7:['bike','bikes','bicycle','bicycles'],8:['football'],9:['July'],10:['pool'],
+  11:['money'],12:['school'],13:['E'],14:['C'],15:['F'],16:['A'],17:['A'],18:['C'],19:['B'],20:['A'],
+  21:['B'],22:['A'],23:['B'],24:['C'],25:['C'],26:['A'],27:['F'],28:['C'],29:['A'],30:['B'],
+  31:['factories','factory'],32:['immigration'],33:['industries','industry'],34:['English'],35:['jobs','job'],36:['young'],37:['audiences','audience'],38:['middle class','middleclass'],39:['classical'],40:['recordings','recording']
+};
+const TRANSCRIPTS = {"1": [{"t": 3, "html": "SECTION 3: AUDIO SCRIPT / TRANSCRIPT Part 1 – Campsite Selection You will hear two friends choosing a campsite together for their family holiday."}, {"t": 12, "html": "First, you have some time to look at questions 1 to 5."}, {"t": 41, "html": "Now listen carefully and answer questions 1 to 5."}, {"t": 45, "html": "Conversation: Shall we have a look at this information about campsites, and then perhaps we can choose where to go on holiday?"}, {"t": 53, "html": "Yes."}, {"t": 54, "html": "My children are very excited about our two families going away together again this year."}, {"t": 60, "html": "Mm."}, {"t": 61, "html": "Shall we look at Westerley campsite first?"}, {"t": 64, "html": "Yes."}, {"t": 65, "html": "It says it's most suitable for children under twelve years old, so that should be fine for us."}, {"t": 72, "html": "Your daughter's just eleven, isn't she?"}, {"t": 75, "html": "Mm, yes, that's right."}, {"t": 76, "html": "Now, where is the Westerley campsite?"}, {"t": 78, "html": "Is it the one next to a lake?"}, {"t": 81, "html": "That's another one."}, {"t": 83, "html": "<span class='answer-evidence'>This one's by the <strong>sea</strong>.</span> <span class='q-evidence-tag'>Q1</span>"}, {"t": 85, "html": "Perfect."}, {"t": 86, "html": "Yes."}, {"t": 87, "html": "That's a good place to go in the summer when the weather's hot."}, {"t": 92, "html": "<span class='answer-evidence'>This brochure says that most children who go to Westerley campsite love the <strong>animals</strong> they can see there.</span> <span class='q-evidence-tag'>Q2</span>"}, {"t": 99, "html": "There's a special area where they can go and feed them."}, {"t": 103, "html": "We might see some interesting birds too."}, {"t": 106, "html": "Mm."}, {"t": 107, "html": "<span class='answer-evidence'>Oh, and look, it says a farmer comes every day, and you can buy <strong>eggs</strong> from him.</span> <span class='q-evidence-tag'>Q3</span>"}, {"t": 114, "html": "Great for breakfast."}, {"t": 115, "html": "Mm."}, {"t": 116, "html": "I wonder if he sells other things like cheese, but it's not mentioned."}, {"t": 121, "html": "Mm, I don't know."}, {"t": 123, "html": "I think they grow a lot of fruit in that area, so he might sell that."}, {"t": 129, "html": "Mm."}, {"t": 130, "html": "<span class='answer-evidence'>Another thing I like about this campsite is that they let you make a <strong>fire</strong>.</span> <span class='q-evidence-tag'>Q4</span>"}, {"t": 136, "html": "We could cook some sausages and sing songs around it in the evenings."}, {"t": 141, "html": "And perhaps it would be a good way to meet other families there too."}, {"t": 146, "html": "Great."}, {"t": 147, "html": "And it isn't too expensive."}, {"t": 149, "html": "Mm."}, {"t": 150, "html": "Six pounds per adult per night."}, {"t": 153, "html": "Three pounds per child."}, {"t": 154, "html": "<span class='answer-evidence'>But wait, families of four can get it for <strong>fifteen pounds seventy-five</strong> a night.</span> <span class='q-evidence-tag'>Q5</span>"}, {"t": 160, "html": "That works out even cheaper."}, {"t": 162, "html": "Before you hear the rest of the conversation, you have some time to look at questions 6 to 10."}, {"t": 194, "html": "Now listen and answer questions 6 to 10."}, {"t": 197, "html": "Let's look at a couple of other campsites before we decide."}, {"t": 201, "html": "Yes."}, {"t": 202, "html": "Let's look at Snetten Forest campsite."}, {"t": 205, "html": "Mm-hmm."}, {"t": 206, "html": "It's even cheaper."}, {"t": 207, "html": "Five pounds per adult, and children under ten are free."}, {"t": 211, "html": "Ooh."}, {"t": 212, "html": "<span class='answer-evidence'>They say it's a very good place if you're keen on <strong>fishing</strong>, and they even give you tips on where to go to have the best chance of catching some.</span> <span class='q-evidence-tag'>Q6</span>"}, {"t": 224, "html": "Mm."}, {"t": 225, "html": "I prefer walking or hiking, and so do the rest of my family, so I'm not sure that will attract us that much."}, {"t": 234, "html": "<span class='answer-evidence'>Oh, look, it says you can rent a <strong>bike</strong> to go around the forest.</span> <span class='q-evidence-tag'>Q7</span>"}, {"t": 239, "html": "I'd do that."}, {"t": 240, "html": "And your children would like that too, wouldn't they?"}, {"t": 244, "html": "Absolutely."}, {"t": 245, "html": "We could all go somewhere and have a picnic."}, {"t": 248, "html": "Look, this is interesting too."}, {"t": 250, "html": "<span class='answer-evidence'>At Snetten, they get all the children together to play <strong>football</strong>.</span> <span class='q-evidence-tag'>Q8</span>"}, {"t": 255, "html": "Oh."}, {"t": 256, "html": "Your children would love that."}, {"t": 258, "html": "Mm."}, {"t": 259, "html": "And your husband, Mike, plays too, doesn't he?"}, {"t": 262, "html": "Yes."}, {"t": 263, "html": "That sounds good."}, {"t": 264, "html": "Well, Mike's more into tennis actually, but I'm sure he'd be happy to be a referee if they needed one."}, {"t": 272, "html": "Here's some information about Trent Valley campsite."}, {"t": 275, "html": "I've heard about this one."}, {"t": 277, "html": "<span class='answer-evidence'>There's a festival near the campsite in June, and it's really busy, so they say for families, it's better in <strong>July</strong> when it's a bit quieter.</span> <span class='q-evidence-tag'>Q9</span>"}, {"t": 287, "html": "Well, that would be just right for us because we have to go in the school summer holidays."}, {"t": 294, "html": "Mm."}, {"t": 295, "html": "Let's look at what it says about it."}, {"t": 298, "html": "Oh, look, it's quite a long way to the nearest village."}, {"t": 302, "html": "Eight kilometers."}, {"t": 303, "html": "It's too far to walk."}, {"t": 305, "html": "<span class='answer-evidence'>But this one has got an open air <strong>pool</strong>— Mm ...</span> <span class='q-evidence-tag'>Q10</span>"}, {"t": 309, "html": "—which we'd all love in the summer."}, {"t": 312, "html": "Mm."}, {"t": 313, "html": "And they have a little shop where you can buy basic things like bread and milk."}, {"t": 319, "html": "That's really useful."}, {"t": 321, "html": "Mm."}, {"t": 322, "html": "And there's lots to do there."}, {"t": 324, "html": "I think on Saturday nights— That is the end of Part 1."}, {"t": 329, "html": "You now have one minute to check your answers to Part 1."}, {"t": 373, "html": "Part 2 – Earn and Learn Internship Information You'll hear an HR representative of Earn and Learn giving some information about her company."}, {"t": 382, "html": "First, you have some time to look at questions 11 to 16."}, {"t": 412, "html": "Now listen carefully and answer questions 11 to 16."}, {"t": 415, "html": "Talk: Welcome to all of you."}, {"t": 418, "html": "Can everybody see and hear me?"}, {"t": 420, "html": "Good."}, {"t": 421, "html": "I'm Sarah Connor, an HR representative of Earn and Learn."}, {"t": 425, "html": "I have been asked today to talk to you about our company."}, {"t": 430, "html": "So for those of you who don't know very much about the company, let me start by giving you some basic information about it."}, {"t": 439, "html": "Earn and Learn started nearly twenty years ago."}, {"t": 442, "html": "<span class='answer-evidence'>It is not a charity, but a for-profit company that enables promising entrepreneurs to <strong>make money</strong> while traveling.</span> <span class='q-evidence-tag'>Q11</span>"}, {"t": 449, "html": "During the past ten years, it has grown rapidly and has gained great influence in most countries of the world."}, {"t": 457, "html": "<span class='answer-evidence'>We have a partnership with the <strong>school</strong> and take a large number of recent graduates from the business school.</span> <span class='q-evidence-tag'>Q12</span>"}, {"t": 464, "html": "So if you are a recent graduate, I'd say you can consider applying to our company."}, {"t": 470, "html": "Before your application, you might be curious about what sort of places you could go to."}, {"t": 476, "html": "There are four main locations, but you also have the freedom to submit a different location, and if they can make the necessary arrangements, you can go."}, {"t": 487, "html": "The first country Earn and Learn and Learn established locations was the US, where you may choose from multiple locations as long as you can commit to their more rigid schedule of August to December."}, {"t": 500, "html": "Also, you could do the Australia internship."}, {"t": 503, "html": "That one is really cool."}, {"t": 505, "html": "You work at a wildlife shelter and learn about the business practices of nonprofit organizations."}, {"t": 510, "html": "<span class='answer-evidence'>You do have to be willing to commit <strong><strong>eight months</strong></strong> for that one, though.</span> <span class='q-evidence-tag'>Q13</span> <span class='q-evidence-tag'>Q14</span>"}, {"t": 516, "html": "Perhaps that's a long time to be so far away, but I would say it is really an amazing opportunity."}, {"t": 523, "html": "I don't know whether some of you are in decent physical shape."}, {"t": 528, "html": "If so, the South Africa internship is another exciting one."}, {"t": 532, "html": "<span class='answer-evidence'>You learn a lot about sustainable <strong>farming</strong>, but you would be doing some of the manual labor involved in maintaining a farm.</span> <span class='q-evidence-tag'>Q15</span>"}, {"t": 540, "html": "Indeed, it's hard work, but I think you would definitely be able to do it."}, {"t": 546, "html": "It may be wise to wait until after their summer is over, so it's not so terribly hot."}, {"t": 553, "html": "In addition, there is a most recently established location in India."}, {"t": 557, "html": "<span class='answer-evidence'>This one gives you more of a study abroad feel, given that they arrange a <strong>host family</strong> for you to stay with.</span> <span class='q-evidence-tag'>Q16</span>"}, {"t": 566, "html": "In the other locations, you live in an apartment with other interns, so this is definitely a unique experience."}, {"t": 573, "html": "The rest of the talk, you have some time to look at questions 17 to 20."}, {"t": 604, "html": "Now listen and answer questions 17 to 20."}, {"t": 607, "html": "Regardless of where you go, at the end of the program, you get a global traveling certificate as long as you can explain your experience."}, {"t": 617, "html": "<span class='answer-evidence'>You can provide a <strong>written log</strong> of what you did.</span> <span class='q-evidence-tag'>Q17</span>"}, {"t": 621, "html": "I recommend writing journal or blog entries about what you do every day or a weekly summary of each day."}, {"t": 628, "html": "<span class='answer-evidence'>Of course, you don't have to write up a formal report or anything like that, and you need to apply for it <strong>once you prepare to return</strong>.</span> <span class='q-evidence-tag'>Q18</span>"}, {"t": 639, "html": "Some students may want to know whether this is a paid internship."}, {"t": 643, "html": "Actually, you have to pay for the flight there yourself."}, {"t": 647, "html": "But you have the opportunity to create your own small business, which could earn you money if it's successful."}, {"t": 655, "html": "So basically, you pay for it all up front."}, {"t": 658, "html": "But when you're there, you can find ways to make money."}, {"t": 662, "html": "<span class='answer-evidence'>That is to say, you pay for two-thirds of the cost up front as a deposit and then give the final installment <strong>one month prior to your return</strong>.</span> <span class='q-evidence-tag'>Q19</span>"}, {"t": 673, "html": "<span class='answer-evidence'>Finally, I have to remind you that you need a <strong>health check</strong> before you go to make sure you're not going to spread any communicable diseases.</span> <span class='q-evidence-tag'>Q20</span>"}, {"t": 683, "html": "In addition, before you go, you don't have to attend any meetings or workshops."}, {"t": 688, "html": "You'll meet everyone you'll be working with once you get there."}, {"t": 693, "html": "Okay."}, {"t": 694, "html": "Well, that's all I have time for today."}, {"t": 697, "html": "Thanks for listening, and I'm happy to take any questions if you have them."}, {"t": 702, "html": "That is the end of Part 2."}, {"t": 705, "html": "You now have half a minute to check your answers."}, {"t": 749, "html": "Part 3 – Dissertation on Water Pumps Student &amp; Tutor Discussion You will hear an engineering student called Cathy discussing a piece of work with her tutor."}, {"t": 759, "html": "First, you have some time to look at questions 21 to 26."}, {"t": 789, "html": "Now listen carefully and answer questions 21 to 26."}, {"t": 792, "html": "Conversation: Hello, Cathy."}, {"t": 794, "html": "How's your dissertation on water pumps going?"}, {"t": 796, "html": "Not too bad, thanks."}, {"t": 798, "html": "I'm getting on well with the literature review now, and my lab work's fine so far."}, {"t": 804, "html": "Oh, that's good."}, {"t": 805, "html": "Remember, you should aim to have your results section completed by the end of next month, so there's plenty of time to finalize the whole thing by the summer deadline."}, {"t": 817, "html": "Anyway, looks like you're on track."}, {"t": 819, "html": "<span class='answer-evidence'>I've been through your <strong>first chapter</strong> now, and I was quite impressed.</span> <span class='q-evidence-tag'>Q21</span>"}, {"t": 824, "html": "Oh, that's a relief."}, {"t": 825, "html": "<span class='answer-evidence'>Well, sometimes your sentences are a little long and over complex, but the overall <strong>structure</strong> of the piece is very clear.</span> <span class='q-evidence-tag'>Q22</span>"}, {"t": 833, "html": "I'd recommend you get a critical friend to go through it with you."}, {"t": 838, "html": "Then once you've built in citations of other work in the field, I think it'll be pretty good."}, {"t": 845, "html": "Oh, thanks."}, {"t": 846, "html": "I was pleased I decided to focus on water pumps."}, {"t": 850, "html": "You seem to be testing an appropriate range of pump design."}, {"t": 854, "html": "Lots of students make the mistake of either restricting their range too much or conversely not narrowing it down enough."}, {"t": 862, "html": "You've managed to avoid those twin traps."}, {"t": 865, "html": "<span class='answer-evidence'>However, I think you'd get more convincing results if you took some <strong>additional measurements</strong>.</span> <span class='q-evidence-tag'>Q23</span>"}, {"t": 870, "html": "I've noted exactly what I mean on your work."}, {"t": 874, "html": "Yes, I thought that might be necessary, and I know I need to get down to some more library work too."}, {"t": 882, "html": "Well, I don't think that's essential at the moment."}, {"t": 885, "html": "Oh, right."}, {"t": 886, "html": "So what do you suggest I do next?"}, {"t": 889, "html": "Repeat my last experiment using different variables?"}, {"t": 892, "html": "Well, you could have a word with James Higgins tomorrow."}, {"t": 896, "html": "He's coming here to give a lecture on hydraulics to the faculty, and it would be a great chance to have a chat with him, especially as your experimental work has drawn so heavily from his last article in the British Engineering Journal."}, {"t": 913, "html": "Oh, fantastic."}, {"t": 914, "html": "And you never know how successful a chat with him might turn out to be."}, {"t": 920, "html": "<span class='answer-evidence'><strong>I got my first research post</strong> when I was a final year student and asked a visiting professor to explain what he meant in some article he'd written.</span> <span class='q-evidence-tag'>Q24</span>"}, {"t": 930, "html": "So I urge all my students to take any such opportunity that arises."}, {"t": 935, "html": "Mm."}, {"t": 936, "html": "But times have changed."}, {"t": 938, "html": "People like that are too busy to talk to mere students these days."}, {"t": 943, "html": "I don't know about that."}, {"t": 945, "html": "Anyway, is there anything else I can help with?"}, {"t": 948, "html": "Any practical information about layout perhaps?"}, {"t": 951, "html": "Well, I suppose I'm a bit unsure about how the bibliography should be presented."}, {"t": 956, "html": "Mm-hmm."}, {"t": 957, "html": "Mind you, I can just check what's normally done in journal articles, so that's not something to bother you with."}, {"t": 965, "html": "<span class='answer-evidence'>I'd welcome some guidance though about what I should or shouldn't include in the <strong>appendices</strong>.</span> <span class='q-evidence-tag'>Q25</span>"}, {"t": 971, "html": "I know some things, some of my data tables or details of specs perhaps, are not really needed in the main body of the text, and I'm likely to be pushed for words there."}, {"t": 984, "html": "Okay."}, {"t": 985, "html": "I can certainly help you with that."}, {"t": 988, "html": "But it will take a while, so can we deal with that next week?"}, {"t": 993, "html": "I've got that solar panel seminar to go into in a few minutes."}, {"t": 998, "html": "There's plenty of work you can be carrying on with in the meantime."}, {"t": 1003, "html": "Sure."}, {"t": 1004, "html": "That's no problem."}, {"t": 1006, "html": "<span class='answer-evidence'>I think I'll go and investigate the latest version of the <strong>CAD software</strong> to see if it might help with my pump design experiments at all.</span> <span class='q-evidence-tag'>Q26</span>"}, {"t": 1016, "html": "Before you hear the rest of the discussion, you have some time to look at questions 27 to 30."}, {"t": 1048, "html": "Now listen and answer questions 27 to 30."}, {"t": 1051, "html": "Before you go though, I'd like quickly to run through what you should be doing over the next few months, not just for your dissertation, but also to help your chances of getting the research post you'd like."}, {"t": 1066, "html": "Is that okay with you?"}, {"t": 1067, "html": "Yes, that would be really helpful."}, {"t": 1070, "html": "Well, you certainly need to become a member of the Mechanical Engineers Society, and then you'll be able to go along to their meetings."}, {"t": 1079, "html": "Mm."}, {"t": 1080, "html": "<span class='answer-evidence'>There, you must make a point of <strong>making yourself known to various people</strong> like Professor Jones.</span> <span class='q-evidence-tag'>Q27</span>"}, {"t": 1086, "html": "He's the current president and is very approachable."}, {"t": 1089, "html": "Okay."}, {"t": 1091, "html": "So I could do some networking there?"}, {"t": 1093, "html": "Exactly."}, {"t": 1094, "html": "Also, I think you should try to set up some visits to industry."}, {"t": 1099, "html": "Go to a lot of different workplaces just to see how things are done."}, {"t": 1105, "html": "<span class='answer-evidence'>It's actually a very good way of making sure you're familiar with the <strong>cutting edge</strong> of what's going on.</span> <span class='q-evidence-tag'>Q28</span>"}, {"t": 1112, "html": "Textbooks, even academic articles sometimes lag behind industry."}, {"t": 1115, "html": "That sounds really interesting."}, {"t": 1117, "html": "<span class='answer-evidence'>Also, I'd love the chance to do a bit of <strong>work abroad</strong> for a while.</span> <span class='q-evidence-tag'>Q29</span>"}, {"t": 1123, "html": "Well, that's actually the next thing I was going to recommend."}, {"t": 1127, "html": "I'm sure we could set up a month for you in either the States or Canada, and that would be a great way to find out how things are done elsewhere."}, {"t": 1139, "html": "That'd be good."}, {"t": 1140, "html": "Thank you."}, {"t": 1141, "html": "And the last thing I was going to suggest was that you could go to the European Water Engineering Conference being held in Spain in May."}, {"t": 1151, "html": "<span class='answer-evidence'>I could even <strong>present my dissertation</strong> there.</span> <span class='q-evidence-tag'>Q30</span>"}, {"t": 1154, "html": "Yes."}, {"t": 1155, "html": "Oh, thank you so much."}, {"t": 1157, "html": "That's all really helpful."}, {"t": 1158, "html": "Good."}, {"t": 1160, "html": "So now if we..."}, {"t": 1161, "html": "That is the end of Part 3."}, {"t": 1164, "html": "You now have thirty seconds to check your answers to Part 3."}, {"t": 1209, "html": "Part 4 – British Music History You will hear a talk on research into music."}, {"t": 1214, "html": "First, you have some time to look at questions 31 to 40."}, {"t": 1244, "html": "Now, listen carefully and answer questions 31 to 40."}, {"t": 1247, "html": "Talk: Today, we're going to delve into the fascinating history of music in Britain and the evolution that it experienced throughout the duration of the eighteenth and nineteenth centuries."}, {"t": 1259, "html": "During the second half of the eighteenth century, Britain experienced an industrial revolution, during which its manufacturing industry underwent a major transition from hand production methods to the use of machinery."}, {"t": 1270, "html": "<span class='answer-evidence'>This sudden boom in the industry drew thousands of people into the cities, where they knew they'd be able to find jobs in the <strong>factories</strong>, working with or maintaining the machinery.</span> <span class='q-evidence-tag'>Q31</span>"}, {"t": 1282, "html": "<span class='answer-evidence'>This sudden influx of people into the cities did not just come from the surrounding countryside, but also from <strong>other poorer nations</strong> in search of a better life.</span> <span class='q-evidence-tag'>Q32</span>"}, {"t": 1293, "html": "Between 1800 and 1900, the population of England increased by four times."}, {"t": 1298, "html": "This mass immigration from different nations and areas of the country resulted in a variety of cultural influences meeting and mixing to form a new, more diverse culture."}, {"t": 1309, "html": "With this new culture came a new style of music."}, {"t": 1312, "html": "<span class='answer-evidence'>Prior to the Industrial Revolution, music had originally been written to reflect the hard, laborintensive life in all kinds of <strong>industries</strong> when all work had to be done by hand.</span> <span class='q-evidence-tag'>Q33</span>"}, {"t": 1324, "html": "Most people resided in small rural communities where their lives revolved around farming."}, {"t": 1329, "html": "Life for the average person was difficult, as incomes were meager and malnourishment and disease were common."}, {"t": 1335, "html": "<span class='answer-evidence'>Despite the difference in nationalities of the people and the variety of musical genres, all of the music shared one common language: <strong>English</strong>.</span> <span class='q-evidence-tag'>Q34</span>"}, {"t": 1344, "html": "<span class='answer-evidence'>As many were unable to write, the songs were a means for the people to give voice to their experiences and feelings about their <strong>hard and lab</strong>orious jobs.</span> <span class='q-evidence-tag'>Q35</span>"}, {"t": 1355, "html": "Most of the music written by the workers during this period has been lost as a result of illiteracy and the wear of time."}, {"t": 1364, "html": "Now, you may be asking yourselves how these small musical works were formed."}, {"t": 1369, "html": "The roots of most of these groups can mostly be traced back to the younger members of the working classes, who were perhaps rebelling against the inferiority of their living and working conditions compared to those of the upper classes."}, {"t": 1385, "html": "<span class='answer-evidence'><strong>Young performers</strong> would often lead these musical trends, usually possessing a great talent for singing or playing particular handmade instruments.</span> <span class='q-evidence-tag'>Q36</span>"}, {"t": 1392, "html": "As time progressed into the nineteenth century, these musical groups had gained much notoriety and would hold small performances in the street for all to watch."}, {"t": 1402, "html": "<span class='answer-evidence'>It was perhaps their blind optimism and rebellious spirit that led them to become so popular with their <strong>audiences</strong>, which were usually made up of the poorest of the poor.</span> <span class='q-evidence-tag'>Q37</span>"}, {"t": 1414, "html": "Despite efforts by the upper classes to put an end to these musical traditions, they continued to gain popularity and flourish."}, {"t": 1422, "html": "<span class='answer-evidence'>By the late 1870s, they had evolved past the barrier of the social echelons and gained access to the <strong>middle class</strong>.</span> <span class='q-evidence-tag'>Q38</span>"}, {"t": 1430, "html": "Performances were held in proper establishments such as village halls, and some were even ticketed, with audiences paying a fee for the privilege of watching."}, {"t": 1440, "html": "Music produced by these groups were better recorded, and some are still preserved today in museums."}, {"t": 1446, "html": "The music of these groups may not exist in the present day, but its influences are still clear if you look closely enough."}, {"t": 1455, "html": "<span class='answer-evidence'>In <strong>classical</strong> culture, for example, many of the themes and theatrical performances are still based on the lives and experiences of the working classes, both prior to and following the Industrial Revolution.</span> <span class='q-evidence-tag'>Q39</span>"}, {"t": 1467, "html": "The novel entitled Les Misérables by Victor Hugo, for example, is a novel about the French working classes and is still widely popular today."}, {"t": 1476, "html": "<span class='answer-evidence'>The original <strong>recordings</strong> of the music written during these periods are now hugely valuable due to the demand from avid collectors and enthusiastic fans.</span> <span class='q-evidence-tag'>Q40</span>"}, {"t": 1485, "html": "Many of these recordings are publicly owned and displayed in museum exhibits."}, {"t": 1490, "html": "However, a selection are still privately owned and occasionally appear for sale in auctions, often reaching prices in the hundreds of thousands."}, {"t": 1499, "html": "Well, that just about wraps the lecture up for today."}, {"t": 1502, "html": "So if anyone has any questions..."}, {"t": 1505, "html": "That is the end of Section 4."}, {"t": 1507, "html": "You now have half a minute to check your answers."}]};
+
+function getBand(s){if(s>=39)return 9;if(s>=37)return 8.5;if(s>=35)return 8;if(s>=32)return 7.5;if(s>=30)return 7;if(s>=26)return 6.5;if(s>=23)return 6;if(s>=18)return 5.5;if(s>=16)return 5;if(s>=13)return 4.5;if(s>=10)return 4;if(s>=8)return 3.5;if(s>=6)return 3;if(s>=4)return 2.5;return 0}
+
+let currentPart=1, timeLeft=32*60, timerInt=null, startTime=Date.now();
+let isReview=false, userAns={}, results=null;
+let speeds=[1,1.25,1.5,0.75], speedIdx=0, audioReady=false;
+let listeningHighlightRanges=[];
+/* ---- MOCK TEST MODE ---- */
+const MOCK=true;
+const MOCK_AUDIO_BASE='../../audio/'+(new URLSearchParams(location.search).get('a')||'Test 7');
+function loadMockAudio(a){
+  const exts=['.mp3','.m4a','.wav','.ogg'];let i=0;
+  const tryNext=()=>{
+    if(i>=exts.length){document.getElementById('audioStatus').textContent='Audio file not found. Ask the admin to upload it to the audio folder.';return}
+    a.src=encodeURI(MOCK_AUDIO_BASE+exts[i++]);a.load();
+  };
+  a.onerror=()=>{tryNext()};
+  tryNext();
+}
+function mockSubmit(){if(confirm('Submit the Listening test now? You cannot come back to it.'))submitTest(true)}
+function __mockResumeInit(){}
+/* mock resume: progress reporting + restore */
+setInterval(function(){try{if(window.__subm)return;var au=document.getElementById('audio');updateAnswered();parent.postMessage({imaster:'mockprog',mod:'listening',ans:JSON.parse(JSON.stringify(userAns)),left:timeLeft,at:au&&au.currentTime||0},'*')}catch(e){}},3000);
+window.addEventListener('message',function(e){var d=e.data;if(!d||d.imaster!=='mockrestore'||window.__restored)return;window.__restored=1;
+ try{var ans=d.ans||{};var esc=function(x){return String(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var clickBy=function(k,v){var re=new RegExp("\\(\\s*(?:this\\s*,\\s*)?['\"]?"+esc(k)+"['\"]?\\s*,\\s*['\"]"+esc(v)+"['\"]");var hit=false;document.querySelectorAll('[onclick]').forEach(function(el){if(!hit&&re.test(el.getAttribute('onclick'))){el.click();hit=true}});return hit};
+ Object.keys(ans).forEach(function(k){var v=ans[k];
+  var b=document.querySelector('.blank[data-q="'+k+'"]');
+  if(b){b.value=v;b.dispatchEvent(new Event('input',{bubbles:true}));return}
+  if(Array.isArray(v)){v.forEach(function(x){clickBy(k,x)});return}
+  var lb=document.querySelector('.letter-opts[data-q="'+k+'"] .letter-btn[data-val="'+v+'"]');
+  if(lb){lb.click();return}
+  if(clickBy(k,v))return;
+  var zone=document.querySelector('.drop-zone[data-q="'+k+'"]');var pl=zone&&zone.closest('.match-block')||document;var chip=pl.querySelector('.opt-chip[data-val="'+v+'"]');
+  if(chip&&zone){chip.click();zone.click()}});
+ updateAnswered();
+ if(typeof d.left==='number')timeLeft=d.left;
+ var au=document.getElementById('audio');var at=d.at||0;
+ if(au&&at>0){var setAt=function(){try{au.currentTime=at}catch(x){}};if(au.readyState>=1)setAt();else au.addEventListener('loadedmetadata',setAt,{once:true})}
+ }catch(x){}});
+
+
+function listeningPaintMarks(){
+  if(!CSS.highlights)return;
+  const hl=new Highlight();
+  listeningHighlightRanges.forEach(r=>{try{hl.add(r)}catch(e){}});
+  CSS.highlights.set('learner-yellow',hl);
+}
+
+function initHighlightUI(){
+  const menu=document.getElementById('selectionMenu');
+  function showMenuBelow(){
+    const sel=window.getSelection();
+    if(!sel||sel.isCollapsed||!sel.toString().trim()){menu.classList.add('hidden');return}
+    const node=sel.anchorNode; if(!node)return;
+    const el=node.nodeType===3?node.parentElement:node;
+    if(el.closest('.no-hl')||el.closest('.letter-btn')||el.closest('.blank')){menu.classList.add('hidden');return}
+    if(!el.closest('.markable')&&!el.closest('.transcript-line')){menu.classList.add('hidden');return}
+    const rect=sel.getRangeAt(0).getBoundingClientRect();
+    let top=rect.bottom+8, left=Math.min(window.innerWidth-160,Math.max(8,rect.left+rect.width/2-70));
+    if(top+50>window.innerHeight) top=rect.top-48;
+    menu.style.left=left+'px'; menu.style.top=top+'px'; menu.classList.remove('hidden');
+  }
+  document.addEventListener('mouseup',()=>setTimeout(showMenuBelow,10));
+  document.addEventListener('touchend',()=>setTimeout(showMenuBelow,50));
+  document.getElementById('hlBtn').onclick=()=>{
+    const sel=window.getSelection(); if(!sel||sel.isCollapsed)return;
+    try{listeningHighlightRanges.push(sel.getRangeAt(0).cloneRange()); listeningPaintMarks()}catch(e){}
+    sel.removeAllRanges(); menu.classList.add('hidden');
+  };
+  document.getElementById('rmBtn').onclick=()=>{
+    const sel=window.getSelection(); if(!sel||sel.isCollapsed){menu.classList.add('hidden');return}
+    const selected=sel.toString();
+    listeningHighlightRanges=listeningHighlightRanges.filter(r=>r.toString()!==selected);
+    listeningPaintMarks(); sel.removeAllRanges(); menu.classList.add('hidden');
+  };
+  document.addEventListener('scroll',()=>menu.classList.add('hidden'),true);
+}
+
+function init(){
+  buildQNumbers();
+  document.querySelectorAll('.blank').forEach(inp=>inp.addEventListener('input',updateAnswered));
+  const a=document.getElementById('audio');
+  a.addEventListener('timeupdate',()=>{updateProgress();syncTranscriptHighlight()});
+  a.addEventListener('loadedmetadata',onAudioReady);
+  a.addEventListener('canplay',onAudioReady);
+  loadMockAudio(a);
+  startTimer(); goPart(1); initHighlightUI();
+}
+function onAudioReady(){
+  const a=document.getElementById('audio');
+  if(a.duration&&!isNaN(a.duration)){
+    audioReady=true;
+    const st=document.getElementById('audioStatus');st.textContent='🔊 Audio is playing';
+    if(!window.__autoPlayed){window.__autoPlayed=1;
+      a.addEventListener('pause',()=>{if(!a.ended&&!window.__subm){a.play().catch(()=>{})}});
+      a.addEventListener('ended',()=>{st.textContent='Audio finished'});
+      a.play().catch(()=>{st.textContent='Tap to start the audio';const b=document.getElementById('mkStartAudio');b.style.display='block';b.onclick=()=>{a.play().then(()=>{b.style.display='none';st.textContent='🔊 Audio is playing'}).catch(()=>{})}});
+    }
+    document.getElementById('timeDisplay').textContent=`0:00 / ${fmt(a.duration)}`;
+  }
+}
+function loadAudioFile(input){
+  const file=input.files[0]; if(!file)return;
+  const a=document.getElementById('audio');
+  a.src=URL.createObjectURL(file); a.load();
+  document.getElementById('audioStatus').textContent='Loading: '+file.name;
+  a.oncanplay=()=>{audioReady=true; document.getElementById('audioStatus').textContent='Audio ready ✓ ('+file.name+')'; document.getElementById('timeDisplay').textContent=`0:00 / ${fmt(a.duration)}`};
+}
+function buildQNumbers(){
+  const wrap=document.getElementById('qNumbers'); wrap.innerHTML='';
+  const ranges={1:[1,10],2:[11,20],3:[21,30],4:[31,40]};
+  const [from,to]=ranges[currentPart];
+  for(let i=from;i<=to;i++){
+    const b=document.createElement('button');
+    b.className='q-num-btn'; b.textContent=i; b.dataset.q=i; b.onclick=()=>jumpQ(i); wrap.appendChild(b);
+  }
+  updateAnswered();
+}
+function startTimer(){
+  timerInt=setInterval(()=>{
+    timeLeft--;
+    const m=Math.floor(timeLeft/60),s=timeLeft%60;
+    document.getElementById('timerText').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(timeLeft<=0){clearInterval(timerInt);submitTest(true)}
+  },1000);
+}
+function togglePlay(){
+  const a=document.getElementById('audio');
+  if(!audioReady){alert('Please load the audio file first.');return}
+  const btn=document.getElementById('playBtn');
+  if(a.paused){a.play();btn.textContent='❚❚'}else{a.pause();btn.textContent='▶'}
+}
+function updateProgress(){
+  const a=document.getElementById('audio'); if(!a.duration)return;
+  document.getElementById('progressFill').style.width=(a.currentTime/a.duration*100)+'%';
+  document.getElementById('timeDisplay').textContent=`${fmt(a.currentTime)} / ${fmt(a.duration)}`;
+}
+function seekAudio(e){
+  const a=document.getElementById('audio'); if(!a.duration)return;
+  const rect=e.currentTarget.getBoundingClientRect();
+  a.currentTime=((e.clientX-rect.left)/rect.width)*a.duration;
+}
+function cycleSpeed(){speedIdx=(speedIdx+1)%speeds.length;document.getElementById('audio').playbackRate=speeds[speedIdx];document.getElementById('speedBtn').textContent=speeds[speedIdx]+'x'}
+function fmt(s){if(!s||isNaN(s))return '0:00';return `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`}
+
+function goPart(n){
+  currentPart=n;
+  document.querySelectorAll('.part-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('part'+n).classList.add('active');
+  document.getElementById('audioPartLabel').textContent='Part '+n+':';
+  document.getElementById('prevBtn').disabled=n===1;
+  document.getElementById('nextBtn').disabled=n===4;
+  buildQNumbers();
+  const top=document.getElementById('splitTranscript');
+  if(top) top.innerHTML=formatTranscript(n);
+  if(typeof listeningPaintMarks==='function') requestAnimationFrame(()=>listeningPaintMarks());
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function changePart(d){const n=currentPart+d;if(n>=1&&n<=4)goPart(n)}
+function jumpQ(q){
+  let p=1;if(q>=11&&q<=20)p=2;else if(q>=21&&q<=30)p=3;else if(q>=31)p=4;
+  goPart(p);
+  document.querySelectorAll('.q-num-btn').forEach(b=>b.classList.remove('current'));
+  const btn=document.querySelector(`.q-num-btn[data-q="${q}"]`); if(btn)btn.classList.add('current');
+  const el=document.querySelector(`[data-q="${q}"]`); if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function selectLetter(q,val,btn){
+  if(isReview)return;
+  document.querySelectorAll(`.letter-opts[data-q="${q}"] .letter-btn`).forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected'); userAns[q]=val; updateAnswered();
+}
+let pickedChip=null,pickedPool=null;
+function pickChip(chip,val){
+  if(isReview)return;
+  document.querySelectorAll('.opt-chip').forEach(c=>c.classList.remove('picked'));
+  chip.classList.add('picked');pickedChip=val;pickedPool=chip.closest('.match-block');
+}
+function selectDrop(q){
+  if(isReview)return;
+  const zone=document.querySelector('.drop-zone[data-q="'+q+'"]');
+  const pool=zone.closest('.match-block');
+  if(!pickedChip||pickedPool!==pool){
+    if(zone.classList.contains('has-value')){
+      const old=zone.dataset.val;
+      zone.textContent='Drop answer here';zone.classList.remove('has-value');delete zone.dataset.val;delete userAns[q];
+      pool.querySelectorAll('.opt-chip').forEach(c=>{if(c.dataset.val===old)c.classList.remove('used')});
+      updateAnswered();
+    }
+    return;
+  }
+  if(zone.dataset.val){pool.querySelectorAll('.opt-chip').forEach(c=>{if(c.dataset.val===zone.dataset.val)c.classList.remove('used')})}
+  const chip=pool.querySelector('.opt-chip[data-val="'+pickedChip+'"]');
+  zone.textContent=chip.textContent;zone.classList.add('has-value');zone.dataset.val=pickedChip;userAns[q]=pickedChip;
+  pool.querySelectorAll('.opt-chip').forEach(c=>{c.classList.remove('picked');if(c.dataset.val===pickedChip)c.classList.add('used')});
+  pickedChip=null;pickedPool=null;updateAnswered();
+}
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.opt-chip');if(!c||isReview||c.classList.contains('used')){if(c)e.preventDefault();return}pickChip(c,c.dataset.val);try{e.dataTransfer.setData('text/plain',c.dataset.val);e.dataTransfer.effectAllowed='move'}catch(x){}});
+document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('.drop-zone');if(z&&!isReview){e.preventDefault();z.classList.add('active-target')}});
+document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('.drop-zone');if(z)z.classList.remove('active-target')});
+document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('.drop-zone');if(!z||isReview)return;e.preventDefault();z.classList.remove('active-target');if(pickedChip)selectDrop(parseInt(z.dataset.q))});
+
+const GMAP={};
+function selectMCQ(el,q,val){
+  if(isReview)return;
+  el.closest('.mcq-block').querySelectorAll('.mcq-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');userAns[q]=val;updateAnswered();
+}
+function toggleMulti(el,group,val){
+  if(isReview)return;
+  const block=el.closest('.multi-block');
+  if(el.classList.contains('selected'))el.classList.remove('selected');
+  else{if(block.querySelectorAll('.multi-option.selected').length>=2)return;el.classList.add('selected')}
+  const vals=Array.from(block.querySelectorAll('.multi-option.selected')).map(o=>o.querySelector('.text').textContent.trim()[0]).sort();
+  userAns[group]=vals;updateAnswered();
+}
+function updateAnswered(){
+  document.querySelectorAll('.blank').forEach(inp=>{
+    if(inp.value.trim())userAns[inp.dataset.q]=inp.value.trim(); else delete userAns[inp.dataset.q];
+  });
+  document.querySelectorAll('.q-num-btn').forEach(btn=>{
+    const q=parseInt(btn.dataset.q);let a;
+    const g=GMAP[q];if(g){a=!!(userAns[g]&&userAns[g].length>0)}else a=!!userAns[q];
+    btn.classList.toggle('answered',a&&!isReview);
+  });
+}
+function normalize(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'').trim()}
+function isCorrect(q,val){const key=ANSWERS[q];if(!key)return false;return key.some(k=>normalize(k)===normalize(val||''))}
+
+function submitTest(auto=false){
+  updateAnswered(); clearInterval(timerInt);
+  document.getElementById('audio').pause(); document.getElementById('playBtn').textContent='▶';
+  let total=0,wrong=0,skip=0; const detail={};
+  for(let q=1;q<=40;q++){
+    if(GMAP[q])continue;
+    const u=userAns[q]; const ok=isCorrect(q,u||'');
+    const skipped=!u||!String(u).trim();
+    detail[q]={user:u||'',correct:ok,key:ANSWERS[q],skip:skipped};
+    if(skipped)skip++; else if(ok)total++; else wrong++;
+  }
+  [].forEach(([g,q1,q2])=>{
+    const u=userAns[g]||[]; const k=ANSWERS[g]; let got=0;
+    k.forEach(c=>{if(u.includes(c))got++});
+    total+=got; const skipped=u.length===0;
+    if(skipped)skip+=2; else wrong+=(2-got);
+    detail[g]={user:u,correct:got===2,key:k,marks:got,skip:skipped};
+    detail[q1]={user:u.join(', ')||'',correct:u.includes(k[0]),key:k,skip:skipped};
+    detail[q2]={user:u.join(', ')||'',correct:u.includes(k[1]),key:k,skip:skipped};
+  });
+  results={total,wrong,skip,detail};
+  if(MOCK){
+    window.__subm=true;
+    const byPart={1:0,2:0,3:0,4:0};
+    for(let q=1;q<=40;q++){if(detail[q]&&detail[q].correct&&!detail[q].skip)byPart[q<=10?1:q<=20?2:q<=30?3:4]++}
+    try{const au=document.getElementById('audio');au.pause();au.removeAttribute('src');au.load()}catch(e){}
+    document.body.innerHTML='<div style="padding:40px 20px;text-align:center;font-family:system-ui;color:#334155">Saving your answers…</div>';
+    try{parent.postMessage({imaster:'mockmod',mod:'listening',total,wrong,skip,byPart,band:getBand(total),detail,elapsed:Math.floor((Date.now()-startTime)/1000)},'*')}catch(e){}
+    return;
+  }
+  const elapsedSec=Math.max(0,Math.floor((Date.now()-startTime)/1000));
+  const elapsed=elapsedSec<60?`${elapsedSec} sec`:`${Math.floor(elapsedSec/60)} min ${String(elapsedSec%60).padStart(2,'0')} sec`;
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('bottomBar').classList.add('hidden');
+  document.getElementById('audioBar').classList.add('hidden');
+  document.getElementById('topbar').style.display='none';
+  document.getElementById('bandVal').textContent=getBand(total).toFixed(1);
+  document.getElementById('resultsSub').textContent=total===40?'Excellent work!':'Review your answers below.';
+  document.getElementById('statCorrect').textContent=total+' / 40';
+  document.getElementById('statAccuracy').textContent=Math.round(total/40*100)+'%';
+  document.getElementById('statTime').textContent=elapsed;
+  document.getElementById('tabCorrect').textContent=total;
+  document.getElementById('tabWrong').textContent=wrong;
+  document.getElementById('tabSkip').textContent=skip;
+  renderAnswerList('all');
+  document.getElementById('resultsPage').classList.add('show');
+  window.scrollTo({top:0});
+}
+function filterReview(mode,btn){
+  document.querySelectorAll('.review-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active'); renderAnswerList(mode);
+}
+function renderAnswerList(mode){
+  const list=document.getElementById('answerList'); let html='';
+  for(let q=1;q<=40;q++){
+    const d=results.detail[q]; if(!d)continue;
+    if(mode==='correct'&&!d.correct)continue;
+    if(mode==='wrong'&&(d.correct||d.skip))continue;
+    if(mode==='skip'&&!d.skip)continue;
+    const badge=d.skip?'<span class="badge-skip">Skipped</span>':d.correct?'<span class="badge-correct">✓ Correct</span>':'<span class="badge-wrong">✕ Wrong</span>';
+    const cls=d.skip?'skip-item':d.correct?'':'wrong-item';
+    const keyStr=Array.isArray(d.key)?d.key.join(' / '):d.key;
+    html+=`<div class="answer-item ${cls}"><div class="q-header"><span class="num">Question ${q}</span>${badge}</div>
+      <div class="ans-row"><div class="ans-box ${d.correct?'correct-ans':(d.skip?'':'wrong-ans')}"><div class="lbl">Your answer</div><div class="val">${d.user||'—'}</div></div>
+      <div class="ans-box correct-ans"><div class="lbl">Correct answer</div><div class="val">${keyStr}</div></div></div></div>`;
+  }
+  list.innerHTML=html||'<p style="text-align:center;color:#64748b;padding:20px">No items</p>';
+}
+function formatTranscript(part){
+  const lines=TRANSCRIPTS[String(part)]||[];
+  return lines.map(L=>{
+    const has=L.html.includes('answer-evidence');
+    return `<div class="transcript-line markable${has?' has-answer':''}" data-start="${L.t}" onclick="playFromLine(this)">${L.html}</div>`;
+  }).join('');
+}
+function playFromLine(el){
+  const a=document.getElementById('audio'); if(!audioReady)return;
+  a.currentTime=parseFloat(el.dataset.start)||0; a.play();
+  document.getElementById('playBtn').textContent='❚❚';
+  document.querySelectorAll('.transcript-line').forEach(l=>l.classList.remove('active-line'));
+  el.classList.add('active-line'); el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function syncTranscriptHighlight(){
+  const a=document.getElementById('audio');
+  const lines=document.querySelectorAll('#splitTranscript .transcript-line');
+  if(!lines.length)return;
+  let active=null;
+  lines.forEach(l=>{if(a.currentTime>=(parseFloat(l.dataset.start)||0))active=l});
+  lines.forEach(l=>l.classList.remove('active-line'));
+  if(active)active.classList.add('active-line');
+}
+function clearAttempt(){
+  if(!confirm('Clear all answers and highlights and restart?'))return;
+  location.reload();
+}
+function backToResults(){
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('bottomBar').classList.add('hidden');
+  document.getElementById('audioBar').classList.add('hidden');
+  document.getElementById('topbar').style.display='none';
+  document.getElementById('reviewBanner').classList.remove('show');
+  document.getElementById('resultBtn').classList.add('hidden');
+  document.getElementById('resultsPage').classList.add('show');
+  window.scrollTo({top:0});
+}
+function showDetailedReport(){
+  isReview=true;
+  document.getElementById('resultsPage').classList.remove('show');
+  document.getElementById('testArea').classList.remove('hidden');
+  document.getElementById('bottomBar').classList.remove('hidden');
+  document.getElementById('audioBar').classList.remove('hidden');
+  document.getElementById('topbar').style.display='flex';
+  document.getElementById('reviewBanner').classList.add('show');
+  document.getElementById('submitBtn').classList.add('hidden');
+  document.getElementById('resultBtn').classList.remove('hidden');
+  document.getElementById('clearBtn').style.display='none';
+  document.getElementById('audioLoadRow').classList.add('hidden');
+
+  const main=document.getElementById('testMain');
+  if(!document.getElementById('splitWrap')){
+    const wrap=document.createElement('div');
+    wrap.className='split-wrap'; wrap.id='splitWrap';
+    wrap.innerHTML=`<div class="split-top" id="splitTranscript">${formatTranscript(1)}</div>
+      <div class="split-handle" id="splitHandle"></div>
+      <div class="split-bottom" id="splitBottom"></div>`;
+    const bottom=wrap.querySelector('#splitBottom');
+    while(main.firstChild) bottom.appendChild(main.firstChild);
+    main.appendChild(wrap);
+    main.style.padding='0'; main.style.maxWidth='100%';
+    const handle=document.getElementById('splitHandle');
+    const topEl=document.getElementById('splitTranscript');
+    let dragging=false;
+    handle.addEventListener('mousedown',()=>dragging=true);
+    handle.addEventListener('touchstart',()=>dragging=true,{passive:true});
+    window.addEventListener('mousemove',e=>{
+      if(!dragging)return;
+      const rect=wrap.getBoundingClientRect();
+      let h=e.clientY-rect.top; h=Math.max(60,Math.min(h,rect.height-120));
+      topEl.style.maxHeight=h+'px'; topEl.style.height=h+'px';
+    });
+    window.addEventListener('touchmove',e=>{
+      if(!dragging)return;
+      const rect=wrap.getBoundingClientRect();
+      let h=e.touches[0].clientY-rect.top; h=Math.max(60,Math.min(h,rect.height-120));
+      topEl.style.maxHeight=h+'px'; topEl.style.height=h+'px';
+    },{passive:true});
+    window.addEventListener('mouseup',()=>dragging=false);
+    window.addEventListener('touchend',()=>dragging=false);
+  } else {
+    document.getElementById('splitTranscript').innerHTML=formatTranscript(1);
+  }
+  listeningPaintMarks();
+  document.querySelectorAll('.blank').forEach(i=>i.disabled=true);
+  document.querySelectorAll('.letter-btn').forEach(b=>b.style.pointerEvents='none');
+  document.querySelectorAll('.blank').forEach(inp=>{
+    const q=inp.dataset.q; const d=results.detail[q]; if(!d)return;
+    inp.value=d.user||'';
+    if(d.correct)inp.classList.add('correct');
+    else{inp.classList.add('incorrect'); const tag=document.createElement('span'); tag.className='correct-tag'; tag.textContent='✓ '+d.key[0]; inp.parentNode.insertBefore(tag,inp.nextSibling)}
+  });
+  [].forEach(q=>{
+    const d=results.detail[q]; if(!d)return;
+    document.querySelectorAll(`.letter-opts[data-q="${q}"] .letter-btn`).forEach(btn=>{
+      if(btn.dataset.val===d.key[0]) btn.classList.add('correct');
+      if(d.user&&btn.dataset.val===d.user){btn.classList.add('selected'); if(!d.correct)btn.classList.add('wrong')}
+    });
+  });
+  document.querySelectorAll('.drop-zone').forEach(zone=>{
+    const q=zone.dataset.q; const d=results.detail[q]; if(!d)return;
+    const pool=zone.closest('.match-block');
+    if(d.user){const ch=pool.querySelector('.opt-chip[data-val="'+d.user+'"]');zone.textContent=ch?ch.textContent:d.user;zone.classList.add('has-value')}
+    zone.classList.add(d.correct?'correct':'incorrect');
+    if(!d.correct){const kc=pool.querySelector('.opt-chip[data-val="'+d.key[0]+'"]');const tag=document.createElement('span');tag.className='correct-tag';tag.textContent='✓ '+(kc?kc.textContent:d.key[0]);zone.parentNode.appendChild(tag)}
+  });
+  document.querySelectorAll('.opt-chip').forEach(c=>{c.style.pointerEvents='none';c.setAttribute('draggable','false')});
+  document.querySelectorAll('.mcq-block').forEach(blk=>{
+    const q=blk.dataset.q; const d=results.detail[q]; if(!d)return;
+    blk.querySelectorAll('.mcq-option').forEach(o=>{
+      const L=o.querySelector('.letter').textContent.trim();
+      if(L===d.key[0])o.classList.add('correct-opt');
+      if(d.user===L){o.classList.add('selected'); if(!d.correct)o.classList.add('wrong-opt')}
+      o.style.pointerEvents='none';
+    });
+  });
+  document.querySelectorAll('.multi-block').forEach(blk=>{
+    const d=results.detail[blk.dataset.group]; if(!d)return;
+    const us=new Set(d.user||[]), cs=new Set(d.key);
+    blk.querySelectorAll('.multi-option').forEach(o=>{
+      const L=o.querySelector('.text').textContent.trim()[0];
+      if(cs.has(L))o.classList.add('correct-opt');
+      if(us.has(L)){o.classList.add('selected'); if(!cs.has(L))o.classList.add('wrong-opt')}
+      o.style.pointerEvents='none';
+    });
+  });
+  document.querySelectorAll('.q-num-btn').forEach(btn=>{
+    const q=parseInt(btn.dataset.q); btn.classList.remove('answered');
+    const d=results.detail[q];
+    if(d){if(d.correct)btn.classList.add('correct'); else if(!d.skip)btn.classList.add('wrong')}
+  });
+  goPart(1);
+  requestAnimationFrame(()=>listeningPaintMarks());
+}
+init();
+</script>
+</body>
+</html>

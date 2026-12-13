@@ -10,7 +10,7 @@ window.addEventListener('message',function(e){var d=e.data;if(!d||d.imaster!=='m
   var lb=document.querySelector('.letter-opts[data-q="'+k+'"] .letter-btn[data-val="'+v+'"]');
   if(lb){lb.click();return}
   if(clickBy(k,v))return;
-  var chip=document.querySelector('.opt-chip[data-val="'+v+'"]');var zone=document.querySelector('.drop-zone[data-q="'+k+'"]');
+  var zone=document.querySelector('.drop-zone[data-q="'+k+'"]');var pl=zone&&zone.closest('.match-block')||document;var chip=pl.querySelector('.opt-chip[data-val="'+v+'"]');
   if(chip&&zone){chip.click();zone.click()}});
  updateAnswered();
  if(typeof d.left==='number')timeLeft=d.left;
