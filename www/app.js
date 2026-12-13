@@ -163,16 +163,17 @@ function rPractice(){
 }
 
 /* ---------- viewer (iframe overlay) ---------- */
-function openViewer(url,title){if(need())return;$('#viewer').classList.toggle('nb',/^reading\//.test(url));$('#vtitle').textContent=title;$('#vf').src=url;$('#viewer').hidden=false}
+function openViewer(url,title){if(need())return;$('#viewer').classList.toggle('nb',/^(reading|listening)\//.test(url));$('#vtitle').textContent=title;$('#vf').src=url;$('#viewer').hidden=false}
 function closeViewer(){$('#viewer').hidden=true;$('#vf').src='about:blank'}
 $('#vback').onclick=closeViewer;
 function openHub(){sub(rHubScreen,1)}
 function rHubScreen(){if(gl(['f:learnspeaking']))return;var s=$('#s-sub');s.innerHTML='<div class="in hubw">'+head('Learn Speaking','')+'<div class="hubf"><div class="sk" style="height:100%;margin:0"></div><iframe src="data/hub.html" title="Learn Speaking"></iframe></div></div>';wireBack(s);var f=$('iframe',s);f.onload=function(){var k=$('.sk',s);if(k)k.remove()}}
 setTimeout(function(){try{fetch('data/hub.html',{cache:'force-cache'})}catch(e){}},4000);
-function openTest(file,title){openViewer('reading/'+file,title)}
+function openTest(file,title){openViewer(/^listening\//.test(file)?file:'reading/'+file,title)}
 window.addEventListener('message',function(e){var d=e.data;if(!d||!d.imaster)return;if(window.__mockRun)return;
  if(d.imaster==='home'){closeViewer();stack=[];show('home',false)}
- else if(d.imaster==='result'){addHist({mod:'Reading',title:d.title,sub:'Reading',band:Number(d.band)||null,correct:d.correct,total:d.total,wrong:d.total-d.correct,file:d.file,items:d.items||null,ts:Date.now()});toast('Result saved: Band '+(Number(d.band)||0).toFixed(1))}
+ else if(d.imaster==='closeviewer'){closeViewer()}
+ else if(d.imaster==='result'){addHist({mod:d.mod==='Listening'?'Listening':'Reading',title:d.title,sub:d.mod==='Listening'?('Listening · '+(d.mode==='exam'?'Exam':'Practice')):'Reading',band:Number(d.band)||null,correct:d.correct,total:d.total,wrong:d.total-d.correct,file:d.file,items:d.items||null,ts:Date.now()});toast('Result saved: Band '+(Number(d.band)||0).toFixed(1))}
  else if(d.imaster==='speaking'){addHist({mod:'Speaking',title:'Speaking · '+({p1:'Part 1',p2:'Part 2',p3:'Part 3',full:'Full Test',coach:'Coach'}[d.mode]||'Practice'),sub:'AI examiner',band:d.band||null,transcript:d.transcript,text:d.text,ts:Date.now()});toast('Feedback saved to My Results')}});
 
 /* ---------- Mock tests (engine lives in mock.js, loaded on demand) ---------- */
@@ -195,11 +196,21 @@ function rReading(){
 }
 
 /* ---------- Listening ---------- */
+function lisState(n){
+ var C=window.IMCfg||{},key='lis:'+n,G=window.IMGate||{hidden:function(){return false},isPrimeOnly:function(){return false},locked:function(){return false}};
+ var done=hist().some(function(h){return h.mod==='Mock'&&Number(h.mockN)===n}),open=(C.lisOpen||[]).indexOf(key)>=0,po=G.isPrimeOnly(key),pr=po&&!G.locked(key);
+ return {hidden:G.hidden(key),open:open,prime:po,done:done,ok:open||done||pr}}
 function rListening(){
- var s=$('#s-sub'),packs=window.LISTENING_TESTS||[];
- var body=packs.length?packs.map(function(p){return '<div class="mr" data-u="'+esc(p.url)+'" data-t="'+esc(p.title)+'"><div class="ic" style="background:var(--lb);color:var(--lc)"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg></div><div class="ct"><b>'+esc(p.title)+'</b><span>'+esc(p.sub||'')+'</span></div><div class="sc"><span>›</span></div></div>'}).join(''):'<div class="empty"><b>No Listening tests have been added yet.</b><br>They will appear here automatically once added.</div>';
- s.innerHTML='<div class="in">'+head('Listening','Practice and Full Test')+'<div class="cd mod">'+body+'</div></div>';wireBack(s);
- $$('.mr[data-u]',s).forEach(function(r){r.onclick=function(){openViewer(r.dataset.u,r.dataset.t)}});
+ var s=$('#s-sub'),H=hist().filter(function(h){return h.mod==='Listening'&&h.file});
+ function best(f){var b=H.filter(function(h){return h.file===f&&h.band}).map(function(h){return h.band});return b.length?Math.max.apply(0,b):null}
+ var rows=[];for(var n=1;n<=10;n++){(function(n){var st=lisState(n);if(st.hidden)return;var f='listening/test-'+String(n).padStart(2,'0')+'.html',bb=best(f);
+  var sub=st.ok?(st.open?'Open · 40 questions':st.done?'Unlocked · 40 questions':'⭐ Prime · 40 questions'):(st.prime?'🔒 Prime only · or finish Mock Test '+n:'🔒 Finish Mock Test '+n+' to unlock');
+  rows.push('<div class="mr'+(st.ok?'':' lk')+'" data-f="'+f+'" data-n="'+n+'" style="'+(st.ok?'':'opacity:.72')+'"><div class="ic" style="background:var(--lb);color:var(--lc)"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg></div><div class="ct"><b>Listening Test '+n+'</b><span>'+esc(sub)+'</span></div><div class="sc">'+(st.ok?(bb?'<b>'+bb.toFixed(1)+'</b>':'<span>›</span>'):'<span>🔒</span>')+'</div></div>')})(n)}
+ var body=rows.length?rows.join(''):'<div class="empty"><b>No Listening tests are available right now.</b></div>';
+ s.innerHTML='<div class="in">'+head('Listening','Practice and Exam mode')+'<div class="cd mod">'+body+'</div><div class="note" style="margin:10px 4px;font-size:13px;opacity:.75">Listening Test N unlocks after you complete Full Mock Test N.</div></div>';wireBack(s);
+ $$('.mr[data-f]',s).forEach(function(r){r.onclick=function(){var n=+r.dataset.n,st=lisState(n);
+  if(!st.ok){if(st.prime&&window.IMExtras){toast('Prime users can open this test, or finish Mock Test '+n);IMExtras.prime();return}toast('Finish Full Mock Test '+n+' to unlock this test');openMocks();return}
+  openTest(r.dataset.f,'Listening Test '+n)}});
 }
 
 /* ---------- Gemini ---------- */
@@ -589,7 +600,7 @@ function rHistory(){
   return '<div class="cd mra"><div class="mri">'+(MIC[h.mod]||'📝')+'</div><div class="mrt"><b>'+esc(h.title)+'</b><span>'+esc(h.mod)+' · '+esc(sub)+'</span><span>'+fdate(h.ts)+' · '+ago(h.ts)+'</span></div><div class="mrb">'+(h.band?'<b>'+h.band.toFixed(1)+'</b><i>/9.0</i>':'<i>—</i>')+'</div><div class="mrx"><button class="btn f" data-r="'+h.id+'" type="button">'+(h.mod==='Mock'?'Report Details':'Report')+'</button>'+(h.mod==='Mock'?'':'<button class="btn o" data-t="'+h.id+'" type="button">Retake</button>')+'</div></div>'}).join('');
  $$('[data-r]',box).forEach(function(b){b.onclick=function(){var id=b.dataset.r;var hh=all.filter(function(x){return x.id===id})[0];if(hh&&hh.mod==='Mock'){withMock(function(){IMMock.report(hh)});return}sub(function(){rDetail(id)},4)}});
  $$('[data-t]',box).forEach(function(b){b.onclick=function(){var h=all.filter(function(x){return x.id===b.dataset.t})[0];if(!h)return;
-  if(h.mod==='Reading'&&h.file)openTest(h.file,h.title);
+  if((h.mod==='Reading'||h.mod==='Listening')&&h.file)openTest(h.file,h.title);
   else if(h.mod==='Writing'&&h.wid){var p=h.wid.split('_');if(p[0]==='R'){sub(function(){rRecentEdit(+p[1])},2);return}loadJS(p[0]==='1'?'w1':'w2').then(function(D){var nm=D[+p[1]]&&D[+p[1]].n;if(nm)sub(function(){rWritingEdit(nm,p[0])},2)})}
   else if(h.mod==='Speaking')show('practice');else show('learn')}});
 }
@@ -598,7 +609,7 @@ function rDetail(id,rec,adm){
  if(h&&h.mod==='Mock'){withMock(function(){IMMock.report(h,adm)});return}
  if(!h){s.innerHTML='<div class="in">'+head('Record','')+'<div class="empty">Record not found.</div></div>';wireBack(s);return}
  var body='<div class="cd"><div class="band"><div class="bx t"><small>Band</small><b>'+(h.band?h.band.toFixed(1):'—')+'</b></div>'+(h.total?'<div class="bx"><small>Correct / Wrong</small><b style="font-size:28px"><span style="color:#16A34A">'+bn(h.correct)+'</span> / <span style="color:#DC2626">'+bn(h.wrong)+'</span></b><span>Total '+bn(h.total)+' questions</span></div>':'<div class="bx"><small>Module</small><b style="font-size:24px">'+esc(h.mod)+'</b></div>')+'</div></div><div class="cd" style="font-size:13.5px;color:var(--mu)">'+esc(h.title)+'<br>Date: '+fdate(h.ts)+' · Time: '+ftime(h.ts)+'</div>';
- if(!adm&&h.mod==='Reading'&&h.file)body+='<button class="btn f" id="again" type="button">Retake this test</button>';
+ if(!adm&&(h.mod==='Reading'||h.mod==='Listening')&&h.file)body+='<button class="btn f" id="again" type="button">Retake this test</button>';
  if(h.items){var ks=Object.keys(h.items).sort(function(a,b){return a-b}),ct=ks.filter(function(k){return h.items[k].ok}).length;body+='<div class="sec">Question-wise results</div><div class="chips"><div class="chip on" data-q="all">All ('+bn(ks.length)+')</div><div class="chip" data-q="bad">Wrong ('+bn(ks.length-ct)+')</div><div class="chip" data-q="ok">Correct ('+bn(ct)+')</div></div><div class="cd rl" id="qlist">'+ks.map(function(k){var it=h.items[k];return '<div class="rr" data-ok="'+(it.ok?1:0)+'" style="align-items:flex-start"><div class="ic" style="width:36px;height:36px;border-radius:10px;background:'+(it.ok?'rgba(22,163,74,.15)':'rgba(220,38,38,.12)')+';color:'+(it.ok?'#16A34A':'#DC2626')+';font-weight:800;font-size:15px">'+(it.ok?'✓':'✗')+'</div><div class="ct"><b>Q'+k+'</b><span style="display:block;margin-top:2px">Your answer: <b style="color:'+(it.ok?'#16A34A':'#DC2626')+'">'+esc(it.yours||'(not answered)')+'</b></span>'+(it.ok?'':'<span style="display:block">Correct answer: <b style="color:#16A34A">'+esc(it.show)+'</b></span>')+'</div></div>'}).join('')+'</div>'}else if(h.mod==='Reading')body+='<div class="note">This older record has no question-wise details. They will show for new tests.</div>';
  if(h.qa){body+='<div class="sec">Question-wise results</div><div class="cd rl">'+h.qa.map(function(it,i){return '<div class="rr" style="align-items:flex-start"><div class="ic" style="width:36px;height:36px;border-radius:10px;background:'+(it.ok?'rgba(22,163,74,.15)':'rgba(220,38,38,.12)')+';color:'+(it.ok?'#16A34A':'#DC2626')+';font-weight:800">'+(it.ok?'✓':'✗')+'</div><div class="ct"><b>'+esc(it.w)+'</b><span style="display:block">Correct: '+esc(it.m)+'</span>'+(it.ok?'':'<span style="display:block">Your answer: <b style="color:#DC2626">'+esc(it.c)+'</b></span>')+'</div></div>'}).join('')+'</div>'}
  if(h.teacher)body+='<div class="cd" style="border-left:4px solid #16A34A"><b style="font-size:14px">✍️ Teacher comment'+(h.teacher.band?' · Band '+Number(h.teacher.band).toFixed(1):'')+'</b><div class="note" style="margin-top:6px;color:var(--tx);font-size:14px;line-height:1.6">'+md(h.teacher.comment||'')+'</div></div>';
