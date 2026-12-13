@@ -55,6 +55,14 @@ service cloud.firestore {
       }
     }
 
+    // Promo codes: code -> uid (create once, never edited)
+    match /refCodes/{c} {
+      allow read: if signed();
+      allow create: if signed() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid','ts']);
+      allow update, delete: if mainAdmin();
+    }
+
     // Referral: a new user records who invited them (one per user, cannot be edited)
     match /referrals/{r} {
       allow create: if signed() && request.auth.uid == r

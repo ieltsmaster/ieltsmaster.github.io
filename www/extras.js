@@ -54,21 +54,32 @@ window.IMNotice={show:showNotice,types:NT};
 
 /* ---- referral: invite friends, earn coins, buy mock tests ---- */
 var RPT=10,MCOIN=100;function syncCoin(){var C=window.IMCfg||{};RPT=+C.refReward>0?+C.refReward:10;MCOIN=+C.mockCoins>0?+C.mockCoins:100}
-try{var q=new URLSearchParams(location.search).get('ref');if(q&&/^[A-Za-z0-9]{10,40}$/.test(q)&&!g('im_ref_done')&&!g('im_ref_pending')){s('im_ref_pending',q)}}catch(e){}
+try{var q=new URLSearchParams(location.search).get('ref');if(q&&/^[A-Za-z0-9]{6,40}$/.test(q)&&!g('im_ref_done')&&!g('im_ref_pending')){s('im_ref_pending',q)}}catch(e){}
 function myUid(){return window.IMSync&&IMSync.uid&&IMSync.uid()}
 function profDone(){try{var p=JSON.parse(g('im_profile')||'null');return !!(p&&(p.name||p.ts))}catch(e){return false}}
 var claiming=false;
 function isNewAcct(u){try{var t=Date.parse(u&&u.metadata&&u.metadata.creationTime);return !t||Date.now()-t<3*864e5}catch(e){return true}}
+var AL='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+function code8(uid){var h1=2166136261,h2=5381,i,c,o='';for(i=0;i<uid.length;i++){c=uid.charCodeAt(i);h1^=c;h1=Math.imul(h1,16777619)>>>0;h2=(Math.imul(h2,33)+c)>>>0}
+ var a=h1,b=h2;for(i=0;i<8;i++){o+=AL[(i<4?a:b)&31];if(i<4)a=a>>>5|(Math.imul(a,2654435761)&0xF8000000)>>>0;else b=b>>>5|(Math.imul(b,2654435761)&0xF8000000)>>>0}return o}
+function myCode(){var me=myUid();return me?code8(me):''}
+function ensureCode(){var me=myUid();if(!me||g('im_refcode_'+me))return;db().collection('refCodes').doc(code8(me)).set({uid:me,ts:Date.now()}).then(function(){s('im_refcode_'+me,'1')}).catch(function(e){if(e&&e.code==='permission-denied'){/* already exists (ours) or rules not yet published */}})}
+function resolveRef(code){code=String(code||'').trim();if(/^[A-Za-z0-9]{20,40}$/.test(code))return Promise.resolve(code);
+ if(!/^[A-Za-z0-9]{6,12}$/.test(code))return Promise.resolve('');
+ return db().collection('refCodes').doc(code.toUpperCase()).get().then(function(d){return d.exists?(d.data().uid||''):''})}
 function claimRef(code,manual){var me=myUid();if(!me||!code)return Promise.resolve('no');
- if(code===me){s('im_ref_pending','');return Promise.resolve('self')}
  var u=IMAuth.user();if(!isNewAcct(u)){s('im_ref_pending','');return Promise.resolve('old')}
  var nm='';try{nm=JSON.parse(g('im_name')||'""')}catch(e){}
  if(claiming)return Promise.resolve('busy');claiming=true;
- return db().collection('referrals').doc(me).get().then(function(d){if(d.exists){s('im_ref_done','1');s('im_ref_pending','');return 'already'}
-  return db().collection('referrals').doc(me).set({newUid:me,referrerUid:code,newName:nm||(u&&u.displayName)||'',newEmail:(u&&u.email)||'',coins:(syncCoin(),RPT),ts:Date.now()}).then(function(){s('im_ref_done','1');s('im_ref_pending','');return 'ok'})}).catch(function(){return 'err'}).then(function(r){claiming=false;return r})}
+ return resolveRef(code).then(function(ruid){
+  if(!ruid){return 'badcode'}
+  if(ruid===me){s('im_ref_pending','');return 'self'}
+  return db().collection('referrals').where('newUid','==',me).get().then(function(q){if(!q.empty){s('im_ref_done','1');s('im_ref_pending','');return 'already'}
+   return db().collection('referrals').doc(me).set({newUid:me,referrerUid:ruid,refCode:String(code).toUpperCase().slice(0,12),newName:nm||(u&&u.displayName)||'',newEmail:(u&&u.email)||'',coins:(syncCoin(),RPT),ts:Date.now()}).then(function(){s('im_ref_done','1');s('im_ref_pending','');return 'ok'})})
+ }).catch(function(){return 'err'}).then(function(r){if(r==='badcode'&&!manual){/* keep pending: code may not be registered yet */}claiming=false;return r})}
 /* automatic: as soon as the new account exists, credit the referrer (no code / Apply / Claim needed). Retries until done. */
 function tryClaim(){var c=g('im_ref_pending');if(c&&!g('im_ref_done')&&myUid()&&window.IMAuth&&IMAuth.user&&IMAuth.user())claimRef(c)}
-window.addEventListener('imsynced',function(){setTimeout(tryClaim,800)});setInterval(tryClaim,15000);setTimeout(tryClaim,3000);
+window.addEventListener('imsynced',function(){setTimeout(tryClaim,800);setTimeout(ensureCode,1200)});setTimeout(ensureCode,4000);setInterval(tryClaim,15000);setTimeout(tryClaim,3000);
 var rcss=document.createElement('style');rcss.textContent='#imx .rz{background:linear-gradient(135deg,#7C3AED,#2563EB 60%,#06B6D4);color:#fff;border-radius:22px;padding:20px 18px;margin-bottom:14px;box-shadow:0 10px 26px rgba(79,70,229,.35)}#imx .rz h2{margin:0 0 4px;font-size:22px}#imx .rz p{margin:0 0 12px;font-size:14px;opacity:.95}#imx .rz .rc{font-size:40px;font-weight:900;line-height:1}#imx .rz .rc small{font-size:15px;font-weight:700;opacity:.9}'+
 '#imx .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}#imx .rg div{background:#fff;border:1px solid #E2E8F2;border-radius:16px;padding:12px 6px;text-align:center}#imx .rg b{display:block;font-size:22px}#imx .rg span{font-size:11.5px;opacity:.7}'+
 '#imx .rl{display:flex;align-items:center;gap:8px;background:#F8FAFC;border:1.5px dashed #CBD5E1;border-radius:14px;padding:10px 12px;margin:8px 0}#imx .rl span{flex:1;font-size:12.5px;word-break:break-all;color:#334155}#imx .rl button,#imx .rb{border:0;background:#2563EB;color:#fff;border-radius:10px;padding:9px 14px;font-weight:700}#imx .rb.g{background:#16A34A}#imx .rb:disabled{opacity:.45}'+
@@ -77,10 +88,10 @@ var rcss=document.createElement('style');rcss.textContent='#imx .rz{background:l
 function loadMocks(){return window.MOCKS?Promise.resolve():new Promise(function(res){var sc=document.createElement('script');sc.src='mock/mocks.js?v=1';sc.onload=res;sc.onerror=res;document.head.appendChild(sc)})}
 function refPage(){
  syncCoin();var me=myUid();if(!me){alert('Please log in first');return}
- var link='https://ieltsmaster.github.io/?ref='+me;
+ ensureCode();var mc=code8(me),link='https://ieltsmaster.github.io/?ref='+mc;
  var o=panel('🎁 Refer & Earn','<div class="rz"><h2>Invite friends, get free mock tests</h2><p>You get <b>'+RPT+' coins</b> for every friend who joins with your link and completes their account. <b>'+MCOIN+' coins</b> = 1 Full Mock Test.</p><div class="rc"><span id="rcn">…</span> <small>coins</small></div></div>'+
  '<div class="rg"><div><b id="rf">…</b><span>Friends joined</span></div><div><b id="re">…</b><span>Coins earned</span></div><div><b id="rs">…</b><span>Coins spent</span></div></div>'+
- '<div class="xc"><b>Your invite link</b><div class="rl"><span>'+esc(link)+'</span><button type="button" id="rcp">Copy</button></div><button class="xb" id="rsh" type="button">📤 Share with friends</button></div>'+
+ '<div class="xc"><b>Your promo code</b><div class="rl" style="justify-content:space-between"><span style="font-size:26px;font-weight:900;letter-spacing:3px;color:#2563EB;flex:none">'+mc+'</span><button type="button" id="rcc2">Copy code</button></div><b style="display:block;margin-top:10px">Your invite link</b><div class="rl"><span>'+esc(link)+'</span><button type="button" id="rcp">Copy</button></div><button class="xb" id="rsh" type="button">📤 Share with friends</button></div>'+
  '<div class="rh">🎓 Unlock a mock test with coins</div><div class="xc" id="rmk">Loading…</div>'+
  '<div class="rh">👥 Friends you invited</div><div class="xc" id="rls">Loading…</div>'+
  '<div id="rcd"></div>');
@@ -91,13 +102,15 @@ function refPage(){
   var M=window.MOCKS||[];$('#rmk',o).innerHTML=M.length?M.map(function(m){var has=!!st.buys[m.n],ready=!!m.lis;return '<div class="rm"><div><b>Mock Test '+('0'+m.n).slice(-2)+'</b><small>'+(has?'Unlocked ✓':ready?MCOIN+' coins':'Coming soon')+'</small></div>'+(has?'<span class="xg k">Unlocked</span>':'<button class="rb g" data-n="'+m.n+'" type="button"'+((!ready||bal<MCOIN)?' disabled':'')+'>Unlock · '+MCOIN+' 🪙</button>')+'</div>'}).join(''):'<div style="opacity:.7">Mock tests will appear here.</div>';
   Array.prototype.forEach.call(o.querySelectorAll('[data-n]'),function(b){b.onclick=function(){var n=+b.dataset.n;if(bal<MCOIN)return;if(!confirm('Use '+MCOIN+' coins to unlock Mock Test '+n+'?'))return;b.disabled=true;
    db().collection('users').doc(me).collection('mockbuy').doc(String(n)).set({n:n,ts:Date.now(),via:'coins',coins:MCOIN}).then(function(){st.buys[n]={via:'coins',coins:MCOIN};try{var c=JSON.parse(g('im_mock_buys_'+me)||'{}');c[n]=true;s('im_mock_buys_'+me,JSON.stringify(c))}catch(e){}paint()}).catch(function(){b.disabled=false;alert('Could not unlock. Check your internet.')})}});
-  var cd=$('#rcd',o);if(!st.mine&&!g('im_ref_done'))cd.innerHTML='<div class="rh">Have a friend\'s invite code?</div><div class="xc"><input id="rcc" placeholder="Paste invite code or link"><button class="xb" id="rcg" type="button">Apply</button></div>';else cd.innerHTML='';
-  var gb=$('#rcg',o);if(gb)gb.onclick=function(){var v=($('#rcc',o).value||'').trim();var m=v.match(/ref=([A-Za-z0-9]+)/);if(m)v=m[1];if(!/^[A-Za-z0-9]{10,40}$/.test(v)){alert('Invalid code');return}if(!profDone()){alert('Please complete your profile first (Home → Complete your profile).');return}
-   gb.disabled=true;claimRef(v,true).then(function(r){alert(r==='ok'?'Done! Your friend got their coins.':r==='self'?'You cannot use your own code.':r==='already'?'You already used an invite code.':'Could not apply this code.');load()})}}
- function load(){Promise.all([loadMocks(),db().collection('referrals').where('referrerUid','==',me).get(),db().collection('users').doc(me).collection('mockbuy').get(),db().collection('referrals').doc(me).get()]).then(function(r){
-   st.refs=r[1].docs.map(function(d){return d.data()}).sort(function(a,b){return b.ts-a.ts});st.buys={};r[2].docs.forEach(function(d){st.buys[d.id]=d.data()});st.mine=r[3].exists;if(st.mine)s('im_ref_done','1');paint()}).catch(function(){$('#rls',o).innerHTML='<div style="opacity:.7">Could not load. Check your internet.</div>';$('#rmk',o).innerHTML=''})}
+  var cd=$('#rcd',o);if(!st.mine&&!g('im_ref_done'))cd.innerHTML='<div class="rh">Have a friend\'s promo code?</div><div class="xc"><input id="rcc" placeholder="Enter promo code"><button class="xb" id="rcg" type="button">Apply</button></div>';else cd.innerHTML='';
+  var gb=$('#rcg',o);if(gb)gb.onclick=function(){var v=($('#rcc',o).value||'').trim();var m=v.match(/ref=([A-Za-z0-9]+)/);if(m)v=m[1];v=v.replace(/\s+/g,'');if(!/^[A-Za-z0-9]{6,40}$/.test(v)){alert('Invalid code');return}if(!profDone()){alert('Please complete your profile first (Home → Complete your profile).');return}
+   gb.disabled=true;claimRef(v,true).then(function(r){alert(r==='ok'?'Done! Your friend got their coins.':r==='self'?'You cannot use your own code.':r==='already'?'You already used a promo code.':r==='badcode'?'This promo code was not found.':r==='old'?'Promo codes can only be used by new accounts.':'Could not apply this code. Check your internet and try again.');load()})}}
+ function load(){var nul=function(){return null};Promise.all([loadMocks().catch(nul),db().collection('referrals').where('referrerUid','==',me).get().catch(nul),db().collection('users').doc(me).collection('mockbuy').get().catch(nul),db().collection('referrals').where('newUid','==',me).get().catch(nul)]).then(function(r){
+   var bad=!r[1];st.refs=r[1]?r[1].docs.map(function(d){return d.data()}).sort(function(a,b){return b.ts-a.ts}):[];st.buys={};if(r[2])r[2].docs.forEach(function(d){st.buys[d.id]=d.data()});st.mine=!!(r[3]&&!r[3].empty);if(st.mine)s('im_ref_done','1');paint();
+   if(bad)$('#rls',o).innerHTML='<div style="opacity:.7">Could not load your friends list. Check your internet and reopen this page.</div>'})}
+ var cc=$('#rcc2',o);if(cc)cc.onclick=function(){var b=this;try{navigator.clipboard.writeText(mc);b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy code'},1500)}catch(e){prompt('Copy:',mc)}};
  $('#rcp',o).onclick=function(){var b=this;try{navigator.clipboard.writeText(link);b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1500)}catch(e){prompt('Copy:',link)}};
- $('#rsh',o).onclick=function(){var t='Join me on IELTS Master – practice all 4 IELTS modules with AI feedback! '+link;if(navigator.share)navigator.share({title:'IELTS Master',text:t,url:link}).catch(function(){});else{try{navigator.clipboard.writeText(t);alert('Link copied! Send it to your friends.')}catch(e){prompt('Copy:',t)}}};
+ $('#rsh',o).onclick=function(){var t='Join me on IELTS Master – practice all 4 IELTS modules with AI feedback! Use my promo code '+mc+' or this link: '+link;if(navigator.share)navigator.share({title:'IELTS Master',text:t,url:link}).catch(function(){});else{try{navigator.clipboard.writeText(t);alert('Link copied! Send it to your friends.')}catch(e){prompt('Copy:',t)}}};
  load()}
 
 /* ---- phone notifications + live messages ---- */
