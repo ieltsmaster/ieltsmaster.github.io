@@ -528,7 +528,7 @@ if(ISMOCK){
  let DBG=null;window.mkDbg=(o,w)=>{DBG=o==null?null:[o,w]};
  let spk=false,T0=Date.now(),part=1,qn=0,tot={1:5,2:1,3:5},stream=null,ph=0,gen='f',oAct=0,img=null,cv=q('#exc'),cx=cv.getContext('2d');
  const SRC={
-  f:{sq:{u:'../img/examiner-f-sq.jpg',mx:.509,my:.503,mw:.16,jl:.17},wide:{u:'../img/examiner-f-wide.jpg',mx:.439,my:.559,mw:.108,jl:.2}},
+  f:{sq:{u:'../img/examiner-f-sq.jpg',mx:.509,my:.503,mw:.16,jl:.17,eyes:[[.412,.315],[.591,.315]],ew:.075},wide:{u:'../img/examiner-f-wide.jpg',mx:.439,my:.559,mw:.108,jl:.2,eyes:[[.378,.345],[.502,.343]],ew:.055}},
   m:{sq:{u:'../img/examiner-m-sq.jpg',mx:.5,my:.55,mw:.16,jl:.17},wide:{u:'../img/examiner-m-wide.jpg',mx:.5,my:.55,mw:.11,jl:.2}}};
  window.mkMale=false;
  const cache={};
@@ -537,7 +537,11 @@ if(ISMOCK){
  async function setImg(){const k=wide()?'wide':'sq';let g=gen,im=await load(g,k);if(!im&&g==='m'){g='f';im=await load(g,k)}if(!im)return;img=im;img._p=SRC[g][k];cv.width=im.naturalWidth;cv.height=im.naturalHeight;draw(0,0)}
  load('m','sq').then(i=>{window.mkMale=!!i});
  const SW=2;
- function draw(o,wd){if(!img)return;const W=cv.width,H=cv.height,P=img._p;cx.clearRect(0,0,W,H);cx.drawImage(img,0,0,W,H);if(o<.03&&Math.abs(wd||0)<.03)return;wd=wd||0;
+ let BL=0,BN=performance.now()+2500,BS=0;
+ function lid(P,W,H){if(!P.eyes)return;const now=performance.now();if(!BS&&now>BN){BS=now}if(BS){const t=(now-BS)/150;if(t>=1){BS=0;BN=now+2200+Math.random()*3800;BL=0;if(Math.random()<.2)BN=now+260}else BL=Math.sin(t*Math.PI)}if(BL<.05)return;
+  P.eyes.forEach(e=>{const ex=e[0]*W,ey=e[1]*H,rx=P.ew*W*.56,hh=P.ew*W*.2;let c='#d9b9a3';try{const sc=1.025,qx=(ex-W/2)*sc+W/2,qy=(ey-H/2)*sc+H/2,d=cx.getImageData(qx-2,qy+hh*2.6,5,5).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;c='rgb('+(r/n|0)+','+(g/n|0)+','+(b/n|0)+')'}catch(x){}
+   cx.save();cx.filter='blur(1.4px)';cx.fillStyle=c;cx.beginPath();cx.ellipse(ex,ey-hh*.25,rx,hh*(.2+1.0*BL),0,0,7);cx.fill();cx.restore();cx.strokeStyle='rgba(60,38,30,'+(.4*BL).toFixed(2)+')';cx.lineWidth=Math.max(1,W*.0035);cx.beginPath();cx.ellipse(ex,ey+hh*(.85*BL-.45)*.9,rx*.92,hh*.18,0,.1*Math.PI,.9*Math.PI);cx.stroke()})}
+ function draw(o,wd){if(!img)return;const W=cv.width,H=cv.height,P=img._p;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,W,H);const tt=performance.now()/1000,s=1.025+.004*Math.sin(tt*.9);cx.translate(W/2+Math.sin(tt*.7)*W*.003,H/2+Math.sin(tt*.55)*H*.002);cx.rotate(Math.sin(tt*.4)*.004);cx.scale(s,s);cx.translate(-W/2,-H/2);cx.drawImage(img,0,0,W,H);lid(P,W,H);if(o<.03&&Math.abs(wd||0)<.03)return;if(o<.03&&Math.abs(wd||0)<.03)return;wd=wd||0;
   const mx=P.mx*W,my=P.my*H,w=P.mw*W,L=P.jl*H,d=o*w*.23,sg=w*.6,k=-wd*.12;
   const gxf=x=>Math.exp(-Math.pow((x-mx)/sg,2));
   // dark cavity between the (real) upper teeth/lip and the lowered lower lip
