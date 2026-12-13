@@ -194,7 +194,15 @@ function phWr0(){modOff='wr';
 
 /* Break */
 function phBrk(){modOff='brk';
- setView('<b>Break</b>','<div class="mkc" style="text-align:center;padding-top:50px"><h2>15 minutes break</h2><p class="mkn">Take a short rest. The Speaking test will start after the break.</p><div class="mkbig" id="mkbt">15:00</div><button class="mkb" id="mkskip" type="button">Skip break · Start Speaking</button></div>');
+ setView('<b>Break</b>','<div class="mkc" style="text-align:center;padding-top:50px"><h2>15 minutes break</h2><p class="mkn">Take a short rest. The Speaking test will start after the break.</p><div class="mkbig" id="mkbt">15:00</div><div class="mkcd" style="text-align:left;max-width:460px;margin:14px auto"><b>Before Speaking — check these now</b><p class="mkn" style="margin:6px 0">📶 Make sure your <b>internet connection is good</b> before you start Speaking. The examiner needs internet to talk.</p><div id="mkpc" class="mkn" style="line-height:2">⏳ Checking…</div><button class="mkb" id="mkperm" type="button" style="margin-top:6px">Allow Camera &amp; Microphone</button></div><button class="mkb" id="mkskip" type="button">Skip break · Start Speaking</button></div>');
+ function pchk(ask){var pc=$('#mkpc');if(!pc)return;
+  var net=navigator.onLine;var out=['<div>'+(net?'✅':'❌')+' Internet: '+(net?'connected':'no connection — please connect')+'</div>'];
+  function show(c,m){pc&&(pc.innerHTML=out.join('')+'<div>'+(c==='ok'?'✅':'❌')+' Camera &amp; Microphone: '+m+'</div>');var bt=$('#mkperm');if(bt)bt.style.display=c==='ok'?'none':''}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){show('no','not supported on this device');return}
+  if(!ask){show('no','not allowed yet — tap the button below');return}
+  navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop()});show('ok','allowed')}).catch(function(e){navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop()});show('no','microphone allowed, camera blocked — allow camera in settings (you can still continue)')}).catch(function(){show('no','blocked — allow Microphone &amp; Camera in your phone/browser settings')})})}
+ var pcOk=false;try{if(navigator.permissions&&navigator.permissions.query){Promise.all([navigator.permissions.query({name:'camera'}),navigator.permissions.query({name:'microphone'})]).then(function(r){if(r[0].state==='granted'&&r[1].state==='granted')pchk(true);else pchk(false)}).catch(function(){pchk(false)})}else pchk(false)}catch(e){pchk(false)}
+ $('#mkperm').onclick=function(){pchk(true)};
  var bInit=(S.resume&&S.resume.left!=null)?Math.max(1,S.resume.left):900;
  var cd=countdown(bInit,function(l){var e=$('#mkbt');if(e)e.textContent=fmt(l)},function(){go('sp')});
  $('#mkskip').onclick=function(){cd.stop();go('sp')}}
@@ -202,7 +210,7 @@ function phBrk(){modOff='brk';
 /* Speaking */
 function phSp(){modOff='sp';
  setView('<b>Speaking · Mock Test</b><span class="mkn" style="color:#CBD5E1">Part 1 → 2 → 3</span>','');
- var f=document.createElement('iframe');f.className='mkf';f.allow='microphone; autoplay';f.style.cssText='position:absolute;inset:0;width:100%;max-width:560px;left:50%;transform:translateX(-50%);height:100%;border:0';f.src='data/speaking.html?mock='+S.cfg.cue;$('#mkbd').appendChild(f)}
+ var f=document.createElement('iframe');f.className='mkf';f.allow='microphone; camera; autoplay';f.style.cssText='position:absolute;inset:0;width:100%;max-width:1100px;left:50%;transform:translateX(-50%);height:100%;border:0';f.src='data/speaking.html?mock='+S.cfg.cue;$('#mkbd').appendChild(f)}
 
 /* ---------- grading ---------- */
 function aiJSON(prompt,img,tries){

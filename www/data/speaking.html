@@ -36,7 +36,56 @@ input{flex:1;min-width:0;padding:11px;border-radius:12px;border:1px solid var(--
 
 .mockm h1,.mockm p.s,.mockm #chips,.mockm #rs,.mockm #fb,.mockm #rt,.mockm #nx,.mockm #setup{display:none!important}
 .mockm #prep{display:none!important}
+
+/* ===== mock live-interview layout ===== */
+#mk{display:none}
+.mockm{max-width:none;padding:0;background:#0b1220;color:#e5e7eb;--card:#111a2e;--bd:#22304d;--fg:#e5e7eb;--mut:#94a3b8}
+.mockm #mk{display:block;min-height:100vh;padding:12px 14px 18px;max-width:1100px;margin:0 auto}
+.mockm #log,.mockm .row,.mockm #st,.mockm #setup,.mockm #rep,.mockm #live{display:none!important}
+.mockm #mk .row,.mockm #mk #st,.mockm #mk #live{display:flex!important}
+.mkh{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.mkh h2{margin:0;font-size:17px;color:#fff}.mkh small{color:#93c5fd;font-size:13px}
+.mkt{font-variant-numeric:tabular-nums;font-weight:800;background:#1e293b;border-radius:999px;padding:6px 14px;font-size:15px;color:#fff}
+.mkp{height:6px;border-radius:9px;background:#1e293b;margin:10px 0 14px;overflow:hidden}.mkp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#22d3ee);transition:width .5s}
+.mkg{display:grid;grid-template-columns:1fr;gap:12px}
+.mkpn{position:relative;border-radius:18px;overflow:hidden;background:#111a2e;border:1px solid #22304d}
+.mkpn .lb{position:absolute;left:10px;top:10px;background:rgba(15,23,42,.75);color:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;z-index:2;display:flex;gap:6px;align-items:center}
+.mkpn .lb:before{content:"";width:8px;height:8px;border-radius:50%;background:#94a3b8}.mkpn.on .lb:before{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25)}
+#exv{height:29vh;min-height:150px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 30%,#1e3a5f,#0f172a)}
+#exv svg{height:100%;width:auto;max-width:100%;display:none}#exv svg.sh{display:block}
+.wv{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:3px;justify-content:center;align-items:flex-end;height:26px}
+.wv b{width:4px;height:4px;border-radius:3px;background:#38bdf8;transition:height .08s}
+#you{height:29vh;min-height:150px;background:#0f172a}#you video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}
+#you .nc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#94a3b8;font-size:14px;text-align:center;padding:16px}
+#you .nc button{border:0;border-radius:10px;padding:8px 14px;background:#2563eb;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.mkq{margin:12px 0;border-radius:16px;background:#111a2e;border:1px solid #22304d;padding:14px 16px}
+.mkq small{color:#7dd3fc;font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:12px}
+#mkqt{font-size:19px;line-height:1.45;margin:6px 0 10px;color:#fff;font-weight:600;min-height:28px}
+.mkq ul{margin:0 0 10px;padding-left:20px;color:#cbd5e1}
+#mk #rp{display:inline-flex!important;background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:10px 14px;font-size:14.5px}
+#mkst{display:block!important;text-align:center;color:#cbd5e1;font-size:14px;min-height:22px;margin:8px 0}
+#mklive{display:block!important;text-align:center;color:#94a3b8;font-style:italic;min-height:22px;font-size:14px;margin-bottom:6px;padding:0 6px}
+.mkc{display:flex;flex-direction:column;align-items:center;gap:12px}
+#mk #mic{width:64px;height:64px;font-size:26px;background:#2563eb;color:#fff;box-shadow:0 0 0 8px rgba(37,99,235,.18)}#mk #mic.rec{background:#dc2626;box-shadow:0 0 0 10px rgba(220,38,38,.2)}
+#mk #done{width:100%;max-width:380px;background:#16a34a;color:#fff;border:0;padding:14px;font-size:16px;display:block!important}
+#mk #done:disabled,#mk #mic:disabled{opacity:.45}
+#mk #tm{display:block!important;color:#fbbf24;font-weight:800;font-size:16px;text-align:center}
+@media(min-width:820px){#exv,#you{height:42vh}.mkg{grid-template-columns:1fr 1fr}.mkh h2{font-size:22px}#mkqt{font-size:23px}.mockm{zoom:1}}
+@keyframes bl{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 </style></head><body>
+<div id="mk"><div class="mkh"><div><h2>IELTS AI Speaking Practice</h2><small id="mkpq">Part 1 • Starting…</small></div><div class="mkt" id="mkclk">00:00</div></div><div class="mkp"><i id="mkbar"></i></div>
+<div class="mkg"><div class="mkpn" id="exp"><div class="lb">Examiner</div><div id="exv"><svg class="av" data-g="f" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" aria-label="Female examiner"><path d="M38 110 C30 40 70 18 100 18 C130 18 170 40 162 110 L168 205 L32 205 Z" fill="#3b2314"/><path d="M20 240 C24 192 60 178 100 178 C140 178 176 192 180 240Z" fill="#1e3a8a"/><path d="M82 178 L100 206 L118 178Z" fill="#f8fafc"/><rect x="86" y="150" width="28" height="34" rx="10" fill="#f1c9a5"/><ellipse cx="55" cy="112" rx="7" ry="12" fill="#f1c9a5"/><ellipse cx="145" cy="112" rx="7" ry="12" fill="#f1c9a5"/><ellipse cx="100" cy="106" rx="46" ry="56" fill="#f1c9a5"/><path d="M52 92 C50 48 76 34 100 34 C126 34 150 48 148 92 C138 66 118 58 100 58 C82 58 62 66 52 92Z" fill="#3b2314"/>
+<g style="transform-origin:100px 100px;animation:bl 4.5s infinite"><ellipse cx="80" cy="104" rx="6" ry="4.5" fill="#fff"/><ellipse cx="120" cy="104" rx="6" ry="4.5" fill="#fff"/><circle cx="80" cy="104" r="3" fill="#2b1b10"/><circle cx="120" cy="104" r="3" fill="#2b1b10"/></g>
+<path d="M70 92 Q80 86 90 91" stroke="#2a1a10" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M110 91 Q120 86 130 92" stroke="#2a1a10" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M100 108 Q95 124 100 128 Q105 128 104 126" stroke="#c08a63" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="68" cy="124" r="7" fill="#f0a39a" opacity=".35"/><circle cx="132" cy="124" r="7" fill="#f0a39a" opacity=".35"/>
+<g class="mo" style="transform-origin:100px 142px"><ellipse cx="100" cy="142" rx="13" ry="1.5" class="mi" fill="#4a1d1d"/><path class="ul" d="M86 141 Q93 135 100 138 Q107 135 114 141 Q100 143 86 141Z" fill="#c2415a"/><path class="ll" d="M87 142 Q100 152 113 142 Q100 145 87 142Z" fill="#d4506b"/></g></svg><svg class="av" data-g="m" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" aria-label="Male examiner"><path d="M16 240 C20 190 58 176 100 176 C142 176 180 190 184 240Z" fill="#334155"/><path d="M80 176 L100 212 L120 176Z" fill="#f8fafc"/><path d="M95 192 L105 192 L108 232 L100 238 L92 232Z" fill="#b91c1c"/><rect x="86" y="150" width="28" height="34" rx="10" fill="#e2b48c"/><ellipse cx="55" cy="112" rx="7" ry="12" fill="#e2b48c"/><ellipse cx="145" cy="112" rx="7" ry="12" fill="#e2b48c"/><ellipse cx="100" cy="106" rx="46" ry="56" fill="#e2b48c"/><path d="M54 88 C50 44 78 30 102 30 C130 30 152 46 146 88 C138 64 124 56 100 56 C78 56 62 64 54 88Z" fill="#2a1a10"/>
+<g style="transform-origin:100px 100px;animation:bl 4.5s infinite"><ellipse cx="80" cy="104" rx="6" ry="4.5" fill="#fff"/><ellipse cx="120" cy="104" rx="6" ry="4.5" fill="#fff"/><circle cx="80" cy="104" r="3" fill="#2b1b10"/><circle cx="120" cy="104" r="3" fill="#2b1b10"/></g>
+<path d="M70 92 Q80 86 90 91" stroke="#2a1a10" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M110 91 Q120 86 130 92" stroke="#2a1a10" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M100 108 Q95 124 100 128 Q105 128 104 126" stroke="#c08a63" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M62 132 Q100 176 138 132 Q132 150 100 156 Q68 150 62 132Z" fill="#2a1a10" opacity=".14"/>
+<g class="mo" style="transform-origin:100px 142px"><ellipse cx="100" cy="142" rx="13" ry="1.5" class="mi" fill="#4a1d1d"/><path class="ul" d="M86 141 Q93 135 100 138 Q107 135 114 141 Q100 143 86 141Z" fill="#b4665a"/><path class="ll" d="M87 142 Q100 152 113 142 Q100 145 87 142Z" fill="#c4776a"/></g></svg></div><div class="wv" id="wv"></div></div>
+<div class="mkpn on" id="youp"><div class="lb">You (Live)</div><div id="you"><video id="yv" autoplay muted playsinline></video><div class="nc" id="ync"><span>📷 Camera is off</span><button type="button" id="ycb">Turn on camera</button></div></div></div></div>
+<div class="mkq"><small>Examiner asks:</small><div id="mkqt">…</div><div id="mkcue"></div><button class="b g" id="mkrp" type="button">🔊 Listen Question Again</button></div>
+<div id="mkst"></div><div id="mklive"></div><div class="mkc" id="mkctl"><div id="mktm"></div></div></div>
 <h1>🎙️ IELTS Speaking লাইভ পার্টনার</h1>
 <p class="s">একটি মোড চাপলেই কল শুরু। এক্সামিনার প্রশ্ন করবে, আপনি মুখে উত্তর দেবেন।</p>
 
@@ -170,7 +219,7 @@ function AudioRec(){
 const SR=(ISNAT()&&HASGUM)?AudioRec:((ISNAT()&&NSR())?NativeRec:(window.SpeechRecognition||window.webkitSpeechRecognition));
 let lastSay='';let EXAM=false,VT=0,curInt='',FS=false;
 let GSRC=null,GCTX=null,GTOK=0;
-function stopSpeak(){VT++;EXAM=false;GTOK++;try{if(GSRC){GSRC.onended=null;GSRC.stop()}}catch(e){}GSRC=null;try{if(TTS)TTS.cancel()}catch(e){}try{const n=NTTS();if(n)n.stop()}catch(e){}}
+function stopSpeak(){window.mkSpk&&mkSpk(false);VT++;EXAM=false;GTOK++;try{if(GSRC){GSRC.onended=null;GSRC.stop()}}catch(e){}GSRC=null;try{if(TTS)TTS.cancel()}catch(e){}try{const n=NTTS();if(n)n.stop()}catch(e){}}
 const TTS=window.speechSynthesis;
 let KEY='';try{KEY=localStorage.getItem('ielts_gkey')||''}catch(e){}
 let mode=null,msgs=[],tr=[],rec=null,listening=false,buf='',sil=null,busy=false,over=false,phase='',tI=null,gen=0;
@@ -272,7 +321,7 @@ async function turn(){
   const tip=(txt0.match(/TIP:\s*([\s\S]*?)(?=\n\s*(?:SAY|CARD):|$)/)||[])[1]?.trim();
   if(tip)add('tip','💡 টিপস',tip);
   if(card){const parts=card.split('|').map(s=>s.trim());const d=add('card','📝 Cue Card','');const h=document.createElement('div');h.textContent=parts[0];const ul=document.createElement('ul');parts.slice(1).forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li)});d.appendChild(h);d.appendChild(ul);if(mode==='coach')CUR=null;phase='prepwait';$('#prep').hidden=false}
-  tr.push('Examiner: '+say+(card?' [cue card: '+card+']':''));addReplay(add('','Examiner',say),say);
+  window.mkExam&&mkExam(say,card);tr.push('Examiner: '+say+(card?' [cue card: '+card+']':''));addReplay(add('','Examiner',say),say);
   over=/that is the end|test is over|we have finished/i.test(say);
   if(mode==='coach')lastQ=say;busy=false;speak(say,g);
  }catch(e){busy=false;st(AION&&(e.status===401||e.status===403)?'লগ ইন করা নেই বা সেশন শেষ। অ্যাপ আবার খুলে লগ ইন করুন।':(e.status===400||e.status===401||e.status===403)?'API key কাজ করছে না ('+e.message.slice(0,80)+')। Settings-এ ঠিক Gemini key দিন।':e.status===429?(/daily|limit/i.test(e.message)?e.message:'Gemini এখন ব্যস্ত বা আজকের ফ্রি কোটা শেষ। কিছুক্ষণ পরে আবার চেষ্টা করুন।'):'সমস্যা: '+e.message)}}
@@ -312,7 +361,7 @@ async function gemAudio(t){
  for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v&32768)v-=65536;f[i]=v/32768}
  if(GCACHE.size>40)GCACHE.clear();GCACHE.set(t,f);return f}
 async function gemVoice(t,done,fail){
- const my=++GTOK;
+ const my=++GTOK;window.mkGender&&mkGender('f');
  try{
   const f=await gemAudio(t);if(my!==GTOK)return;
   GCTX=GCTX||new (window.AudioContext||window.webkitAudioContext)();if(GCTX.state==='suspended')await GCTX.resume();
@@ -332,10 +381,10 @@ function voiceOld(t,done){
   return}
  if(!TTS||!window.SpeechSynthesisUtterance){add('tip','ℹ️','এই ব্রাউজারে ভয়েস সুবিধা নেই। APK-তে Native Text-to-Speech ব্যবহার হবে।');return end()}
  TTS.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.95;
- const vs=TTS.getVoices();const v=vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+ const vs=TTS.getVoices();const v=vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;window.mkGender&&mkGender(/(^|[^a-z])male|daniel|george|james|alex|fred|david|mark|ryan|oliver|arthur|thomas|rishi|guy|paul|richard|ralph/i.test((v&&v.name)||'')&&!/female/i.test((v&&v.name)||'')?'m':'f');
  u.onend=end;u.onerror=end;TTS.speak(u)}
 const _voice=voice;
-voice=function(t,d){const my=++VT;EXAM=true;_voice(t,()=>{if(my!==VT)return;setTimeout(()=>{if(my!==VT)return;EXAM=false;d&&d()},450)})};
+voice=function(t,d){const my=++VT;EXAM=true;window.mkSpk&&mkSpk(true);_voice(t,()=>{window.mkSpk&&my===VT&&mkSpk(false);if(my!==VT)return;setTimeout(()=>{if(my!==VT)return;EXAM=false;d&&d()},450)})};
 function speak(t,g){
  if(!t){after(g);return}
  lastSay=t;$('#rp').disabled=false;st('🔊 এক্সামিনার বলছেন…');
@@ -451,6 +500,47 @@ if(ISMOCK){
  // safety: if the examiner never says the closing words, finish after Part 3 has run long enough
  setInterval(()=>{if(!MFIN&&over&&!busy)mockFinish()},3000);
 }
+
+/* ===== mock live-interview UI ===== */
+if(ISMOCK){(function(){
+ const q=s=>document.querySelector(s);
+ let spk=false,T0=Date.now(),part=1,qn=0,tot={1:5,2:1,3:5},wvT=null,stream=null;
+ const wv=q('#wv');for(let i=0;i<24;i++)wv.appendChild(document.createElement('b'));
+ const bars=[...wv.children],mo=[...document.querySelectorAll('.mo')],mi=[...document.querySelectorAll('.mi')],ul=[...document.querySelectorAll('.ul')],ll=[...document.querySelectorAll('.ll')];
+ window.mkGender=g=>{document.querySelectorAll('#exv svg').forEach(s=>s.classList.toggle('sh',s.dataset.g===g))};mkGender('f');
+ let ph=0;
+ function mouth(open){mo.forEach((m,i)=>{mi[i].setAttribute('ry',(1.5+open*6.5).toFixed(1));ll[i].style.transform='translateY('+(open*4.5).toFixed(1)+'px)';ul[i].style.transform='translateY('+(-open*1.5).toFixed(1)+'px)';m.style.transform='scaleX('+(1-open*.12).toFixed(2)+')'})}
+ function tick(){ph+=1;const o=spk?Math.max(0,Math.min(1,.45+.35*Math.sin(ph*1.7)+.3*Math.sin(ph*.63+1)*Math.random()+(Math.random()-.5)*.35)):0;mouth(o);
+  bars.forEach((b,i)=>{b.style.height=(spk?4+Math.abs(Math.sin(ph*.5+i*.7))*20*(.4+Math.random()*.6):4)+'px'});}
+ setInterval(tick,90);
+ window.mkSpk=v=>{spk=!!v;q('#exp').classList.toggle('on',spk);if(!spk)mouth(0)};
+ function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+ setInterval(()=>{q('#mkclk').textContent=fmt(Math.floor((Date.now()-T0)/1000))},1000);
+ function prog(){const done=(part>1?tot[1]:0)+(part>2?tot[2]:0)+(part===1?qn-1:part===2?0:qn-1);const all=tot[1]+tot[2]+tot[3];q('#mkbar').style.width=Math.min(100,Math.max(3,done/all*100))+'%';
+  q('#mkpq').textContent='Part '+part+' • Question '+Math.max(1,Math.min(qn,tot[part]))+' of '+tot[part]}
+ window.mkExam=(say,card)=>{
+  if(card){part=2;qn=1}else if(part===2){part=3;qn=1}else{qn++}
+  if(qn>tot[part])tot[part]=qn;
+  q('#mkqt').textContent=say;
+  const c=q('#mkcue');c.innerHTML='';
+  if(card){const ps=card.split('|').map(x=>x.trim()),d=document.createElement('div');d.style.cssText='color:#fde68a;font-weight:700;margin-bottom:4px';d.textContent='📝 '+ps[0];const u=document.createElement('ul');ps.slice(1).forEach(x=>{const li=document.createElement('li');li.textContent=x;u.appendChild(li)});c.appendChild(d);c.appendChild(u)}
+  prog()};
+ /* mirror status / transcript / timer, move controls */
+ const mir=(a,b)=>{const f=()=>{q(b).textContent=q(a).textContent};f();new MutationObserver(f).observe(q(a),{childList:true,characterData:true,subtree:true})};
+ mir('#st','#mkst');mir('#live','#mklive');mir('#tm','#mktm');
+ const ctl=q('#mkctl');ctl.insertBefore(q('#mic'),ctl.firstChild);ctl.appendChild(q('#done'));q('#done').textContent='Finish Answer ✓';
+ q('#mkrp').onclick=()=>q('#rp').click();
+ /* camera */
+ const yv=q('#yv'),nc=q('#ync');
+ async function cam(){
+  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw 0;
+   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
+   yv.srcObject=stream;yv.style.display='block';nc.style.display='none';try{yv.play()}catch(e){}
+  }catch(e){yv.style.display='none';nc.style.display='flex';nc.firstElementChild.textContent='📷 Camera is off — you can still continue the test'}}
+ q('#ycb').onclick=cam;cam();
+ window.addEventListener('pagehide',()=>{try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}});
+ prog();
+})()}
 if(TTS)TTS.getVoices();
 window.addEventListener('pagehide',()=>{try{stopL();stopSpeak()}catch(e){}});
 </script></body></html>
