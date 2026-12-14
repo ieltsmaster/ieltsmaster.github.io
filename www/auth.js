@@ -67,7 +67,16 @@ function render(){
  var ay=gate.querySelector('#ay');if(ay)ay.onclick=function(){var i=gate.querySelector('#ap');i.type=i.type==='password'?'text':'password'};
  var ag=gate.querySelector('#ag');if(ag)ag.onclick=function(){er('');
   if(native){var B=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Browser;if(!B){er('Google sign-in is not in this APK. Build and install a new APK.');return}er('Opening Google… you will return to the app after signing in.',1);B.open({url:BRIDGE+'?app=1'});return}
-  var p=new firebase.auth.GoogleAuthProvider();auth.signInWithPopup(p).catch(function(e){er(msg(e))})};
+  var ua=navigator.userAgent||'';
+  if(/FBAN|FBAV|FB_IAB|Instagram|Messenger|MicroMessenger|Line\/|TikTok|Snapchat|; wv\)|WhatsApp/i.test(ua)){
+   er('Google sign-in does not work inside this app\'s built-in browser. Tap ⋮ (menu) → "Open in Chrome" / "Open in browser", then try again. Or use Email and Password below.');
+   if(/Android/i.test(ua)&&!gate.querySelector('#aoc')){var ob=document.createElement('button');ob.type='button';ob.id='aoc';ob.className='gb';ob.style.marginTop='10px';ob.textContent='Open in Chrome';ob.onclick=function(){location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.android.chrome;end'};ag.parentNode.insertBefore(ob,ag.nextSibling)}
+   return}
+  var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+  auth.signInWithPopup(p).catch(function(e){var c=(e&&e.code)||'';
+   if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'||c==='auth/web-storage-unsupported'||c==='auth/cancelled-popup-request'){er('Opening Google…',1);auth.signInWithRedirect(p).catch(function(e2){er(msg(e2))});return}
+   if(c==='auth/popup-closed-by-user'){er('Google window was closed. Tap Continue with Google and finish the sign-in. If it keeps closing, open this site in Chrome.');return}
+   er(msg(e)+(c?' ('+c+')':''))})};
  gate.querySelector('#af').onsubmit=function(ev){ev.preventDefault();er('');
   var em=gate.querySelector('#ae').value.trim(),pw=(gate.querySelector('#ap')||{}).value||'',un=(gate.querySelector('#au')||{}).value;
   if(!em){er('Enter your email.');return}
@@ -84,7 +93,7 @@ function enter(u){window.IMGuest=false;document.documentElement.classList.remove
  s('im_auth_uid',u.uid);s('im_auth_email',u.email||'');
  var last=g('im_auth_last');
  if(last&&last!==u.uid){/* different person on same device: start with clean local data */
-  Object.keys(localStorage).forEach(function(k){if(k.indexOf('im_')===0&&k.indexOf('im_auth_')!==0)localStorage.removeItem(k)});}
+  Object.keys(localStorage).forEach(function(k){if(k.indexOf('im_')===0&&k.indexOf('im_auth_')!==0&&k!=='im_ref_pending')localStorage.removeItem(k)});}
  s('im_auth_last',u.uid);
  if(u.displayName)s('im_name',JSON.stringify(u.displayName));
  if(gate){gate.remove();gate=null}
@@ -98,7 +107,7 @@ function start(){
  if(!known){guestOn()}
 
  loadSDK().then(function(){
-  firebase.initializeApp(CFG);auth=firebase.auth();
+  firebase.initializeApp(CFG);auth=firebase.auth();try{auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)}catch(e){}auth.getRedirectResult().catch(function(e){var x=gate&&gate.querySelector('#aer');if(x)x.textContent=msg(e)+' ('+((e&&e.code)||'')+')'});
   auth.onAuthStateChanged(function(u){
    if(u){enter(u)}
    else{s('im_auth_uid',null);guestOn()}

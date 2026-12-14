@@ -16,6 +16,9 @@ Project: IELTS Master (static vanilla JS app in `www/`, repo ieltsmaster/ieltsma
 - Vocabulary split into Day sets of 50.
 - Speaking (practice + mock): new light UI in `www/data/speaking.html` (examiner photo `www/img/examiner-f-sq.jpg` / `-wide.jpg`, "Examiner asks" card, "You (Live)" camera only in mock, pre-check card in 15-min break in `www/mock.js`). Examiner is a STATIC photo now (user rejected animation/cartoon). Male voice -> female voice forced because no male photo.
 
+## Referral/Google fixes (Dec 14)
+- Link is now `?ref=<uid>&code=<CODE>` (works even if `refCodes` rules not published). `enter()` in auth.js keeps `im_ref_pending` when a different user logged in before. Google sign-in: in-app-browser detection (Messenger/FB etc), redirect fallback, clearer errors. Not testable offline; user must verify on real phones.
+
 ## Open / ideas
 - Male examiner photo (user may send); then enable `mkMale` path (`examiner-m-sq.jpg`, `-wide.jpg`).
 - Mock audio `www/audio/Test 4.mp3` ... `Test 10.mp3` (user uploads).

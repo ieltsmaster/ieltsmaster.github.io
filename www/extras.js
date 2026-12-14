@@ -76,7 +76,7 @@ function claimRef(code,manual){var me=myUid();if(!me||!code)return Promise.resol
   if(ruid===me){s('im_ref_pending','');return 'self'}
   return db().collection('referrals').where('newUid','==',me).get().then(function(q){if(!q.empty){s('im_ref_done','1');s('im_ref_pending','');return 'already'}
    return db().collection('referrals').doc(me).set({newUid:me,referrerUid:ruid,refCode:String(code).toUpperCase().slice(0,12),newName:nm||(u&&u.displayName)||'',newEmail:(u&&u.email)||'',coins:(syncCoin(),RPT),ts:Date.now()}).then(function(){s('im_ref_done','1');s('im_ref_pending','');return 'ok'})})
- }).catch(function(){return 'err'}).then(function(r){if(r==='badcode'&&!manual){/* keep pending: code may not be registered yet */}claiming=false;return r})}
+ }).catch(function(e){s('im_ref_err',String((e&&e.code)||e||'err'));return 'err'}).then(function(r){if(r==='ok'){s('im_ref_err','');try{var t=document.createElement('div');t.textContent='🎁 Referral applied! Your friend\'s promo code is active.';t.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;background:#16a34a;color:#fff;border-radius:14px;padding:13px 16px;font-weight:700;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.25)';document.body.appendChild(t);setTimeout(function(){t.remove()},5000)}catch(x){}}if(r==='badcode'&&!manual){/* keep pending: code may not be registered yet */}claiming=false;return r})}
 /* automatic: as soon as the new account exists, credit the referrer (no code / Apply / Claim needed). Retries until done. */
 function tryClaim(){var c=g('im_ref_pending');if(c&&!g('im_ref_done')&&myUid()&&window.IMAuth&&IMAuth.user&&IMAuth.user())claimRef(c)}
 window.addEventListener('imsynced',function(){setTimeout(tryClaim,800);setTimeout(ensureCode,1200)});setTimeout(ensureCode,4000);setInterval(tryClaim,15000);setTimeout(tryClaim,3000);
@@ -88,7 +88,7 @@ var rcss=document.createElement('style');rcss.textContent='#imx .rz{background:l
 function loadMocks(){return window.MOCKS?Promise.resolve():new Promise(function(res){var sc=document.createElement('script');sc.src='mock/mocks.js?v=1';sc.onload=res;sc.onerror=res;document.head.appendChild(sc)})}
 function refPage(){
  syncCoin();var me=myUid();if(!me){alert('Please log in first');return}
- ensureCode();var mc=code8(me),link='https://ieltsmaster.github.io/?ref='+mc;
+ ensureCode();var mc=code8(me),link='https://ieltsmaster.github.io/?ref='+me+'&code='+mc;
  var o=panel('🎁 Refer & Earn','<div class="rz"><h2>Invite friends, get free mock tests</h2><p>You get <b>'+RPT+' coins</b> for every friend who joins with your link and completes their account. <b>'+MCOIN+' coins</b> = 1 Full Mock Test.</p><div class="rc"><span id="rcn">…</span> <small>coins</small></div></div>'+
  '<div class="rg"><div><b id="rf">…</b><span>Friends joined</span></div><div><b id="re">…</b><span>Coins earned</span></div><div><b id="rs">…</b><span>Coins spent</span></div></div>'+
  '<div class="xc"><b>Your promo code</b><div class="rl" style="justify-content:space-between"><span style="font-size:26px;font-weight:900;letter-spacing:3px;color:#2563EB;flex:none">'+mc+'</span><button type="button" id="rcc2">Copy code</button></div><b style="display:block;margin-top:10px">Your invite link</b><div class="rl"><span>'+esc(link)+'</span><button type="button" id="rcp">Copy</button></div><button class="xb" id="rsh" type="button">📤 Share with friends</button></div>'+
