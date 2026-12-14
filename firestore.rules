@@ -19,9 +19,9 @@ service cloud.firestore {
     match /users/{uid} {
       allow read: if signed() && request.auth.uid == uid;
       allow create: if signed() && request.auth.uid == uid
-        && !request.resource.data.keys().hasAny(['banned', 'prime']);
+        && !request.resource.data.keys().hasAny(['banned', 'prime', 'perms']);
       allow update: if signed() && request.auth.uid == uid
-        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['banned', 'prime']);
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['banned', 'prime', 'perms']);
       allow read: if viewer();
       allow update, delete: if mainAdmin();
 

@@ -29,3 +29,7 @@ Project: IELTS Master (static vanilla JS app in `www/`, repo ieltsmaster/ieltsma
 
 ## User must do (repeat at end of replies)
 Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice after Actions are green.
+
+## Admin permission request flow
+- adminOnly item: non-admin sees lock -> "Get Admin Permission" -> Help box prefilled, ticket has `perm` key.
+- Admin Inbox: "✅ পারমিশন দিন" / "❌ বাতিল" writes `users/{uid}.perms` (arrayUnion/Remove). `IMUser.perms` unlocks. firestore.rules protects `perms` (republish rules).

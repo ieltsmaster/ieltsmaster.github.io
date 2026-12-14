@@ -55,7 +55,7 @@ window.addEventListener('imauth',function(){
  var ud=db.collection('users').doc(uid);
  Promise.all([ud.get(),ud.collection('hist').get()]).then(function(r){
   merge(r[0].exists?r[0].data():null,r[1].docs.map(function(d){return d.data()}));
-  var ud0=r[0].exists?r[0].data():{};window.IMUser={banned:!!ud0.banned,prime:ud0.prime||null,createdAt:ud0.createdAt};
+  var ud0=r[0].exists?r[0].data():{};window.IMUser={banned:!!ud0.banned,prime:ud0.prime||null,createdAt:ud0.createdAt,perms:ud0.perms||[]};
   if(!ud0.createdAt)ud.set({createdAt:Date.now()},{merge:true}).catch(function(){});
   ready=true;pushHist();window.dispatchEvent(new Event('imsynced'));loadCfg()
  }).catch(function(e){console.log('SYNCERR',e&&e.code||e)})
