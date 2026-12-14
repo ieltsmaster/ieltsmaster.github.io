@@ -86,7 +86,7 @@ input{flex:1;min-width:0;padding:11px;border-radius:12px;border:1px solid var(--
  .pq{background:#e3e8ff;color:#3b4a8a}.mkt{background:#fff;border-color:#0f1b4d;color:#0f1b4d}.mkp{background:#dbe3ff}.mkp i{background:#1d4ed8}.mkh svg path,.mkh svg circle{stroke:#1d4ed8}
  .mkb{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:10px 24px 0;align-items:start}.mkL,.mkR{display:flex;flex-direction:column;gap:14px}
  .mkL{background:rgba(255,255,255,.55);border-radius:22px;padding:6px 6px 14px;box-shadow:0 10px 30px rgba(99,102,241,.1)}
- #exp{order:0;padding:0}.circ{width:100%;aspect-ratio:3/2;border-radius:14px;padding:2px;box-shadow:0 8px 22px rgba(37,99,235,.25)}.circ.sp{animation:none}.circ canvas{border-radius:12px;border:0}
+ #exp{order:0;padding:0}.circ{width:100%;aspect-ratio:4/3;border-radius:14px;padding:2px;box-shadow:0 8px 22px rgba(37,99,235,.25)}.circ.sp{animation:none}.circ canvas{border-radius:12px;border:0}
  .wvc.l,.wvc.r{display:none}.tag{left:0;top:0;border-radius:12px 0 12px 0}
  #mkq{order:0;background:transparent;box-shadow:none;border:0}
  #youp{order:0;aspect-ratio:3/2;max-height:none;border:2px solid #8b7cf0}
@@ -98,7 +98,7 @@ body.pr .mkb{display:flex;flex-direction:column;padding:0;gap:8px}body.pr .mkL{d
 body.pr #exp{display:flex;order:0;padding:0}body.pr .tag{display:none}body.pr .circ{width:min(58vw,230px);aspect-ratio:1;border-radius:50%;padding:5px}body.pr .circ canvas{border-radius:50%;border:3px solid #fff}
 body.pr .wvc.l,body.pr .wvc.r{display:flex}body.pr #mkq{padding:10px 14px;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:16px}body.pr #mkqt{font-size:19px;font-weight:700;color:var(--fg)}body.pr #mkcue{color:var(--mut)}
 body.pr #log .m:not(.tip):not(.card):not(.keep){display:none}body.pr #log{min-height:0;margin-bottom:6px}
-@media(min-width:820px) and (max-height:760px){.circ,#youp{aspect-ratio:16/9}}
+@media(min-width:820px) and (max-height:760px){#youp{aspect-ratio:16/9}}
 </style></head><body>
 <div id="mk"><div class="mkh"><div class="tt"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg><div><h2><span class="m1">IELTS AI Speaking Practice</span><span class="lv">● LIVE</span></h2><span class="pq" id="mkpq">Part 1 • Question 1 of 5</span></div></div>
 <div class="mkt"><div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="mkclk">00:00</span></div><div class="mkp"><i id="mkbar"></i></div></div></div>
@@ -534,14 +534,27 @@ if(ISMOCK){
  const cache={};
  function wide(){return ISMOCK&&matchMedia('(min-width:820px)').matches}
  function load(g,k){const key=g+k;return cache[key]||(cache[key]=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=SRC[g][k].u}))}
- async function setImg(){const k=wide()?'wide':'sq';let g=gen,im=await load(g,k);if(!im&&g==='m'){g='f';im=await load(g,k)}if(!im)return;img=im;img._p=SRC[g][k];cv.width=im.naturalWidth;cv.height=im.naturalHeight;draw(0,0)}
+ async function setImg(){const k=wide()?'wide':'sq';let g=gen,im=await load(g,k);if(!im&&g==='m'){g='f';im=await load(g,k)}if(!im)return;img=im;img._p=SRC[g][k];if(!FRok){cv.width=im.naturalWidth;cv.height=im.naturalHeight}draw(0,0)}
  load('m','sq').then(i=>{window.mkMale=!!i});
+ /* ---- real-photo frame engine (img/ex/*.jpg aligned frames; falls back to single photo) ---- */
+ let FR=null,FRok=false,FIM={},cur=null,curT=0,idleI=0;
+ function frImg(n){if(FIM[n])return FIM[n];const i=new Image();i.src='../img/ex/'+String(n).padStart(3,'0')+'.jpg';FIM[n]=i;return i}
+ fetch('../img/ex/meta.json').then(r=>r.json()).then(m=>{FR=m;const ns=[1,...m.frames.map(x=>x.f),...m.blink.map(x=>x.f)];let k=0;const first=frImg(1);first.onload=()=>{FRok=true;sizeCv();ns.slice(1).forEach(n=>frImg(n))}}).catch(()=>{});
+ function sizeCv(){const w=wide();const W=w?480:360,H=360;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}}
+ function pick(o,wd){let best=null,bs=1e9;for(const e of FR.frames){let s=Math.pow(o-e.o,2)*3.2+Math.pow(wd-e.w,2)*.55;if(cur&&e.f===cur.f)s-=.015;if(cur&&e.f!==cur.f&&!(FIM[e.f]&&FIM[e.f].complete))continue;if(!(FIM[e.f]&&FIM[e.f].complete&&FIM[e.f].naturalWidth))continue;if(s<bs){bs=s;best=e}}return best}
+ let bn2=performance.now()+2500,bs2=0,bf=null;
+ function frameDraw(o,wd){sizeCv();const now=performance.now();let e=null;
+  if(!bs2&&now>bn2){bs2=now;let bb=null,bsc=1e9;FR.blink.forEach(b=>{if(!(FIM[b.f]&&FIM[b.f].complete&&FIM[b.f].naturalWidth))return;const s=Math.pow(o-b.o,2)+Math.pow(wd-b.w,2)*.3;if(s<bsc){bsc=s;bb=b}});bf=bb}
+  if(bs2){if(now-bs2<150&&bf)e=bf;else{bs2=0;bn2=now+2400+Math.random()*3600;if(Math.random()<.18)bn2=now+420}}
+  if(!e){if(!cur||now-curT>70){const p=spk?pick(o,wd):pick(0,0);if(p){if(!cur||p.f!==cur.f){cur=p;curT=now}}}e=cur}
+  if(!e)return false;const im=FIM[e.f];if(!im||!im.naturalWidth)return false;const W=cv.width,H=cv.height;cx.setTransform(1,0,0,1,0,0);
+  if(wide())cx.drawImage(im,0,0,W,H);else cx.drawImage(im,60,0,360,360,0,0,W,H);return true}
  const SW=2;
  let BL=0,BN=performance.now()+2500,BS=0;
  function lid(P,W,H){if(!P.eyes)return;const now=performance.now();if(!BS&&now>BN){BS=now}if(BS){const t=(now-BS)/150;if(t>=1){BS=0;BN=now+2200+Math.random()*3800;BL=0;if(Math.random()<.2)BN=now+260}else BL=Math.sin(t*Math.PI)}if(BL<.05)return;
   P.eyes.forEach(e=>{const ex=e[0]*W,ey=e[1]*H,rx=P.ew*W*.56,hh=P.ew*W*.2;let c='#d9b9a3';try{const sc=1.025,qx=(ex-W/2)*sc+W/2,qy=(ey-H/2)*sc+H/2,d=cx.getImageData(qx-2,qy+hh*2.6,5,5).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;c='rgb('+(r/n|0)+','+(g/n|0)+','+(b/n|0)+')'}catch(x){}
    cx.save();cx.filter='blur(1.4px)';cx.fillStyle=c;cx.beginPath();cx.ellipse(ex,ey-hh*.25,rx,hh*(.2+1.0*BL),0,0,7);cx.fill();cx.restore();cx.strokeStyle='rgba(60,38,30,'+(.4*BL).toFixed(2)+')';cx.lineWidth=Math.max(1,W*.0035);cx.beginPath();cx.ellipse(ex,ey+hh*(.85*BL-.45)*.9,rx*.92,hh*.18,0,.1*Math.PI,.9*Math.PI);cx.stroke()})}
- function draw(o,wd){if(!img)return;const W=cv.width,H=cv.height,P=img._p;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,W,H);const tt=performance.now()/1000,s=1.025+.004*Math.sin(tt*.9);cx.translate(W/2+Math.sin(tt*.7)*W*.003,H/2+Math.sin(tt*.55)*H*.002);cx.rotate(Math.sin(tt*.4)*.004);cx.scale(s,s);cx.translate(-W/2,-H/2);cx.drawImage(img,0,0,W,H);lid(P,W,H);if(o<.03&&Math.abs(wd||0)<.03)return;if(o<.03&&Math.abs(wd||0)<.03)return;wd=wd||0;
+ function draw(o,wd){if(FRok&&FR&&frameDraw(o,wd))return;if(!img)return;const W=cv.width,H=cv.height,P=img._p;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,W,H);const tt=performance.now()/1000,s=1.025+.004*Math.sin(tt*.9);cx.translate(W/2+Math.sin(tt*.7)*W*.003,H/2+Math.sin(tt*.55)*H*.002);cx.rotate(Math.sin(tt*.4)*.004);cx.scale(s,s);cx.translate(-W/2,-H/2);cx.drawImage(img,0,0,W,H);lid(P,W,H);if(o<.03&&Math.abs(wd||0)<.03)return;if(o<.03&&Math.abs(wd||0)<.03)return;wd=wd||0;
   const mx=P.mx*W,my=P.my*H,w=P.mw*W,L=P.jl*H,d=o*w*.23,sg=w*.6,k=-wd*.12;
   const gxf=x=>Math.exp(-Math.pow((x-mx)/sg,2));
   // dark cavity between the (real) upper teeth/lip and the lowered lower lip
