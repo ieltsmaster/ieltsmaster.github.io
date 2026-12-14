@@ -177,7 +177,9 @@ function primePage(opt){
 window.IMExtras={refer:refPage,help:help,prime:function(){primePage()},buyMock:function(n,price){primePage({mock:n,price:price})},isPrime:prime};
 
 /* ---- gating helper for tests ---- */
-window.IMGate={isPrimeOnly:function(f){return ((window.IMCfg||{}).primeOnly||[]).indexOf(f)>=0},hidden:function(f){return ((window.IMCfg||{}).hidden||[]).indexOf(f)>=0},locked:function(f){return ((window.IMCfg||{}).primeOnly||[]).indexOf(f)>=0&&!prime()}};
+function isAdm(){try{return !!(window.IMSync&&IMSync.viewer&&IMSync.viewer())}catch(e){return false}}
+window.IMGate={isPrimeOnly:function(f){return ((window.IMCfg||{}).primeOnly||[]).indexOf(f)>=0},isAdminOnly:function(f){return ((window.IMCfg||{}).adminOnly||[]).indexOf(f)>=0},hidden:function(f){return ((window.IMCfg||{}).hidden||[]).indexOf(f)>=0},locked:function(f){var C=window.IMCfg||{};return (((C.primeOnly||[]).indexOf(f)>=0&&!prime())||((C.adminOnly||[]).indexOf(f)>=0&&!isAdm()))},
+ deny:function(f){var t=(window.IMApp&&IMApp.toast)||function(m){try{alert(m)}catch(e){}};if(this.isAdminOnly(f)&&!isAdm()){t('This content is not open yet (admin only).');return}t('This is for Prime users');try{window.IMExtras&&IMExtras.prime&&IMExtras.prime()}catch(e){}}};
 function gate(){}
 
 /* ---- notification bell (Home header) ---- */

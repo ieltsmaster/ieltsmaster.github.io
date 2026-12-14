@@ -45,7 +45,7 @@ function back(){var p=stack.pop();if(!p)p={id:'home',fn:null,tab:0};show(p.id,fa
 function sub(fn,tab){show('sub',true,fn,tab)}
 /* guest + Prime/hidden gating */
 function need(){if(window.IMGuest){window.IMAuth&&IMAuth.login&&IMAuth.login();return true}return false}
-function feat(k){var G=window.IMGate;if(!G)return false;if(G.hidden(k)){toast('Not available right now');return true}if(G.locked(k)){toast('This is for Prime users');window.IMExtras&&IMExtras.prime&&IMExtras.prime();return true}return false}
+function feat(k){var G=window.IMGate;if(!G)return false;if(G.hidden(k)){toast('Not available right now');return true}if(G.locked(k)){if(G.deny)G.deny(k);else{toast('This is for Prime users');window.IMExtras&&IMExtras.prime&&IMExtras.prime()}return true}return false}
 function gl(keys){if(need()){window.__blk=1;return true}for(var i=0;i<(keys||[]).length;i++)if(feat(keys[i])){window.__blk=1;return true}return false}
 function gf(k){if(feat(k)){window.__blk=1;return true}return false}
 function ghide(k){return !!(window.IMGate&&IMGate.hidden(k))}
@@ -192,7 +192,7 @@ function rReading(){
   return '<div class="rcard" data-f="'+f+'" data-t="'+(full?'Full Test '+t.n:'Single Test '+t.n)+'"><div class="rimg" style="background-image:url('+img+')"><span class="rbd">'+(G.isPrimeOnly&&G.isPrimeOnly(f)?(lk?'🔒 PRIME':'⭐ PRIME · Unlocked'):'FREE')+'</span>'+(bb?'<span class="rbb">Band '+bb.toFixed(1)+'</span>':'')+'</div><div class="rbody"><h3>'+(full?'Full Test ':'Test ')+nn+'</h3>'+(full?'<span class="rhot">🔥 RECENT EXAM TEST</span><div class="rtm">📖 Academic · Reading · 3 Passages<br>⏱ 60 min · 📅 '+esc(t.d)+'</div>':'<div class="rtt">'+esc(t.t||'')+'</div><div class="rtm">📖 Academic · Reading<br>📅 '+esc(t.d)+'</div>')+'<button class="btn f'+(lk?' pmb':'')+'" type="button">'+(lk?'🔒 PRIME':full?'Start Full Test →':'Start Test →')+'</button></div></div>'}).join('');
  s.innerHTML='<div class="in wide">'+head('Reading',(full?'🏆 Recent Exam Full Tests':'🔥 Recent Exam Passages')+' · '+bn(full?F.length:S.length))+'<div class="chips"><div class="chip'+(full?' on':'')+'" data-t="full">Full Test '+bn(F.length)+'</div><div class="chip'+(!full?' on':'')+'" data-t="single">Single Test '+bn(S.length)+'</div></div><div class="rgrid">'+cards+'</div></div>';
  wireBack(s);$$('.chip',s).forEach(function(c){c.onclick=function(){rtab=c.dataset.t;rReading()}});
- $$('.rcard',s).forEach(function(r){r.onclick=function(){if(window.IMGate&&IMGate.locked(r.dataset.f)){toast('This is for Prime users');IMExtras.prime();return}openTest(r.dataset.f,r.dataset.t)}});
+ $$('.rcard',s).forEach(function(r){r.onclick=function(){if(window.IMGate&&IMGate.locked(r.dataset.f)){IMGate.deny(r.dataset.f);return}openTest(r.dataset.f,r.dataset.t)}});
 }
 
 /* ---------- Listening ---------- */

@@ -19,6 +19,9 @@ Project: IELTS Master (static vanilla JS app in `www/`, repo ieltsmaster/ieltsma
 ## Referral/Google fixes (Dec 14)
 - Link is now `?ref=<uid>&code=<CODE>` (works even if `refCodes` rules not published). `enter()` in auth.js keeps `im_ref_pending` when a different user logged in before. Google sign-in: in-app-browser detection (Messenger/FB etc), redirect fallback, clearer errors. Not testable offline; user must verify on real phones.
 
+## Content permissions (Dec 14)
+- config/app arrays: `hidden`, `primeOnly`, NEW `adminOnly`. `IMGate.locked/deny` in extras.js (adminOnly = only `IMSync.viewer()`). Admin tab 'Content' → '🛡️ কন্টেন্ট পারমিশন' (permAdmin/lsAdmin/cKeys/cTests in admin.js). Learn Speaking gating keys: `ls:p1`,`ls:p2`,`ls:p3`,`ls:ft`, `ls:p1:t<n>`, `ls:p2:<cat>`, `ls:p2:c<id>`, `ls:p3:c<id>`, `ls:ft:<n>`; enforced inside `www/data/hub.html` via parent.IMGate.
+
 ## Open / ideas
 - Male examiner photo (user may send); then enable `mkMale` path (`examiner-m-sq.jpg`, `-wide.jpg`).
 - Mock audio `www/audio/Test 4.mp3` ... `Test 10.mp3` (user uploads).

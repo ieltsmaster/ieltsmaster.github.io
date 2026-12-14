@@ -72,7 +72,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',
 .idea{background:var(--idea)}.idea .lb{color:var(--warn)}
 .answer{background:var(--ans)}.answer .lb{color:var(--brand)}.answer .txt{font-family:"Poppins",sans-serif;font-size:15px;line-height:1.75}
 .vocab{background:var(--voc)}.vocab .lb{color:var(--ok)}
-.cue{background:var(--idea)}.cue .lb{color:var(--warn)}
+.lockd{opacity:.6}.cue{background:var(--idea)}.cue .lb{color:var(--warn)}
 .sent{background:var(--card);border:1px solid var(--line)}.sent .lb{color:var(--brand2)}
 .other{background:var(--card);border:1px solid var(--line)}.other .lb{color:var(--brand2)}
 .vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:6px}
@@ -150,15 +150,19 @@ function micBtn(txt,sm){const b=el('button','mic'+(sm?' sm':''),MIC);b.title='�
 const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
 /* ---------- generic list view ---------- */
 function setTop(t,backHash){$('ttl').textContent=t;$('back').onclick=()=>{location.hash=backHash}}
+function GT(){try{return parent.IMGate||null}catch(e){return null}}
+function lk(k){const G=GT();return !!(G&&G.locked&&G.locked(k))}
+function hd(k){const G=GT();return !!(G&&G.hidden&&G.hidden(k))}
+function deny(k){const G=GT();if(G&&G.deny)G.deny(k)}
 function listView(o){
   const v=$('view');v.innerHTML='';
   const th=el('div','thead');th.style.setProperty('--c1',o.c[0]);th.style.setProperty('--c2',o.c[1]);
   th.innerHTML=`<div class="wrap"><div class="n">${esc(o.kicker)}</div><h1>${esc(o.h)}</h1><p>${esc(o.p)}</p></div>`;v.appendChild(th);
   const w=el('div','wrap');w.innerHTML=`<div class="bar"><h2>${esc(o.bar)}</h2><input class="search" type="search" placeholder="খুঁজুন…"></div>`;
   const g=el('div','grid');
-  o.items.forEach((it,i)=>{const c=COLORS[i%COLORS.length];const b=el('button','tc');b.dataset.s=(it.t+' '+it.n).toLowerCase();
+  o.items.filter(it=>!(it.k&&hd(it.k))).forEach((it,i)=>{const c=COLORS[i%COLORS.length];const b=el('button','tc');b.dataset.s=(it.t+' '+it.n).toLowerCase();
     b.innerHTML=`<div class="num" style="background:linear-gradient(135deg,${c[0]},${c[1]})">${esc(String(it.n))}</div><div><b>${esc(it.t)}</b><small>${esc(it.s)}</small></div>`;
-    b.onclick=()=>{location.hash=it.h};g.appendChild(b)});
+    if(it.k&&lk(it.k)){b.classList.add('lockd');b.querySelector('small').textContent='🔒 '+b.querySelector('small').textContent;b.onclick=()=>deny(it.k)}else b.onclick=()=>{location.hash=it.h};g.appendChild(b)});
   w.appendChild(g);const em=el('div','empty','কিছু পাওয়া যায়নি।');w.appendChild(em);v.appendChild(w);
   w.querySelector('.search').oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;g.querySelectorAll('.tc').forEach(b=>{const m=!q||b.dataset.s.includes(q);b.classList.toggle('hide',!m);if(m)n++});em.style.display=n?'none':'block'};
 }
@@ -170,9 +174,9 @@ function home(){
   const tq=TOPICS.reduce((a,t)=>a+nq(t),0);
   const data=[[1,'Part 1','Introduction & Interview',`${TOPICS.length} topics • ${tq} questions`,'#p1'],[2,'Part 2','Cue Cards (Long Turn)',`${P23.cats.length} subjects • ${p2} cue cards`,'#p2'],[3,'Part 3','Follow-up Discussion',`${P23.cats.length} subjects • ${p3} question sets`,'#p3'],[4,'Full Test','Part 1 + Part 2 + Part 3 একসাথে',`${FT().length} full tests`,'#ft']];
   const box=$('parts');box.innerHTML='';
-  data.forEach(d=>{const b=el('button','pc');b.style.setProperty('--c1',PC[d[0]][0]);b.style.setProperty('--c2',PC[d[0]][1]);
+  data.filter(d=>!hd(['','ls:p1','ls:p2','ls:p3','ls:ft'][d[0]])).forEach(d=>{const hk=['','ls:p1','ls:p2','ls:p3','ls:ft'][d[0]];const b=el('button','pc');b.style.setProperty('--c1',PC[d[0]][0]);b.style.setProperty('--c2',PC[d[0]][1]);
     b.innerHTML=`<div class="big">${d[0]===4?'★':d[0]}</div><h2>${d[1]}</h2><p>${d[2]}</p><div class="meta">${d[3].split(' • ').map(x=>`<span>${x}</span>`).join('')}</div>`;
-    b.onclick=()=>{location.hash=d[4]};box.appendChild(b)});
+    if(lk(hk)){b.style.opacity='.72';b.insertAdjacentHTML('afterbegin','<div style="position:absolute;right:14px;top:12px;font-size:20px">🔒</div>');b.style.position='relative';b.onclick=()=>deny(hk)}else b.onclick=()=>{location.hash=d[4]};box.appendChild(b)});
 }
 /* ---------- part 1 ---------- */
 const EXTRA=/^(QUICK PERSONAL INFORMATION|IMPORTANT REMINDER|Important reminder|IMPORTANT:|FINAL PRACTICE|MY PERSONAL INFORMATION|PERSONAL INFORMATION|Personal Background|My personal background|My current situation|My family background|My hometown|Main ideas|Note:|Important:|EXAMPLE QUESTION|Example Question|\d+\.\s)/;
@@ -303,11 +307,13 @@ function catCards(part,key){
   th.innerHTML=`<div class="wrap"><div class="n">PART ${part} • SUBJECT</div><h1>${esc(cat.n)}</h1><p>${cs.length} ${part===2?'cue cards':'question sets'} • কার্ডে ক্লিক করলে সবকিছু দেখা যাবে • 🎤 চাপলে উচ্চারণ শুনবে</p></div>`;v.appendChild(th);
   const w=el('div','wrap');v.appendChild(w);w.appendChild(toolsRow());const body=el('div');w.appendChild(body);
   cs.forEach((cd,i)=>{
+    const ck='ls:p'+part+':c'+cd.id;if(hd(ck))return;
     const q=el('section','q shut');q.id='c'+cd.id;
     const sub=cd.cue&&cd.cue.length?cd.cue[0]:'';
     const h=el('div','qh',`<span class="qn">${i+1}</span><div class="qt">${esc(cd.title)}${sub&&sub!==cd.title?`<small>${esc(sub)}</small>`:''}</div>`);
     h.insertAdjacentHTML('beforeend',CHEV);h.onclick=()=>toggleCard(q);q.appendChild(h);
     const b=el('div','qb');
+    if(lk(ck)){h.onclick=()=>deny(ck);h.insertAdjacentHTML('afterbegin','<span style="margin-right:8px">🔒</span>');q.classList.add('lockd');q.appendChild(b);body.appendChild(q);return}
     if(part===2){const extra=cd.cue.slice(1);if(extra.length){const x=el('div','sec other');extra.forEach(t=>{const p=el('p');p.textContent=t;x.appendChild(p)});b.appendChild(x)}
       const hd=cd.head&&cd.head!==cd.title?cd.head:'';b.appendChild(renderBlocks(cd.p2))}
     else b.appendChild(renderQA(cd.p3));
@@ -317,14 +323,14 @@ function catCards(part,key){
 function catList(part){
   setTop('Part '+part,'');const cnt={};P23.cards.forEach(c=>{if(part===3&&!c.p3.length)return;cnt[c.cat]=(cnt[c.cat]||0)+1});
   listView({c:PC[part],kicker:'IELTS SPEAKING',h:'Part '+part+(part===2?' — Cue Cards':' — Follow-up Questions'),p:'বিষয় অনুযায়ী সাজানো — একটি বিষয়ে ক্লিক করো',bar:'🗂️ সব বিষয়',
-    items:P23.cats.filter(c=>cnt[c.k]).map((c,i)=>({n:c.i,t:c.n,s:cnt[c.k]+(part===2?' cue cards':' question sets'),h:`p${part}/${c.k}`}))});
+    items:P23.cats.filter(c=>cnt[c.k]).map((c,i)=>({n:c.i,t:c.n,s:cnt[c.k]+(part===2?' cue cards':' question sets'),h:`p${part}/${c.k}`,k:`ls:p${part}:${c.k}`}))});
 }
 /* ---------- full tests ---------- */
 function FT(){return P23.cards.filter(c=>c.p3.length).map((c,i)=>({n:i+1,card:c,t1:[TOPICS[(2*i)%TOPICS.length],TOPICS[(2*i+1)%TOPICS.length]]}))}
 function ftList(){
   setTop('Full Test','');
   listView({c:PC[4],kicker:'IELTS SPEAKING',h:'Full Test',p:'Part 1 + Part 2 + Part 3 — একটি টেস্ট একসাথে পড়ো',bar:'📋 সব Full Test',
-    items:FT().map(t=>({n:t.n,t:'Full Test '+t.n,s:t.card.title.replace(/^Describe\s+/i,'').slice(0,48),h:'ft'+t.n}))});
+    items:FT().map(t=>({n:t.n,t:'Full Test '+t.n,s:t.card.title.replace(/^Describe\s+/i,'').slice(0,48),h:'ft'+t.n,k:'ls:ft:'+t.n}))});
 }
 function p1Frag(t){
   const f=document.createDocumentFragment();let card=null;const groups=[];
@@ -373,11 +379,17 @@ function ftTest(n){
   pv.onclick=()=>{location.hash='ft'+(n-1)};nx.onclick=()=>{location.hash='ft'+(n+1)};n2.append(pv,nx);w.appendChild(n2);
 }
 /* ---------- router ---------- */
+let m0;
 function route(){
   stopAll();const h=location.hash.replace(/^#/,'');
   if(!h){$('app').classList.add('hide');$('home').classList.remove('hide');window.scrollTo(0,0);return}
+  let ks=[],back='';
+  if(h==='p1')ks=['ls:p1'];else if((m0=h.match(/^t(\d+)$/))){ks=['ls:p1','ls:p1:t'+m0[1]];back='#p1'}
+  else if(h==='ft')ks=['ls:ft'];else if((m0=h.match(/^ft(\d+)$/))){ks=['ls:ft','ls:ft:'+m0[1]];back='#ft'}
+  else if(h==='p2'||h==='p3')ks=['ls:'+h];else if((m0=h.match(/^p([23])\/(\w+)$/))){ks=['ls:p'+m0[1],'ls:p'+m0[1]+':'+m0[2]];back='#p'+m0[1]}
+  for(const k of ks){if(hd(k)||lk(k)){if(!hd(k))deny(k);location.hash=back;return}}
   $('home').classList.add('hide');$('app').classList.remove('hide');window.scrollTo(0,0);let m;
-  if(h==='p1'){setTop('Part 1','');listView({c:PC[1],kicker:'IELTS SPEAKING',h:'Part 1 — Topics',p:`${TOPICS.length}টি টপিক • টপিকে ক্লিক করলে প্রশ্নগুলো দেখা যাবে`,bar:'🗂️ সব টপিক',items:TOPICS.map(t=>({n:t.n,t:title(t.title),s:nq(t)+' questions',h:'t'+t.n}))})}
+  if(h==='p1'){setTop('Part 1','');listView({c:PC[1],kicker:'IELTS SPEAKING',h:'Part 1 — Topics',p:`${TOPICS.length}টি টপিক • টপিকে ক্লিক করলে প্রশ্নগুলো দেখা যাবে`,bar:'🗂️ সব টপিক',items:TOPICS.map(t=>({n:t.n,t:title(t.title),s:nq(t)+' questions',h:'t'+t.n,k:'ls:p1:t'+t.n}))})}
   else if(m=h.match(/^t(\d+)$/))part1Topic(+m[1]);
   else if(h==='ft')ftList();
   else if(m=h.match(/^ft(\d+)$/))ftTest(+m[1]);
