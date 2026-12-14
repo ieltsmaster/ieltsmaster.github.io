@@ -1,0 +1,25 @@
+# HANDOFF — read this first in a new chat
+
+Project: IELTS Master (static vanilla JS app in `www/`, repo ieltsmaster/ieltsmaster.github.io, site https://ieltsmaster.github.io/, APK via .github/workflows/build-apk.yml). More history: `docs/PROGRESS.md`.
+
+## Rules from the user (Bangla speaker, not technical)
+- Reply in SIMPLE, SHORT Bengali. End every work reply with a list of what the user must do.
+- Commit + push after every piece (`git -c push.negotiate=true push -q`; if rejected `git pull --rebase -q`). Bump `www/sw.js` cache (`im-vNN`, now im-v59) every release.
+- Free solutions only. No API keys/secrets in chat or GitHub. Do exactly what is asked. Don't break existing features/design. No mistakes.
+- Never tell user to "Re-run" a failed deploy; push a new commit.
+- Commit messages end with: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` and `Claude-Session: <session url>`.
+- Run `python3 tools/build_www.py` if `www/index.html` head changes. Local test: `cd www && python3 -m http.server 8765`; test with Playwright (mobile 390 and desktop 1366).
+
+## Done recently
+- Mock tests 3-10 Listening, standalone Listening module (10 tests, admin lock/unlock/hide/prime).
+- Referral with promo codes (`refCodes` collection, `?ref=CODE`, rules in `firestore.rules`; user must publish rules).
+- Vocabulary split into Day sets of 50.
+- Speaking (practice + mock): new light UI in `www/data/speaking.html` (examiner photo `www/img/examiner-f-sq.jpg` / `-wide.jpg`, "Examiner asks" card, "You (Live)" camera only in mock, pre-check card in 15-min break in `www/mock.js`). Examiner is a STATIC photo now (user rejected animation/cartoon). Male voice -> female voice forced because no male photo.
+
+## Open / ideas
+- Male examiner photo (user may send); then enable `mkMale` path (`examiner-m-sq.jpg`, `-wide.jpg`).
+- Mock audio `www/audio/Test 4.mp3` ... `Test 10.mp3` (user uploads).
+- Verify referral on two real accounts after rules are published.
+
+## User must do (repeat at end of replies)
+Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice after Actions are green.
