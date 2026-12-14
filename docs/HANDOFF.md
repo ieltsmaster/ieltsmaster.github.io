@@ -33,3 +33,8 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 ## Admin permission request flow
 - adminOnly item: non-admin sees lock -> "Get Admin Permission" -> Help box prefilled, ticket has `perm` key.
 - Admin Inbox: "✅ পারমিশন দিন" / "❌ বাতিল" writes `users/{uid}.perms` (arrayUnion/Remove). `IMUser.perms` unlocks. firestore.rules protects `perms` (republish rules).
+
+## Reading report / My Results redesign (Dec 14)
+- Reading result UI = `www/reading/theme.js` buildResult + `theme.css` "result report v2" (bump `theme.css?v=` / `theme.js?v=` in all 105 reading html via sed when changed).
+- Evidence highlight `.ans-hl` now light red (#fecaca) in all reading html; badge red. Explanation button 💡 -> 📖.
+- My Results: `rHistory()` in app.js; CSS "My Results v2" lives in both www/index.html and tools/build_www.py.

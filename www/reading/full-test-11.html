@@ -442,7 +442,7 @@ body.reviewing #passage
 
 
 .ans-hl{
-  background: #bbf7d0 !important;
+  background: #fecaca !important;
   padding: 1px 2px;
   border-radius: 2px;
   border-bottom: none !important;
@@ -451,7 +451,7 @@ body.reviewing #passage
 .ans-hl-badge,
 span.ans-hl-badge{
   display: inline-block !important;
-  background: #15803d !important;
+  background: #dc2626 !important;
   color: #ffffff !important;
   font-size: 12px !important;
   font-weight: 700 !important;
@@ -478,10 +478,10 @@ span.ans-hl-badge{
   color: #166534;
 }
 body.reviewing #passage .ans-hl{
-  background: #bbf7d0 !important;
+  background: #fecaca !important;
 }
 body.reviewing #passage .ans-hl-badge{
-  background: #15803d !important;
+  background: #dc2626 !important;
   color: #fff !important;
   opacity: 1 !important;
 }
@@ -2540,12 +2540,12 @@ function highlightPassageEvidence(html){
     g.nums.sort((a,b)=>a-b);
     const matched = html.slice(g.idx, g.end);
     if(/ans-hl/.test(matched)) return;
-    const badges = g.nums.map(n=>'<span class="ans-hl-badge">'+n+'</span><button type="button" class="explain-bulb" data-q="'+n+'" title="ব্যাখ্যা">💡</button>').join('');
+    const badges = g.nums.map(n=>'<span class="ans-hl-badge">'+n+'</span><button type="button" class="explain-bulb" data-q="'+n+'" title="ব্যাখ্যা">📖</button>').join('');
     const wrapped = '<span class="ans-hl" data-ans-q="'+g.nums.join(',')+'">'+matched+'</span>'+badges;
     html = html.slice(0,g.idx)+wrapped+html.slice(g.end);
   });
   if(ngList.length){
-    html += '<div class="ng-notes"><strong>Not Given:</strong> '+ngList.map(n=>'Question '+n+' <button type="button" class="explain-bulb" data-q="'+n+'" title="ব্যাখ্যা">💡</button>').join(' · ')+'</div>';
+    html += '<div class="ng-notes"><strong>Not Given:</strong> '+ngList.map(n=>'Question '+n+' <button type="button" class="explain-bulb" data-q="'+n+'" title="ব্যাখ্যা">📖</button>').join(' · ')+'</div>';
   }
   return html;
 }
@@ -3802,7 +3802,7 @@ window.EXPLAIN_DATA = {
     const d=(window.EXPLAIN_DATA||{})[String(n)]||{};
     const pop=document.createElement('div');
     pop.className='ex-pop';
-    pop.innerHTML='<div class="ex-pop-head"><h3>💡 Question Explanation</h3><button type="button" class="ex-pop-x" aria-label="Close">×</button></div><div class="ex-pop-body"><div class="ex-row ans"><div class="lab">✓ Ans:</div><div class="txt">'+(d.ans||'—')+'</div></div><div class="ex-row q"><div class="lab">❓ প্রশ্ন:</div><div class="txt">'+(d.question||'')+'</div></div><div class="ex-row exp"><div class="lab">📘 ব্যাখ্যা:</div><div class="txt">'+(d.explanation||'')+'</div></div><div class="ex-row tip"><div class="lab">💡 Tip:</div><div class="txt">'+(d.tip||'')+'</div></div></div>';
+    pop.innerHTML='<div class="ex-pop-head"><h3>📖 Question Explanation</h3><button type="button" class="ex-pop-x" aria-label="Close">×</button></div><div class="ex-pop-body"><div class="ex-row ans"><div class="lab">✓ Ans:</div><div class="txt">'+(d.ans||'—')+'</div></div><div class="ex-row q"><div class="lab">❓ প্রশ্ন:</div><div class="txt">'+(d.question||'')+'</div></div><div class="ex-row exp"><div class="lab">📘 ব্যাখ্যা:</div><div class="txt">'+(d.explanation||'')+'</div></div><div class="ex-row tip"><div class="lab">🎯 Tip:</div><div class="txt">'+(d.tip||'')+'</div></div></div>';
     document.body.appendChild(pop);
     openPop=pop; anchorBtn=btn;
     pop.querySelector('.ex-pop-x').addEventListener('click', function(e){ e.preventDefault(); e.stopImmediatePropagation(); closePop(); }, true);
@@ -3838,5 +3838,5 @@ window.EXPLAIN_DATA = {
 .completion-table th{font-weight:900;text-align:center;background:#eef2f6;}
 .table-gap{display:inline-flex;align-items:center;gap:3px;flex-wrap:nowrap;}
 </style>
-<link rel="stylesheet" href="theme.css?v=14">
-<script src="theme.js?v=16"></script>
+<link rel="stylesheet" href="theme.css?v=16">
+<script src="theme.js?v=17"></script>
