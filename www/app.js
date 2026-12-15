@@ -45,15 +45,16 @@ function back(){var p=stack.pop();if(!p)p={id:'home',fn:null,tab:0};show(p.id,fa
 function sub(fn,tab){show('sub',true,fn,tab)}
 /* guest + Prime/hidden gating */
 function need(){if(window.IMGuest){window.IMAuth&&IMAuth.login&&IMAuth.login();return true}return false}
+function lkt(k){return window.IMGate&&IMGate.isAdminOnly(k)?'🛡️ ADMIN PERMISSION':'🔒 PRIME'}
 function feat(k){var G=window.IMGate;if(!G)return false;if(G.hidden(k)){toast('Not available right now');return true}if(G.locked(k)){if(G.deny)G.deny(k);else{toast('This is for Prime users');window.IMExtras&&IMExtras.prime&&IMExtras.prime()}return true}return false}
 function gl(keys){if(need()){window.__blk=1;return true}for(var i=0;i<(keys||[]).length;i++)if(feat(keys[i])){window.__blk=1;return true}return false}
 function gf(k){if(feat(k)){window.__blk=1;return true}return false}
 function ghide(k){return !!(window.IMGate&&IMGate.hidden(k))}
 function glock(k){return !!(window.IMGate&&IMGate.locked(k))}
-function lockUI(){function pm(e,k,on,off){if(e)e.textContent=glock(k)?'🔒 PRIME':off}
- var pb=$('#s-practice .mod .mr:nth-child(4) .pst');if(pb){pb.textContent=glock('f:speaking')?'🔒 PRIME':'Start';pb.classList.toggle('pmb',glock('f:speaking'))}
- var lb=$('#s-learn .lhero button');if(lb){lb.textContent=glock('f:learnspeaking')?'🔒 PRIME':'Get started';lb.classList.toggle('pmb',glock('f:learnspeaking'))}
- var M={'Paraphrasing':'f:para','Sentence Structures':'f:struct','Writing Idea Generation':'f:idea'};$$('#s-learn .lcard').forEach(function(c){var k=M[c.dataset.n];if(!k)return;var b=$('.lbd b',c),m=$('.pm',c);if(glock(k)&&!m){var e=document.createElement('em');e.className='pm';e.textContent='🔒 PRIME';b.appendChild(e)}if(!glock(k)&&m)m.remove()});
+function lockUI(){function pm(e,k,on,off){if(e)e.textContent=glock(k)?lkt(k):off}
+ var pb=$('#s-practice .mod .mr:nth-child(4) .pst');if(pb){pb.textContent=glock('f:speaking')?lkt('f:speaking'):'Start';pb.classList.toggle('pmb',glock('f:speaking'))}
+ var lb=$('#s-learn .lhero button');if(lb){lb.textContent=glock('f:learnspeaking')?lkt('f:learnspeaking'):'Get started';lb.classList.toggle('pmb',glock('f:learnspeaking'))}
+ var M={'Paraphrasing':'f:para','Sentence Structures':'f:struct','Writing Idea Generation':'f:idea'};$$('#s-learn .lcard').forEach(function(c){var k=M[c.dataset.n];if(!k)return;var b=$('.lbd b',c),m=$('.pm',c);if(glock(k)&&!m){var e=document.createElement('em');e.className='pm';e.textContent=lkt(k);b.appendChild(e)}if(!glock(k)&&m)m.remove()});
  pm($('#hxrc em'),'f:recent','›');pm($('#rcb em'),'f:recent','›')}
 function hideFeats(){lockUI();var T=[['#hxrc','f:recent'],['#rcb','f:recent'],['#s-practice .mod .mr:nth-child(4)','f:speaking']];T.forEach(function(x){var e=$(x[0]);if(e)e.style.display=ghide(x[1])?'none':''});
  var M={'Paraphrasing':'f:para','Sentence Structures':'f:struct','Writing Idea Generation':'f:idea'};$$('#s-learn .lcard').forEach(function(c){var k=M[c.dataset.n];if(k)c.style.display=ghide(k)?'none':''});
@@ -189,7 +190,7 @@ function rReading(){
  var full=rtab==='full';
  var G=window.IMGate||{hidden:function(){return false},locked:function(){return false},isPrimeOnly:function(){return false}};
  var cards=(full?F.slice().sort(function(a,b){return a.n-b.n}):S.slice().sort(function(a,b){return a.n-b.n})).filter(function(t){return !G.hidden((full?'full-test-':'test-')+String(t.n).padStart(2,'0')+'.html')}).map(function(t){var nn=String(t.n).padStart(2,'0'),f=(full?'full-test-':'test-')+nn+'.html',bb=bestOf(f),lk=G.locked(f),img='reading/cards/'+(full?'full/full-test-':'single/test-')+nn+'.jpg';
-  return '<div class="rcard" data-f="'+f+'" data-t="'+(full?'Full Test '+t.n:'Single Test '+t.n)+'"><div class="rimg" style="background-image:url('+img+')"><span class="rbd">'+(G.isPrimeOnly&&G.isPrimeOnly(f)?(lk?'🔒 PRIME':'⭐ PRIME · Unlocked'):'FREE')+'</span>'+(bb?'<span class="rbb">Band '+bb.toFixed(1)+'</span>':'')+'</div><div class="rbody"><h3>'+(full?'Full Test ':'Test ')+nn+'</h3>'+(full?'<span class="rhot">🔥 RECENT EXAM TEST</span><div class="rtm">📖 Academic · Reading · 3 Passages<br>⏱ 60 min · 📅 '+esc(t.d)+'</div>':'<div class="rtt">'+esc(t.t||'')+'</div><div class="rtm">📖 Academic · Reading<br>📅 '+esc(t.d)+'</div>')+'<button class="btn f'+(lk?' pmb':'')+'" type="button">'+(lk?'🔒 PRIME':full?'Start Full Test →':'Start Test →')+'</button></div></div>'}).join('');
+  return '<div class="rcard" data-f="'+f+'" data-t="'+(full?'Full Test '+t.n:'Single Test '+t.n)+'"><div class="rimg" style="background-image:url('+img+')"><span class="rbd">'+(G.isAdminOnly&&G.isAdminOnly(f)?(lk?'🛡️ ADMIN PERMISSION':'🛡️ ADMIN · Unlocked'):G.isPrimeOnly&&G.isPrimeOnly(f)?(lk?'🔒 PRIME':'⭐ PRIME · Unlocked'):'FREE')+'</span>'+(bb?'<span class="rbb">Band '+bb.toFixed(1)+'</span>':'')+'</div><div class="rbody"><h3>'+(full?'Full Test ':'Test ')+nn+'</h3>'+(full?'<span class="rhot">🔥 RECENT EXAM TEST</span><div class="rtm">📖 Academic · Reading · 3 Passages<br>⏱ 60 min · 📅 '+esc(t.d)+'</div>':'<div class="rtt">'+esc(t.t||'')+'</div><div class="rtm">📖 Academic · Reading<br>📅 '+esc(t.d)+'</div>')+'<button class="btn f'+(lk?' pmb':'')+'" type="button">'+(lk?lkt(f):full?'Start Full Test →':'Start Test →')+'</button></div></div>'}).join('');
  s.innerHTML='<div class="in wide">'+head('Reading',(full?'🏆 Recent Exam Full Tests':'🔥 Recent Exam Passages')+' · '+bn(full?F.length:S.length))+'<div class="chips"><div class="chip'+(full?' on':'')+'" data-t="full">Full Test '+bn(F.length)+'</div><div class="chip'+(!full?' on':'')+'" data-t="single">Single Test '+bn(S.length)+'</div></div><div class="rgrid">'+cards+'</div></div>';
  wireBack(s);$$('.chip',s).forEach(function(c){c.onclick=function(){rtab=c.dataset.t;rReading()}});
  $$('.rcard',s).forEach(function(r){r.onclick=function(){if(window.IMGate&&IMGate.locked(r.dataset.f)){IMGate.deny(r.dataset.f);return}openTest(r.dataset.f,r.dataset.t)}});
@@ -199,17 +200,17 @@ function rReading(){
 function lisState(n){
  var C=window.IMCfg||{},key='lis:'+n,G=window.IMGate||{hidden:function(){return false},isPrimeOnly:function(){return false},locked:function(){return false}};
  var done=hist().some(function(h){return h.mod==='Mock'&&Number(h.mockN)===n}),open=(C.lisOpen||[]).indexOf(key)>=0,po=G.isPrimeOnly(key),pr=po&&!G.locked(key);
- return {hidden:G.hidden(key),open:open,prime:po,done:done,ok:open||done||pr}}
+ var ad=!!(G.isAdminOnly&&G.isAdminOnly(key)),al=ad&&G.locked(key);return {hidden:G.hidden(key),open:open,prime:po,done:done,adm:al,ok:!al&&(open||done||pr)}}
 function rListening(){
  var s=$('#s-sub'),H=hist().filter(function(h){return h.mod==='Listening'&&h.file});
  function best(f){var b=H.filter(function(h){return h.file===f&&h.band}).map(function(h){return h.band});return b.length?Math.max.apply(0,b):null}
  var rows=[];for(var n=1;n<=10;n++){(function(n){var st=lisState(n);if(st.hidden)return;var f='listening/test-'+String(n).padStart(2,'0')+'.html',bb=best(f);
-  var sub=st.ok?(st.open?'Open · 40 questions':st.done?'Unlocked · 40 questions':'⭐ Prime · 40 questions'):(st.prime?'🔒 Prime only · or finish Mock Test '+n:'🔒 Finish Mock Test '+n+' to unlock');
+  var sub=st.ok?(st.open?'Open · 40 questions':st.done?'Unlocked · 40 questions':'⭐ Prime · 40 questions'):(st.adm?'🛡️ Admin permission needed':st.prime?'🔒 Prime only · or finish Mock Test '+n:'🔒 Finish Mock Test '+n+' to unlock');
   rows.push('<div class="mr'+(st.ok?'':' lk')+'" data-f="'+f+'" data-n="'+n+'" style="'+(st.ok?'':'opacity:.72')+'"><div class="ic" style="background:var(--lb);color:var(--lc)"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg></div><div class="ct"><b>Listening Test '+n+'</b><span>'+esc(sub)+'</span></div><div class="sc">'+(st.ok?(bb?'<b>'+bb.toFixed(1)+'</b>':'<span>›</span>'):'<span>🔒</span>')+'</div></div>')})(n)}
  var body=rows.length?rows.join(''):'<div class="empty"><b>No Listening tests are available right now.</b></div>';
  s.innerHTML='<div class="in">'+head('Listening','Practice and Exam mode')+'<div class="cd mod">'+body+'</div><div class="note" style="margin:10px 4px;font-size:13px;opacity:.75">Listening Test N unlocks after you complete Full Mock Test N.</div></div>';wireBack(s);
  $$('.mr[data-f]',s).forEach(function(r){r.onclick=function(){var n=+r.dataset.n,st=lisState(n);
-  if(!st.ok){if(st.prime&&window.IMExtras){toast('Prime users can open this test, or finish Mock Test '+n);IMExtras.prime();return}toast('Finish Full Mock Test '+n+' to unlock this test');openMocks();return}
+  if(!st.ok){if(st.adm){IMGate.deny('lis:'+n);return}if(st.prime&&window.IMExtras){toast('Prime users can open this test, or finish Mock Test '+n);IMExtras.prime();return}toast('Finish Full Mock Test '+n+' to unlock this test');openMocks();return}
   openTest(r.dataset.f,'Listening Test '+n)}});
 }
 
@@ -262,7 +263,7 @@ function rWritingHome(){
   var cats=['All'].concat(wmode==='1'?T1:wmode==='2'?T2:T1.concat(T2));if(cats.indexOf(wcat)<0)wcat='All';
   var L=M.filter(function(m){if(wmode==='1'&&!m.a||wmode==='2'&&!m.b)return false;if(wcat==='All')return true;return wmode==='1'?m.a.ty===wcat:wmode==='2'?m.b.ty===wcat:((m.a&&m.a.ty===wcat)||(m.b&&m.b.ty===wcat))});
   function band(m){var r=H.filter(function(h){return h.band&&(h.wid==='1_'+m.i1||h.wid==='2_'+m.i2)}).map(function(h){return h.band});return r.length?Math.max.apply(0,r):0}
-  s.innerHTML='<div class="in">'+head('Writing',bn(L.length)+' tests')+'<div class="rcb" id="rcb"><i>📝</i><div><b>Recent Exam Writing</b><span>100 real exam questions with model answers and vocabulary</span></div><em>›</em></div><div class="chips wseg">'+[['both','Task 1 + Task 2'],['1','Task 1'],['2','Task 2']].map(function(c){return '<div class="chip'+(wmode===c[0]?' on':'')+'" data-m="'+c[0]+'">'+c[1]+'</div>'}).join('')+'</div><div class="chips wcat">'+cats.map(function(c){return '<div class="chip'+(c===wcat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</div>'}).join('')+'</div><div class="wgrid">'+L.map(function(m){var bd=band(m),nm=m.n.replace('Cambridge ','Cam ').replace(' Test ',' · Test ');var tg=(wmode!=='2'&&m.a?'T1 '+m.a.ty:'')+(wmode==='both'?' · ':'')+(wmode!=='1'&&m.b?'T2 '+m.b.ty:'');return '<div class="wcd" data-n="'+esc(m.n)+'"><i>✍️</i><div><b>'+esc(nm)+'</b><span>'+esc(tg)+'</span></div>'+(bd?'<em>'+bd.toFixed(1)+'</em>':glock('wt:'+m.n)?'<em class="pm">🔒 PRIME</em>':'')+'</div>'}).join('')+'</div></div>';
+  s.innerHTML='<div class="in">'+head('Writing',bn(L.length)+' tests')+'<div class="rcb" id="rcb"><i>📝</i><div><b>Recent Exam Writing</b><span>100 real exam questions with model answers and vocabulary</span></div><em>›</em></div><div class="chips wseg">'+[['both','Task 1 + Task 2'],['1','Task 1'],['2','Task 2']].map(function(c){return '<div class="chip'+(wmode===c[0]?' on':'')+'" data-m="'+c[0]+'">'+c[1]+'</div>'}).join('')+'</div><div class="chips wcat">'+cats.map(function(c){return '<div class="chip'+(c===wcat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</div>'}).join('')+'</div><div class="wgrid">'+L.map(function(m){var bd=band(m),nm=m.n.replace('Cambridge ','Cam ').replace(' Test ',' · Test ');var tg=(wmode!=='2'&&m.a?'T1 '+m.a.ty:'')+(wmode==='both'?' · ':'')+(wmode!=='1'&&m.b?'T2 '+m.b.ty:'');return '<div class="wcd" data-n="'+esc(m.n)+'"><i>✍️</i><div><b>'+esc(nm)+'</b><span>'+esc(tg)+'</span></div>'+(bd?'<em>'+bd.toFixed(1)+'</em>':glock('wt:'+m.n)?'<em class="pm">'+lkt('wt:'+m.n)+'</em>':'')+'</div>'}).join('')+'</div></div>';
   wireBack(s);$('#rcb',s).onclick=function(){sub(rRecentList,2)};try{hideFeats()}catch(e){}
   $$('.wseg .chip',s).forEach(function(c){c.onclick=function(){wmode=c.dataset.m;wcat='All';rWritingHome()}});
   $$('.wcat .chip',s).forEach(function(c){c.onclick=function(){wcat=c.dataset.c;rWritingHome()}});
@@ -313,7 +314,7 @@ function rRecentList(){
   var H=hist().filter(function(h){return h.mod==='Writing'&&/^R_/.test(h.wid||'')});
   var types=['All'];D.forEach(function(x){var ty=rcType(x.q);if(types.indexOf(ty)<0)types.push(ty)});if(types.indexOf(rcat)<0)rcat='All';
   var L=D.filter(function(x){return !ghide('rw:'+x.n)&&(rcat==='All'||rcType(x.q)===rcat)});
-  s.innerHTML='<div class="in">'+head('Recent Exam Writing',bn(L.length)+' real exam questions')+'<div class="chips wcat">'+types.map(function(c){return '<div class="chip'+(c===rcat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</div>'}).join('')+'</div><div class="wgrid rgrid">'+L.map(function(x){var b=H.filter(function(h){return h.wid==='R_'+x.n&&h.band}).map(function(h){return h.band});var bd=b.length?Math.max.apply(0,b):0;return '<div class="wcd" data-n="'+x.n+'"><i>'+x.n+'</i><div><b>'+esc(x.t)+'</b><span>'+esc(rcType(x.q))+'</span></div>'+(bd?'<em>'+bd.toFixed(1)+'</em>':glock('rw:'+x.n)?'<em class="pm">🔒 PRIME</em>':'')+'</div>'}).join('')+'</div></div>';
+  s.innerHTML='<div class="in">'+head('Recent Exam Writing',bn(L.length)+' real exam questions')+'<div class="chips wcat">'+types.map(function(c){return '<div class="chip'+(c===rcat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</div>'}).join('')+'</div><div class="wgrid rgrid">'+L.map(function(x){var b=H.filter(function(h){return h.wid==='R_'+x.n&&h.band}).map(function(h){return h.band});var bd=b.length?Math.max.apply(0,b):0;return '<div class="wcd" data-n="'+x.n+'"><i>'+x.n+'</i><div><b>'+esc(x.t)+'</b><span>'+esc(rcType(x.q))+'</span></div>'+(bd?'<em>'+bd.toFixed(1)+'</em>':glock('rw:'+x.n)?'<em class="pm">'+lkt('rw:'+x.n)+'</em>':'')+'</div>'}).join('')+'</div></div>';
   wireBack(s);
   $$('.wcat .chip',s).forEach(function(c){c.onclick=function(){rcat=c.dataset.c;rRecentList()}});
   $$('.wcd',s).forEach(function(c){c.onclick=function(){var n=+c.dataset.n;sub(function(){rRecentEdit(n)},2)}});
@@ -390,7 +391,7 @@ function rIG(){
  if(gf('f:idea'))return;
  var s=$('#s-sub');s.innerHTML='<div class="in">'+head('Writing Idea Generation','')+SKH+'</div>';wireBack(s);
  igSt().then(function(S){var done=LS.get('done_ig',{}),ix=igIx(S),nd=Object.keys(done).length;
-  s.innerHTML='<div class="in">'+head('Writing Idea Generation',bn(ix.length)+' stages · '+bn(nd)+' parts done')+'<div class="cd mod">'+ix.map(function(i,j){var st=S[i],dn=st.p.filter(function(p,pi){return done[i+'_'+pi]}).length;return '<div class="mr" data-i="'+i+'"><div class="ic" style="background:var(--pl);color:var(--pr);font-weight:800;font-size:14px">'+bn(j+1)+'</div><div class="ct"><b>'+esc(st.t)+'</b><span>'+esc(st.d)+' · '+bn(st.p.length)+' parts'+(dn?' · '+bn(dn)+' done':'')+'</span></div><div class="sc"><span>'+(glock('ig:'+i)?'<em class="pm">🔒 PRIME</em>':'›')+'</span></div></div>'}).join('')+'</div></div>';
+  s.innerHTML='<div class="in">'+head('Writing Idea Generation',bn(ix.length)+' stages · '+bn(nd)+' parts done')+'<div class="cd mod">'+ix.map(function(i,j){var st=S[i],dn=st.p.filter(function(p,pi){return done[i+'_'+pi]}).length;return '<div class="mr" data-i="'+i+'"><div class="ic" style="background:var(--pl);color:var(--pr);font-weight:800;font-size:14px">'+bn(j+1)+'</div><div class="ct"><b>'+esc(st.t)+'</b><span>'+esc(st.d)+' · '+bn(st.p.length)+' parts'+(dn?' · '+bn(dn)+' done':'')+'</span></div><div class="sc"><span>'+(glock('ig:'+i)?'<em class="pm">'+lkt('ig:'+i)+'</em>':'›')+'</span></div></div>'}).join('')+'</div></div>';
   wireBack(s);$$('.mr',s).forEach(function(r){r.onclick=function(){var i=+r.dataset.i;sub(function(){rIGStage(i)},1)}});
  }).catch(function(e){toast(e.message)});
 }
@@ -398,7 +399,7 @@ function rIGStage(i){
  if(gl(['f:idea','ig:'+i]))return;
  var s=$('#s-sub');s.innerHTML='<div class="in">'+head('Idea Generation','')+SKH+'</div>';wireBack(s);
  igSt().then(function(S){var st=S[i],done=LS.get('done_ig',{});
-  s.innerHTML='<div class="in">'+head(esc(st.t),bn(st.p.length)+' parts')+'<div class="cd mod">'+st.p.map(function(p,j){if(ghide('ig:'+i+':'+j))return '';return '<div class="mr" data-j="'+j+'"><div class="ic" style="background:var(--pl);color:var(--pr);font-weight:800;font-size:14px">'+bn(j+1)+'</div><div class="ct"><b>Part '+bn(j+1)+'</b><span>'+esc(p.t)+'</span></div><div class="sc"><span>'+(glock('ig:'+i+':'+j)?'<em class="pm">🔒 PRIME</em>':done[i+'_'+j]?'✓':'›')+'</span></div></div>'}).join('')+'</div></div>';
+  s.innerHTML='<div class="in">'+head(esc(st.t),bn(st.p.length)+' parts')+'<div class="cd mod">'+st.p.map(function(p,j){if(ghide('ig:'+i+':'+j))return '';return '<div class="mr" data-j="'+j+'"><div class="ic" style="background:var(--pl);color:var(--pr);font-weight:800;font-size:14px">'+bn(j+1)+'</div><div class="ct"><b>Part '+bn(j+1)+'</b><span>'+esc(p.t)+'</span></div><div class="sc"><span>'+(glock('ig:'+i+':'+j)?'<em class="pm">'+lkt('ig:'+i+':'+j)+'</em>':done[i+'_'+j]?'✓':'›')+'</span></div></div>'}).join('')+'</div></div>';
   wireBack(s);$$('.mr',s).forEach(function(r){r.onclick=function(){var j=+r.dataset.j;sub(function(){rIGPart(i,j)},1)}});
  }).catch(function(e){toast(e.message)});
 }
@@ -443,7 +444,7 @@ function rLessons(k){
    var rows=g.intro.map(function(i,j){return {n:j+1,t:D[i].t,sub:'',i:i}}).concat(Object.keys(g.G).sort().map(function(n,j){var ix=g.G[n],dn=ix.filter(function(i){return done[i]}).length;return {n:j+3,t:'Step '+n,sub:D[ix[0]].t.replace(/^Step \d · /,'')+' · '+ix.length+' parts'+(dn?' · '+dn+' done':''),g:n}}));
    s.innerHTML='<div class="in">'+head(c.title,'10 lessons · '+bn(nd)+' done')+'<div class="cd mod">'+rows.map(function(r){return '<div class="mr" '+(r.g?'data-g="'+r.g+'"':'data-i="'+r.i+'"')+'><div class="ic" style="background:var(--pl);color:var(--pr);font-weight:800;font-size:14px">'+bn(r.n)+'</div><div class="ct"><b>'+esc(r.t)+'</b>'+(r.sub?'<span>'+esc(r.sub)+'</span>':'')+'</div><div class="sc"><span>'+(r.i!=null&&done[r.i]?'✓':'›')+'</span></div></div>'}).join('')+'</div></div>';
    wireBack(s);$$('.mr',s).forEach(function(r){r.onclick=function(){if(r.dataset.g){var n=r.dataset.g;sub(function(){rParaStep(n)},1)}else{var i=+r.dataset.i;sub(function(){rLesson(k,i)},1)}}});return}
-  s.innerHTML='<div class="in">'+head(c.title,bn(D.length)+' lessons · '+bn(Object.keys(done).length)+' done')+'<div class="cd mod">'+D.map(function(x,i){if(ghide(k+':'+i))return '';return '<div class="mr" data-i="'+i+'"><div class="ct"><b>'+esc(ltitle(x,i))+'</b></div><div class="sc"><span>'+(glock(k+':'+i)?'<em class="pm">🔒 PRIME</em>':done[i]?'✓':'›')+'</span></div></div>'}).join('')+'</div></div>';
+  s.innerHTML='<div class="in">'+head(c.title,bn(D.length)+' lessons · '+bn(Object.keys(done).length)+' done')+'<div class="cd mod">'+D.map(function(x,i){if(ghide(k+':'+i))return '';return '<div class="mr" data-i="'+i+'"><div class="ct"><b>'+esc(ltitle(x,i))+'</b></div><div class="sc"><span>'+(glock(k+':'+i)?'<em class="pm">'+lkt(k+':'+i)+'</em>':done[i]?'✓':'›')+'</span></div></div>'}).join('')+'</div></div>';
   wireBack(s);$$('.mr',s).forEach(function(r){r.onclick=function(){var i=+r.dataset.i;sub(function(){rLesson(k,i)},1)}});
  }).catch(function(e){toast(e.message)});
 }
@@ -451,7 +452,7 @@ function rParaStep(n){
  if(gf('f:para'))return;
  var s=$('#s-sub');s.innerHTML='<div class="in">'+head('Step '+n,'')+SKH+'</div>';wireBack(s);
  loadJS('para').then(function(D){var done=LS.get('done_para',{}),ix=pgroup(D).G[n]||[],nm=D[ix[0]].t.replace(/^Step \d · /,'');
-  s.innerHTML='<div class="in">'+head('Step '+n+' · '+esc(nm),bn(ix.length)+' parts')+'<div class="cd mod">'+ix.map(function(i,j){var tt=D[i].t.replace(/^Step \d · /,'');if(j===0)tt='Overview – '+tt;if(glock('para:'+i))tt='🔒 PRIME · '+tt;return '<div class="mr" data-i="'+i+'"><div class="ic" style="background:var(--pl);color:var(--pr);font-weight:800;font-size:14px">'+bn(j+1)+'</div><div class="ct"><b>Part '+bn(j+1)+'</b><span>'+esc(tt)+'</span></div><div class="sc"><span>'+(done[i]?'✓':'›')+'</span></div></div>'}).join('')+'</div></div>';
+  s.innerHTML='<div class="in">'+head('Step '+n+' · '+esc(nm),bn(ix.length)+' parts')+'<div class="cd mod">'+ix.map(function(i,j){var tt=D[i].t.replace(/^Step \d · /,'');if(j===0)tt='Overview – '+tt;if(glock('para:'+i))tt=lkt('para:'+i)+' · '+tt;return '<div class="mr" data-i="'+i+'"><div class="ic" style="background:var(--pl);color:var(--pr);font-weight:800;font-size:14px">'+bn(j+1)+'</div><div class="ct"><b>Part '+bn(j+1)+'</b><span>'+esc(tt)+'</span></div><div class="sc"><span>'+(done[i]?'✓':'›')+'</span></div></div>'}).join('')+'</div></div>';
   wireBack(s);$$('.mr',s).forEach(function(r){r.onclick=function(){var i=+r.dataset.i;sub(function(){rLesson('para',i)},1)}});
  }).catch(function(e){toast(e.message)});
 }
