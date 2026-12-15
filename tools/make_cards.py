@@ -24,6 +24,8 @@ reg('food',[42,48,50,83])
 reg('factory',[20,32])
 reg('stage',[43])
 reg('sport',[94])
+reg('book',[93])
+reg('brain',[95])
 reg('food',[98])
 def hsv(h,s,v):return tuple(int(c*255) for c in colorsys.hsv_to_rgb(h%1,s,v))
 def grad(top,bot):

@@ -1,0 +1,310 @@
+{
+ "id": "pdf-fishbourne-roman-palace",
+ "title": "Fishbourne Roman Palace",
+ "passage": [
+  "Fishbourne Roman Palace is in the village of Fishbourne in West Sussex, England. This large palace was built in the 1st century AD, around thirty years after the Roman conquest of Britain, on the site of Roman army grain stores which had been established after the invasion, in the reign of the Roman Emperor Claudius in 43 AD. The rectangular palace was built around formal gardens, the northern half of which have been reconstructed. There were extensive alterations in the 2nd and 3rd centuries AD, with many of the original black and white mosaic floors being overlaid with more sophisticated coloured ones, including a perfectly preserved mosaic of a dolphin in the north wing. More alterations were in progress when the palace burnt down in around 270 AD, after which it was abandoned.",
+  "Local people had long believed that a Roman palace once existed in the area. However, it was not until 1960 that the archaeologist Barry Cunliffe, of Oxford University, first systematically excavated the site, after workmen had accidentally uncovered a wall while they were laying a water main. The Roman villa excavated by Cunliffe's team was so grand that it became known as Fishbourne Roman Palace, and a museum was erected to preserve some of the remains. This is administered by the Sussex Archaeological Society.",
+  "In its day, the completed palace would have comprised four large wings with colonnaded fronts. The north and east wings consisted of suites of private rooms built around courtyards, with a monumental entrance in the middle of the east wing. In the north-east corner there was an assembly hall. The west wing contained state rooms, a large ceremonial reception room, and a gallery. The south wing contained the owner’s private apartments. The palace included as many as 50 mosaic floors, under-floor central heating and a bathhouse. In size, Fishbourne Palace would have been approximately equivalent to some of the great Roman palaces of Italy, and was by far the largest known Roman residence north of the European Alps, at about 500 feet (150 m) square. A team of volunteers and professional archaeologists are involved in an ongoing archaeological excavation on the site of nearby, possibly military, buildings.",
+  "The first buildings to be erected on the site were constructed in the early part of the conquest in 43 AD. Later, two timber buildings were constructed, one with clay and mortar floors and plaster walls, which appears to have been a house of some comfort. These buildings were demolished in the 60s AD and replaced by a substantial stone house, which included colonnades, and a bath suite. It has been suggested that the palace itself, incorporating the previous house in its south-east corner, was constructed around 73–75 AD. However, Dr Miles Russell, of Bournemouth University, reinterpreted the ground plan and the collection of objects found and has suggested that, given the extremely close parallels with the imperial palace of Domitian in Rome, its construction may more plausibly date to after 92 AD.",
+  "With regard to who lived in Fishbourne Palace, there are a number of theories; for example, one proposed by Professor Cunliffe is that, in its early phase, the palace was the residence of Tiberius Claudius Cogidubnus, a local chieftain who supported the romans, and who may have been installed as king of a number of territories following the first stage of the conquest. Cogidubnus is known from a reference to his loyalty in Agricola, a work by the Roman writer Tacitus, and from an inscription commemorating a temple dedicated to the gods Neptune and Minerva found in the nearby city of Chichester.",
+  "Another theory is that it was built for Sallustius Lucullus, a Roman governor of Britain of the late 1st century, who may have been the son of the British prince Adminius. Two inscriptions recording the presence of Lucullus have been found in Chichester, and if the redating by Miles Russell is correct and the palace was designed for Lucullus, then it may have only been in use for a few years, as the Roman historian Suetonius records that Lucullus was executed by the Emperor Domitian in or shortly after 93 AD.",
+  "Additional theories suggest that either Verica, a British king of the Roman Empire in the years preceding the Claudian invasion, was the owner of the palace, or Tiberius Claudius Catuarus, following the recent discovery of a gold ring belonging to him. The palace outlasted the original owner, whoever he was, and was extensively re-planned early in the 2nd century AD, and subdivided into a series of lesser apartments. Further redevelopment was begun in the late 3rd century AD, but these alterations were incomplete when the north wing was destroyed in a fire in around 270 AD. The damage was too great to repair, and the palace was abandoned and later dismantled.",
+  "A modern museum has been built by the Sussex Archaeological Society, incorporating most of the visible remains, including one wing of the palace. The gardens have been replanted using authentic plants from the Roman period."
+ ],
+ "questions": [
+  {
+   "number": 1,
+   "text": "Fishbourne Palace was the first structure to be built on its site.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "FALSE",
+   "ngNote": false,
+   "evidence": "on the site of Roman army grain stores which had been established after the invasion"
+  },
+  {
+   "number": 2,
+   "text": "Fishbourne Palace was renovated more than once.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "There were extensive alterations in the 2nd and 3rd centuries AD"
+  },
+  {
+   "number": 3,
+   "text": "Fishbourne Palace was large in comparison with Roman palaces in Italy.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "FALSE",
+   "ngNote": false,
+   "evidence": "approximately equivalent to some of the great Roman palaces of Italy"
+  },
+  {
+   "number": 4,
+   "text": "Research is continuing in the area close to Fishbourne Palace.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "ongoing archaeological excavation on the site of nearby, possibly military, buildings"
+  },
+  {
+   "number": 5,
+   "text": "Researchers agree on the identity of the person for whom Fishbourne Palace was constructed.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "FALSE",
+   "ngNote": false,
+   "evidence": "there are a number of theories"
+  },
+  {
+   "number": 6,
+   "text": "Fishbourne Palace was burnt down by local people.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "NOT GIVEN",
+   "ngNote": true,
+   "evidence": ""
+  },
+  {
+   "number": 7,
+   "text": "7. The first buildings on the site contained food for the 7. ----------",
+   "options": [],
+   "type": "completion",
+   "answer": "Roman army",
+   "ngNote": false,
+   "evidence": "Roman army grain stores"
+  },
+  {
+   "number": 8,
+   "text": "8. The palace building surrounded 8. ----------",
+   "options": [],
+   "type": "completion",
+   "answer": "gardens",
+   "ngNote": false,
+   "evidence": "The rectangular palace was built around formal gardens"
+  },
+  {
+   "number": 9,
+   "text": "9. In the 2nd and 3rd centuries, colour was added to the 9. ---------- of the palace.",
+   "options": [],
+   "type": "completion",
+   "answer": "floors",
+   "ngNote": false,
+   "evidence": "original black and white mosaic floors being overlaid with more sophisticated coloured ones"
+  },
+  {
+   "number": 10,
+   "text": "10. The first part of the palace to be found was part of a 10. ----------",
+   "options": [],
+   "type": "completion",
+   "answer": "wall",
+   "ngNote": false,
+   "evidence": "workmen had accidentally uncovered a wall while they were laying a water main"
+  },
+  {
+   "number": 11,
+   "text": "11. Sallustius Lucullus: he may have lived there until approximately 11. ---------- AD.",
+   "options": [],
+   "type": "completion",
+   "answer": "93",
+   "ngNote": false,
+   "evidence": "Lucullus was executed by the Emperor Domitian in or shortly after 93 AD"
+  },
+  {
+   "number": 12,
+   "text": "12. Catuarus: his 12. ---------- was found there.",
+   "options": [],
+   "type": "completion",
+   "answer": "gold ring",
+   "ngNote": false,
+   "evidence": "the recent discovery of a gold ring belonging to him"
+  },
+  {
+   "number": 13,
+   "text": "13. A 13. ---------- has been built on the site to help protect it.",
+   "options": [],
+   "type": "completion",
+   "answer": "modern museum",
+   "ngNote": false,
+   "evidence": "A modern museum has been built by the Sussex Archaeological Society"
+  }
+ ],
+ "groups": [
+  {
+   "start": 1,
+   "end": 6,
+   "title": "Questions 1–6",
+   "questionType": "true_false_not_given",
+   "instructionSource": "source-pdf",
+   "instruction": "Do the following statements agree with the information given in Reading Passage 1?\nIn boxes 1–6 on your answer sheet, write\nTRUE if the statement agrees with the information\nFALSE if the statement contradicts the information\nNOT GIVEN if there is no information on this"
+  },
+  {
+   "start": 7,
+   "end": 13,
+   "title": "Questions 7–13",
+   "questionType": "summary_completion",
+   "instructionSource": "source-pdf",
+   "instruction": "Complete the notes below.\nChoose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.\nWrite your answers in boxes 7–13 on your answer sheet.",
+   "summaryTitle": "Fishbourne Palace",
+   "summaryTitleStyle": "center-bold",
+   "summaryText": "Construction\n• The first buildings on the site contained food for the {{7}}.\n• The palace building surrounded {{8}}.\n• In the 2nd and 3rd centuries, colour was added to the {{9}} of the palace.\nDiscovery\nThe first part of the palace to be found was part of a {{10}}.\nPossible inhabitants\n• Cogidubnus — he is named in several writings.\n• Sallustius Lucullus — he may have lived there until approximately {{11}} AD.\n• Verica — a British king.\n• Catuarus — his {{12}} was found there.\nPresent Day\nA {{13}} has been built on the site to help protect it.",
+   "renderMode": "numbered_tokens"
+  }
+ ],
+ "explain": {
+  "1": {
+   "ans": "FALSE",
+   "question": "ফিশবোর্ন প্রাসাদটি ওই স্থানে নির্মিত প্রথম স্থাপনা ছিল।",
+   "explanation": "প্যাসেজের প্রথম প্যারাগ্রাফে বলা আছে, প্রাসাদ তৈরির আগে ওই জায়গায় রোমান সেনাবাহিনীর শস্যভাণ্ডার ছিল। আবার ৪ নম্বর প্যারাগ্রাফে ৪৩ খ্রিষ্টাব্দে প্রথমে কয়েকটি ভবন তৈরির কথা আছে। তাই প্রাসাদটি প্রথম স্থাপনা নয়, উত্তর FALSE।"
+  },
+  "2": {
+   "ans": "TRUE",
+   "question": "ফিশবোর্ন প্রাসাদটি একাধিকবার সংস্কার করা হয়েছিল।",
+   "explanation": "প্যাসেজে দ্বিতীয় ও তৃতীয় শতাব্দীতে ব্যাপক পরিবর্তনের কথা আছে। এছাড়া দ্বিতীয় শতাব্দীর শুরুতে নতুন করে পরিকল্পনা এবং তৃতীয় শতাব্দীর শেষে আরও কাজ শুরু হয়। একাধিকবার পরিবর্তনের তথ্য থাকায় উত্তর TRUE।",
+   "tip": "alterations, re-planned ও redevelopment শব্দগুলো ‘সংস্কার/পরিবর্তন’ বোঝায়।"
+  },
+  "3": {
+   "ans": "FALSE",
+   "question": "ইতালির রোমান প্রাসাদগুলোর তুলনায় ফিশবোর্ন প্রাসাদটি আকারে বড় ছিল।",
+   "explanation": "প্যাসেজে বলা হয়েছে প্রাসাদটি ইতালির কিছু বিশাল রোমান প্রাসাদের ‘প্রায় সমান’ (approximately equivalent) ছিল। অন্যগুলোর চেয়ে বড় বলা হয়নি, তাই উত্তর FALSE।",
+   "tip": "approximately equivalent মানে ‘প্রায় সমান’, ‘বড়’ নয়।"
+  },
+  "4": {
+   "ans": "TRUE",
+   "question": "ফিশবোর্ন প্রাসাদের কাছাকাছি এলাকায় গবেষণা এখনও চলমান রয়েছে।",
+   "explanation": "প্যাসেজে আছে, স্বেচ্ছাসেবক ও পেশাদার প্রত্নতত্ত্ববিদদের একটি দল কাছাকাছি সম্ভাব্য সামরিক ভবনের জায়গায় চলমান খননকাজে যুক্ত। এটাই প্রশ্নের তথ্যের সঙ্গে মেলে, তাই TRUE।",
+   "tip": "research is continuing = ongoing archaeological excavation।"
+  },
+  "5": {
+   "ans": "FALSE",
+   "question": "ফিশবোর্ন প্রাসাদটি কার জন্য নির্মিত হয়েছিল, সে বিষয়ে গবেষকেরা একমত।",
+   "explanation": "প্যাসেজে বলা হয়েছে প্রাসাদের মালিক সম্পর্কে অনেক তত্ত্ব আছে (Cogidubnus, Lucullus, Verica, Catuarus)। অর্থাৎ গবেষকদের মধ্যে একমত নেই, তাই উত্তর FALSE।",
+   "tip": "a number of theories থাকলে ‘সবাই একমত’ দাবি ভুল।"
+  },
+  "6": {
+   "ans": "NOT GIVEN",
+   "question": "স্থানীয় লোকজন ফিশবোর্ন প্রাসাদটিতে আগুন লাগিয়ে দিয়েছিল।",
+   "explanation": "প্যাসেজে আনুমানিক ২৭০ খ্রিষ্টাব্দে প্রাসাদে আগুন লাগার কথা আছে, কিন্তু কারা আগুন লাগিয়েছিল তা বলা হয়নি। স্থানীয় লোকজনের কথা কোথাও নেই, তাই NOT GIVEN।",
+   "tip": "ঘটনা ঘটেছে এক কথা, কে ঘটিয়েছে আলাদা তথ্য।"
+  },
+  "7": {
+   "ans": "Roman army",
+   "question": "ওই স্থানে প্রথম ভবনগুলোতে _____ এর জন্য খাদ্যশস্য রাখা হতো।",
+   "explanation": "প্যাসেজে আছে প্রাসাদটি এমন জায়গায় তৈরি যেখানে আগে ‘Roman army grain stores’ ছিল। grain stores মানে শস্যের গুদাম, তাই food = grain এবং উত্তর Roman army।",
+   "tip": "প্যাসেজের word-for-word মিল নেই; food = grain stores।"
+  },
+  "8": {
+   "ans": "gardens",
+   "question": "প্রাসাদ ভবনটি _____ কে ঘিরে নির্মিত হয়েছিল।",
+   "explanation": "প্যাসেজে আছে ‘The rectangular palace was built around formal gardens’। surrounded = built around, তাই উত্তর gardens।"
+  },
+  "9": {
+   "ans": "floors",
+   "question": "দ্বিতীয় ও তৃতীয় শতাব্দীতে প্রাসাদের _____ এ রং যুক্ত করা হয়েছিল।",
+   "explanation": "প্যাসেজে বলা হয়েছে সাদা-কালো মোজাইক floors এর ওপর আরও উন্নত রঙিন (coloured) মোজাইক বসানো হয়েছিল। তাই উত্তর floors।",
+   "tip": "প্যাসেজের ‘coloured ones’ মানে আগের ‘mosaic floors’।"
+  },
+  "10": {
+   "ans": "wall",
+   "question": "প্রাসাদের প্রথম যে অংশটি আবিষ্কৃত হয়েছিল, সেটি একটি _____ এর অংশ ছিল।",
+   "explanation": "প্যাসেজে আছে পানির পাইপ বসানোর সময় শ্রমিকেরা দুর্ঘটনাক্রমে একটি wall (দেয়াল) বের করে ফেলেন, এরপরই খনন শুরু হয়। তাই উত্তর wall।",
+   "tip": "to be found = uncovered।"
+  },
+  "11": {
+   "ans": "93",
+   "question": "Sallustius Lucullus সম্ভবত আনুমানিক _____ খ্রিষ্টাব্দ পর্যন্ত সেখানে বসবাস করেছিলেন।",
+   "explanation": "প্যাসেজে আছে সম্রাট Domitian ৯৩ খ্রিষ্টাব্দে বা তার কিছু পরে Lucullus কে মৃত্যুদণ্ড দেন। তাই সে প্রায় ৯৩ সাল পর্যন্ত ছিল ধরা হয়, উত্তর 93।",
+   "tip": "‘AD’ আগে থেকেই দেওয়া আছে, তাই শুধু সংখ্যা 93 লিখুন।"
+  },
+  "12": {
+   "ans": "gold ring",
+   "question": "Catuarus এর _____ সেখানে পাওয়া গিয়েছিল।",
+   "explanation": "প্যাসেজে আছে Catuarus এর মালিকানাধীন একটি সোনার আংটি (gold ring) সম্প্রতি পাওয়া গেছে। belonging to him = তার নিজের জিনিস, তাই উত্তর gold ring।"
+  },
+  "13": {
+   "ans": "modern museum",
+   "question": "স্থানটির নিদর্শন সংরক্ষণে সহায়তার জন্য সেখানে একটি _____ নির্মাণ করা হয়েছে।",
+   "explanation": "প্যাসেজের শেষ প্যারাগ্রাফে আছে, Sussex Archaeological Society একটি ‘modern museum’ বানিয়েছে যেখানে প্রাসাদের দৃশ্যমান অবশিষ্টাংশ রয়েছে। তাই উত্তর modern museum।",
+   "tip": "দুই শব্দের মধ্যে উত্তর: modern museum।"
+  }
+ }
+}
