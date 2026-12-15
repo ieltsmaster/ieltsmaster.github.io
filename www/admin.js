@@ -43,7 +43,7 @@ function load(force){
  })}
 
 /* ================= shell ================= */
-var TABS=[['dash','📊 ড্যাশবোর্ড'],['users','👥 ইউজার'],['content','📚 কনটেন্ট'],['inbox','📣 ইনবক্স'],['ai','🤖 AI'],['prime','⭐ Prime'],['refer','🎁 রেফারেল'],['more','⚙️ আরও']];
+var TABS=[['dash','📊 ড্যাশবোর্ড'],['users','👥 ইউজার'],['content','📚 কনটেন্ট'],['inbox','📣 ইনবক্স'],['ai','🤖 AI'],['prime','⭐ Premium'],['perm','🛡️ Admin পারমিশন'],['mockt','🎓 Mock Test'],['refer','🎁 রেফারেল'],['more','⚙️ আরও']];
 function open(h){
  H=h;S=h.s;db=IMSync.db();CFG=window.IMCfg||{};css();
  S.innerHTML='<div class="in wide">'+H.head('অ্যাডমিন প্যানেল',IMAuth.email())+'<div class="adt" id="adt">'+TABS.map(function(t){return '<button type="button" data-t="'+t[0]+'"'+(t[0]===tab?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div><div id="adb">'+sk()+'</div></div>';
@@ -52,7 +52,7 @@ function open(h){
  render()}
 function render(){
  var b=$('#adb',S);b.innerHTML=sk();
- load().then(function(){var f={dash:rDash,users:rUsers,content:rContent,inbox:rInbox,ai:rAI,prime:rPrime,refer:rRefer,more:rMore}[tab];f(b)}).catch(function(e){b.innerHTML='<div class="cd note">লোড হয়নি: '+esc((e&&e.code)||e)+'<br>Firestore চালু ও Rules Publish করা আছে কিনা দেখুন।</div>'})}
+ load().then(function(){var f={dash:rDash,users:rUsers,content:rContent,inbox:rInbox,ai:rAI,prime:rPrime,perm:rPerm,mockt:rMockT,refer:rRefer,more:rMore}[tab];f(b)}).catch(function(e){b.innerHTML='<div class="cd note">লোড হয়নি: '+esc((e&&e.code)||e)+'<br>Firestore চালু ও Rules Publish করা আছে কিনা দেখুন।</div>'})}
 function main(){return IMSync.admin()}
 function guard(){if(!main()){H.toast('এটা শুধু মূল অ্যাডমিন করতে পারবেন');return false}return true}
 
@@ -150,7 +150,7 @@ function act(u,k){
 /* ================= content ================= */
 var CK=[['w1','Writing Task 1',['n','ty','ti','q'],['নাম (যেমন Cambridge 21 Test 1)','ধরন (Bar chart…)','বিষয়','প্রশ্ন']],['w2','Writing Task 2',['n','ty','ti','q'],['নাম','ধরন (Opinion…)','বিষয়','প্রশ্ন']],['vocab','Vocabulary',['w','p','m','e'],['শব্দ','উচ্চারণ (বাংলায়)','অর্থ','উদাহরণ বাক্য']]];
 var ckind='tests';
-var GK=[['g_feat','⚙️ Features'],['g_para','Paraphrasing'],['g_rw','Recent Writing'],['g_wt','Writing টেস্ট'],['g_st','Structures'],['g_ig','Idea Generation'],['g_mock','Mock Tests'],['g_lis','Listening টেস্ট'],['g_perm','🛡️ কন্টেন্ট পারমিশন']];
+var GK=[['g_feat','⚙️ Features'],['g_para','Paraphrasing'],['g_rw','Recent Writing'],['g_wt','Writing টেস্ট'],['g_st','Structures'],['g_ig','Idea Generation'],['g_lis','Listening টেস্ট']];
 var FEAT=[['f:recent','📝 Recent Exam Writing'],['f:para','🔁 Paraphrasing (পুরো অংশ)'],['f:idea','💡 Writing Idea Generation (পুরো অংশ)'],['f:speaking','🎤 Speaking Practice'],['f:learnspeaking','🎓 Learn Speaking'],['f:struct','🧩 Sentence Structures (পুরো অংশ)']];
 function cGate(cb,kind){
  var NOTE={g_ig:'প্রতিটা স্টেজ আলাদা করে ফ্রি / Prime / লুকান। যেমন প্রথম ৩টা স্টেজ ফ্রি, বাকি Prime। চাইলে নিচে স্টেজের ভেতরের প্রতিটা পার্টও আলাদা করা যায়।',g_feat:'পুরো ফিচার Prime বা লুকানো করুন। প্রতিটা প্রশ্ন/লেসন আলাদা করতে উপরের ট্যাব (Paraphrasing, Recent Writing, Writing টেস্ট, Structures) ব্যবহার করুন। Vocabulary ও Spelling সবসময় ফ্রি।',g_para:'প্রতিটা Paraphrasing লেসন আলাদা করে ফ্রি / Prime / লুকানো করুন। যেমন প্রথম কয়েকটা ফ্রি রেখে বাকি Prime।',g_rw:'প্রতিটা Recent Exam Writing প্রশ্ন আলাদা করে ফ্রি / Prime / লুকানো করুন।',g_wt:'প্রতিটা Writing টেস্ট (Cambridge) আলাদা করে ফ্রি / Prime / লুকানো করুন।',g_st:'Sentence Structures-এর প্রতিটা লেসন আলাদা করে ফ্রি / Prime / লুকানো করুন।'};
@@ -224,39 +224,66 @@ function lisAdmin(cb){
   $$('[data-b]',cb).forEach(function(b){b.onclick=function(){if(!guard())return;var m=b.dataset.b;N.forEach(function(n){var x=k(n);if(m==='oall')put(op,x,true);else if(m==='lall')put(op,x,false);else if(m==='pall')put(po,x,true);else if(m==='fall')put(po,x,false);else if(m==='hall')put(hid,x,true);else if(m==='sall')put(hid,x,false)});persist();draw();H.toast('হয়ে গেছে')}});
  }
  draw()}
+var PM='hide';
+var MN={prime:'এখানে শুধু <b>⭐ Premium</b> ঠিক করুন। ON করলে ইউজার কার্ডে/বাটনে <b>🔒 PRIME</b> দেখবে, ক্লিক করলে Prime কেনার পেজ (দাম সহ) খুলবে। Prime কিনলে বা আপনি Prime দিলে আনলক হবে। OFF = সবার জন্য ফ্রি।',admin:'এখানে শুধু <b>🛡️ Admin পারমিশন</b> ঠিক করুন। ON করলে কন্টেন্টটা ইউজারদের জন্য <b>লক</b> থাকবে ও বাটনে <b>🛡️ ADMIN PERMISSION</b> দেখাবে। ইউজার ক্লিক করলে আপনার কাছে অনুরোধ পাঠাবে, আপনি ইনবক্স থেকে “✅ পারমিশন দিন” চাপলে শুধু তার জন্য খুলবে। (আপনি অ্যাডমিন, তাই আপনার কাছে সবসময় খোলা থাকে।)',hide:'এখানে শুধু <b>🙈 লুকানো / 👁️ দেখানো</b> ঠিক করুন। লুকালে ইউজার সেটা একেবারেই দেখবে না।'};
+function mbtn(f,h,p,a){var q=esc(f);
+ if(PM==='prime')return '<button type="button" class="adbtn '+(p?'g':'p')+'" data-p="'+q+'" style="padding:8px 12px;min-width:118px">'+(p?'⭐ Premium ON':'⭐ Premium OFF')+'</button>';
+ if(PM==='admin')return '<button type="button" class="adbtn '+(a?'r':'p')+'" data-a="'+q+'" style="padding:8px 12px;min-width:118px">'+(a?'🛡️ Admin ON':'🛡️ Admin OFF')+'</button>';
+ return '<button type="button" class="adbtn" data-h="'+q+'" style="padding:8px 12px;min-width:90px">'+(h?'👁️ দেখান':'🙈 লুকান')+'</button>'}
 function cKeys(cb,note,groups,withRest){
- var hid=((window.IMCfg||{}).hidden||[]).slice(),po=((window.IMCfg||{}).primeOnly||[]).slice(),ao=((window.IMCfg||{}).adminOnly||[]).slice(),all=[],timer=null,nfree=5;
+ var hid=((window.IMCfg||{}).hidden||[]).slice(),po=((window.IMCfg||{}).primeOnly||[]).slice(),ao=((window.IMCfg||{}).adminOnly||[]).slice(),all=[],timer=null,nfree=5,pm=PM;
  groups.forEach(function(g){all=all.concat(g.items)});
  function has(a,k){return a.indexOf(k)>=0}
  function put(a,k,on){var i=a.indexOf(k);if(on&&i<0)a.push(k);if(!on&&i>=0)a.splice(i,1)}
- function persist(){window.IMCfg.hidden=hid.slice();window.IMCfg.primeOnly=po.slice();window.IMCfg.adminOnly=ao.slice();CFG=window.IMCfg;clearTimeout(timer);timer=setTimeout(function(){saveCfg({hidden:hid.slice(),primeOnly:po.slice(),adminOnly:ao.slice()},'সেভ হয়েছে');log('gate visibility')},400)}
- function row(x){var h=has(hid,x.f),p=has(po,x.f),a=has(ao,x.f);return '<div class="adrow" style="flex-wrap:wrap"><div class="nm"><b>'+esc(x.t)+(h?'<span class="adbg r">লুকানো</span>':'')+(p?'<span class="adbg g">PRIME</span>':'')+(a?'<span class="adbg r">ADMIN</span>':'')+'</b><span>'+esc(x.s||'')+'</span></div><button type="button" class="adbtn" data-h="'+esc(x.f)+'" style="padding:8px 10px">'+(h?'দেখান':'লুকান')+'</button><button type="button" class="adbtn" data-p="'+esc(x.f)+'" style="padding:8px 10px">'+(p?'ফ্রি করুন':'⭐ Prime')+'</button><button type="button" class="adbtn" data-a="'+esc(x.f)+'" style="padding:8px 10px">'+(a?'Admin বন্ধ':'🛡️ Admin')+'</button></div>'}
+ function setP(k,on){put(po,k,on);if(on)put(ao,k,false)}
+ function setA(k,on){put(ao,k,on);if(on)put(po,k,false)}
+ function persist(){window.IMCfg.hidden=hid.slice();window.IMCfg.primeOnly=po.slice();window.IMCfg.adminOnly=ao.slice();CFG=window.IMCfg;clearTimeout(timer);timer=setTimeout(function(){saveCfg({hidden:hid.slice(),primeOnly:po.slice(),adminOnly:ao.slice()},'সেভ হয়েছে');log('gate '+pm)},400)}
+ function row(x){var h=has(hid,x.f),p=has(po,x.f),a=has(ao,x.f);return '<div class="adrow" style="flex-wrap:wrap"><div class="nm"><b>'+esc(x.t)+(pm==='hide'&&h?'<span class="adbg r">লুকানো</span>':'')+(pm==='prime'&&p?'<span class="adbg g">PRIME</span>':'')+(pm==='admin'&&a?'<span class="adbg r">ADMIN</span>':'')+'</b><span>'+esc(x.s||'')+'</span></div>'+mbtn(x.f,h,p,a)+'</div>'}
+ function cnt(f){return H.bn(all.filter(function(x){return has(f,x.f)}).length)}
+ var BT={prime:[['pall','⭐ সব Premium ON'],['poff','সব Premium OFF']],admin:[['aall','🛡️ সব Admin ON'],['nall','সব Admin OFF']],hide:[['hall','🙈 সব লুকান'],['sall','👁️ সব দেখান']]}[pm];
+ var GB={prime:[['p','সব Premium ON'],['f','সব OFF']],admin:[['a','সব Admin ON'],['n','সব OFF']],hide:[['h','সব লুকান'],['s','সব দেখান']]}[pm];
  function draw(){
-  cb.innerHTML='<div class="adn" style="margin:0 2px 8px">'+note+'</div>'+
-  '<div class="adh" style="margin-top:0">⚡ একসাথে সব</div><div class="cd"><div class="adg"><button type="button" data-b="pall">⭐ সব Prime</button><button type="button" data-b="fall">🆓 সব ফ্রি</button><button type="button" data-b="aall">🛡️ সব Admin</button><button type="button" data-b="nall">Admin বন্ধ (সব)</button><button type="button" data-b="hall">🙈 সব লুকান</button><button type="button" data-b="sall">👁️ সব দেখান</button></div>'+
-  (withRest?'<div style="display:flex;gap:8px;align-items:center;margin-top:10px"><span class="adn" style="margin:0">প্রথম</span><input class="ki" id="nfree" type="number" min="0" value="'+nfree+'" style="width:80px;text-align:center"><span class="adn" style="margin:0">টা ফ্রি, বাকি সব Prime</span><button type="button" class="adbtn p" data-b="rest" style="padding:10px 12px">করুন</button></div>':'')+
-  '<div class="adn" style="margin-top:8px">এখন: Admin '+H.bn(all.filter(function(x){return has(ao,x.f)}).length)+'টি · Prime '+H.bn(all.filter(function(x){return has(po,x.f)}).length)+'টি · লুকানো '+H.bn(all.filter(function(x){return has(hid,x.f)}).length)+'টি · মোট '+H.bn(all.length)+'টি</div></div>'+
-  groups.map(function(g,gi){return '<div class="adh">'+esc(g.h)+' <small>'+H.bn(g.items.length)+'</small></div>'+(g.items.length>2?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin:0 2px 6px"><button type="button" class="adbtn" data-gp="'+gi+':p" style="padding:6px 9px">এই গ্রুপ সব ⭐ Prime</button><button type="button" class="adbtn" data-gp="'+gi+':a" style="padding:6px 9px">সব 🛡️ Admin</button><button type="button" class="adbtn" data-gp="'+gi+':f" style="padding:6px 9px">সব ফ্রি</button><button type="button" class="adbtn" data-gp="'+gi+':h" style="padding:6px 9px">সব লুকান</button></div>':'')+'<div class="cd">'+g.items.map(row).join('')+'</div>'}).join('');
+  cb.innerHTML='<div class="adn" style="margin:0 2px 8px">'+(MN[pm]||'')+(note&&pm==='prime'?'<br>'+note:'')+'</div>'+
+  '<div class="adh" style="margin-top:0">⚡ একসাথে সব</div><div class="cd"><div class="adg">'+BT.map(function(x){return '<button type="button" data-b="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
+  (withRest&&pm==='prime'?'<div style="display:flex;gap:8px;align-items:center;margin-top:10px"><span class="adn" style="margin:0">প্রথম</span><input class="ki" id="nfree" type="number" min="0" value="'+nfree+'" style="width:80px;text-align:center"><span class="adn" style="margin:0">টা ফ্রি, বাকি সব Premium</span><button type="button" class="adbtn p" data-b="rest" style="padding:10px 12px">করুন</button></div>':'')+
+  '<div class="adn" style="margin-top:8px">এখন: '+(pm==='prime'?'Premium '+cnt(po):pm==='admin'?'Admin পারমিশন '+cnt(ao):'লুকানো '+cnt(hid))+'টি · মোট '+H.bn(all.length)+'টি</div></div>'+
+  groups.map(function(g,gi){return '<div class="adh">'+esc(g.h)+' <small>'+H.bn(g.items.length)+'</small></div>'+(g.items.length>2?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin:0 2px 6px">'+GB.map(function(x){return '<button type="button" class="adbtn" data-gp="'+gi+':'+x[0]+'" style="padding:6px 9px">এই গ্রুপ '+x[1]+'</button>'}).join('')+'</div>':'')+'<div class="cd">'+g.items.map(row).join('')+'</div>'}).join('');
   $$('[data-h]',cb).forEach(function(bt){bt.onclick=function(){if(!guard())return;var k=bt.dataset.h;put(hid,k,!has(hid,k));persist();draw()}});
-  $$('[data-p]',cb).forEach(function(bt){bt.onclick=function(){if(!guard())return;var k=bt.dataset.p;put(po,k,!has(po,k));persist();draw()}});
-  $$('[data-gp]',cb).forEach(function(bt){bt.onclick=function(){if(!guard())return;var p=bt.dataset.gp.split(':'),L=groups[+p[0]].items,m=p[1];L.forEach(function(x){if(m==='p'){put(po,x.f,true);put(ao,x.f,false);put(hid,x.f,false)}else if(m==='a'){put(ao,x.f,true);put(po,x.f,false);put(hid,x.f,false)}else if(m==='f'){put(po,x.f,false);put(ao,x.f,false);put(hid,x.f,false)}else put(hid,x.f,true)});persist();draw();H.toast('হয়ে গেছে')}});
-  $$('[data-a]',cb).forEach(function(bt){bt.onclick=function(){if(!guard())return;var k=bt.dataset.a;put(ao,k,!has(ao,k));persist();draw()}});
+  $$('[data-p]',cb).forEach(function(bt){bt.onclick=function(){if(!guard())return;var k=bt.dataset.p;setP(k,!has(po,k));persist();draw()}});
+  $$('[data-a]',cb).forEach(function(bt){bt.onclick=function(){if(!guard())return;var k=bt.dataset.a;setA(k,!has(ao,k));persist();draw()}});
+  $$('[data-gp]',cb).forEach(function(bt){bt.onclick=function(){if(!guard())return;var p=bt.dataset.gp.split(':'),L=groups[+p[0]].items,m=p[1];L.forEach(function(x){if(m==='p')setP(x.f,true);else if(m==='f')put(po,x.f,false);else if(m==='a')setA(x.f,true);else if(m==='n')put(ao,x.f,false);else if(m==='h')put(hid,x.f,true);else put(hid,x.f,false)});persist();draw();H.toast('হয়ে গেছে')}});
   $$('[data-b]',cb).forEach(function(bt){bt.onclick=function(){if(!guard())return;var m=bt.dataset.b;
-   if(m==='aall')all.forEach(function(x){put(ao,x.f,true)});else if(m==='nall')all.forEach(function(x){put(ao,x.f,false)});else if(m==='pall')all.forEach(function(x){put(po,x.f,true)});
-   else if(m==='fall')all.forEach(function(x){put(po,x.f,false);put(ao,x.f,false)});
+   if(m==='aall')all.forEach(function(x){setA(x.f,true)});else if(m==='nall')all.forEach(function(x){put(ao,x.f,false)});else if(m==='pall')all.forEach(function(x){setP(x.f,true)});
+   else if(m==='poff')all.forEach(function(x){put(po,x.f,false)});
    else if(m==='hall')all.forEach(function(x){put(hid,x.f,true)});
    else if(m==='sall')all.forEach(function(x){put(hid,x.f,false)});
-   else if(m==='rest'){var n=Math.max(0,parseInt(($('#nfree',cb)||{}).value,10)||0);nfree=n;var mg=groups.filter(function(g){return g.main})[0],L=mg?mg.items:all;L.forEach(function(x,i){put(po,x.f,i>=n)})}
+   else if(m==='rest'){var n=Math.max(0,parseInt(($('#nfree',cb)||{}).value,10)||0);nfree=n;var mg=groups.filter(function(g){return g.main})[0],L=mg?mg.items:all;L.forEach(function(x,i){if(i>=n)setP(x.f,true);else put(po,x.f,false)})}
    persist();draw();H.toast('হয়ে গেছে')}});
  }
  draw()}
+
+function rPerm(b){
+ PM='admin';b.innerHTML='<div id="pa"></div><div class="adh">👤 ইউজারের পারমিশন (ইমেইল দিয়ে)</div><div class="cd"><div class="adn" style="margin:0 0 6px">ইউজারের ইমেইল দিয়ে খুঁজুন। তার কোন কন্টেন্টের পারমিশন আছে দেখুন, নতুন পারমিশন দিন বা বাতিল করুন। (ইউজার অনুরোধ পাঠালে ইনবক্স থেকেও দিতে পারেন।)</div><input class="ki" id="pue" placeholder="ইউজারের ইমেইল"><button type="button" class="adbtn p" id="pus" style="margin-top:8px;width:100%">খুঁজুন</button><div id="pur" style="margin-top:10px"></div></div>';
+ permAdmin($('#pa',b));
+ $('#pus',b).onclick=function(){var em=$('#pue',b).value.trim().toLowerCase(),box=$('#pur',b);if(!em)return;box.textContent='খুঁজছি…';
+  db.collection('users').where('email','==',em).get().then(function(q){if(q.empty){box.textContent='এই ইমেইলে কোনো ইউজার নেই';return}
+   var ref=q.docs[0].ref,nm=q.docs[0].data().name||em;
+   function draw(){return ref.get().then(function(d){var P=(d.data()||{}).perms||[],K=((window.IMCfg||{}).adminOnly||[]).filter(function(k){return P.indexOf(k)<0});
+    box.innerHTML='<div class="adn" style="margin:0 0 6px"><b>'+esc(nm)+'</b> ('+esc(em)+')</div>'+(P.length?P.map(function(k){return '<div class="adrow"><div class="nm"><b>'+esc(k)+'</b><span>✅ পারমিশন আছে</span></div><button type="button" class="adbtn r" data-x="'+esc(k)+'">বাতিল</button></div>'}).join(''):'<div class="adn">কোনো পারমিশন দেওয়া নেই</div>')+
+     (K.length?'<div class="adq" style="margin-top:8px"><select class="ki" id="pka">'+K.map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>'}).join('')+'</select><button type="button" class="adbtn p" id="pkg">পারমিশন দিন</button></div>':'');
+    function set(k,on){if(!guard())return;ref.update({perms:on?firebase.firestore.FieldValue.arrayUnion(k):firebase.firestore.FieldValue.arrayRemove(k)}).then(function(){log('perm '+(on?'grant ':'revoke ')+em+' '+k);H.toast(on?'পারমিশন দেওয়া হয়েছে':'বাতিল হয়েছে');draw()}).catch(function(e){H.toast(e.message)})}
+    $$('[data-x]',box).forEach(function(x){x.onclick=function(){set(x.dataset.x,false)}});
+    var g=$('#pkg',box);if(g)g.onclick=function(){set($('#pka',box).value,true)}})}
+   return draw()}).catch(function(e){box.textContent='ত্রুটি: '+e.message})}}
+function rMockT(b){mockAdmin(b)}
 var PERM_SEL='rfull';
 function permAdmin(cb){
- var T=[['rfull','📖 Reading Full Passage'],['rsingle','📄 Reading Single Passage'],['g_rw','📝 Writing Recent Exam'],['g_wt','✍️ Writing Mock/Test'],['g_para','🔁 Paraphrasing'],['g_ig','💡 Idea Generation'],['g_st','🧩 Structures'],['g_ls','🎓 Learn Speaking'],['g_lis','🎧 Listening টেস্ট'],['g_mock','🧪 Mock Tests'],['g_feat','⚙️ পুরো Feature']];
- cb.innerHTML='<div class="adn" style="margin:0 2px 8px">এক জায়গা থেকে সব কন্টেন্টের পারমিশন ঠিক করুন। প্রতিটা আইটেমে: <b>লুকান</b> (কেউ দেখবে না) · <b>⭐ Prime</b> (শুধু Prime) · <b>🛡️ Admin</b> (শুধু অ্যাডমিন/হেল্পার ব্যবহার করতে পারবে, বাকিদের জন্য লক)। কিছু না দিলে সবার জন্য ফ্রি।</div><div class="adt" id="pk" style="flex-wrap:wrap">'+T.map(function(x){return '<button type="button" data-q="'+x[0]+'"'+(PERM_SEL===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div><div id="pb"></div>';
+ var T=[['rfull','📖 Reading Full Passage'],['rsingle','📄 Reading Single Passage'],['g_rw','📝 Writing Recent Exam'],['g_wt','✍️ Writing Mock/Test'],['g_para','🔁 Paraphrasing'],['g_ig','💡 Idea Generation'],['g_st','🧩 Structures'],['g_ls','🎓 Learn Speaking'],['g_lis','🎧 Listening টেস্ট'],['g_feat','⚙️ পুরো Feature']];
+ cb.innerHTML='<div class="adt" id="pk" style="flex-wrap:wrap">'+T.map(function(x){return '<button type="button" data-q="'+x[0]+'"'+(PERM_SEL===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div><div id="pb"></div>';
  var pb=$('#pb',cb);
  function show(){var k=PERM_SEL;pb.innerHTML='<div class="adn">লোড হচ্ছে…</div>';
   if(k==='rfull')return cTests(pb,'full');if(k==='rsingle')return cTests(pb,'single');
+  if(k==='g_lis'&&PM!=='prime'){var L=[];for(var n=1;n<=10;n++)L.push({f:'lis:'+n,t:'Listening Test '+n,s:'lis:'+n});return cKeys(pb,'',[{h:'Listening টেস্ট',items:L}],false)}
   return cGate(pb,k)}
  $$('#pk button',cb).forEach(function(b){b.onclick=function(){PERM_SEL=b.dataset.q;permAdmin(cb)}});
  show()}
@@ -278,6 +305,7 @@ function lsAdmin(cb){
 
 function loadData(n){return new Promise(function(res){if(window['D_'+n])return res(window['D_'+n]);var s=document.createElement('script');s.src='data/'+n+'.js';s.onload=function(){res(window['D_'+n]||[])};s.onerror=function(){res([])};document.head.appendChild(s)})}
 function rContent(b){
+ PM='hide';
  b.innerHTML='<div class="adt" id="ck"><button type="button" data-k="tests"'+(ckind==='tests'?' class="on"':'')+'>Reading টেস্ট</button>'+GK.map(function(c){return '<button type="button" data-k="'+c[0]+'"'+(ckind===c[0]?' class="on"':'')+'>'+c[1]+'</button>'}).join('')+CK.map(function(c){return '<button type="button" data-k="'+c[0]+'"'+(ckind===c[0]?' class="on"':'')+'>'+c[1]+'</button>'}).join('')+'</div><div id="cb">'+sk()+'</div>';
  $$('#ck button',b).forEach(function(x){x.onclick=function(){ckind=x.dataset.k;rContent(b)}});
  var cb=$('#cb',b);if(ckind==='tests')return cTests(cb);
@@ -296,32 +324,9 @@ function rContent(b){
   $('#cadd',cb).onclick=function(){if(!guard())return;H.dlg('<b>নতুন '+c[1]+'</b>'+c[2].map(function(f,i){return (f==='q'||f==='e'||f==='m')?'<textarea class="adta" data-f="'+f+'" placeholder="'+c[3][i]+'"></textarea>':'<input class="ki" data-f="'+f+'" placeholder="'+c[3][i]+'">'}).join(''),function(o){var x={};$$('[data-f]',o).forEach(function(e){x[e.dataset.f]=e.value.trim()});if(!x[c[2][0]]||!(x[c[2][3]]||x[c[2][2]])){H.toast('সব ঘর পূরণ করুন');return false}add.unshift(x);save()},'যোগ করুন')}
  }).catch(function(e){cb.innerHTML='<div class="cd note">লোড হয়নি: '+esc((e&&e.code)||e)+'</div>'})}
 function cTests(cb,only){
- var F=(window.FULL_TESTS||[]).map(function(t){return {f:'full-test-'+String(t.n).padStart(2,'0')+'.html',t:'Full Test '+t.n}}),Sg=(window.SINGLE_TESTS||[]).map(function(t){return {f:'test-'+String(t.n).padStart(2,'0')+'.html',t:'Single Test '+t.n+' — '+(t.t||'')}});
- if(only==='full')Sg=[];if(only==='single')F=[];
- var hid=(CFG.hidden||[]).slice(),po=(CFG.primeOnly||[]).slice(),ao=(CFG.adminOnly||[]).slice(),all=F.concat(Sg),timer=null;
- function has(a,k){return a.indexOf(k)>=0}
- function put(a,k,on){var i=a.indexOf(k);if(on&&i<0)a.push(k);if(!on&&i>=0)a.splice(i,1)}
- function persist(){window.IMCfg.hidden=hid.slice();window.IMCfg.primeOnly=po.slice();window.IMCfg.adminOnly=ao.slice();CFG=window.IMCfg;clearTimeout(timer);timer=setTimeout(function(){saveCfg({hidden:hid.slice(),primeOnly:po.slice(),adminOnly:ao.slice()},'সেভ হয়েছে');log('tests visibility')},400)}
- function row(x){var h=has(hid,x.f),p=has(po,x.f),a=has(ao,x.f);return '<div class="adrow" style="flex-wrap:wrap" data-row="'+x.f+'"><div class="nm"><b>'+esc(x.t)+(h?'<span class="adbg r">লুকানো</span>':'')+(p?'<span class="adbg g">PRIME</span>':'')+(a?'<span class="adbg r">ADMIN</span>':'')+'</b><span>'+x.f+'</span></div><button type="button" class="adbtn" data-h="'+x.f+'" style="padding:8px 10px">'+(h?'দেখান':'লুকান')+'</button><button type="button" class="adbtn" data-p="'+x.f+'" style="padding:8px 10px">'+(p?'ফ্রি করুন':'⭐ Prime')+'</button><button type="button" class="adbtn" data-a="'+x.f+'" style="padding:8px 10px">'+(a?'Admin বন্ধ':'🛡️ Admin')+'</button></div>'}
- function draw(){
-  cb.innerHTML='<div class="adn" style="margin:0 2px 8px">কোন টেস্ট ইউজাররা দেখবে, আর কোনটা শুধু Prime ইউজারদের জন্য — এখান থেকে ঠিক করুন। একটা একটা করে অথবা নিচের বাটন দিয়ে একসাথে সবগুলো করা যায়।</div>'+
-  '<div class="adh" style="margin-top:0">⚡ একসাথে সব</div><div class="cd"><div class="adg">'+
-  '<button type="button" data-b="aall">🛡️ সব Admin</button><button type="button" data-b="nall">Admin বন্ধ (সব)</button><button type="button" data-b="pall">⭐ সব টেস্ট Prime</button><button type="button" data-b="fall">🆓 সব টেস্ট ফ্রি</button>'+
-  '<button type="button" data-b="pfull">⭐ সব Full Test Prime</button><button type="button" data-b="psing">⭐ সব Single Test Prime</button>'+
-  '<button type="button" data-b="hall">🙈 সব লুকান</button><button type="button" data-b="sall">👁️ সব দেখান</button></div>'+
-  '<div class="adn" style="margin-top:8px">এখন: Prime '+H.bn(all.filter(function(x){return has(po,x.f)}).length)+'টি · লুকানো '+H.bn(all.filter(function(x){return has(hid,x.f)}).length)+'টি · মোট '+H.bn(all.length)+'টি</div></div>'+
-  '<div class="adh">Full Test <small>'+H.bn(F.length)+'</small></div><div class="cd">'+F.map(row).join('')+'</div><div class="adh">Single Test <small>'+H.bn(Sg.length)+'</small></div><div class="cd">'+Sg.map(row).join('')+'</div>';
-  $$('[data-h]',cb).forEach(function(bt){bt.onclick=function(){if(!guard())return;var k=bt.dataset.h;put(hid,k,!has(hid,k));persist();draw()}});
-  $$('[data-p]',cb).forEach(function(bt){bt.onclick=function(){if(!guard())return;var k=bt.dataset.p;put(po,k,!has(po,k));persist();draw()}});
-  $$('[data-a]',cb).forEach(function(bt){bt.onclick=function(){if(!guard())return;var k=bt.dataset.a;put(ao,k,!has(ao,k));persist();draw()}});
-  $$('[data-b]',cb).forEach(function(bt){bt.onclick=function(){if(!guard())return;var m=bt.dataset.b,L=m==='pfull'?F:m==='psing'?Sg:all;
-   if(m==='aall')all.forEach(function(x){put(ao,x.f,true)});else if(m==='nall')all.forEach(function(x){put(ao,x.f,false)});else if(m==='pall'||m==='pfull'||m==='psing')L.forEach(function(x){put(po,x.f,true)});
-   else if(m==='fall')all.forEach(function(x){put(po,x.f,false);put(ao,x.f,false)});
-   else if(m==='hall')all.forEach(function(x){put(hid,x.f,true)});
-   else if(m==='sall')all.forEach(function(x){put(hid,x.f,false)});
-   persist();draw();H.toast('হয়ে গেছে')}});
- }
- draw()}
+ var F=(window.FULL_TESTS||[]).map(function(t){return {f:'full-test-'+String(t.n).padStart(2,'0')+'.html',t:'Full Test '+t.n,s:'full-test-'+String(t.n).padStart(2,'0')+'.html'}}),Sg=(window.SINGLE_TESTS||[]).map(function(t){return {f:'test-'+String(t.n).padStart(2,'0')+'.html',t:'Single Test '+t.n+' — '+(t.t||''),s:'test-'+String(t.n).padStart(2,'0')+'.html'}});
+ var G=[];if(only!=='single')G.push({h:'Full Test',items:F});if(only!=='full')G.push({h:'Single Test',items:Sg});
+ cKeys(cb,'',G,false)}
 
 
 /* ================= email composer ================= */
@@ -423,7 +428,12 @@ function rAI(b){
  $('#ais',b).onclick=function(){if(!guard())return;saveCfg({aiLimit:Math.max(0,+$('#ail',b).value||0)},'সীমা সেভ হয়েছে');log('ai limit')}}
 
 /* ================= Prime ================= */
+var PSUB='pay';
 function rPrime(b){
+ if(PSUB==='lock'){PM='prime';b.innerHTML='<div id="psw"></div><div id="pcw"></div>';psw(b);permAdmin($('#pcw',b));return}
+ rPrimePay(b);psw(b,1)}
+function psw(b,pre){var h='<div class="adt" id="psb" style="margin-bottom:8px"><button type="button" data-s="pay"'+(PSUB==='pay'?' class="on"':'')+'>💳 পেমেন্ট ও Prime ইউজার</button><button type="button" data-s="lock"'+(PSUB==='lock'?' class="on"':'')+'>🔒 কোন কন্টেন্ট Premium</button></div>';if(pre)b.insertAdjacentHTML('afterbegin',h);else $("#psw",b).innerHTML=h;$$('#psb button',b).forEach(function(x){x.onclick=function(){PSUB=x.dataset.s;rPrime(b)}})}
+function rPrimePay(b){
  var U=D.users,pay=CFG.pay||{};
  var P=U.filter(isPrime).sort(function(a,c){return a.prime.until-c.prime.until});
  b.innerHTML='<div class="adh" style="margin-top:0">💳 পেমেন্টের তথ্য (ইউজার দেখবে)</div><div class="cd"><div class="adq"><input class="ki" id="pb1" placeholder="bKash নম্বর" value="'+esc(pay.bkash||'')+'"><input class="ki" id="pn1" placeholder="Nagad নম্বর" value="'+esc(pay.nagad||'')+'"></div><div class="adq"><input class="ki" id="pp1" placeholder="দাম (যেমন ৫০০ টাকা)" value="'+esc(pay.price||'')+'"><input class="ki" id="pd1" type="number" min="1" placeholder="কত দিন" value="'+(CFG.primeDays||30)+'"></div><textarea class="adta" id="pi1" placeholder="নির্দেশনা: যেমন Send Money করে TrxID দিন">'+esc(pay.note||'')+'</textarea><button class="adbtn p" id="pvs" style="width:100%;margin-top:10px" type="button">সেভ করুন</button></div>'+

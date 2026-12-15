@@ -41,3 +41,7 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 
 ## Mock: per-user unlock + admin permission (Dec 15)
 - Admin > Mock tab: per-mock "Admin পারমিশন ON/OFF" (adds `mock:n` to `adminOnly`); non-admin sees 🔒 "Get admin permission" -> permAsk. `users/{uid}/mockbuy/{n}` (written via email search "ইমেইল দিয়ে একটা মক আনলক / বাতিল", `via:'admin'`) or `users.perms` containing `mock:n` unlocks.
+
+## Admin panel reorganised (Dec 15) — 3 separate places
+- ⭐ Premium tab -> sub-tab "🔒 কোন কন্টেন্ট Premium" (PM='prime', one toggle per item); 🛡️ Admin পারমিশন tab (PM='admin' + per-user perms by email); 🎓 Mock Test tab (mockAdmin). 📚 কনটেন্ট tab = Hide/Show only (PM='hide').
+- `cKeys` is mode-driven (global `PM`); `cTests` just builds groups for it. Prime and Admin are mutually exclusive per item.
