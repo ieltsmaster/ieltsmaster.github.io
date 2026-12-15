@@ -171,26 +171,35 @@ function cGate(cb,kind){
 
 function mockRows(c){
  var C=window.IMCfg||{};
- var paid=C.mockPaid||[2,3,4,5,6,7,8,9,10],price=Object.assign({},C.mockPrice||{}),hid=(C.hidden||[]).slice();
+ var paid=C.mockPaid||[2,3,4,5,6,7,8,9,10],price=Object.assign({},C.mockPrice||{}),hid=(C.hidden||[]).slice(),ao=(C.adminOnly||[]).slice();
  function draw(){
   c.innerHTML='<div class="cd">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){var pd=paid.indexOf(n)>=0,hd=hid.indexOf('mock:'+n)>=0;
-   return '<div class="adrow" style="gap:8px;flex-wrap:wrap"><div class="nm" style="min-width:90px"><b>Mock Test '+(n<10?'0':'')+n+'</b></div><button type="button" class="adbtn '+(pd?'r':'p')+'" data-pd="'+n+'" style="padding:7px 10px">'+(pd?'💰 পেইড':'✅ ফ্রি')+'</button>'+(pd?'<input class="ki" data-pr="'+n+'" type="number" min="0" style="width:90px" value="'+(price[n]!=null?price[n]:200)+'"><span class="adn" style="margin:0">৳</span>':'')+'<button type="button" class="adbtn '+(hd?'g':'p')+'" data-hd="'+n+'" style="padding:7px 10px">'+(hd?'🙈 লুকানো':'👁 দেখা যাচ্ছে')+'</button></div>'}).join('')+
+   return '<div class="adrow" style="gap:8px;flex-wrap:wrap"><div class="nm" style="min-width:90px"><b>Mock Test '+(n<10?'0':'')+n+'</b></div><button type="button" class="adbtn '+(pd?'r':'p')+'" data-pd="'+n+'" style="padding:7px 10px">'+(pd?'💰 পেইড':'✅ ফ্রি')+'</button>'+(pd?'<input class="ki" data-pr="'+n+'" type="number" min="0" style="width:90px" value="'+(price[n]!=null?price[n]:200)+'"><span class="adn" style="margin:0">৳</span>':'')+'<button type="button" class="adbtn '+(hd?'g':'p')+'" data-hd="'+n+'" style="padding:7px 10px">'+(hd?'🙈 লুকানো':'👁 দেখা যাচ্ছে')+'</button><button type="button" class="adbtn '+(ao.indexOf('mock:'+n)>=0?'r':'p')+'" data-ad="'+n+'" style="padding:7px 10px">'+(ao.indexOf('mock:'+n)>=0?'🛡️ Admin পারমিশন ON':'🛡️ Admin পারমিশন OFF')+'</button></div>'}).join('')+
    '</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button type="button" class="adbtn p" id="mfa">সব ফ্রি</button><button type="button" class="adbtn r" id="mpa">সব পেইড (১ম ফ্রি)</button><button type="button" class="adbtn p" id="msh">সব দেখান</button><button type="button" class="adbtn g" id="mhd">সব লুকান</button></div><button type="button" class="adbtn p" id="mvs" style="width:100%">সেভ করুন</button>';
   $$('[data-pd]',c).forEach(function(b){b.onclick=function(){var n=+b.dataset.pd,i=paid.indexOf(n);if(i>=0)paid.splice(i,1);else paid.push(n);draw()}});
   $$('[data-hd]',c).forEach(function(b){b.onclick=function(){var k='mock:'+b.dataset.hd,i=hid.indexOf(k);if(i>=0)hid.splice(i,1);else hid.push(k);draw()}});
+  $$('[data-ad]',c).forEach(function(b){b.onclick=function(){var k='mock:'+b.dataset.ad,i=ao.indexOf(k);if(i>=0)ao.splice(i,1);else ao.push(k);draw()}});
   $$('[data-pr]',c).forEach(function(b){b.oninput=function(){price[+b.dataset.pr]=Math.max(0,+b.value||0)}});
   $('#mfa',c).onclick=function(){paid=[];draw()};$('#mpa',c).onclick=function(){paid=[2,3,4,5,6,7,8,9,10];draw()};
   $('#msh',c).onclick=function(){hid=hid.filter(function(k){return k.indexOf('mock:')!==0});draw()};
   $('#mhd',c).onclick=function(){hid=hid.filter(function(k){return k.indexOf('mock:')!==0}).concat([1,2,3,4,5,6,7,8,9,10].map(function(n){return 'mock:'+n}));draw()};
-  $('#mvs',c).onclick=function(){if(!guard())return;saveCfg({mockPaid:paid,mockPrice:price,hidden:hid},'সেভ হয়েছে');log('mock pricing')}}
+  $('#mvs',c).onclick=function(){if(!guard())return;saveCfg({mockPaid:paid,mockPrice:price,hidden:hid,adminOnly:ao},'সেভ হয়েছে');log('mock pricing')}}
  draw()}
 function mockAdmin(cb){
  var E=(window.IMCfg||{}).emailjs||{};
  cb.innerHTML='<div class="adn" style="margin:0 2px 8px">প্রতিটা মক টেস্ট আলাদাভাবে ফ্রি বা পেইড (দাম নিজে ঠিক করুন) বা লুকানো করুন। পেইড মক Prime দিয়ে খোলে না — আলাদা কিনতে হয়। কেউ কিনলে “Prime” ট্যাবের পেমেন্ট তালিকায় অনুরোধ আসবে, অনুমোদন দিলেই সেই মক আনলক। একবার দিলে মক লক হয়, আবার দিতে নিচের “আনলক” ব্যবহার করুন।</div><div id="mkg"></div>'+
- '<div class="adh">🔓 মক টেস্ট আনলক (ইউজার অনুযায়ী)</div><div class="cd"><input class="ki" id="mue" placeholder="ইউজারের ইমেইল"><button type="button" class="adbtn p" id="mus" style="margin-top:8px;width:100%">খুঁজুন</button><div id="mur" style="margin-top:10px"></div></div>'+
+ '<div class="adh">🔑 ইমেইল দিয়ে একটা মক আনলক / বাতিল</div><div class="cd"><div class="adn" style="margin:0 0 6px">ইউজারের ইমেইল দিয়ে খুঁজুন, তারপর যেকোনো একটা মক তাকে দিন (কিনেছে বা অনুমতি দিয়েছেন)। দরকার হলে বাতিল করা যাবে।</div><input class="ki" id="mge" placeholder="ইউজারের ইমেইল"><button type="button" class="adbtn p" id="mgs" style="margin-top:8px;width:100%">খুঁজুন</button><div id="mgr" style="margin-top:10px"></div></div><div class="adh">🔓 মক টেস্ট আনলক (ইউজার অনুযায়ী)</div><div class="cd"><input class="ki" id="mue" placeholder="ইউজারের ইমেইল"><button type="button" class="adbtn p" id="mus" style="margin-top:8px;width:100%">খুঁজুন</button><div id="mur" style="margin-top:10px"></div></div>'+
  '<div class="adh">📧 রেজাল্ট ইমেইল (EmailJS — ফ্রি)</div><div class="cd" style="display:flex;flex-direction:column;gap:8px"><div class="adn" style="margin:0">emailjs.com এ ফ্রি অ্যাকাউন্ট খুলে Gmail সার্ভিস যোগ করুন, একটা টেমপ্লেট বানান (docs/EMAIL_SETUP-bn.md দেখুন), তারপর নিচের ৩টা ঘর পূরণ করুন। এগুলো পাবলিক কী — গোপন নয়।</div><input class="ki" id="ej1" placeholder="Public Key" value="'+esc(E.pub||'')+'"><input class="ki" id="ej2" placeholder="Service ID" value="'+esc(E.service||'')+'"><input class="ki" id="ej3" placeholder="Template ID" value="'+esc(E.template||'')+'"><button type="button" class="adbtn p" id="ejs">সেভ করুন</button></div>';
  mockRows($('#mkg',cb));
  $('#ejs',cb).onclick=function(){if(!guard())return;saveCfg({emailjs:{pub:$('#ej1',cb).value.trim(),service:$('#ej2',cb).value.trim(),template:$('#ej3',cb).value.trim()}},'সেভ হয়েছে')};
+
+ $('#mgs',cb).onclick=function(){var em=$('#mge',cb).value.trim().toLowerCase(),box=$('#mgr',cb);if(!em)return;box.textContent='খুঁজছি…';
+  db.collection('users').where('email','==',em).get().then(function(q){if(q.empty){box.textContent='এই ইমেইলে কোনো ইউজার নেই';return}
+   var u=q.docs[0],ref=u.ref.collection('mockbuy');
+   function draw(){return ref.get().then(function(m){var own={};m.docs.forEach(function(d){own[d.id]=d.data()||{}});
+    box.innerHTML='<div class="adn" style="margin:0 0 6px"><b>'+esc(u.data().name||em)+'</b> ('+esc(em)+')</div>'+[1,2,3,4,5,6,7,8,9,10].map(function(n){var o=own[n];return '<div class="adrow"><div class="nm"><b>Mock Test '+(n<10?'0':'')+n+'</b><span>'+(o?'✅ আনলক আছে'+(o.via==='admin'?' (আপনি দিয়েছেন)':''):'🔒 আনলক নেই')+'</span></div><button type="button" class="adbtn '+(o?'r':'p')+'" data-mg="'+n+'">'+(o?'বাতিল':'আনলক দিন')+'</button></div>'}).join('');
+    $$('[data-mg]',box).forEach(function(bt){bt.onclick=function(){if(!guard())return;var n=+bt.dataset.mg,d=ref.doc(String(n));bt.disabled=true;(own[n]?d.delete():d.set({n:n,ts:Date.now(),via:'admin'})).then(function(){log((own[n]?'mock revoke ':'mock grant ')+em+' #'+n);H.toast(own[n]?'বাতিল হয়েছে':'আনলক হয়েছে');draw()}).catch(function(e){bt.disabled=false;H.toast(e.message)})}})})}
+   return draw()}).catch(function(e){box.textContent='ত্রুটি: '+e.message})};
  $('#mus',cb).onclick=function(){var em=$('#mue',cb).value.trim().toLowerCase(),box=$('#mur',cb);if(!em)return;box.textContent='খুঁজছি…';
   db.collection('users').where('email','==',em).get().then(function(q){if(q.empty){box.textContent='এই ইমেইলে কোনো ইউজার নেই';return}
    var u=q.docs[0];return u.ref.collection('mocklock').get().then(function(m){
