@@ -92,8 +92,8 @@ window.SINGLE_TESTS = [
   { n: 90, t: "Violins and Very Cold Weather", d: "29 Aug 2026", free: true },
   { n: 91, t: "What Lucy Taught Us", d: "3 Sep 2026", free: true },
   { n: 92, t: "The Impact of the Potato", d: "8 Sep 2026", free: true },
-  { n: 93, t: "Fishbourne Roman Palace", d: "20 Oct 2026", free: true },
+  { n: 93, t: "Fishbourne Roman Palace", d: "21 Nov 2026", free: true },
   { n: 94, t: "Playing Soccer", d: "10 Sep 2026", free: true },
-  { n: 95, t: "The Science of Happiness", d: "23 Oct 2026", free: true },
+  { n: 95, t: "The Science of Happiness", d: "28 Nov 2026", free: true },
   { n: 98, t: "Biology of Bitterness", d: "12 Sep 2026", free: true },
 ];
