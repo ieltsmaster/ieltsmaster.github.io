@@ -158,7 +158,7 @@ function add(){if(busy)return;busy=true;try{
   if(nx&&nx.classList.contains('explain-bulb'))return;if(!D(n))return;b.insertAdjacentHTML('afterend',bulb(n))});
  Array.prototype.forEach.call(P.querySelectorAll('.ng-notes'),function(el){
   if(el.querySelector('.explain-bulb'))return;
-  el.innerHTML=el.innerHTML.replace(/Question (\d+): NOT GIVEN/g,function(m,n){return D(n)?m+' '+bulb(n):m})});
+  var h0=el.innerHTML,h1=h0.replace(/Question (\d+): NOT GIVEN/g,function(m,n){return D(n)?m+' '+bulb(n):m});if(h1!==h0)el.innerHTML=h1});
 }finally{busy=false}}
 new MutationObserver(add).observe(P,{childList:true,subtree:true});
 var pop=null,anchor=null;
