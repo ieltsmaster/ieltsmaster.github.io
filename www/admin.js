@@ -171,7 +171,7 @@ function cGate(cb,kind){
 
 function mockRows(c){
  var C=window.IMCfg||{};
- var paid=C.mockPaid||[2,3,4,5,6,7,8,9,10],price=Object.assign({},C.mockPrice||{}),hid=(C.hidden||[]).slice(),ao=(C.adminOnly||[]).slice();
+ var paid=C.mockPaid||[2,3,4,5,6,7,8,9,10,11,12,13,14,15],price=Object.assign({},C.mockPrice||{}),hid=(C.hidden||[]).slice(),ao=(C.adminOnly||[]).slice();
  function draw(){
   c.innerHTML='<div class="cd">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){var pd=paid.indexOf(n)>=0,hd=hid.indexOf('mock:'+n)>=0;
    return '<div class="adrow" style="gap:8px;flex-wrap:wrap"><div class="nm" style="min-width:90px"><b>Mock Test '+(n<10?'0':'')+n+'</b></div><button type="button" class="adbtn '+(pd?'r':'p')+'" data-pd="'+n+'" style="padding:7px 10px">'+(pd?'💰 পেইড':'✅ ফ্রি')+'</button>'+(pd?'<input class="ki" data-pr="'+n+'" type="number" min="0" style="width:90px" value="'+(price[n]!=null?price[n]:200)+'"><span class="adn" style="margin:0">৳</span>':'')+'<button type="button" class="adbtn '+(hd?'g':'p')+'" data-hd="'+n+'" style="padding:7px 10px">'+(hd?'🙈 লুকানো':'👁 দেখা যাচ্ছে')+'</button><button type="button" class="adbtn '+(ao.indexOf('mock:'+n)>=0?'r':'p')+'" data-ad="'+n+'" style="padding:7px 10px">'+(ao.indexOf('mock:'+n)>=0?'🛡️ Admin পারমিশন ON':'🛡️ Admin পারমিশন OFF')+'</button></div>'}).join('')+

@@ -45,3 +45,10 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 ## Admin panel reorganised (Dec 15) — 3 separate places
 - ⭐ Premium tab -> sub-tab "🔒 কোন কন্টেন্ট Premium" (PM='prime', one toggle per item); 🛡️ Admin পারমিশন tab (PM='admin' + per-user perms by email); 🎓 Mock Test tab (mockAdmin). 📚 কনটেন্ট tab = Hide/Show only (PM='hide').
 - `cKeys` is mode-driven (global `PM`); `cTests` just builds groups for it. Prime and Admin are mutually exclusive per item.
+
+## Mock 11–15 (added Dec 2026)
+- Reading: `www/reading/full-test-12..16.html` (mock-only, NOT in full.js), built by `tools/build_mock_reading.py` from singles (PLAN dict inside) using full-test-11 engine; per-part `passageBold` supported.
+- `www/mock/mocks.js`: mocks 11–15 have `lis:null` (Listening shows "coming soon" until a `lis` path is set), `MOCK_W1` 11–15 are placeholders (q text + empty img) — replace with the real Task 1 question/image; Task 2 = D_wr n 15,41,82,27,63; cue cards 8,36,26,69,61.
+- Fixed Part 1 topics per cue card: `MOCKP1` in `www/data/speaking.html` (older mocks 1–10 still random Part 1).
+- Default paid list (`mockPaid`) now 2–15 in mock.js/admin.js.
+- Reading DnD summaries + submit-freeze fix live in `www/reading/theme.js` (v20) / `theme.css` (v18).

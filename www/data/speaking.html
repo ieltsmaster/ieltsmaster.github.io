@@ -261,6 +261,8 @@ const P3IDX=Object.keys(P3Q).map(Number);
 let CUR=null,CURI=-1;
 function cardStr(c){return c.t+' | '+c.p.join(' | ')}
 const MOCKP=new URLSearchParams(location.search);const MOCKI=MOCKP.has('mock')?parseInt(MOCKP.get('mock'),10):-1;const ISMOCK=MOCKI>=0;
+/* fixed Part 1 topics per mock (key = cue card index) so every mock has different topics */
+const MOCKP1={8:['food and cooking','sports and exercise'],36:['music','pets'],26:['weather','photography'],69:['friends','clothes'],61:['hometown','technology']};
 function pickCard(p3){if(ISMOCK){CUR=CARDS[MOCKI];CURI=MOCKI;return CUR}const idx=p3?P3IDX:CARDS.map((_,i)=>i);const i=pick(idx,p3?'ielts_cards_p3':'ielts_cards_all',1)[0];CUR=CARDS[i];CURI=i;return CUR}
 function p3Seed(){const q=P3Q[CURI]||[];const n=Math.min(5,q.length);const qs=pick(q,'ielts_p3q_'+CURI,n);return 'Part 3 questions: ask ONLY from this official list, in this exact shuffled order, one at a time: '+qs.map((x,i)=>(i+1)+') '+x).join(' ')+' . You may add a very short natural follow-up to what the candidate just said, but do not invent other topics or new main questions.'}
 function pick(arr,key,n){if(ISMOCK&&/^ielts_p3q_/.test(key))return arr.slice(0,n);let h=[];try{h=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
@@ -268,7 +270,7 @@ function pick(arr,key,n){if(ISMOCK&&/^ielts_p3q_/.test(key))return arr.slice(0,n
  const out=[];while(out.length<n){out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])}
  try{localStorage.setItem(key,JSON.stringify(h.concat(out)))}catch(e){}return out}
 function seed(k){
- const a=()=>pick(P1,'ielts_p1',2).join(' and '),b=()=>pick(P2,'ielts_p2',1)[0];
+ const a=()=>(ISMOCK&&MOCKP1[MOCKI])?MOCKP1[MOCKI].join(' and '):pick(P1,'ielts_p1',2).join(' and '),b=()=>pick(P2,'ielts_p2',1)[0];
  if(k==='p1')return 'Use these two Part 1 topics, in this order: '+a()+'. Ask fresh, specific questions, not the most predictable ones.';
  if(k==='p2'){CUR=pickCard(false);return 'The cue card is fixed. Output it exactly as: CARD: '+cardStr(CUR)+' . Part 3 does not apply here.'}
  if(k==='p3'){CUR=pickCard(true);return 'Run Part 3 on the theme of this Part 2 topic: '+CUR.t+' . '+p3Seed()+' Do not output a CARD.'}

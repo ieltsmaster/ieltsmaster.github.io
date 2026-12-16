@@ -11,7 +11,7 @@ function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error('Could not load '+src))};document.head.appendChild(s)})}
 M.load=function(){
  if(M.ready)return Promise.resolve();
- return Promise.all([window.MOCKS?0:loadScript('mock/mocks.js?v=1')]).then(function(){M.ready=true})};
+ return Promise.all([window.MOCKS?0:loadScript('mock/mocks.js?v=2')]).then(function(){M.ready=true})};
 
 /* ---------- css ---------- */
 var css=document.createElement('style');css.textContent=
@@ -49,7 +49,7 @@ function stopTimers(){timers.forEach(clearInterval);timers=[]}
 /* ---------- lock (one attempt) ---------- */
 function usedLocal(n){try{return (JSON.parse(localStorage.getItem('im_mock_used_'+uid())||'{}'))[n]}catch(e){return false}}
 function setUsedLocal(n){try{var k='im_mock_used_'+uid(),o=JSON.parse(localStorage.getItem(k)||'{}');o[n]=Date.now();localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
-M.localLocks=function(){var loc={};for(var i=1;i<=10;i++)if(usedLocal(i))loc[i]=true;return loc};
+M.localLocks=function(){var loc={};for(var i=1;i<=((window.MOCKS||[]).length||15);i++)if(usedLocal(i))loc[i]=true;return loc};
 M.cachedBuys=function(){try{return JSON.parse(localStorage.getItem('im_mock_buys_'+uid())||'{}')}catch(e){return {}}};
 M.locks=function(){
  var d=db(),u=uid(),loc=M.localLocks();
@@ -65,7 +65,7 @@ function takeLock(n,name){
  return d.collection('users').doc(u).collection('mocklock').doc(String(n)).set({n:n,ts:Date.now(),name:name||''}).catch(function(){})}
 
 /* ---------- purchases ---------- */
-function isPaid(n){var C=window.IMCfg||{};var p=C.mockPaid||[2,3,4,5,6,7,8,9,10];return p.indexOf(n)>=0}
+function isPaid(n){var C=window.IMCfg||{};var p=C.mockPaid||[2,3,4,5,6,7,8,9,10,11,12,13,14,15];return p.indexOf(n)>=0}
 function admLock(n,buys){var G=window.IMGate;return !!(G&&G.isAdminOnly('mock:'+n)&&G.locked('mock:'+n)&&!(buys&&buys[n]))}
 function mprice(n){var C=window.IMCfg||{},p=C.mockPrice||{};return p[n]!=null?p[n]:200}
 M.buys=function(){var d=db(),u=uid();if(!d||!u)return Promise.resolve({});return d.collection('users').doc(u).collection('mockbuy').get().then(function(q){var o={};q.docs.forEach(function(x){o[x.id]=true});try{localStorage.setItem('im_mock_buys_'+u,JSON.stringify(o))}catch(e){}return o}).catch(function(){return M.cachedBuys()})};
@@ -83,7 +83,7 @@ M.list=function(s){
    var cont=M.hasRun(m.n)&&!isP;var btn=isP?'Get my result':cont?'▶ Continue Mock Test':used?(done?'View Report':'Locked'):!ready?'Coming soon':al?'🔒 Get admin permission':lk?'Buy · ৳'+mprice(m.n):(done?'Start new attempt':'Start');
    var col=['#2563EB','#0F766E','#B45309','#BE185D','#7C3AED','#0891B2','#DC2626','#4F46E5','#15803D','#C2410C'][m.n-1];
    return '<div class="rcard" data-n="'+m.n+'" style="cursor:pointer"><div class="rimg" style="background:linear-gradient(135deg,'+col+',#0F172A);display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:34px;font-weight:900;letter-spacing:1px">MOCK '+('0'+m.n).slice(-2)+'</span><span class="rbd">'+(al?'🛡️ ADMIN PERMISSION':isPaid(m.n)?(buys[m.n]?'✓ PURCHASED':'৳'+mprice(m.n)):'FREE')+'</span></div><div class="rbody"><h3>Full Mock Test '+('0'+m.n).slice(-2)+'</h3><div class="rtm">🎧 Listening · 📖 Reading · ✍️ Writing · 🎤 Speaking<br>⏱ about 3 hours · '+esc(st)+'</div><button class="btn f'+(((lk||al)&&!used&&ready)?' pmb':'')+'" type="button"'+((!isP&&!cont&&(!done&&used||!ready))?' disabled':'')+'>'+btn+'</button></div></div>'}).join('');
-  s.innerHTML='<div class="in wide">'+A.head('Full Mock Tests','10 tests · exam conditions · AI result certificate')+'<div class="cd" style="font-size:13.5px;line-height:1.6">Each mock test has <b>Listening 32 min → Reading 60 min → Writing 60 min → 15 min break → Speaking</b>. Results appear only at the end, as a certificate. <b>Every mock test can be taken only once.</b></div><div class="rgrid">'+cards+'</div></div>';
+  s.innerHTML='<div class="in wide">'+A.head('Full Mock Tests',((window.MOCKS||[]).length||10)+' tests · exam conditions · AI result certificate')+'<div class="cd" style="font-size:13.5px;line-height:1.6">Each mock test has <b>Listening 32 min → Reading 60 min → Writing 60 min → 15 min break → Speaking</b>. Results appear only at the end, as a certificate. <b>Every mock test can be taken only once.</b></div><div class="rgrid">'+cards+'</div></div>';
   A.wireBack(s);
   A.$$('.rcard',s).forEach(function(c){c.onclick=function(){
    var n=+c.dataset.n,m=window.MOCKS[n-1],done=H.filter(function(h){return h.mockN===n}).sort(function(a,b){return (b.ts||0)-(a.ts||0)})[0];
@@ -189,7 +189,7 @@ function phWr0(){modOff='wr';
  function wc(t,c){var n=(t.value.trim().match(/\S+/g)||[]).length;$(c).textContent=n;S.w1=a1.value;S.w2=a2.value}
  a1.oninput=function(){wc(a1,'#mkc1')};a2.oninput=function(){wc(a2,'#mkc2')};
  document.querySelectorAll('#mkx .mktabs button').forEach(function(b){b.onclick=function(){tab=+b.dataset.t;document.querySelectorAll('#mkx .mktabs button').forEach(function(x){x.classList.toggle('on',x===b)});$('#mkw1').hidden=tab!==1;$('#mkw2').hidden=tab!==2;$('#mkbd').scrollTop=0}});
- $('#mkim').onclick=function(){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.92);overflow:auto;padding:10px';o.innerHTML='<img src="'+esc(t1.img)+'" style="width:200%;max-width:none;background:#fff">';o.onclick=function(){o.remove()};document.body.appendChild(o)};
+ if($('#mkim'))$('#mkim').onclick=function(){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.92);overflow:auto;padding:10px';o.innerHTML='<img src="'+esc(t1.img)+'" style="width:200%;max-width:none;background:#fff">';o.onclick=function(){o.remove()};document.body.appendChild(o)};
  function finish(auto){cd&&cd.stop();S.w1=a1.value;S.w2=a2.value;if(auto)A.toast('Time is up! Writing submitted.');go('brk')}
  wc(a1,'#mkc1');wc(a2,'#mkc2');
  cd=countdown(wInit,function(l){var e=$('#mktm');if(!e)return;e.textContent=fmt(l);e.classList.toggle('red',l<=300)},function(){finish(true)});
