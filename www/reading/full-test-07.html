@@ -836,7 +836,7 @@ const TESTS = [
         "start": 36,
         "end": 40,
         "title": "Questions 36–40",
-        "questionType": "matching_features",
+        "questionType": "summary_completion",
         "instruction": "Complete the summary using the list of words, A–I, below.\nWrite the correct letter, A–I, in boxes 36–40 on your answer sheet.",
         "options": [
           {
@@ -875,7 +875,10 @@ const TESTS = [
             "letter": "I",
             "text": "historical"
           }
-        ]
+        ],
+        "summaryTitle": "Robert Louis Stevenson and Sir Walter Scott",
+        "summaryText": "The writer believes that Sir Walter Scott is often considered Scotland's top writer because of his {{36}} and his use of language. However, the writer suggests that Stevenson had more {{37}}. Scott's stories are more {{38}} than Stevenson's, but they can seem {{39}}. In contrast, Stevenson's work is still popular because of his ability to create {{40}}.",
+        "renderMode": "numbered_tokens"
       }
     ],
     "questions": [
@@ -1723,7 +1726,7 @@ const TESTS = [
       },
       {
         "number": 36,
-        "type": "matching_features",
+        "type": "completion",
         "text": "because of his ___ and his use of language",
         "options": [
           {
@@ -1772,7 +1775,7 @@ const TESTS = [
       },
       {
         "number": 37,
-        "type": "matching_features",
+        "type": "completion",
         "text": "Stevenson had more ___",
         "options": [
           {
@@ -1821,7 +1824,7 @@ const TESTS = [
       },
       {
         "number": 38,
-        "type": "matching_features",
+        "type": "completion",
         "text": "Scott's stories are more ___ than Stevenson's",
         "options": [
           {
@@ -1870,7 +1873,7 @@ const TESTS = [
       },
       {
         "number": 39,
-        "type": "matching_features",
+        "type": "completion",
         "text": "but they can seem ___",
         "options": [
           {
@@ -1919,7 +1922,7 @@ const TESTS = [
       },
       {
         "number": 40,
-        "type": "matching_features",
+        "type": "completion",
         "text": "ability to create ___",
         "options": [
           {
@@ -3376,5 +3379,5 @@ $("#topHome").onclick=()=>goLibrary();$("#resultLibrary").onclick=()=>goLibrary(
 .completion-table th{font-weight:900;text-align:center;background:#eef2f6;}
 .table-gap{display:inline-flex;align-items:center;gap:3px;flex-wrap:nowrap;}
 </style>
-<link rel="stylesheet" href="theme.css?v=16">
-<script src="theme.js?v=17"></script>
+<link rel="stylesheet" href="theme.css?v=18">
+<script src="theme.js?v=19"></script>

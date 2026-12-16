@@ -838,7 +838,7 @@ const TESTS = [
         "start": 37,
         "end": 40,
         "title": "Questions 37–40",
-        "questionType": "matching_features",
+        "questionType": "summary_completion",
         "instruction": "Complete the summary using the list of words, A–I, below.\nWrite the correct letter, A–I, in boxes 37–40 on your answer sheet.",
         "options": [
           {
@@ -877,7 +877,9 @@ const TESTS = [
             "letter": "I",
             "text": "disapproval"
           }
-        ]
+        ],
+        "summaryText": "changed the {{37}} the wearers of headphones have with public spaces\npeople become less keen on living in the {{38}}\nheadphones form {{39}} that isolate people\ntreated with {{40}} that other people do not receive",
+        "renderMode": "numbered_tokens"
       }
     ],
     "questions": [
@@ -1845,7 +1847,7 @@ const TESTS = [
       },
       {
         "number": 37,
-        "type": "matching_features",
+        "type": "completion",
         "text": "changed the ___ the wearers of headphones have with public spaces",
         "options": [
           {
@@ -1894,7 +1896,7 @@ const TESTS = [
       },
       {
         "number": 38,
-        "type": "matching_features",
+        "type": "completion",
         "text": "people become less keen on living in the ___",
         "options": [
           {
@@ -1943,7 +1945,7 @@ const TESTS = [
       },
       {
         "number": 39,
-        "type": "matching_features",
+        "type": "completion",
         "text": "headphones form ___ that isolate people",
         "options": [
           {
@@ -1992,7 +1994,7 @@ const TESTS = [
       },
       {
         "number": 40,
-        "type": "matching_features",
+        "type": "completion",
         "text": "treated with ___ that other people do not receive",
         "options": [
           {
@@ -3448,5 +3450,5 @@ $("#topHome").onclick=()=>goLibrary();$("#resultLibrary").onclick=()=>goLibrary(
 .completion-table th{font-weight:900;text-align:center;background:#eef2f6;}
 .table-gap{display:inline-flex;align-items:center;gap:3px;flex-wrap:nowrap;}
 </style>
-<link rel="stylesheet" href="theme.css?v=16">
-<script src="theme.js?v=17"></script>
+<link rel="stylesheet" href="theme.css?v=18">
+<script src="theme.js?v=19"></script>

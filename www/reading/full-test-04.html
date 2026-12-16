@@ -856,7 +856,7 @@ const TESTS = [
         "start": 33,
         "end": 36,
         "title": "Questions 33–36",
-        "questionType": "matching_features",
+        "questionType": "summary_completion",
         "instruction": "Complete the summary using the list of words, A–I, below.\nWrite the correct letter, A–I, in boxes 33–36 on your answer sheet.",
         "options": [
           {
@@ -895,7 +895,9 @@ const TESTS = [
             "letter": "I",
             "text": "children"
           }
-        ]
+        ],
+        "summaryText": "Everett believes that a group's language is a product of their {{33}}\nhe observed that the Pirahã only place value on the {{34}}\nThe language has no {{35}} to describe completed events.\nThe types of names they use reflect the fact that they do not celebrate {{36}}",
+        "renderMode": "numbered_tokens"
       },
       {
         "start": 37,
@@ -1661,7 +1663,7 @@ const TESTS = [
       },
       {
         "number": 33,
-        "type": "matching_features",
+        "type": "completion",
         "text": "Everett believes that a group's language is a product of their ___",
         "options": [
           {
@@ -1710,7 +1712,7 @@ const TESTS = [
       },
       {
         "number": 34,
-        "type": "matching_features",
+        "type": "completion",
         "text": "he observed that the Pirahã only place value on the ___",
         "options": [
           {
@@ -1759,7 +1761,7 @@ const TESTS = [
       },
       {
         "number": 35,
-        "type": "matching_features",
+        "type": "completion",
         "text": "The language has no ___ to describe completed events.",
         "options": [
           {
@@ -1808,7 +1810,7 @@ const TESTS = [
       },
       {
         "number": 36,
-        "type": "matching_features",
+        "type": "completion",
         "text": "The types of names they use reflect the fact that they do not celebrate ___",
         "options": [
           {
@@ -3364,5 +3366,5 @@ $("#topHome").onclick=()=>goLibrary();$("#resultLibrary").onclick=()=>goLibrary(
 .completion-table th{font-weight:900;text-align:center;background:#eef2f6;}
 .table-gap{display:inline-flex;align-items:center;gap:3px;flex-wrap:nowrap;}
 </style>
-<link rel="stylesheet" href="theme.css?v=16">
-<script src="theme.js?v=17"></script>
+<link rel="stylesheet" href="theme.css?v=18">
+<script src="theme.js?v=19"></script>

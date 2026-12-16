@@ -201,3 +201,129 @@ function paint(){
   b.classList.toggle('rv-ok',!!(it&&it.ok));b.classList.toggle('rv-bad',!!(it&&!it.ok))})}
 setInterval(paint,400);
 })();
+
+/* ---------- Drag & drop word-bank summaries (works for every test) ---------- */
+(function(){
+'use strict';
+var box=document.getElementById('questions');if(!box)return;
+function G(c){try{return (0,eval)(c)}catch(e){return null}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var sel=null; /* selected chip {key,scope} */
+function optOf(scope,v){v=String(v||'').trim().toLowerCase();if(!v)return null;
+ for(var i=0;i<scope.opts.length;i++){var o=scope.opts[i];if(String(o.letter).toLowerCase()===v||String(o.text).trim().toLowerCase()===v)return o}return null}
+function keyOf(scope,o){return scope.useLetter?String(o.letter):String(o.text)}
+function refresh(scope){
+ var used={};
+ scope.slots.forEach(function(s){
+  var o=optOf(scope,s.hid.value);var lock=s.hid.disabled;
+  s.el.classList.toggle('filled',!!o);s.el.classList.toggle('locked',lock);
+  s.el.setAttribute('aria-disabled',lock?'true':'false');
+  var tx=o?o.text:'';if(s.txt.textContent!==tx)s.txt.textContent=tx;s.el.title=o?o.letter+'. '+o.text:'';if(o)used[String(o.letter)]=1
+ });
+ scope.chips.forEach(function(c){
+  var u=!!used[c.letter];c.el.classList.toggle('used',u);
+  c.el.classList.toggle('sel',!!(sel&&sel.scope===scope&&sel.letter===c.letter));
+  var lock=scope.slots.length&&scope.slots[0].hid.disabled;c.el.classList.toggle('locked',!!lock);
+  c.el.draggable=!lock;
+ });
+}
+function setVal(scope,slot,o){
+ if(slot.hid.disabled)return;
+ if(o){scope.slots.forEach(function(s){if(s!==slot){var x=optOf(scope,s.hid.value);if(x&&x.letter===o.letter){s.hid.value='';fire(s.hid)}}})}
+ slot.hid.value=o?keyOf(scope,o):'';if(o&&slot.hid.tagName==='SELECT'&&slot.hid.value!==keyOf(scope,o)){[].forEach.call(slot.hid.options,function(op){if(String(op.value).toLowerCase()===String(o.letter).toLowerCase()||String(op.value).trim().toLowerCase()===String(o.text).trim().toLowerCase())slot.hid.value=op.value})}fire(slot.hid);refresh(scope);
+}
+function fire(el){try{el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}
+ try{if(typeof window.saveAnswers==='function')window.saveAnswers()}catch(e){}}
+function chipByLetter(scope,l){for(var i=0;i<scope.chips.length;i++)if(scope.chips[i].letter===l)return scope.chips[i];return null}
+function slotClick(scope,slot){
+ if(slot.hid.disabled)return;
+ if(sel&&sel.scope===scope){var o=optOf(scope,sel.letter);sel=null;setVal(scope,slot,o);return}
+ if(optOf(scope,slot.hid.value))setVal(scope,slot,null);
+}
+function build(sc){
+ var cur=G('current');if(!cur)return;
+ var inputs=[].slice.call(sc.querySelectorAll('input.gap-input[data-q], select[data-q]'));
+ if(!inputs.length){sc.setAttribute('data-dnd','0');return}
+ var n0=+inputs[0].getAttribute('data-q');
+ var q0=(cur.questions||[]).filter(function(q){return q.number===n0})[0];
+ var g=(cur.groups||[]).filter(function(x){return n0>=x.start&&n0<=x.end})[0];
+ var opts=(q0&&q0.options&&q0.options.length>=3)?q0.options:((g&&(g.options||g.list))||[]);
+ if(!opts||opts.length<3){sc.setAttribute('data-dnd','0');return}
+ /* every answer must be one of the options (letter or text) */
+ var useLetter=true,ok=true;
+ inputs.forEach(function(inp){
+  var q=(cur.questions||[]).filter(function(x){return x.number===+inp.getAttribute('data-q')})[0];if(!q){ok=false;return}
+  var a=String(q.answer||'').trim().toLowerCase(),f=false,isL=false;
+  opts.forEach(function(o){if(String(o.letter).toLowerCase()===a){f=true;isL=true}else if(String(o.text).trim().toLowerCase()===a)f=true});
+  if(!f)ok=false;if(!isL)useLetter=false;
+ });
+ if(!ok){sc.setAttribute('data-dnd','0');return}
+ sc.setAttribute('data-dnd','1');
+ var scope={opts:opts,useLetter:useLetter,slots:[],chips:[]};
+ [].slice.call(sc.querySelectorAll('.option-bank')).forEach(function(b){b.remove()});
+ var bank=document.createElement('div');bank.className='dnd-bank';
+ bank.innerHTML='<div class="dnd-bank-t">Drag a word into a box <span>(or tap a word, then tap a box)</span></div><div class="dnd-chips"></div>';
+ var cw=bank.querySelector('.dnd-chips');
+ opts.forEach(function(o){
+  var c=document.createElement('span');c.className='dnd-chip';c.tabIndex=0;c.setAttribute('role','button');
+  c.innerHTML='<b>'+esc(o.letter)+'</b>'+esc(o.text);c.draggable=true;
+  var ch={el:c,letter:String(o.letter)};scope.chips.push(ch);cw.appendChild(c);
+  c.addEventListener('dragstart',function(e){if(c.classList.contains('locked')){e.preventDefault();return}
+   try{e.dataTransfer.setData('text/plain',ch.letter);e.dataTransfer.effectAllowed='move'}catch(x){}
+   sel={scope:scope,letter:ch.letter};c.classList.add('drag');});
+  c.addEventListener('dragend',function(){c.classList.remove('drag');sel=null;refresh(scope);scope.slots.forEach(function(s){s.el.classList.remove('over')})});
+  c.addEventListener('click',function(){if(c.classList.contains('locked'))return;
+   sel=(sel&&sel.scope===scope&&sel.letter===ch.letter)?null:{scope:scope,letter:ch.letter};refresh(scope)});
+  c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}});
+  /* touch / pen drag */
+  c.addEventListener('pointerdown',function(e){
+   if(e.pointerType==='mouse'||c.classList.contains('locked'))return;
+   var sx=e.clientX,sy=e.clientY,ghost=null,moved=false,id=e.pointerId;
+   function mv(ev){if(ev.pointerId!==id)return;
+    if(!moved&&Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)<10)return;
+    if(!moved){moved=true;ghost=c.cloneNode(true);ghost.className='dnd-chip dnd-ghost';document.body.appendChild(ghost);c.classList.add('drag')}
+    ev.preventDefault();ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';
+    var t=document.elementFromPoint(ev.clientX,ev.clientY);var sl=t&&t.closest&&t.closest('.dnd-slot');
+    scope.slots.forEach(function(s){s.el.classList.toggle('over',s.el===sl)});}
+   function up(ev){if(ev.pointerId!==id)return;
+    document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+    if(moved){var t=document.elementFromPoint(ev.clientX,ev.clientY);var sl=t&&t.closest&&t.closest('.dnd-slot');
+     if(ghost)ghost.remove();c.classList.remove('drag');scope.slots.forEach(function(s){s.el.classList.remove('over')});
+     if(sl){scope.slots.forEach(function(s){if(s.el===sl){setVal(scope,s,optOf(scope,ch.letter))}})}
+     sel=null;refresh(scope);c.__moved=true;setTimeout(function(){c.__moved=false},50)}}
+   document.addEventListener('pointermove',mv,{passive:false});document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+  });
+  c.addEventListener('click',function(e){if(c.__moved){e.stopImmediatePropagation()}},true);
+ });
+ inputs.forEach(function(inp){
+  var n=inp.getAttribute('data-q');
+  var el=document.createElement('span');el.className='dnd-slot';el.tabIndex=0;el.setAttribute('role','button');
+  el.setAttribute('aria-label','Answer box for question '+n);
+  el.innerHTML='<span class="dnd-ph">Drop here</span><span class="dnd-txt"></span>';
+  var hid=inp;if(hid.tagName==='SELECT'){hid.classList.add('dnd-hid-sel')}else{hid.type='hidden';hid.className='dnd-hid'}
+  inp.parentNode.insertBefore(el,inp);
+  var slot={el:el,hid:hid,txt:el.querySelector('.dnd-txt')};scope.slots.push(slot);
+  el.addEventListener('dragover',function(e){if(hid.disabled)return;e.preventDefault();el.classList.add('over')});
+  el.addEventListener('dragleave',function(){el.classList.remove('over')});
+  el.addEventListener('drop',function(e){e.preventDefault();el.classList.remove('over');
+   var l=sel&&sel.scope===scope?sel.letter:null;try{l=l||e.dataTransfer.getData('text/plain')}catch(x){}
+   var o=optOf(scope,l);sel=null;if(o)setVal(scope,slot,o);refresh(scope)});
+  el.addEventListener('click',function(){slotClick(scope,slot);refresh(scope)});
+  el.addEventListener('keydown',function(e){
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();slotClick(scope,slot);refresh(scope)}
+   else if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();setVal(scope,slot,null)}});
+ });
+ sc.parentNode.insertBefore(bank,sc);
+ sc.classList.add('dnd-summary');
+ sc.__dnd=scope;bank.__dnd=scope;refresh(scope);
+}
+function run(){
+ [].slice.call(box.querySelectorAll('.summary-completion:not(.predator-dnd-summary):not([data-dnd])')).forEach(function(sc){try{build(sc)}catch(e){console.warn('dnd',e)}});
+ [].slice.call(box.querySelectorAll('.summary-completion[data-dnd="1"]')).forEach(function(sc){if(sc.__dnd)refresh(sc.__dnd)});
+ /* a re-render may leave an orphan bank without its summary */
+ [].slice.call(box.querySelectorAll('.dnd-bank')).forEach(function(b){var n=b.nextElementSibling;if(!n||!n.classList.contains('dnd-summary'))b.remove()});
+}
+var t1=null;new MutationObserver(function(){clearTimeout(t1);t1=setTimeout(run,60)}).observe(box,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+document.addEventListener('click',function(e){if(sel&&!(e.target.closest&&(e.target.closest('.dnd-chip')||e.target.closest('.dnd-slot')))){var s=sel.scope;sel=null;refresh(s)}});
+setTimeout(run,300);
+})();

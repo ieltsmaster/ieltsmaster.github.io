@@ -821,7 +821,7 @@ const TESTS = [
         "start": 35,
         "end": 40,
         "title": "Questions 35–40",
-        "questionType": "matching_features",
+        "questionType": "summary_completion",
         "instruction": "Complete the summary using the list of words, A–K, below.\nWrite the correct letter, A–K, in boxes 35–40 on your answer sheet.",
         "options": [
           {
@@ -868,7 +868,9 @@ const TESTS = [
             "letter": "K",
             "text": "mental well-being"
           }
-        ]
+        ],
+        "summaryText": "Annette Henderson suggests that young children's interactions with older siblings involve {{35}}\na Cambridge study found that siblings still enjoy {{36}} even when they have a tendency to fight\nResearch conducted in 2003 suggests that children develop {{37}} as a result of seeking attention\nsmaller families, which may mean that today's siblings enjoy {{38}} as adults\nA 2010 American study linked having a sister with {{39}} among children aged 10–14\nhaving a sibling may promote {{40}} according to the same study",
+        "renderMode": "numbered_tokens"
       }
     ],
     "questions": [
@@ -1702,7 +1704,7 @@ const TESTS = [
       },
       {
         "number": 35,
-        "type": "matching_features",
+        "type": "completion",
         "text": "Annette Henderson suggests that young children's interactions with older siblings involve ___",
         "options": [
           {
@@ -1759,7 +1761,7 @@ const TESTS = [
       },
       {
         "number": 36,
-        "type": "matching_features",
+        "type": "completion",
         "text": "a Cambridge study found that siblings still enjoy ___ even when they have a tendency to fight",
         "options": [
           {
@@ -1816,7 +1818,7 @@ const TESTS = [
       },
       {
         "number": 37,
-        "type": "matching_features",
+        "type": "completion",
         "text": "Research conducted in 2003 suggests that children develop ___ as a result of seeking attention",
         "options": [
           {
@@ -1873,7 +1875,7 @@ const TESTS = [
       },
       {
         "number": 38,
-        "type": "matching_features",
+        "type": "completion",
         "text": "smaller families, which may mean that today's siblings enjoy ___ as adults",
         "options": [
           {
@@ -1930,7 +1932,7 @@ const TESTS = [
       },
       {
         "number": 39,
-        "type": "matching_features",
+        "type": "completion",
         "text": "A 2010 American study linked having a sister with ___ among children aged 10–14",
         "options": [
           {
@@ -1987,7 +1989,7 @@ const TESTS = [
       },
       {
         "number": 40,
-        "type": "matching_features",
+        "type": "completion",
         "text": "having a sibling may promote ___ according to the same study",
         "options": [
           {
@@ -3450,5 +3452,5 @@ $("#topHome").onclick=()=>goLibrary();$("#resultLibrary").onclick=()=>goLibrary(
 .completion-table th{font-weight:900;text-align:center;background:#eef2f6;}
 .table-gap{display:inline-flex;align-items:center;gap:3px;flex-wrap:nowrap;}
 </style>
-<link rel="stylesheet" href="theme.css?v=16">
-<script src="theme.js?v=17"></script>
+<link rel="stylesheet" href="theme.css?v=18">
+<script src="theme.js?v=19"></script>

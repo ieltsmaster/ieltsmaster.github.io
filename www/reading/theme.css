@@ -261,3 +261,33 @@ body.dark #imStart{background:#0B1220;color:#F1F5F9}body.dark .ims-top{backgroun
 body.dark .summary-gap-num,body.dark .q-number{background:transparent!important;color:#F1F5F9!important;border-color:#F1F5F9}
 .im-pal-in button.cur{outline:2px solid rgba(15,23,42,.35)}
 body.reviewing .im-clear{display:none!important}
+
+/* drag & drop word-bank summaries */
+.dnd-bank{margin:12px 0 14px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc}
+.dnd-bank-t{font-weight:800;font-size:.92em;margin-bottom:9px}.dnd-bank-t span{font-weight:500;color:#64748b;font-size:.9em}
+.dnd-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dnd-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #b8c5d3;border-radius:8px;background:#fff;cursor:grab;font-weight:600;font-size:.92em;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.dnd-chip b{color:#0f766e;font-weight:800}
+.dnd-chip:active{cursor:grabbing}
+.dnd-chip.sel{border-color:#0f766e;box-shadow:0 0 0 2px rgba(15,118,110,.25);background:#f0fdfa}
+.dnd-chip.used{opacity:.4}
+.dnd-chip.drag{opacity:.5}
+.dnd-chip.locked{cursor:default;opacity:.55}
+.dnd-ghost{position:fixed;z-index:99999;pointer-events:none;transform:translate(-50%,-120%);opacity:.95}
+.dnd-slot{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:88px;max-width:150px;height:28px;margin:0 4px;padding:0 8px;border:2px dashed #7b8da1;border-radius:6px;background:#fff;box-sizing:border-box;cursor:pointer;font-weight:700;font-size:.92em;white-space:nowrap;overflow:hidden}
+.dnd-slot .dnd-ph{color:#94a3b8;font-weight:600;font-size:.8em}
+.dnd-slot .dnd-txt{overflow:hidden;text-overflow:ellipsis}
+.dnd-slot.filled .dnd-ph{display:none}
+.dnd-slot:not(.filled) .dnd-txt{display:none}
+.dnd-slot.filled{border-style:solid;border-color:#0f766e;background:#f0fdfa}
+.dnd-slot.over{border-style:solid;border-color:#0f766e;background:#ccfbf1;transform:scale(1.04)}
+.dnd-slot:focus-visible,.dnd-chip:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
+.dnd-slot.locked{cursor:default}
+.dnd-slot:has(+input.rv-b-ok){border-color:#0f9d63;background:#ecfdf5}
+.dnd-slot:has(+input.rv-b-bad){border-color:#d92d20;background:#fef3f2}
+body.dark .dnd-bank{background:#102331;border-color:#29475a}
+body.dark .dnd-chip,body.dark .dnd-slot{background:#173548;color:#e7f2fa;border-color:#42657a}
+body.dark .dnd-slot.filled{background:#0f3a3a;border-color:#2dd4bf}
+.dnd-hid-sel{display:none!important}
+.dnd-slot:has(+select.rv-b-ok){border-color:#0f9d63;background:#ecfdf5}
+.dnd-slot:has(+select.rv-b-bad){border-color:#d92d20;background:#fef3f2}
