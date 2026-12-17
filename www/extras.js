@@ -85,7 +85,7 @@ var rcss=document.createElement('style');rcss.textContent='#imx .rz{background:l
 '#imx .rl{display:flex;align-items:center;gap:8px;background:#F8FAFC;border:1.5px dashed #CBD5E1;border-radius:14px;padding:10px 12px;margin:8px 0}#imx .rl span{flex:1;font-size:12.5px;word-break:break-all;color:#334155}#imx .rl button,#imx .rb{border:0;background:#2563EB;color:#fff;border-radius:10px;padding:9px 14px;font-weight:700}#imx .rb.g{background:#16A34A}#imx .rb:disabled{opacity:.45}'+
 '#imx .rm{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #EEF2F7;font-size:14.5px}#imx .rm:last-child{border:0}#imx .rm div{flex:1}#imx .rm small{display:block;opacity:.65;font-size:12px}#imx .rh{font-weight:800;margin:14px 2px 8px;font-size:15.5px}'+
 '@media(prefers-color-scheme:dark){#imx .rg div{background:#131C2E;border-color:#25324A}#imx .rl{background:#0F1A2D;border-color:#334155}#imx .rl span{color:#CBD5E1}#imx .rm{border-color:#25324A}}';document.head.appendChild(rcss);
-function loadMocks(){return window.MOCKS?Promise.resolve():new Promise(function(res){var sc=document.createElement('script');sc.src='mock/mocks.js?v=5';sc.onload=res;sc.onerror=res;document.head.appendChild(sc)})}
+function loadMocks(){return window.MOCKS?Promise.resolve():new Promise(function(res){var sc=document.createElement('script');sc.src='mock/mocks.js?v=6';sc.onload=res;sc.onerror=res;document.head.appendChild(sc)})}
 function refPage(){
  syncCoin();var me=myUid();if(!me){alert('Please log in first');return}
  ensureCode();var mc=code8(me),link='https://ieltsmaster.github.io/?ref='+me+'&code='+mc;
