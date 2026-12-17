@@ -11,7 +11,7 @@ function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error('Could not load '+src))};document.head.appendChild(s)})}
 M.load=function(){
  if(M.ready)return Promise.resolve();
- return Promise.all([window.MOCKS?0:loadScript('mock/mocks.js?v=2')]).then(function(){M.ready=true})};
+ return Promise.all([window.MOCKS?0:loadScript('mock/mocks.js?v=3')]).then(function(){M.ready=true})};
 
 /* ---------- css ---------- */
 var css=document.createElement('style');css.textContent=
