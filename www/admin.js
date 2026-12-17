@@ -283,7 +283,7 @@ function permAdmin(cb){
  var pb=$('#pb',cb);
  function show(){var k=PERM_SEL;pb.innerHTML='<div class="adn">লোড হচ্ছে…</div>';
   if(k==='rfull')return cTests(pb,'full');if(k==='rsingle')return cTests(pb,'single');
-  if(k==='g_lis'&&PM!=='prime'){var L=[];for(var n=1;n<=10;n++)L.push({f:'lis:'+n,t:'Listening Test '+n,s:'lis:'+n});return cKeys(pb,'',[{h:'Listening টেস্ট',items:L}],false)}
+  if(k==='g_lis'&&PM!=='prime'){var L=[];for(var n=1;n<=15;n++)L.push({f:'lis:'+n,t:'Listening Test '+n,s:'lis:'+n});return cKeys(pb,'',[{h:'Listening টেস্ট',items:L}],false)}
   return cGate(pb,k)}
  $$('#pk button',cb).forEach(function(b){b.onclick=function(){PERM_SEL=b.dataset.q;permAdmin(cb)}});
  show()}

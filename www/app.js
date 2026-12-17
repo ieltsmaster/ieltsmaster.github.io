@@ -204,7 +204,7 @@ function lisState(n){
 function rListening(){
  var s=$('#s-sub'),H=hist().filter(function(h){return h.mod==='Listening'&&h.file});
  function best(f){var b=H.filter(function(h){return h.file===f&&h.band}).map(function(h){return h.band});return b.length?Math.max.apply(0,b):null}
- var rows=[];for(var n=1;n<=10;n++){(function(n){var st=lisState(n);if(st.hidden)return;var f='listening/test-'+String(n).padStart(2,'0')+'.html',bb=best(f);
+ var rows=[];for(var n=1;n<=15;n++){(function(n){var st=lisState(n);if(st.hidden)return;var f='listening/test-'+String(n).padStart(2,'0')+'.html',bb=best(f);
   var sub=st.ok?(st.open?'Open · 40 questions':st.done?'Unlocked · 40 questions':'⭐ Prime · 40 questions'):(st.adm?'🛡️ Admin permission needed':st.prime?'🔒 Prime only · or finish Mock Test '+n:'🔒 Finish Mock Test '+n+' to unlock');
   rows.push('<div class="mr'+(st.ok?'':' lk')+'" data-f="'+f+'" data-n="'+n+'" style="'+(st.ok?'':'opacity:.72')+'"><div class="ic" style="background:var(--lb);color:var(--lc)"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg></div><div class="ct"><b>Listening Test '+n+'</b><span>'+esc(sub)+'</span></div><div class="sc">'+(st.ok?(bb?'<b>'+bb.toFixed(1)+'</b>':'<span>›</span>'):'<span>🔒</span>')+'</div></div>')})(n)}
  var body=rows.length?rows.join(''):'<div class="empty"><b>No Listening tests are available right now.</b></div>';
@@ -263,8 +263,8 @@ function rWritingHome(){
   var cats=['All'].concat(wmode==='1'?T1:wmode==='2'?T2:T1.concat(T2));if(cats.indexOf(wcat)<0)wcat='All';
   var L=M.filter(function(m){if(wmode==='1'&&!m.a||wmode==='2'&&!m.b)return false;if(wcat==='All')return true;return wmode==='1'?m.a.ty===wcat:wmode==='2'?m.b.ty===wcat:((m.a&&m.a.ty===wcat)||(m.b&&m.b.ty===wcat))});
   function band(m){var r=H.filter(function(h){return h.band&&(h.wid==='1_'+m.i1||h.wid==='2_'+m.i2)}).map(function(h){return h.band});return r.length?Math.max.apply(0,r):0}
-  s.innerHTML='<div class="in">'+head('Writing',bn(L.length)+' tests')+'<div class="rcb" id="rcb"><i>📝</i><div><b>Recent Exam Writing</b><span>100 real exam questions with model answers and vocabulary</span></div><em>›</em></div><div class="chips wseg">'+[['both','Task 1 + Task 2'],['1','Task 1'],['2','Task 2']].map(function(c){return '<div class="chip'+(wmode===c[0]?' on':'')+'" data-m="'+c[0]+'">'+c[1]+'</div>'}).join('')+'</div><div class="chips wcat">'+cats.map(function(c){return '<div class="chip'+(c===wcat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</div>'}).join('')+'</div><div class="wgrid">'+L.map(function(m){var bd=band(m),nm=m.n.replace('Cambridge ','Cam ').replace(' Test ',' · Test ');var tg=(wmode!=='2'&&m.a?'T1 '+m.a.ty:'')+(wmode==='both'?' · ':'')+(wmode!=='1'&&m.b?'T2 '+m.b.ty:'');return '<div class="wcd" data-n="'+esc(m.n)+'"><i>✍️</i><div><b>'+esc(nm)+'</b><span>'+esc(tg)+'</span></div>'+(bd?'<em>'+bd.toFixed(1)+'</em>':glock('wt:'+m.n)?'<em class="pm">'+lkt('wt:'+m.n)+'</em>':'')+'</div>'}).join('')+'</div></div>';
-  wireBack(s);$('#rcb',s).onclick=function(){sub(rRecentList,2)};try{hideFeats()}catch(e){}
+  s.innerHTML='<div class="in">'+head('Writing',bn(L.length)+' tests')+'<div class="rcb" id="rcb"><i>📝</i><div><b>Recent Exam Writing</b><span>100 real exam questions with model answers and vocabulary</span></div><em>›</em></div><div class="rcb" id="rmw"><i>🎓</i><div><b>Mock Test Writing</b><span>Task 1 + Task 2 of each Full Mock · unlocks after you finish that mock</span></div><em>›</em></div><div class="chips wseg">'+[['both','Task 1 + Task 2'],['1','Task 1'],['2','Task 2']].map(function(c){return '<div class="chip'+(wmode===c[0]?' on':'')+'" data-m="'+c[0]+'">'+c[1]+'</div>'}).join('')+'</div><div class="chips wcat">'+cats.map(function(c){return '<div class="chip'+(c===wcat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</div>'}).join('')+'</div><div class="wgrid">'+L.map(function(m){var bd=band(m),nm=m.n.replace('Cambridge ','Cam ').replace(' Test ',' · Test ');var tg=(wmode!=='2'&&m.a?'T1 '+m.a.ty:'')+(wmode==='both'?' · ':'')+(wmode!=='1'&&m.b?'T2 '+m.b.ty:'');return '<div class="wcd" data-n="'+esc(m.n)+'"><i>✍️</i><div><b>'+esc(nm)+'</b><span>'+esc(tg)+'</span></div>'+(bd?'<em>'+bd.toFixed(1)+'</em>':glock('wt:'+m.n)?'<em class="pm">'+lkt('wt:'+m.n)+'</em>':'')+'</div>'}).join('')+'</div></div>';
+  wireBack(s);$('#rcb',s).onclick=function(){sub(rRecentList,2)};$('#rmw',s).onclick=function(){sub(rMockWriting,2)};try{hideFeats()}catch(e){}
   $$('.wseg .chip',s).forEach(function(c){c.onclick=function(){wmode=c.dataset.m;wcat='All';rWritingHome()}});
   $$('.wcat .chip',s).forEach(function(c){c.onclick=function(){wcat=c.dataset.c;rWritingHome()}});
   $$('.wcd',s).forEach(function(c){c.onclick=function(){var n=c.dataset.n;sub(function(){rWritingEdit(n,wmode)},2)}});
@@ -274,7 +274,7 @@ function rWritingEdit(name,mode,act){
  if(gl(['wt:'+name]))return;
  var s=$('#s-sub');s.innerHTML='<div class="in">'+head('Writing','')+SKH+'</div>';wireBack(s);
  Promise.all([loadJS('w1'),loadJS('w2')]).then(function(R){
-  var m=wMerge(R[0],R[1]).filter(function(z){return z.n===name})[0];if(!m)return toast('Test not found');
+  var m=(window.__wmk&&window.__wmk.n===name)?window.__wmk:wMerge(R[0],R[1]).filter(function(z){return z.n===name})[0];if(!m)return toast('Test not found');
   var ks=mode==='both'?['1','2'].filter(function(k){return k==='1'?m.a:m.b}):[mode];act=act||ks[0];
   var mins=mode==='both'?60:(mode==='1'?20:40),sec=mins*60,run=false;clearInterval(wtimer);
   s.innerHTML='<div class="in wr"><div class="wtop"><button class="ib" data-back type="button" aria-label="Back" style="width:38px;height:38px">'+BACKSVG+'</button><div class="wtn"><b>'+esc(name)+'</b>'+(ks.length>1?'':'<small>Task '+ks[0]+'</small>')+'</div><button class="btn o" id="wtm" type="button">⏱ '+mins+':00</button></div>'+(ks.length>1?'<div class="wtabs">'+ks.map(function(k){return '<span data-k="'+k+'" class="'+(k===act?'on':'')+'">Task '+k+'</span>'}).join('')+'</div>':'')+'<div id="wbody"></div></div>';
@@ -303,6 +303,26 @@ function rWritingEdit(name,mode,act){
    }
   paint(act);
   $$('.wtabs span',s).forEach(function(sp){sp.onclick=function(){act=sp.dataset.k;$$('.wtabs span',s).forEach(function(z){z.classList.toggle('on',z===sp)});paint(act)}});
+ }).catch(function(e){toast(e.message)});
+}
+
+/* ---------- Mock Test Writing (unlocks after the mock is finished) ---------- */
+function mwLoad(){return new Promise(function(res,rej){if(window.MOCKS&&window.MOCK_W1)return res();var sc=document.createElement('script');sc.src='mock/mocks.js?v=6';sc.onload=function(){res()};sc.onerror=function(){rej(new Error('Could not load mock list. Check internet.'))};document.head.appendChild(sc)})}
+function mwState(n){var C=window.IMCfg||{},done=hist().some(function(h){return h.mod==='Mock'&&Number(h.mockN)===n});return {done:done,ok:done||(C.lisOpen||[]).indexOf('wm:'+n)>=0}}
+function rMockWriting(){
+ var s=$('#s-sub');s.innerHTML='<div class="in">'+head('Mock Test Writing','')+SKH+'</div>';wireBack(s);
+ Promise.all([mwLoad(),loadJS('wr')]).then(function(R){
+  var M=window.MOCKS||[],H=hist().filter(function(h){return h.mod==='Writing'&&/^[12]_M\d+$/.test(h.wid||'')});
+  function best(n){var b=H.filter(function(h){return /_M(\d+)$/.test(h.wid)&&+RegExp.$1===n&&h.band}).map(function(h){return h.band});return b.length?Math.max.apply(0,b):null}
+  var rows=M.map(function(m){var st=mwState(m.n),w=window.MOCK_W1[m.t1]||{},bb=best(m.n),sub=st.ok?'Task 1 + Task 2 · 60 min':'🔒 Finish Mock Test '+m.n+' to unlock';
+   return '<div class="mr'+(st.ok?'':' lk')+'" data-n="'+m.n+'" style="'+(st.ok?'':'opacity:.72')+'"><div class="ic" style="background:var(--lb);color:var(--lc)"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></div><div class="ct"><b>Mock Test '+m.n+' Writing</b><span>'+esc(sub)+'</span></div><div class="sc">'+(st.ok?(bb?'<b>'+bb.toFixed(1)+'</b>':'<span>›</span>'):'<span>🔒</span>')+'</div></div>'}).join('');
+  s.innerHTML='<div class="in">'+head('Mock Test Writing','Writing Task 1 + Task 2')+'<div class="cd mod">'+rows+'</div><div class="note" style="margin:10px 4px;font-size:13px;opacity:.75">Writing of Mock Test N unlocks after you complete Full Mock Test N.</div></div>';wireBack(s);
+  $$('.mr[data-n]',s).forEach(function(r){r.onclick=function(){var n=+r.dataset.n,m=M.filter(function(z){return z.n===n})[0],st=mwState(n);
+   if(!st.ok){toast('Finish Full Mock Test '+n+' to unlock this writing');openMocks();return}
+   var w=window.MOCK_W1[m.t1]||{},e=R[1].filter(function(z){return z.n===m.t2})[0];if(!e)return toast('Writing Task 2 not found');
+   var nm='Mock Test '+n+' Writing';
+   window.__wmk={n:nm,i1:'M'+n,i2:'M'+n,a:{n:nm,ty:'Mock',ti:w.title||'Writing Task 1',q:w.q||'',img:w.img||''},b:{n:nm,ty:'Mock',ti:e.t,q:e.q}};
+   sub(function(){rWritingEdit(nm,'both')},2)}});
  }).catch(function(e){toast(e.message)});
 }
 var rcat='All';

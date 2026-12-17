@@ -52,3 +52,8 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Fixed Part 1 topics per cue card: `MOCKP1` in `www/data/speaking.html` (older mocks 1–10 still random Part 1).
 - Default paid list (`mockPaid`) now 2–15 in mock.js/admin.js.
 - Reading DnD summaries + submit-freeze fix live in `www/reading/theme.js` (v20) / `theme.css` (v18).
+
+## Mock 11-15 in sections (Dec 17)
+- Listening section lists tests 1-15 (`www/listening/test-11..15.html`, built with `STANDALONE=1 python3 tools/make_listening_n.py N cfg raw`; test-11 derived from mock page); unlock = finish Mock N.
+- Writing home has "Mock Test Writing" card (`rMockWriting` in app.js): Mock N Task 1 (MOCK_W1) + Task 2 (D_wr) in one editor, unlocked after Mock N done.
+- Audio: only Test 1-3 mp3 are in the repo; Test 4-15 still missing.

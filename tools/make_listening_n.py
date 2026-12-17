@@ -4,7 +4,9 @@ config.json: {"title": "...", "panels": [p1,p2,p3,p4 html], "answers": {...}, "g
 Base = www/mock/listening/test-10.html (generic multi / match / map / mcq code)."""
 import sys,re,json,html as H
 N=int(sys.argv[1]);cfg=json.load(open(sys.argv[2]));trf=sys.argv[4]
-s=open('www/mock/listening/test-10.html',encoding='utf-8').read()
+import os
+STAND=os.environ.get('STANDALONE')=='1'
+s=open('www/listening/test-10.html' if STAND else 'www/mock/listening/test-10.html',encoding='utf-8').read()
 def rep(a,b):
     global s
     if a not in s: sys.exit('ANCHOR NOT FOUND: '+a[:80])
@@ -24,7 +26,10 @@ for g,a,b in G: gmap[a]=g;gmap[b]=g
 rep("const GMAP={39:'39-40',40:'39-40'};","const GMAP="+json.dumps({str(k):v for k,v in gmap.items()})+";")
 rep("[['39-40',39,40]].forEach(","%s.forEach("%json.dumps(G))
 rep("[11,12,13,14,15,27,28,29,30].forEach(q=>{","%s.forEach(q=>{"%json.dumps(cfg['maps']))
-rep("'Test 10'","'Test %d'"%N)
+if STAND:
+    rep("../audio/Test 10","../audio/Test %d"%N); s=s.replace('Listening Test 10','Listening Test %d'%N); s=s.replace('Listening · Test 10','Listening · Test %d'%N); s=s.replace('listening/test-10.html','listening/test-%02d.html'%N)
+else:
+    rep("'Test 10'","'Test %d'"%N)
 s=s.replace('October 2026 Test 10',cfg['title'])
 # transcript
 raw=open(trf,encoding='utf-8').read()
@@ -83,5 +88,5 @@ for i,sx in enumerate(sents):
 TR='const TRANSCRIPTS = '+json.dumps({'1':lines},ensure_ascii=False)+';'
 m=re.search(r'const TRANSCRIPTS = \{.*?\};\n',s,re.S)
 s=s[:m.start()]+TR+'\n'+s[m.end():]
-open('www/mock/listening/test-%02d.html'%N,'w',encoding='utf-8').write(s)
+open(('www/listening/test-%02d.html' if STAND else 'www/mock/listening/test-%02d.html')%N,'w',encoding='utf-8').write(s)
 print('ok',len(s),'evidence',len(ev))
