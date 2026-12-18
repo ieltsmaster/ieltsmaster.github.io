@@ -57,3 +57,8 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Listening section lists tests 1-15 (`www/listening/test-11..15.html`, built with `STANDALONE=1 python3 tools/make_listening_n.py N cfg raw`; test-11 derived from mock page); unlock = finish Mock N.
 - Writing home has "Mock Test Writing" card (`rMockWriting` in app.js): Mock N Task 1 (MOCK_W1) + Task 2 (D_wr) in one editor, unlocked after Mock N done.
 - Audio: only Test 1-3 mp3 are in the repo; Test 4-15 still missing.
+
+## Dec 18 status (saved before limit)
+- Reading PDFs still to build (10): Herbal Medicines 96, Rebranding Art Museums 97, Urban Regeneration 99, Tasmanian Tiger 100, Good-Enough Mother 101, Roller Coaster 102, African Coins 103, Elephant Communication 104, Boring Buildings 105, How Plants Talk 106 (use tools/build_reading_test.js + tools/new_tests/mk_*.py; agents were launched but died from the usage limit; nothing was built). User said: do these LATER.
+- Listening audio complaint (user): audio does not match questions for Test 3-15. Checked: page test-NN answers match PDF "Test NN" for 3-10, 12-15 (100%). Mock 11 page == Mock 6 (user's "Test 6" PDF was uploaded twice, identical file) -> Mock 11 needs the real Test 11 PDF. Audio files are in www/audio (Test 1..12 present). Cannot verify audio content offline (no ASR). Total-words vs duration correlation is only 0.84.
+- Speaking to do: Part 2 flow: cue card -> auto 1-min prep timer -> examiner says "start speaking" -> 2-min timer; no auto-submit before 2 min unless user clicks Finish; bug seen: speaking test showed 'finished' by itself after cue card (Mock 11). Part 3: each question 40 s timer, auto-submit at 40 s, Finish -> next question plays.
