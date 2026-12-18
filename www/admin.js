@@ -150,7 +150,7 @@ function act(u,k){
 /* ================= content ================= */
 var CK=[['w1','Writing Task 1',['n','ty','ti','q'],['নাম (যেমন Cambridge 21 Test 1)','ধরন (Bar chart…)','বিষয়','প্রশ্ন']],['w2','Writing Task 2',['n','ty','ti','q'],['নাম','ধরন (Opinion…)','বিষয়','প্রশ্ন']],['vocab','Vocabulary',['w','p','m','e'],['শব্দ','উচ্চারণ (বাংলায়)','অর্থ','উদাহরণ বাক্য']]];
 var ckind='tests';
-var GK=[['g_feat','⚙️ Features'],['g_para','Paraphrasing'],['g_rw','Recent Writing'],['g_wt','Writing টেস্ট'],['g_st','Structures'],['g_ig','Idea Generation'],['g_lis','Listening টেস্ট']];
+var GK=[['g_feat','⚙️ Features'],['g_para','Paraphrasing'],['g_rw','Recent Writing'],['g_wt','Writing টেস্ট'],['g_st','Structures'],['g_ig','Idea Generation'],['g_lis','Listening টেস্ট'],['g_mw','Mock Writing']];
 var FEAT=[['f:recent','📝 Recent Exam Writing'],['f:para','🔁 Paraphrasing (পুরো অংশ)'],['f:idea','💡 Writing Idea Generation (পুরো অংশ)'],['f:speaking','🎤 Speaking Practice'],['f:learnspeaking','🎓 Learn Speaking'],['f:struct','🧩 Sentence Structures (পুরো অংশ)']];
 function cGate(cb,kind){
  var NOTE={g_ig:'প্রতিটা স্টেজ আলাদা করে ফ্রি / Prime / লুকান। যেমন প্রথম ৩টা স্টেজ ফ্রি, বাকি Prime। চাইলে নিচে স্টেজের ভেতরের প্রতিটা পার্টও আলাদা করা যায়।',g_feat:'পুরো ফিচার Prime বা লুকানো করুন। প্রতিটা প্রশ্ন/লেসন আলাদা করতে উপরের ট্যাব (Paraphrasing, Recent Writing, Writing টেস্ট, Structures) ব্যবহার করুন। Vocabulary ও Spelling সবসময় ফ্রি।',g_para:'প্রতিটা Paraphrasing লেসন আলাদা করে ফ্রি / Prime / লুকানো করুন। যেমন প্রথম কয়েকটা ফ্রি রেখে বাকি Prime।',g_rw:'প্রতিটা Recent Exam Writing প্রশ্ন আলাদা করে ফ্রি / Prime / লুকানো করুন।',g_wt:'প্রতিটা Writing টেস্ট (Cambridge) আলাদা করে ফ্রি / Prime / লুকানো করুন।',g_st:'Sentence Structures-এর প্রতিটা লেসন আলাদা করে ফ্রি / Prime / লুকানো করুন।'};
@@ -162,6 +162,7 @@ function cGate(cb,kind){
  if(kind==='g_perm')return permAdmin(cb);
  if(kind==='g_ls')return lsAdmin(cb);
  if(kind==='g_lis')return lisAdmin(cb);
+ if(kind==='g_mw')return lisAdmin(cb,'wm:','Mock Writing');
  if(kind==='g_rw')return loadData('wr').then(function(D){go([{h:'Recent Exam Writing',items:D.map(function(x){return {f:'rw:'+x.n,t:x.n+'. '+x.t,s:'rw:'+x.n}})}])});
  if(kind==='g_st')return Promise.all([loadData('s100'),loadData('b50'),loadData('ws')]).then(function(r){
   function tt(x,i){if(typeof x==='string'){var m=x.match(/\*\*([^*]+)\*\*/);return (i+1)+'. '+(m?m[1].replace(/^\d+\.\s*/,'').slice(0,70):'Lesson')}return (x.n?x.n+'. ':'')+(x.t||'Lesson '+(i+1))}
@@ -173,7 +174,7 @@ function mockRows(c){
  var C=window.IMCfg||{};
  var paid=C.mockPaid||[2,3,4,5,6,7,8,9,10,11,12,13,14,15],price=Object.assign({},C.mockPrice||{}),hid=(C.hidden||[]).slice(),ao=(C.adminOnly||[]).slice();
  function draw(){
-  c.innerHTML='<div class="cd">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){var pd=paid.indexOf(n)>=0,hd=hid.indexOf('mock:'+n)>=0;
+  c.innerHTML='<div class="cd">'+[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(function(n){var pd=paid.indexOf(n)>=0,hd=hid.indexOf('mock:'+n)>=0;
    return '<div class="adrow" style="gap:8px;flex-wrap:wrap"><div class="nm" style="min-width:90px"><b>Mock Test '+(n<10?'0':'')+n+'</b></div><button type="button" class="adbtn '+(pd?'r':'p')+'" data-pd="'+n+'" style="padding:7px 10px">'+(pd?'💰 পেইড':'✅ ফ্রি')+'</button>'+(pd?'<input class="ki" data-pr="'+n+'" type="number" min="0" style="width:90px" value="'+(price[n]!=null?price[n]:200)+'"><span class="adn" style="margin:0">৳</span>':'')+'<button type="button" class="adbtn '+(hd?'g':'p')+'" data-hd="'+n+'" style="padding:7px 10px">'+(hd?'🙈 লুকানো':'👁 দেখা যাচ্ছে')+'</button><button type="button" class="adbtn '+(ao.indexOf('mock:'+n)>=0?'r':'p')+'" data-ad="'+n+'" style="padding:7px 10px">'+(ao.indexOf('mock:'+n)>=0?'🛡️ Admin পারমিশন ON':'🛡️ Admin পারমিশন OFF')+'</button></div>'}).join('')+
    '</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button type="button" class="adbtn p" id="mfa">সব ফ্রি</button><button type="button" class="adbtn r" id="mpa">সব পেইড (১ম ফ্রি)</button><button type="button" class="adbtn p" id="msh">সব দেখান</button><button type="button" class="adbtn g" id="mhd">সব লুকান</button></div><button type="button" class="adbtn p" id="mvs" style="width:100%">সেভ করুন</button>';
   $$('[data-pd]',c).forEach(function(b){b.onclick=function(){var n=+b.dataset.pd,i=paid.indexOf(n);if(i>=0)paid.splice(i,1);else paid.push(n);draw()}});
@@ -182,7 +183,7 @@ function mockRows(c){
   $$('[data-pr]',c).forEach(function(b){b.oninput=function(){price[+b.dataset.pr]=Math.max(0,+b.value||0)}});
   $('#mfa',c).onclick=function(){paid=[];draw()};$('#mpa',c).onclick=function(){paid=[2,3,4,5,6,7,8,9,10];draw()};
   $('#msh',c).onclick=function(){hid=hid.filter(function(k){return k.indexOf('mock:')!==0});draw()};
-  $('#mhd',c).onclick=function(){hid=hid.filter(function(k){return k.indexOf('mock:')!==0}).concat([1,2,3,4,5,6,7,8,9,10].map(function(n){return 'mock:'+n}));draw()};
+  $('#mhd',c).onclick=function(){hid=hid.filter(function(k){return k.indexOf('mock:')!==0}).concat([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(function(n){return 'mock:'+n}));draw()};
   $('#mvs',c).onclick=function(){if(!guard())return;saveCfg({mockPaid:paid,mockPrice:price,hidden:hid,adminOnly:ao},'সেভ হয়েছে');log('mock pricing')}}
  draw()}
 function mockAdmin(cb){
@@ -197,7 +198,7 @@ function mockAdmin(cb){
   db.collection('users').where('email','==',em).get().then(function(q){if(q.empty){box.textContent='এই ইমেইলে কোনো ইউজার নেই';return}
    var u=q.docs[0],ref=u.ref.collection('mockbuy');
    function draw(){return ref.get().then(function(m){var own={};m.docs.forEach(function(d){own[d.id]=d.data()||{}});
-    box.innerHTML='<div class="adn" style="margin:0 0 6px"><b>'+esc(u.data().name||em)+'</b> ('+esc(em)+')</div>'+[1,2,3,4,5,6,7,8,9,10].map(function(n){var o=own[n];return '<div class="adrow"><div class="nm"><b>Mock Test '+(n<10?'0':'')+n+'</b><span>'+(o?'✅ আনলক আছে'+(o.via==='admin'?' (আপনি দিয়েছেন)':''):'🔒 আনলক নেই')+'</span></div><button type="button" class="adbtn '+(o?'r':'p')+'" data-mg="'+n+'">'+(o?'বাতিল':'আনলক দিন')+'</button></div>'}).join('');
+    box.innerHTML='<div class="adn" style="margin:0 0 6px"><b>'+esc(u.data().name||em)+'</b> ('+esc(em)+')</div>'+[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(function(n){var o=own[n];return '<div class="adrow"><div class="nm"><b>Mock Test '+(n<10?'0':'')+n+'</b><span>'+(o?'✅ আনলক আছে'+(o.via==='admin'?' (আপনি দিয়েছেন)':''):'🔒 আনলক নেই')+'</span></div><button type="button" class="adbtn '+(o?'r':'p')+'" data-mg="'+n+'">'+(o?'বাতিল':'আনলক দিন')+'</button></div>'}).join('');
     $$('[data-mg]',box).forEach(function(bt){bt.onclick=function(){if(!guard())return;var n=+bt.dataset.mg,d=ref.doc(String(n));bt.disabled=true;(own[n]?d.delete():d.set({n:n,ts:Date.now(),via:'admin'})).then(function(){log((own[n]?'mock revoke ':'mock grant ')+em+' #'+n);H.toast(own[n]?'বাতিল হয়েছে':'আনলক হয়েছে');draw()}).catch(function(e){bt.disabled=false;H.toast(e.message)})}})})}
    return draw()}).catch(function(e){box.textContent='ত্রুটি: '+e.message})};
  $('#mus',cb).onclick=function(){var em=$('#mue',cb).value.trim().toLowerCase(),box=$('#mur',cb);if(!em)return;box.textContent='খুঁজছি…';
@@ -206,14 +207,14 @@ function mockAdmin(cb){
     if(m.empty){box.textContent=(u.data().name||em)+' — কোনো মক টেস্ট ব্যবহার করেনি';return}
     box.innerHTML='<div class="adn" style="margin:0 0 6px"><b>'+esc(u.data().name||em)+'</b> এর ব্যবহার করা মক টেস্ট:</div>'+m.docs.map(function(d){return '<div class="adrow"><div class="nm"><b>Mock Test '+esc(d.id)+'</b><span>'+new Date((d.data()||{}).ts||0).toLocaleString()+'</span></div><button type="button" class="adbtn p" data-u="'+esc(d.id)+'">আনলক করুন</button></div>'}).join('');
     $$('[data-u]',box).forEach(function(bt){bt.onclick=function(){if(!guard())return;m.docs.filter(function(d){return d.id===bt.dataset.u})[0].ref.delete().then(function(){bt.textContent='✓ আনলক হয়েছে';bt.disabled=true;log('mock unlock '+em+' #'+bt.dataset.u);H.toast('আনলক হয়েছে')}).catch(function(e){H.toast(e.message)})}})})}).catch(function(e){box.textContent='ত্রুটি: '+e.message})}}
-function lisAdmin(cb){
- var N=[1,2,3,4,5,6,7,8,9,10],hid=(CFG.hidden||[]).slice(),po=(CFG.primeOnly||[]).slice(),op=(CFG.lisOpen||[]).slice(),timer=null;
- function k(n){return 'lis:'+n}
+function lisAdmin(cb,PRE,LBL){PRE=PRE||'lis:';LBL=LBL||'Listening Test';
+ var N=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],hid=(CFG.hidden||[]).slice(),po=(CFG.primeOnly||[]).slice(),op=(CFG.lisOpen||[]).slice(),timer=null;
+ function k(n){return PRE+n}
  function has(a,x){return a.indexOf(x)>=0}
  function put(a,x,on){var i=a.indexOf(x);if(on&&i<0)a.push(x);if(!on&&i>=0)a.splice(i,1)}
  function persist(){window.IMCfg.hidden=hid.slice();window.IMCfg.primeOnly=po.slice();window.IMCfg.lisOpen=op.slice();CFG=window.IMCfg;clearTimeout(timer);timer=setTimeout(function(){saveCfg({hidden:hid.slice(),primeOnly:po.slice(),lisOpen:op.slice()},'সেভ হয়েছে');log('listening access')},400)}
  function st(n){var x=k(n);return has(hid,x)?'<span class="adbg r">লুকানো</span>':has(op,x)?'<span class="adbg g">🔓 সবার জন্য খোলা</span>':has(po,x)?'<span class="adbg g">⭐ PRIME</span>':'<span class="adbg">🔒 মক শেষ করলে আনলক</span>'}
- function row(n){var x=k(n);return '<div class="adrow"><div class="nm"><b>Listening Test '+n+st(n)+'</b><span>Mock Test '+n+' শেষ করলে ইউজারের জন্য খোলে</span></div><button type="button" class="adbtn" data-h="'+n+'" style="padding:8px 10px">'+(has(hid,x)?'দেখান':'লুকান')+'</button><button type="button" class="adbtn" data-p="'+n+'" style="padding:8px 10px">'+(has(po,x)?'Prime বন্ধ':'⭐ Prime')+'</button><button type="button" class="adbtn" data-o="'+n+'" style="padding:8px 10px">'+(has(op,x)?'🔒 লক করুন':'🔓 খুলুন')+'</button></div>'}
+ function row(n){var x=k(n);return '<div class="adrow"><div class="nm"><b>'+LBL+' '+n+st(n)+'</b><span>Mock Test '+n+' শেষ করলে ইউজারের জন্য খোলে</span></div><button type="button" class="adbtn" data-h="'+n+'" style="padding:8px 10px">'+(has(hid,x)?'দেখান':'লুকান')+'</button><button type="button" class="adbtn" data-p="'+n+'" style="padding:8px 10px">'+(has(po,x)?'Prime বন্ধ':'⭐ Prime')+'</button><button type="button" class="adbtn" data-o="'+n+'" style="padding:8px 10px">'+(has(op,x)?'🔒 লক করুন':'🔓 খুলুন')+'</button></div>'}
  function draw(){
   cb.innerHTML='<div class="adn" style="margin:0 2px 8px">Listening Test N শুরুতে লক থাকে। ইউজার Mock Test N কিনে শেষ করলে (বা Prime থাকলে, যদি ⭐ Prime দেন) টেস্টটা খোলে। এখান থেকে প্রতিটা টেস্ট সবার জন্য খুলে দিতে, আবার লক করতে, Prime করতে বা লুকাতে পারবেন।</div>'+
   '<div class="adh" style="margin-top:0">⚡ একসাথে সব</div><div class="cd"><div class="adg"><button type="button" data-b="oall">🔓 সব খুলুন</button><button type="button" data-b="lall">🔒 সব লক করুন</button><button type="button" data-b="pall">⭐ সব Prime</button><button type="button" data-b="fall">Prime বন্ধ (সব)</button><button type="button" data-b="hall">🙈 সব লুকান</button><button type="button" data-b="sall">👁️ সব দেখান</button></div></div>'+
@@ -283,6 +284,7 @@ function permAdmin(cb){
  var pb=$('#pb',cb);
  function show(){var k=PERM_SEL;pb.innerHTML='<div class="adn">লোড হচ্ছে…</div>';
   if(k==='rfull')return cTests(pb,'full');if(k==='rsingle')return cTests(pb,'single');
+  if(k==='g_mw'&&PM!=='prime'){var L2=[];for(var n2=1;n2<=15;n2++)L2.push({f:'wm:'+n2,t:'Mock Writing '+n2,s:'wm:'+n2});return cKeys(pb,'',[{h:'Mock Writing',items:L2}],false)}
   if(k==='g_lis'&&PM!=='prime'){var L=[];for(var n=1;n<=15;n++)L.push({f:'lis:'+n,t:'Listening Test '+n,s:'lis:'+n});return cKeys(pb,'',[{h:'Listening টেস্ট',items:L}],false)}
   return cGate(pb,k)}
  $$('#pk button',cb).forEach(function(b){b.onclick=function(){PERM_SEL=b.dataset.q;permAdmin(cb)}});

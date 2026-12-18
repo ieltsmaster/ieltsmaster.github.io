@@ -197,8 +197,9 @@ function rReading(){
 }
 
 /* ---------- Listening ---------- */
-function lisState(n){
- var C=window.IMCfg||{},key='lis:'+n,G=window.IMGate||{hidden:function(){return false},isPrimeOnly:function(){return false},locked:function(){return false}};
+function lisState(n){return lisStateK(n,'lis:')}
+function lisStateK(n,pre){
+ var C=window.IMCfg||{},key=pre+n,G=window.IMGate||{hidden:function(){return false},isPrimeOnly:function(){return false},locked:function(){return false}};
  var done=hist().some(function(h){return h.mod==='Mock'&&Number(h.mockN)===n}),open=(C.lisOpen||[]).indexOf(key)>=0,po=G.isPrimeOnly(key),pr=po&&!G.locked(key);
  var ad=!!(G.isAdminOnly&&G.isAdminOnly(key)),al=ad&&G.locked(key);return {hidden:G.hidden(key),open:open,prime:po,done:done,adm:al,ok:!al&&(open||done||pr)}}
 function rListening(){
@@ -308,17 +309,17 @@ function rWritingEdit(name,mode,act){
 
 /* ---------- Mock Test Writing (unlocks after the mock is finished) ---------- */
 function mwLoad(){return new Promise(function(res,rej){if(window.MOCKS&&window.MOCK_W1)return res();var sc=document.createElement('script');sc.src='mock/mocks.js?v=6';sc.onload=function(){res()};sc.onerror=function(){rej(new Error('Could not load mock list. Check internet.'))};document.head.appendChild(sc)})}
-function mwState(n){var C=window.IMCfg||{},done=hist().some(function(h){return h.mod==='Mock'&&Number(h.mockN)===n});return {done:done,ok:done||(C.lisOpen||[]).indexOf('wm:'+n)>=0}}
+function mwState(n){var s=lisStateK(n,'wm:');return s}
 function rMockWriting(){
  var s=$('#s-sub');s.innerHTML='<div class="in">'+head('Mock Test Writing','')+SKH+'</div>';wireBack(s);
  Promise.all([mwLoad(),loadJS('wr')]).then(function(R){
   var M=window.MOCKS||[],H=hist().filter(function(h){return h.mod==='Writing'&&/^[12]_M\d+$/.test(h.wid||'')});
   function best(n){var b=H.filter(function(h){return /_M(\d+)$/.test(h.wid)&&+RegExp.$1===n&&h.band}).map(function(h){return h.band});return b.length?Math.max.apply(0,b):null}
-  var rows=M.map(function(m){var st=mwState(m.n),w=window.MOCK_W1[m.t1]||{},bb=best(m.n),sub=st.ok?'Task 1 + Task 2 · 60 min':'🔒 Finish Mock Test '+m.n+' to unlock';
+  var rows=M.filter(function(m){return !mwState(m.n).hidden}).map(function(m){var st=mwState(m.n),w=window.MOCK_W1[m.t1]||{},bb=best(m.n),sub=st.ok?'Task 1 + Task 2 · 60 min':'🔒 Finish Mock Test '+m.n+' to unlock';
    return '<div class="mr'+(st.ok?'':' lk')+'" data-n="'+m.n+'" style="'+(st.ok?'':'opacity:.72')+'"><div class="ic" style="background:var(--lb);color:var(--lc)"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></div><div class="ct"><b>Mock Test '+m.n+' Writing</b><span>'+esc(sub)+'</span></div><div class="sc">'+(st.ok?(bb?'<b>'+bb.toFixed(1)+'</b>':'<span>›</span>'):'<span>🔒</span>')+'</div></div>'}).join('');
   s.innerHTML='<div class="in">'+head('Mock Test Writing','Writing Task 1 + Task 2')+'<div class="cd mod">'+rows+'</div><div class="note" style="margin:10px 4px;font-size:13px;opacity:.75">Writing of Mock Test N unlocks after you complete Full Mock Test N.</div></div>';wireBack(s);
   $$('.mr[data-n]',s).forEach(function(r){r.onclick=function(){var n=+r.dataset.n,m=M.filter(function(z){return z.n===n})[0],st=mwState(n);
-   if(!st.ok){toast('Finish Full Mock Test '+n+' to unlock this writing');openMocks();return}
+   if(!st.ok){if(st.adm){IMGate.deny('wm:'+n);return}toast('Finish Full Mock Test '+n+' to unlock this writing');openMocks();return}
    var w=window.MOCK_W1[m.t1]||{},e=R[1].filter(function(z){return z.n===m.t2})[0];if(!e)return toast('Writing Task 2 not found');
    var nm='Mock Test '+n+' Writing';
    window.__wmk={n:nm,i1:'M'+n,i2:'M'+n,a:{n:nm,ty:'Mock',ti:w.title||'Writing Task 1',q:w.q||'',img:w.img||''},b:{n:nm,ty:'Mock',ti:e.t,q:e.q}};
