@@ -243,10 +243,10 @@ let GSRC=null,GCTX=null,GTOK=0;
 function stopSpeak(){window.mkSpk&&mkSpk(false);VT++;EXAM=false;GTOK++;try{if(GSRC){GSRC.onended=null;GSRC.stop()}}catch(e){}GSRC=null;try{if(TTS)TTS.cancel()}catch(e){}try{const n=NTTS();if(n)n.stop()}catch(e){}}
 const TTS=window.speechSynthesis;
 let KEY='';try{KEY=localStorage.getItem('ielts_gkey')||''}catch(e){}
-let mode=null,msgs=[],tr=[],rec=null,listening=false,buf='',sil=null,busy=false,over=false,phase='',tI=null,gen=0;
+let FORCE=false,mockPart=1;let mode=null,msgs=[],tr=[],rec=null,listening=false,buf='',sil=null,busy=false,over=false,phase='',tI=null,gen=0;
 const AION=(()=>{try{return !!(parent&&parent.IMAI&&parent.IMAI.on())}catch(e){return false}})();
 if(!KEY&&!AION)$('#setup').hidden=false;
-const BASE=`You are a professional, friendly British IELTS Speaking examiner running a live spoken session. Use natural spoken English only, no markdown. Reply ONLY with these labelled lines: "SAY:" (exactly what you speak aloud; 1-2 short sentences), optional "CARD:" (a Part 2 cue card: topic sentence, then 4 bullet points, all separated by " | "), optional "TIP:" (Bengali feedback, only if the mode asks for it). Ask one question at a time and follow up naturally on the candidate's answers like a real examiner. Never reveal scores during the test. When a part or the whole test is completely finished, say it clearly using the words "that is the end".`;
+const BASE=`You are a professional, friendly British IELTS Speaking examiner running a live spoken session. Use natural spoken English only, no markdown. Reply ONLY with these labelled lines: "SAY:" (exactly what you speak aloud; 1-2 short sentences), optional "CARD:" (a Part 2 cue card: topic sentence, then 4 bullet points, all separated by " | "), optional "TIP:" (Bengali feedback, only if the mode asks for it). Ask one question at a time and follow up naturally on the candidate's answers like a real examiner. Never reveal scores during the test. Only when the WHOLE test is completely finished, say it clearly using the words "that is the end of the test". Between parts never say "that is the end"; say "Now we will move on to Part 2" (or Part 3) instead.`;
 const MODES={
 p1:["Part 1","Run Part 1 only. Greet briefly, ask the candidate's name, then ONLY the two topics given in the topic instruction below (never use home, studies or hobbies unless they are assigned), 3-4 fresh questions each. After about 8 questions, thank them and finish. No TIP."],
 p2:["Part 2","Run Part 2 only. First turn: output a CARD, and SAY: Here is your topic. You have one minute to prepare, then please speak for up to two minutes. After the long answer, ask one short rounding-off question, then finish after their reply. No TIP."],
@@ -343,9 +343,9 @@ async function turn(){
   const card=(txt0.match(/CARD:\s*([\s\S]*?)(?=\n\s*(?:SAY|TIP):|$)/)||[])[1]?.trim();
   const tip=(txt0.match(/TIP:\s*([\s\S]*?)(?=\n\s*(?:SAY|CARD):|$)/)||[])[1]?.trim();
   if(tip)add('tip','💡 টিপস',tip);
-  if(card){const parts=card.split('|').map(s=>s.trim());const d=add('card','📝 Cue Card','');const h=document.createElement('div');h.textContent=parts[0];const ul=document.createElement('ul');parts.slice(1).forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li)});d.appendChild(h);d.appendChild(ul);if(mode==='coach')CUR=null;phase='prepwait';$('#prep').hidden=false}
+  if(card){const parts=card.split('|').map(s=>s.trim());const d=add('card','📝 Cue Card','');const h=document.createElement('div');h.textContent=parts[0];const ul=document.createElement('ul');parts.slice(1).forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li)});d.appendChild(h);d.appendChild(ul);if(mode==='coach')CUR=null;phase='prepwait';if(ISMOCK)mockPart=2;$('#prep').hidden=false}
   window.mkExam&&mkExam(say,card);tr.push('Examiner: '+say+(card?' [cue card: '+card+']':''));addReplay(add('','Examiner',say),say);
-  over=/that is the end|test is over|we have finished/i.test(say);
+  over=/that is the end of the (speaking )?test|that is the end of (the )?part (three|3)|test is over|we have finished the (speaking )?test|that is the end of the speaking/i.test(say)&&(!ISMOCK||mockPart>=3);
   if(mode==='coach')lastQ=say;busy=false;speak(say,g);
  }catch(e){busy=false;st(AION&&(e.status===401||e.status===403)?'লগ ইন করা নেই বা সেশন শেষ। অ্যাপ আবার খুলে লগ ইন করুন।':(e.status===400||e.status===401||e.status===403)?'API key কাজ করছে না ('+e.message.slice(0,80)+')। Settings-এ ঠিক Gemini key দিন।':e.status===429?(/daily|limit/i.test(e.message)?e.message:'Gemini এখন ব্যস্ত বা আজকের ফ্রি কোটা শেষ। কিছুক্ষণ পরে আবার চেষ্টা করুন।'):'সমস্যা: '+e.message)}}
 
@@ -422,10 +422,11 @@ function replay(text){
  const g=++gen;clearTimeout(sil);stopL();stopSpeak();st('🔊 আবার শোনাচ্ছি…');
  voice(t,()=>after(g))}
 function addReplay(d,text){const b=document.createElement('button');b.type='button';b.className='rpm';b.textContent='🔊';b.setAttribute('aria-label','আবার শুনুন');b.onclick=()=>replay(text);d.appendChild(b);return d}
+function p3Timer(g){let s=40;clearInterval(tI);const tk=()=>{$('#tm').textContent='Time left '+s+'s'};tk();tI=setInterval(()=>{if(g!==gen)return clearInterval(tI);s--;tk();if(s<=0){clearInterval(tI);FORCE=true;finishAndSend()}},1000)}
 function after(g){if(g!==gen)return;
  if(over){if(ISMOCK){mockFinish();return}st('✅ শেষ। এখন “ফিডব্যাক” বাটনে চাপ দিন।');return}
  if(phase==='prepwait'){if(ISMOCK){setTimeout(()=>{if(phase==='prepwait')$('#prep').click()},800);st('Preparation time is starting…');return}st('কার্ডটি পড়ুন, তারপর “প্রস্তুতি শুরু” চাপুন।');return}
- startL()}
+ startL();if(ISMOCK&&mockPart>=3&&!over)p3Timer(g)}
 function startL(){
  if(!SR){st('এই ব্রাউজারে স্পিচ রিকগনিশন সাপোর্ট নেই। Chrome ব্যবহার করুন।');try{$('#txt').focus()}catch(e){}return}
  if(listening)return;
@@ -435,7 +436,7 @@ function startL(){
   try{if(rec){rec.onresult=null;rec.onend=null;rec.onerror=null;rec.stop()}}catch(e){}
   const my=rec=new SR();rec.lang='en-GB';rec.continuous=true;rec.interimResults=true;
   rec.onresult=e=>{if(rec!==my||EXAM||!listening)return;let it='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)buf+=r[0].transcript+' ';else it+=r[0].transcript}
-   curInt=it.trim();$('#live').textContent=(buf+it).trim();clearTimeout(sil);if(phase!=='p2speak')sil=setTimeout(autoSend,SR===AudioRec?5500:6500)};
+   curInt=it.trim();$('#live').textContent=(buf+it).trim();clearTimeout(sil);if(phase!=='p2speak'&&!(ISMOCK&&mockPart>=3))sil=setTimeout(autoSend,SR===AudioRec?5500:6500)};
   rec.onend=()=>{if(rec===my&&listening&&!EXAM){try{rec.start()}catch(e){setTimeout(()=>{if(listening)try{rec.start()}catch(x){}},400)}}};
   rec.onerror=e=>{
    if(rec!==my)return;const err=e.error||'';
@@ -493,18 +494,22 @@ function finishAndSend(){if(FS)return;FS=true;setTimeout(()=>{FS=false},9000);if
 function stopMic(){if(rec&&rec.flushAsync){const r=rec;st('✍️ টেক্সটে রূপান্তর হচ্ছে…');r.flushAsync().then(()=>{if(rec===r){stopL();st('মাইক বন্ধ। কথা ঠিক থাকলে “উত্তর শেষ” চাপুন।')}})}else stopL()}
 function stopL(){listening=false;clearTimeout(sil);if(rec){const r0=rec;r0.onresult=null;r0.onend=null;r0.onerror=null;try{r0.stop()}catch(e){}}$('#mic').classList.remove('rec')}
 function send(){
- if(busy||!mode)return;try{if(rec&&rec.flush)rec.flush()}catch(e){}const t=(buf+' '+curInt+' '+$('#txt').value).trim().replace(/\s+/g,' ');stopL();curInt='';FS=false;
- if(!t){if(!over){startL();setTimeout(()=>{if(listening&&!buf)st('⚠️ কোনো কথা ধরা পড়েনি। মাইকের কাছে স্পষ্ট করে বলুন, তারপর “উত্তর শেষ” চাপুন।')},2500)}return}
- buf='';$('#txt').value='';$('#live').textContent='';clearInterval(tI);$('#tm').textContent='';if(phase==='p2speak'||phase==='prepwait')phase='';
+ if(busy||!mode)return;try{if(rec&&rec.flush)rec.flush()}catch(e){}let t=(buf+' '+curInt+' '+$('#txt').value).trim().replace(/\s+/g,' ');stopL();curInt='';FS=false;
+ if(!t&&ISMOCK&&FORCE)t='(no answer)';FORCE=false;if(!t){if(!over){startL();setTimeout(()=>{if(listening&&!buf)st('⚠️ কোনো কথা ধরা পড়েনি। মাইকের কাছে স্পষ্ট করে বলুন, তারপর “উত্তর শেষ” চাপুন।')},2500)}return}
+ buf='';$('#txt').value='';$('#live').textContent='';clearInterval(tI);$('#tm').textContent='';if(ISMOCK&&phase==='p2speak')mockPart=3;if(phase==='p2speak'||phase==='prepwait')phase='';
  add('you','আপনি',t);tr.push('Candidate: '+t);msgs.push({role:'user',content:t});turn()}
 $('#mic').onclick=()=>{if(!mode||busy)return;stopSpeak();listening?stopMic():startL()};
 $('#rp').onclick=()=>replay();$('#rt').onclick=retryQ;$('#nx').onclick=askNext;
-$('#done').onclick=finishAndSend;$('#snd').onclick=()=>{stopSpeak();finishAndSend()};
+$('#done').onclick=()=>{if(ISMOCK&&(phase==='prep'||phase==='p2say'||phase==='prepwait'))return;finishAndSend()};$('#snd').onclick=()=>{stopSpeak();finishAndSend()};
 $('#txt').addEventListener('keydown',e=>{if(e.key==='Enter')$('#snd').click()});
 $('#prep').onclick=()=>{$('#prep').hidden=true;stopL();phase='prep';let s=60;const g=gen;
  const tick=()=>{$('#tm').textContent=(phase==='prep'?'প্রস্তুতি ':'বলুন ')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+ const speakPhase=()=>{phase='p2speak';s=120;st('এখন ২ মিনিট বলুন।');startL();tick();clearInterval(tI);
+  tI=setInterval(()=>{if(g!==gen)return clearInterval(tI);s--;tick();if(s<=0){clearInterval(tI);FORCE=true;send()}},1000)};
  st('প্রস্তুতি নিন… নোট করতে পারেন।');tick();clearInterval(tI);
- tI=setInterval(()=>{if(g!==gen)return clearInterval(tI);s--;tick();if(s<=0){if(phase==='prep'){phase='p2speak';s=120;st('এখন ২ মিনিট বলুন।');startL();tick()}else{clearInterval(tI);send()}}},1000)};
+ tI=setInterval(()=>{if(g!==gen)return clearInterval(tI);s--;tick();if(s<=0){clearInterval(tI);
+  if(ISMOCK){phase='p2say';$('#tm').textContent='';voice('Your preparation time is over. Now please start speaking.',()=>{if(g===gen&&phase==='p2say')speakPhase()})}
+  else speakPhase()}},1000)};
 $('#fb').onclick=async()=>{
  if(tr.length<2)return st('আগে কিছু কথা বলুন।');
  $('#rep').textContent='ফিডব্যাক তৈরি হচ্ছে…';stopL();stopSpeak();
@@ -521,7 +526,7 @@ if(ISMOCK){
  const go=()=>{try{start('full',null)}catch(e){st('Could not start: '+e.message)}};
  if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',()=>setTimeout(go,300));
  // safety: if the examiner never says the closing words, finish after Part 3 has run long enough
- setInterval(()=>{if(!MFIN&&over&&!busy)mockFinish()},3000);
+ setInterval(()=>{if(!MFIN&&over&&!busy&&!EXAM)mockFinish()},3000);
 }
 
 /* ===== mock live-interview UI ===== */
