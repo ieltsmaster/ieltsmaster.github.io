@@ -62,3 +62,13 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Reading PDFs still to build (10): Herbal Medicines 96, Rebranding Art Museums 97, Urban Regeneration 99, Tasmanian Tiger 100, Good-Enough Mother 101, Roller Coaster 102, African Coins 103, Elephant Communication 104, Boring Buildings 105, How Plants Talk 106 (use tools/build_reading_test.js + tools/new_tests/mk_*.py; agents were launched but died from the usage limit; nothing was built). User said: do these LATER.
 - Mock 11 listening replaced with the real Test 11 PDF (Holiday Apartments, Guitar-Making, Foot Injuries, Otago gold) on Dec 18; tools/mock_cfg/cfg11.py.
 - Speaking to do: Part 2 flow: cue card -> auto 1-min prep timer -> examiner says "start speaking" -> 2-min timer; no auto-submit before 2 min unless user clicks Finish; bug seen: speaking test showed 'finished' by itself after cue card (Mock 11). Part 3: each question 40 s timer, auto-submit at 40 s, Finish -> next question plays.
+
+## Dec 18 pm: transcript sync work (in progress)
+- Task: listening review transcript highlight lags audio; click-to-play offset; Test 1 has no sync system (TRANSCRIPTS there is plain backtick text per part, no data-start/playFromLine/syncTranscriptHighlight).
+- Tool `tools/align_transcripts.py N...` re-times TRANSCRIPTS `t` values from real audio (VAD, windows between silences >=6s, snap to speech onsets). Uses threshold max(40dB, p95-30). Chunk<->window matching by transcript pause lines (look at questions / check your answers) being worked on. Run for N with audio present (1-12 now; 13-15 when uploaded).
+- After this: Google Drive check (folders "Recent Exam Passage" and "Recent Passage 2") -> list reading passages not yet on the site; user will provide PDFs. Then build the remaining reading PDFs.
+
+## Dec 18 — Listening transcript sync
+- `tools/align_transcripts.py N` re-times transcript lines of Test N (tests 2–12; test 8 kept old times: window count mismatch; 13–15 need audio). Sanity check words/voiced-sec 2–6.
+- `tools/timed_test1.py <file>` converted Test 1 (standalone+mock) to timed `{t,html}` lines; Test 1 now has click-to-play + active line.
+- All listening pages: highlight look-ahead 0.25 s + 120 ms interval sync. sw cache im-v85.

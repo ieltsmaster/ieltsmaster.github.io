@@ -674,10 +674,11 @@ function syncTranscriptHighlight(){
   const lines=document.querySelectorAll('#splitTranscript .transcript-line');
   if(!lines.length)return;
   let active=null;
-  lines.forEach(l=>{if(a.currentTime>=(parseFloat(l.dataset.start)||0))active=l});
+  lines.forEach(l=>{if(a.currentTime+0.25>=(parseFloat(l.dataset.start)||0))active=l});
   lines.forEach(l=>l.classList.remove('active-line'));
   if(active)active.classList.add('active-line');
 }
+setInterval(()=>{try{const a=document.getElementById('audio');if(a&&!a.paused)syncTranscriptHighlight()}catch(e){}},120);
 function clearAttempt(){
   if(!confirm('Clear all answers and highlights and restart?'))return;
   location.reload();
