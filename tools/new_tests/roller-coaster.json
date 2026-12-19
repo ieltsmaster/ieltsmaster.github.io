@@ -193,6 +193,7 @@
   {
    "start": 1,
    "end": 4,
+   "image": "img/roller-coaster-diagram.jpg",
    "title": "Questions 1–4",
    "questionType": "summary_completion",
    "instructionSource": "source-pdf",

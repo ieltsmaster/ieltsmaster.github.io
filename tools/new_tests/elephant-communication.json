@@ -168,6 +168,7 @@
   {
    "start": 28,
    "end": 31,
+   "image": "img/elephant-diagram.jpg",
    "title": "Questions 28–31",
    "questionType": "diagram_label_completion",
    "instructionSource": "source-pdf",
