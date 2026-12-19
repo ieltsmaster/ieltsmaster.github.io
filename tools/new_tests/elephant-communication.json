@@ -1,0 +1,274 @@
+{
+ "id": "pdf-elephant-communication",
+ "title": "Elephant Communication",
+ "passage": [
+  "O'Connell-Rodwell, a postdoctoral fellow at Stanford University, has travelled to Namibia's first-ever wildlife reserve to explore the mystical and complicated realm of elephant communication. She, along with her colleagues, is part of a scientific revolution that started almost 20 years ago. This revolution has made a stunning revelation: elephants are capable of communicating with each other over long distances with low-frequency sounds, also known as infrasounds, which are too deep for humans to hear.",
+  "As might be expected, African elephants' ability to detect seismic sound may have something to do with their ears. The hammer bone in an elephant's inner ear is proportionally huge for a mammal, but it is rather normal for animals that use vibrational signals. Thus, it may be a sign that suggests elephants can use seismic sounds to communicate.",
+  "Other aspects of elephant anatomy also support that ability. First, their massive bodies, which enable them to give out low-frequency sounds almost as powerful as the sound a jet makes during takeoff, serve as ideal frames for receiving ground vibrations and transmitting them to the inner ear. Second, the elephant's toe bones are set on a fatty pad, which might be of help when focusing vibrations from the ground into the bone. Finally, the elephant has an enormous brain that sits in the cranial cavity behind the eyes in line with the auditory canal. The front of the skull is riddled with sinus cavities, which might function as resonating chambers for ground vibrations.",
+  "It remains unclear how the elephants detect such vibrations, but O'Connell-Rodwell raises a point that the pachyderms are 'listening' with their trunks and feet instead of their ears. The elephant trunk may just be the most versatile appendage in nature. Its utilisation encompasses drinking, bathing, smelling, feeding and scratching. Both trunk and feet contain two types of nerve endings that are sensitive to pressure—one detects infrasonic vibration, and another responds to vibrations higher in frequencies. As O'Connell-Rodwell sees, this research has a boundless and unpredictable future. 'Our work is really at the interface of geophysics, neurophysiology and ecology,' she says. 'We're raising questions that have never even been considered before.'",
+  "It has been well-known to scientists that seismic communication is widely observed among small animals, such as spiders, scorpions, insects and quite a lot of vertebrate species like white-lipped frogs, blind mole rats, kangaroo rats and golden moles. Nevertheless, O'Connell-Rodwell first argued that a giant land animal is also sending and receiving seismic signals. 'I used to lay a male planthopper on a stem and replay the calling sound of a female, and then the male one would exhibit the same kind of behaviour that happens in elephants—he would freeze, then press down on his legs, move forward a little, then stay still again. I find it so fascinating, and it got me thinking that perhaps auditory communication is not the only thing that is going on.'",
+  "Scientists have confirmed that an elephant's capacity to communicate over long distance is essential for survival, especially in places like Etosha, where more than 2,400 savanna elephants range over a land bigger than New Jersey. It is already difficult for an elephant to find a mate in such a vast wild land, and the elephant reproductive biology only complicates it. Breeding herds also adopt low-frequency sounds to send alerts regarding predators. Even though grown-up elephants have no enemies other than human beings, baby elephants are vulnerable and are susceptible to lion and hyena attacks. At the sight of a predator, older ones in the herd will clump together to form protection before running away.",
+  "We now know that elephants can respond to warning calls in the air, but can they detect signals transmitted solely through the ground? To look into that matter, the research team designed an experiment in 2002, which used electronic devices that enabled them to give out signals through the ground at Mushara. 'The outcomes of our 2002 study revealed that elephants could indeed sense warning signals through the ground,' O'Connell-Rodwell observes.",
+  "Last year, an experiment was set up in the hope of solving that problem. It used three different recordings—the 1994 warning call from Mushara, an anti-predator call recorded by scientist Joyce Poole in Kenya and a made-up warble tone. 'The data I've observed to this point implies that the elephants were responding the way I always expected. However, the fascinating finding is that the anti-predator call from Kenya, which is unfamiliar to them, caused them to gather around, tense up and rumble aggressively as well—but they didn't always flee. I didn't expect the results to be that clear-cut.'"
+ ],
+ "questions": [
+  {
+   "number": 28,
+   "text": "28. __________ bones in inner ear",
+   "options": [],
+   "type": "completion",
+   "answer": "hammer",
+   "ngNote": false,
+   "evidence": "The hammer bone in an elephant's inner ear is proportionally huge for a mammal"
+  },
+  {
+   "number": 29,
+   "text": "an extremely large 29. __________",
+   "options": [],
+   "type": "completion",
+   "answer": "body",
+   "ngNote": false,
+   "evidence": "their massive bodies, which enable them to give out low-frequency sounds"
+  },
+  {
+   "number": 30,
+   "text": "toe and fatty 30. __________",
+   "options": [],
+   "type": "completion",
+   "answer": "pads",
+   "ngNote": false,
+   "evidence": "the elephant's toe bones are set on a fatty pad"
+  },
+  {
+   "number": 31,
+   "text": "big sized brain skull with many 31. __________",
+   "options": [],
+   "type": "completion",
+   "answer": "sinus cavities",
+   "ngNote": false,
+   "evidence": "The front of the skull is riddled with sinus cavities"
+  },
+  {
+   "number": 32,
+   "text": "elephants are 'listening' with their 32. __________",
+   "options": [],
+   "type": "completion",
+   "answer": "trunks and feet",
+   "ngNote": false,
+   "evidence": "'listening' with their trunks and feet instead of their ears"
+  },
+  {
+   "number": 33,
+   "text": "two kinds of nerve endings that respond to vibrations with both 33. __________ frequency and slightly higher frequencies",
+   "options": [],
+   "type": "completion",
+   "answer": "infrasonic",
+   "ngNote": false,
+   "evidence": "one detects infrasonic vibration"
+  },
+  {
+   "number": 34,
+   "text": "O'Connell-Rodwell's work is at the combination of geophysics, neurophysiology and 34. __________",
+   "options": [],
+   "type": "completion",
+   "answer": "ecology",
+   "ngNote": false,
+   "evidence": "interface of geophysics, neurophysiology and ecology"
+  },
+  {
+   "number": 35,
+   "text": "a large land animal would send and receive 35. __________ too",
+   "options": [],
+   "type": "completion",
+   "answer": "seismic signals",
+   "ngNote": false,
+   "evidence": "a giant land animal is also sending and receiving seismic signals"
+  },
+  {
+   "number": 36,
+   "text": "other communicative approaches besides 36. __________",
+   "options": [],
+   "type": "completion",
+   "answer": "auditory communication",
+   "ngNote": false,
+   "evidence": "perhaps auditory communication is not the only thing that is going on"
+  },
+  {
+   "number": 37,
+   "text": "when elephant herds are finding a 37. __________",
+   "options": [],
+   "type": "completion",
+   "answer": "mate",
+   "ngNote": false,
+   "evidence": "It is already difficult for an elephant to find a mate in such a vast wild land"
+  },
+  {
+   "number": 38,
+   "text": "elephants could detect warning calls through the 38. __________",
+   "options": [],
+   "type": "completion",
+   "answer": "ground",
+   "ngNote": false,
+   "evidence": "elephants could indeed sense warning signals through the ground"
+  },
+  {
+   "number": 39,
+   "text": "According to the passage, it is determined that an elephant needs to communicate over long distances for its survival",
+   "options": [
+    {
+     "letter": "A",
+     "text": "when a threatening predator appears."
+    },
+    {
+     "letter": "B",
+     "text": "when young elephants meet humans."
+    },
+    {
+     "letter": "C",
+     "text": "when older members of the herd want to flee from the group."
+    },
+    {
+     "letter": "D",
+     "text": "when a male elephant is in estrus."
+    }
+   ],
+   "type": "mcq",
+   "answer": "A",
+   "ngNote": false,
+   "evidence": "Breeding herds also adopt low-frequency sounds to send alerts regarding predators."
+  },
+  {
+   "number": 40,
+   "text": "What is the author's attitude toward the experiment by using three different recordings in the last paragraph?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "The outcome is definitely out of the original expectation."
+    },
+    {
+     "letter": "B",
+     "text": "The data cannot be very clearly obtained."
+    },
+    {
+     "letter": "C",
+     "text": "The result can be somewhat undecided or inaccurate."
+    },
+    {
+     "letter": "D",
+     "text": "The result can be unfamiliar to the public."
+    }
+   ],
+   "type": "mcq",
+   "answer": "A",
+   "ngNote": false,
+   "evidence": "I didn't expect the results to be that clear-cut."
+  }
+ ],
+ "groups": [
+  {
+   "start": 28,
+   "end": 31,
+   "title": "Questions 28–31",
+   "questionType": "diagram_label_completion",
+   "instructionSource": "source-pdf",
+   "instruction": "Label the diagram below.\nChoose NO MORE THAN TWO WORDS from the passage for each answer."
+  },
+  {
+   "start": 32,
+   "end": 38,
+   "title": "Questions 32–38",
+   "questionType": "summary_completion",
+   "instructionSource": "source-pdf",
+   "instruction": "Complete the summary below.\nChoose NO MORE THAN THREE WORDS from the passage for each answer.",
+   "summaryTitle": "How Elephants Sense Sound Vibrations",
+   "summaryTitleStyle": "center-bold",
+   "summaryText": "How the elephants sense these sound vibrations is still unknown, but O'Connell-Rodwell, a postdoctoral researcher at Stanford University, proposes that elephants are 'listening' with their {{32}} by two kinds of nerve endings that respond to vibrations with both {{33}} frequency and slightly higher frequencies. O'Connell-Rodwell's work is at the combination of geophysics, neurophysiology and {{34}}.\nIt was known that seismic communication existed extensively within small animals, but O'Connell-Rodwell was the first person to indicate that a large land animal would send and receive {{35}} too. Also, she noticed the freezing behaviour by putting a male planthopper on a stem and playing back a female call, which might prove the existence of other communicative approaches besides {{36}}.\nScientists have determined that an elephant's ability to communicate over long distances is essential, especially, when elephant herds are finding a {{37}}, or are warning of predators. Finally, the results of our 2002 study showed us that elephants could detect warning calls through the {{38}}.",
+   "renderMode": "numbered_tokens"
+  },
+  {
+   "start": 39,
+   "end": 40,
+   "title": "Questions 39–40",
+   "questionType": "multiple_choice",
+   "instructionSource": "source-pdf",
+   "instruction": "Choose the correct letter, A, B, C or D."
+  }
+ ],
+ "explain": {
+  "28": {
+   "ans": "hammer",
+   "question": "হাতির অন্তর্কর্ণের _____ হাড়।",
+   "explanation": "প্যারাগ্রাফ ২-এ বলা আছে, হাতির অন্তর্কর্ণের hammer bone অন্য স্তন্যপায়ী প্রাণীর তুলনায় আনুপাতিকভাবে অনেক বড়। ডায়াগ্রামে inner ear-এর হাড়ের নাম চাওয়া হয়েছে, তাই উত্তর hammer।",
+   "tip": "ডায়াগ্রামে শরীরের অংশের নাম থাকলে প্যাসেজে সেই অংশের শব্দ স্ক্যান করুন।"
+  },
+  "29": {
+   "ans": "body",
+   "question": "একটি অত্যন্ত বড় _____।",
+   "explanation": "প্যারাগ্রাফ ৩-এ বলা আছে, হাতির বিশাল শরীর (massive bodies) জেট বিমানের মতো শক্তিশালী নিম্ন কম্পাঙ্কের শব্দ তৈরি করতে পারে। তাই ‘an extremely large body’, উত্তর body।"
+  },
+  "30": {
+   "ans": "pads",
+   "question": "পায়ের আঙুলের হাড় ও চর্বিযুক্ত _____।",
+   "explanation": "প্যারাগ্রাফ ৩-এ আছে, হাতির toe bones একটি fatty pad-এর ওপর বসানো। ডায়াগ্রামে একাধিক জিনিস বোঝানো হয়েছে বলে বহুবচন pads লিখতে হবে।",
+   "tip": "ডায়াগ্রামের বাক্যের গঠন দেখে বহুবচন বা একবচন ঠিক করুন।"
+  },
+  "31": {
+   "ans": "sinus cavities",
+   "question": "বড় মস্তিষ্কসহ খুলির সামনের অংশে অনেক _____।",
+   "explanation": "প্যারাগ্রাফ ৩-এর শেষে আছে, খুলির সামনের অংশ sinus cavities দিয়ে ভরা (riddled with), যা মাটির কম্পনের জন্য অনুরণন কক্ষের মতো কাজ করতে পারে। তাই উত্তর sinus cavities।",
+   "tip": "many = riddled with, অর্থাৎ অনেকগুলো।"
+  },
+  "32": {
+   "ans": "trunks and feet",
+   "question": "হাতিরা তাদের _____ দিয়ে ‘শোনে’।",
+   "explanation": "প্যারাগ্রাফ ৪-এ O'Connell-Rodwell বলেন হাতিরা কান দিয়ে নয়, বরং trunks and feet (শুঁড় ও পা) দিয়ে ‘শোনে’। উত্তর তিন শব্দের মধ্যে trunks and feet।"
+  },
+  "33": {
+   "ans": "infrasonic",
+   "question": "দুই ধরনের স্নায়ুপ্রান্ত _____ কম্পাঙ্ক ও কিছুটা বেশি কম্পাঙ্কের কম্পনে সাড়া দেয়।",
+   "explanation": "প্যারাগ্রাফ ৪-এ আছে, একটি স্নায়ুপ্রান্ত infrasonic vibration শনাক্ত করে এবং অন্যটি বেশি কম্পাঙ্কের কম্পনে সাড়া দেয়। তাই উত্তর infrasonic।",
+   "tip": "frequency শব্দটি দেখে প্যাসেজে infrasonic বা low-frequency খুঁজুন।"
+  },
+  "34": {
+   "ans": "ecology",
+   "question": "তাঁর কাজ ভূপদার্থবিজ্ঞান, স্নায়ুবিজ্ঞানীয় শারীরবৃত্ত এবং _____ এর সংযোগস্থলে।",
+   "explanation": "প্যারাগ্রাফ ৪-এ তিনি বলেন তাঁর কাজ geophysics, neurophysiology এবং ecology-র interface-এ। তালিকার তৃতীয় বিষয় ecology।",
+   "tip": "তালিকার প্রথম দুটি দেওয়া থাকলে প্যাসেজে একই তালিকার শেষটি খুঁজুন।"
+  },
+  "35": {
+   "ans": "seismic signals",
+   "question": "ছোট প্রাণীদের পাশাপাশি বড় স্থলচর প্রাণীও _____ পাঠাতে ও গ্রহণ করতে পারে।",
+   "explanation": "প্যারাগ্রাফ ৫-এ আছে ছোট প্রাণীরা seismic communication ব্যবহার করে, কিন্তু O'Connell-Rodwell প্রথম বলেন যে বিশাল স্থলচর প্রাণীও seismic signals পাঠায় ও গ্রহণ করে। উত্তর seismic signals।",
+   "tip": "sending and receiving = send and receive।"
+  },
+  "36": {
+   "ans": "auditory communication",
+   "question": "_____ ছাড়াও যোগাযোগের অন্য উপায় থাকতে পারে।",
+   "explanation": "প্যারাগ্রাফ ৫-এ planthopper-এর আচরণ দেখে তিনি ভাবেন, শুধু auditory communication (শ্রবণনির্ভর যোগাযোগ) একমাত্র বিষয় নয়। তাই ‘besides’ = ‘not the only thing’, উত্তর auditory communication।",
+   "tip": "besides মানে ‘ছাড়াও’, প্যাসেজে ‘not the only’ ধরনের শব্দ খুঁজুন।"
+  },
+  "37": {
+   "ans": "mate",
+   "question": "হাতির পাল যখন একটি _____ খুঁজছে।",
+   "explanation": "প্যারাগ্রাফ ৬-এ আছে, এত বিশাল বনভূমিতে হাতির জন্য mate (সঙ্গী) খুঁজে পাওয়াই কঠিন, তাই দীর্ঘ দূরত্বে যোগাযোগ জরুরি। উত্তর mate।"
+  },
+  "38": {
+   "ans": "ground",
+   "question": "২০০২ সালের গবেষণায় দেখা গেছে হাতিরা _____ এর মধ্য দিয়ে সতর্কবার্তা শনাক্ত করতে পারে।",
+   "explanation": "প্যারাগ্রাফ ৭-এ আছে ২০০২ সালের গবেষণায় প্রমাণ হয় হাতিরা ground (মাটি) দিয়ে পাঠানো সতর্কসংকেত অনুভব করতে পারে। উত্তর ground।",
+   "tip": "সাল দেওয়া থাকলে প্যাসেজে সেই সাল স্ক্যান করুন।"
+  },
+  "39": {
+   "ans": "A",
+   "question": "প্যাসেজ অনুযায়ী টিকে থাকার জন্য হাতির কখন দীর্ঘ দূরত্বে যোগাযোগ করা দরকার?",
+   "explanation": "প্যারাগ্রাফ ৬-এ বলা আছে প্রজননক্ষম পাল শিকারি প্রাণী সম্পর্কে সতর্কবার্তা পাঠাতে নিম্ন কম্পাঙ্কের শব্দ ব্যবহার করে। তাই A সঠিক। B ভুল, কারণ মানুষের সঙ্গে বাচ্চা হাতির দেখা হওয়ার কথা নেই। C ভুল, কারণ বড় হাতিরা একসঙ্গে জড়ো হয়ে সুরক্ষা তৈরি করে, শুধু পালিয়ে যায় না। D ভুল, কারণ estrus-এর কথা বলা হয়নি।",
+   "tip": "predator = threatening predator, এটাই মূল সংকেত।"
+  },
+  "40": {
+   "ans": "A",
+   "question": "শেষ প্যারাগ্রাফে তিন ধরনের রেকর্ডিং ব্যবহার করা পরীক্ষা সম্পর্কে লেখকের মনোভাব কী?",
+   "explanation": "শেষ প্যারাগ্রাফে গবেষক বলেন, অপরিচিত কেনিয়ার ডাক শুনেও হাতিরা জড়ো হয় ও গর্জন করে, এবং ‘I didn't expect the results to be that clear-cut’। অর্থাৎ ফল তাঁর প্রত্যাশার বাইরে ছিল, তাই A। B, C ও D-তে বর্ণিত অস্পষ্টতা বা অনিশ্চয়তার কথা প্যাসেজে নেই।",
+   "tip": "didn't expect শব্দগুলো প্রত্যাশার বাইরে ফল বোঝায়।"
+  }
+ }
+}

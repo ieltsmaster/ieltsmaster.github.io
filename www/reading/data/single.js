@@ -101,4 +101,7 @@ window.SINGLE_TESTS = [
   { n: 100, t: "Tasmanian Tiger", d: "12 Dec 2026", free: true },
   { n: 99, t: "Urban Regeneration", d: "12 Dec 2026", free: true },
   { n: 101, t: "The Good-Enough Mother", d: "12 Dec 2026", free: true },
+  { n: 102, t: "Roller Coaster", d: "19 Dec 2026", free: true },
+  { n: 103, t: "African Coins", d: "19 Dec 2026", free: true },
+  { n: 104, t: "Elephant Communication", d: "19 Dec 2026", free: true },
 ];
