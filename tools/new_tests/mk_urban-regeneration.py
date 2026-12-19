@@ -30,9 +30,9 @@ mh(17,"D","vii","intersected from east to west by a concrete footpath, and from 
 mh(18,"E","iii","The edges of the park are finished with a collection of distinctive, functional spaces"),
 mh(19,"F","v","The heart of Berlin now has a new green lung"),
 mc(20,q20,OA,"B","the German Museum of Technology was established there, attracting large numbers of visitors"),
-mc(21,"",OA,"C","the unification of the formerly divided city gave the location more centrality"),
+mc(21,q20,OA,"C","the unification of the formerly divided city gave the location more centrality"),
 mc(22,q22,OB,"A","capable of integrating different generations and social groups in a sustainable way"),
-mc(23,"",OB,"D","the need to reconcile these goals with the conservation of railway heritage also emerged"),
+mc(23,q22,OB,"D","the need to reconcile these goals with the conservation of railway heritage also emerged"),
 co(24,"24. In the middle of the new park is a 24. ----------","meadow","The project as a whole was planned around a large central meadow"),
 co(25,"25. a regular journey between its base and a 25. ----------","museum","from its parking shed to the German Museum of Technology"),
 co(26,"26. A range of sports and leisure areas are situated around the 26. ---------- of the site.","edges","The edges of the park are finished with a collection of distinctive, functional spaces")]

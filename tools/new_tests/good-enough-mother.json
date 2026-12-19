@@ -1,0 +1,413 @@
+{
+ "id": "pdf-good-enough-mother",
+ "title": "The Good-Enough Mother",
+ "passage": [
+  "Throughout history, new parents have experienced the pressures and responsibilities that come with rearing a child. The mother in particular, for biological and societal reasons, is under stress to fulfill the expectations that she and society puts on her. Donald Winnicott, a British paediatrician and psychoanalyst, broke ground and shocked those around him with his original views on the relationship between children and their mothers. Winnicott challenged the traditional and idealised view of parenting and provided theory and guidance that was more grounded in the reality of parenthood. Winnicott’s notions of the ‘good-enough’ mother and the facilitating environment that he described remain important in the study of child development.",
+  "It would not be an exaggeration to say that most parents try to provide the best for their children, and many feel guilty when they are not able to do so, especially when many women and men in the modern world try to balance personal and professional lives with perfect parenthood. This key role for adults in today’s world has led to this subject being intensively examined and various theories of parenting being created. While a variety of models have informed the development of parenting programmes, four core theories underpin the majority of them.",
+  "Social learning theory is based on the assumption that children’s behaviour will improve when appropriately reinforced; good behaviour is rewarded and bad behaviour is either ignored or appropriately sanctioned. Social learning theory-based programmes teach parents strategies for punishing child misconduct and rewarding positive behaviour.",
+  "Attachment theory is based on the notion that an infant’s ability to form a strong emotional bond with their primary caregiver is a natural part of its development. The security of this bond, also known as attachment security, is largely determined by the parents’ ability to respond sensitively and appropriately to their infant’s bids for attention. Programmes based on attachment theory therefore aim to improve parental sensitivity by increasing parents’ understanding of their children’s requirements and attachment related conduct.",
+  "Parenting styles theory is based on research that suggests children’s behaviour is directly related to their parent’s child-rearing practices. Parents who combine high levels of parental warmth with high levels of supervision are likely to have children who are more confident, more autonomous and more socially responsible. This parenting style is often referred to as an authoritative style of parenting, as it recognises the child as an individual in his or her own right. For this reason, many parenting programmes include elements that encourage parents to allow their children to experience risk-taking amidst high levels of supervision.",
+  "The model of human ecology assumes that a child’s development is determined by his or her interaction within the environments of the individual, family, school, community and culture. Each of these environments contains elements that can either improve a child’s life outcomes or place them at risk for adversity. Every family is unique in terms of these risk and protective factors influencing it. Programmes based on this model consider ways to strengthen protective factors in order to manage any on-going risks.",
+  "Winnicott’s idea of a facilitating environment created for a child by a ‘good-enough mother’, who is supported by the adults around her, rests easily alongside the theory of attachment. Winnicott’s facilitating environment is provided by an unconscious process within an ordinary mother who is fond of her baby. Winnicott suggests that during pregnancy, a mother develops a state of heightened sensitivity, which continues to be maintained for some weeks after the baby’s birth. When this heightened state passes, the mother has what Winnicott calls a ‘flight into sanity’, and she begins to be aware of the world that exists outside of her state of primary maternal preoccupation with her infant.",
+  "The good-enough mother then continues to provide an environment that facilitates healthy maturational processes in her baby. She achieves this by being the person who wards off the unpredictable and who actively provides care in the holding, handling and in the general management of the child. The good-enough mother provides physical care and meets her baby’s need for emotional warmth and love. She also protects her baby against those parts of her from which murderous feelings are brought forth when, for example, her baby screams, yells and cries continuously. By containing her own hateful feelings about her baby, and using them to intuit the baby’s terror and hate, the good-enough mother facilitates her baby’s thoughts and expressions of omnipotence by adapting to his needs until such time as he gradually begins to feel safe enough to relinquish these feelings. At this stage, the process of integration can start and the baby begins to develop a sense of ‘me’ and ‘not me’. To achieve this shift in the baby, the good-enough mother must, by a gradual process, fail to adapt to her baby’s needs in order that the baby can begin to learn to tolerate the frustrations of the world outside of himself and his mother.",
+  "Winnicott intended to take the pressure off women who became mothers, but critics have argued that Winnicott’s idea of the good-enough mother has placed the undue expectations upon the ‘real’ mother that she must shoulder most of the responsibility for the care of her baby. Furthermore, she is held responsible for how well her baby flourishes.",
+  "Like many social theories of child development, it is clear to outsiders that real life practice exhibits characteristics of all theory and most parents show parts of each theory in order to adapt naturally to whatever situations arise. Nevertheless, Winnicott’s ideas have been a source of comfort and hope to many mothers who have naturally struggled with the challenge of motherhood."
+ ],
+ "questions": [
+  {
+   "number": 27,
+   "text": "Mothers are under pressure from themselves and society’s expectations to be good mothers.",
+   "options": [
+    {
+     "letter": "YES",
+     "text": "YES"
+    },
+    {
+     "letter": "NO",
+     "text": "NO"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "yesno",
+   "answer": "YES",
+   "ngNote": false,
+   "evidence": "is under stress to fulfill the expectations that she and society puts on her"
+  },
+  {
+   "number": 28,
+   "text": "Today, the field of child development is not influenced much by Winnicott’s theories.",
+   "options": [
+    {
+     "letter": "YES",
+     "text": "YES"
+    },
+    {
+     "letter": "NO",
+     "text": "NO"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "yesno",
+   "answer": "NO",
+   "ngNote": false,
+   "evidence": "remain important in the study of child development"
+  },
+  {
+   "number": 29,
+   "text": "A man’s traditional role as the breadwinner means that he has less pressure to be an excellent parent.",
+   "options": [
+    {
+     "letter": "YES",
+     "text": "YES"
+    },
+    {
+     "letter": "NO",
+     "text": "NO"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "yesno",
+   "answer": "NOT GIVEN",
+   "ngNote": true
+  },
+  {
+   "number": 30,
+   "text": "Parenting has not been a subject that has been widely studied.",
+   "options": [
+    {
+     "letter": "YES",
+     "text": "YES"
+    },
+    {
+     "letter": "NO",
+     "text": "NO"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "yesno",
+   "answer": "NO",
+   "ngNote": false,
+   "evidence": "this subject being intensively examined"
+  },
+  {
+   "number": 31,
+   "text": "31. Based on how reactions to children’s ------- are reinforced.",
+   "options": [],
+   "type": "completion",
+   "answer": "behaviour",
+   "ngNote": false,
+   "evidence": "children’s behaviour will improve when appropriately reinforced"
+  },
+  {
+   "number": 32,
+   "text": "32. Parents can be taught -------",
+   "options": [],
+   "type": "completion",
+   "answer": "strategies",
+   "ngNote": false,
+   "evidence": "teach parents strategies for punishing child misconduct"
+  },
+  {
+   "number": 33,
+   "text": "33. Based on the powerful ------- between an infant and its caregiver",
+   "options": [],
+   "type": "completion",
+   "answer": "emotional bond",
+   "ngNote": false,
+   "evidence": "a strong emotional bond with their primary caregiver",
+   "acceptedAnswers": [
+    "emotional bond",
+    "bond"
+   ]
+  },
+  {
+   "number": 34,
+   "text": "34. Parents can be taught a better sensitivity and ------- of children’s needs and behaviour.",
+   "options": [],
+   "type": "completion",
+   "answer": "understanding",
+   "ngNote": false,
+   "evidence": "increasing parents’ understanding of their children’s requirements"
+  },
+  {
+   "number": 35,
+   "text": "35. Parents are taught to encourage appropriate -------",
+   "options": [],
+   "type": "completion",
+   "answer": "risk-taking",
+   "ngNote": false,
+   "evidence": "experience risk-taking amidst high levels of supervision",
+   "acceptedAnswers": [
+    "risk-taking",
+    "risk taking"
+   ]
+  },
+  {
+   "number": 36,
+   "text": "36. Based on a child’s relationship with its environment and the risks ------- within it.",
+   "options": [],
+   "type": "completion",
+   "answer": "protective factors",
+   "ngNote": false,
+   "evidence": "strengthen protective factors"
+  },
+  {
+   "number": 37,
+   "text": "37. an ------- on the part of the mother builds the relationship between mother and child.",
+   "options": [],
+   "type": "completion",
+   "answer": "unconscious process",
+   "ngNote": false,
+   "evidence": "provided by an unconscious process within an ordinary mother"
+  },
+  {
+   "number": 38,
+   "text": "38. The good-enough mother manages her child to develop his/her healthy -------",
+   "options": [],
+   "type": "completion",
+   "answer": "maturational processes",
+   "ngNote": false,
+   "evidence": "facilitates healthy maturational processes in her baby"
+  },
+  {
+   "number": 39,
+   "text": "39. the baby slowly realises he/she is safe and must abandon its feelings of -------",
+   "options": [],
+   "type": "completion",
+   "answer": "omnipotence",
+   "ngNote": false,
+   "evidence": "facilitates her baby’s thoughts and expressions of omnipotence"
+  },
+  {
+   "number": 40,
+   "text": "40. Critics say Winnicott ... increased ------- that she must be solely responsible for rearing the child successfully.",
+   "options": [],
+   "type": "completion",
+   "answer": "undue expectations",
+   "ngNote": false,
+   "evidence": "has placed the undue expectations upon the ‘real’ mother",
+   "acceptedAnswers": [
+    "undue expectations",
+    "expectations"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "start": 27,
+   "end": 30,
+   "title": "Questions 27–30",
+   "questionType": "yes_no_not_given",
+   "instructionSource": "source-pdf",
+   "instruction": "Do the following statements agree with the views of the writer of the text?\nIn boxes 27–30 on your answer sheet, write\nYES if the statement agrees with the writer’s views\nNO if the statement doesn’t agree with the writer’s views\nNOT GIVEN if it is impossible to say what the writer thinks about this",
+   "options": []
+  },
+  {
+   "start": 31,
+   "end": 36,
+   "title": "Questions 31–36",
+   "questionType": "table_completion",
+   "instructionSource": "source-pdf",
+   "instruction": "Complete the table below.\nWrite NO MORE THAN TWO WORDS from the text for each answer.\nWrite your answers in boxes 31–36 on your answer sheet.",
+   "options": [],
+   "tableData": {
+    "caption": "Four Core Theories of Parenting",
+    "headers": [
+     "Theory",
+     "Description"
+    ],
+    "rows": [
+     [
+      {
+       "text": "Social Learning Theory",
+       "rowspan": 3
+      },
+      {
+       "q": 31,
+       "prefix": "Based on how reactions to children’s ",
+       "suffix": " are reinforced."
+      }
+     ],
+     [
+      {
+       "skip": true
+      },
+      "Good conduct is rewarded and poor conduct ignored or sanctioned."
+     ],
+     [
+      {
+       "skip": true
+      },
+      {
+       "q": 32,
+       "prefix": "Parents can be taught ",
+       "suffix": ""
+      }
+     ],
+     [
+      {
+       "text": "Attachment Theory",
+       "rowspan": 2
+      },
+      {
+       "q": 33,
+       "prefix": "Based on the powerful ",
+       "suffix": " between an infant and its caregiver and how this is created by how parents deal with their children’s needs."
+      }
+     ],
+     [
+      {
+       "skip": true
+      },
+      {
+       "q": 34,
+       "prefix": "Parents can be taught a better sensitivity and ",
+       "suffix": " of children’s needs and behaviour."
+      }
+     ],
+     [
+      {
+       "text": "Parenting Styles Theory",
+       "rowspan": 3
+      },
+      "Based on the relationship between a child’s behaviour and the parents’ parenting skills."
+     ],
+     [
+      {
+       "skip": true
+      },
+      "Also known as an authoritative style."
+     ],
+     [
+      {
+       "skip": true
+      },
+      {
+       "q": 35,
+       "prefix": "Parents are taught to encourage appropriate ",
+       "suffix": ""
+      }
+     ],
+     [
+      "Human Ecology",
+      {
+       "q": 36,
+       "prefix": "Based on a child’s relationship with its environment and the risks ",
+       "suffix": " within it."
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "start": 37,
+   "end": 40,
+   "title": "Questions 37–40",
+   "questionType": "summary_completion",
+   "instructionSource": "source-pdf",
+   "instruction": "Complete the summary below.\nWrite NO MORE THAN TWO WORDS from the text for each answer.\nWrite your answers in boxes 37–40 on your answer sheet.",
+   "summaryTitle": "The Good-Enough Mother",
+   "summaryTitleStyle": "center-bold",
+   "renderMode": "numbered_tokens",
+   "summaryText": "Winnicott’s theories are linked to the theory of attachment - an {{37}} on the part of the mother builds the relationship between mother and child. A mother’s heightened sensitivity before and after birth soon changes and allows her to realise how life carries on away from her child.\nThe good-enough mother manages her child to develop his/her healthy {{38}} She provides care and love and deals with the natural negative feelings produced by the pressure of caring for a baby. By doing so, the baby slowly realises he/she is safe and must abandon its feelings of {{39}}. In order to succeed, a good-enough mother must fail to fulfil some of the baby’s needs, so the baby learns the realities and independence of life.\nCritics say Winnicott did not alleviate pressure from mothers, but increased {{40}} that she must be solely responsible for rearing the child successfully."
+  }
+ ],
+ "explain": {
+  "27": {
+   "ans": "YES",
+   "question": "মায়েরা নিজেদের এবং সমাজের প্রত্যাশার কারণে ভালো মা হওয়ার চাপে থাকেন কি?",
+   "explanation": "প্রথম প্যারাগ্রাফে লেখক বলেছেন মা নিজে ও সমাজ যে প্রত্যাশা রাখে তা পূরণ করতে তিনি stress-এ থাকেন। প্রশ্নের pressure আর passage-এর stress একই অর্থ, তাই উত্তর YES।",
+   "tip": "pressure = stress, synonym খুঁজুন।"
+  },
+  "28": {
+   "ans": "NO",
+   "question": "এখন শিশুবিকাশের ক্ষেত্রে Winnicott-এর তত্ত্বের প্রভাব কম, লেখক কি তাই বলেছেন?",
+   "explanation": "প্রথম প্যারাগ্রাফের শেষে আছে Winnicott-এর ধারণা শিশুবিকাশ পড়াশোনায় এখনও গুরুত্বপূর্ণ (remain important)। প্রশ্নে বলা হয়েছে প্রভাব কম, যা উল্টো কথা, তাই উত্তর NO।",
+   "tip": "remain important মানে এখনও গুরুত্বপূর্ণ, not influenced much-এর বিপরীত।"
+  },
+  "29": {
+   "ans": "NOT GIVEN",
+   "question": "পুরুষের breadwinner ভূমিকার কারণে তার ভালো বাবা হওয়ার চাপ কম, লেখক কি তা বলেছেন?",
+   "explanation": "দ্বিতীয় প্যারাগ্রাফে নারী ও পুরুষ দুজনের কথা আছে, কিন্তু breadwinner ভূমিকা বা পুরুষের চাপ কম হওয়ার বিষয়ে কিছুই বলা হয়নি। তাই উত্তর NOT GIVEN।",
+   "tip": "শুধু men শব্দ থাকলেই উত্তর মেলে না, পুরো ধারণা থাকতে হবে।"
+  },
+  "30": {
+   "ans": "NO",
+   "question": "লেখক কি বলেছেন parenting নিয়ে ব্যাপক গবেষণা হয়নি?",
+   "explanation": "দ্বিতীয় প্যারাগ্রাফে বলা আছে এই বিষয়টি intensively examined হয়েছে এবং নানা তত্ত্ব তৈরি হয়েছে। অর্থাৎ ব্যাপক গবেষণা হয়েছে, প্রশ্নের উল্টো। তাই উত্তর NO।",
+   "tip": "not widely studied বনাম intensively examined, স্পষ্ট বিপরীত।"
+  },
+  "31": {
+   "ans": "behaviour",
+   "question": "Social Learning Theory শিশুদের কিসের প্রতিক্রিয়া শক্তিশালী করার ওপর ভিত্তি করে?",
+   "explanation": "তৃতীয় প্যারাগ্রাফে আছে children’s behaviour appropriately reinforced হলে উন্নতি হয়। তাই শূন্যস্থানে behaviour।",
+   "tip": "exact word নিন: behaviour।"
+  },
+  "32": {
+   "ans": "strategies",
+   "question": "এই তত্ত্বে অভিভাবকদের কী শেখানো যায়?",
+   "explanation": "একই প্যারাগ্রাফে আছে programmes teach parents strategies, অর্থাৎ শাস্তি ও পুরস্কারের কৌশল। তাই উত্তর strategies।",
+   "tip": "taught = teach parents, তার পরের শব্দ দেখুন।"
+  },
+  "33": {
+   "ans": "emotional bond",
+   "question": "Attachment Theory শিশু ও যত্নকারীর মধ্যে কোন শক্তিশালী সম্পর্কের ওপর দাঁড়িয়ে?",
+   "explanation": "চতুর্থ প্যারাগ্রাফে strong emotional bond with primary caregiver বলা আছে। powerful = strong, তাই উত্তর emotional bond।",
+   "tip": "দুই শব্দের সীমা, তাই emotional bond।"
+  },
+  "34": {
+   "ans": "understanding",
+   "question": "অভিভাবকদের sensitivity ছাড়া আর কী উন্নত করা শেখানো হয়?",
+   "explanation": "চতুর্থ প্যারাগ্রাফে আছে increasing parents’ understanding of their children’s requirements। needs = requirements, তাই উত্তর understanding।",
+   "tip": "better sensitivity and ___ এর পরে noun দরকার।"
+  },
+  "35": {
+   "ans": "risk-taking",
+   "question": "Parenting Styles Theory-তে অভিভাবকদের কী উৎসাহিত করতে শেখানো হয়?",
+   "explanation": "পঞ্চম প্যারাগ্রাফে আছে সন্তানদের high supervision-এর মধ্যে risk-taking অভিজ্ঞতা পেতে দিতে উৎসাহিত করা হয়। তাই উত্তর risk-taking।",
+   "tip": "encourage শব্দ ধরে ‘allow children to experience’ অংশ দেখুন।"
+  },
+  "36": {
+   "ans": "protective factors",
+   "question": "Human Ecology মডেল পরিবেশের ঝুঁকির পাশাপাশি কী বিবেচনা করে?",
+   "explanation": "প্যারাগ্রাফের শেষে আছে এই মডেলের programme ঝুঁকি সামলাতে protective factors শক্তিশালী করার উপায় দেখে। তাই উত্তর protective factors।",
+   "tip": "risk শব্দের কাছেই নয়, শেষ বাক্যে উত্তর আছে।"
+  },
+  "37": {
+   "ans": "unconscious process",
+   "question": "কিসের মাধ্যমে মা ও শিশুর সম্পর্ক গড়ে ওঠে?",
+   "explanation": "ষষ্ঠ প্যারাগ্রাফে বলা আছে facilitating environment আসে একজন সাধারণ মায়ের মধ্যে থাকা unconscious process থেকে। তাই উত্তর unconscious process।",
+   "tip": "an এর পরে ব্যঞ্জনবর্ণ-শুরু শব্দ নয়, স্বরবর্ণ-শুরু শব্দ খুঁজুন।"
+  },
+  "38": {
+   "ans": "maturational processes",
+   "question": "good-enough মা শিশুর কোন সুস্থ বিকাশ সহজ করেন?",
+   "explanation": "সপ্তম প্যারাগ্রাফে আছে তিনি healthy maturational processes সহজ করে এমন পরিবেশ দেন। তাই উত্তর maturational processes।",
+   "tip": "healthy শব্দের পরের অংশটি নিন।"
+  },
+  "39": {
+   "ans": "omnipotence",
+   "question": "নিরাপদ বোধ করলে শিশু কোন অনুভূতি ছেড়ে দেয়?",
+   "explanation": "সপ্তম প্যারাগ্রাফে আছে শিশু নিরাপদ বোধ করলে omnipotence-এর অনুভূতি relinquish (ত্যাগ) করে। abandon = relinquish, তাই উত্তর omnipotence।",
+   "tip": "abandon = relinquish।"
+  },
+  "40": {
+   "ans": "undue expectations",
+   "question": "সমালোচকদের মতে Winnicott মায়ের ওপর কী বাড়িয়েছেন?",
+   "explanation": "অষ্টম প্যারাগ্রাফে সমালোচকেরা বলেন এই ধারণা বাস্তব মায়ের ওপর undue expectations চাপিয়েছে যে তাকেই বেশির ভাগ দায়িত্ব নিতে হবে। তাই উত্তর undue expectations।",
+   "tip": "increased এর পরে noun phrase, দুই শব্দের মধ্যে।"
+  }
+ }
+}

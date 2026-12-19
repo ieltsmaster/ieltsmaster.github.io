@@ -1,9 +1,9 @@
 import json,subprocess,re,os
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')
 pdf=os.path.join(R,'tools/new_pdfs/The Good-Enough Mother.pdf')
-raw=subprocess.run(['pdftotext','-f','1','-l','3',pdf,'-'],capture_output=True,text=True).stdout
+raw=subprocess.run(['pdftotext','-layout','-f','1','-l','3',pdf,'-'],capture_output=True,text=True).stdout
 raw=raw.split('The Good-Enough Mother',1)[1].split('Questions 27')[0]
-raw=re.sub(r'Shakhawoat Hossen.*?Page','',raw)
+raw=re.sub(r'\s*[^\n]*Shakhawoat Hossen[^\n]*\s*','\n',raw,count=0)
 raw=raw.replace('supervision.The model','supervision.\n\nThe model')
 P=[]
 for b in re.split(r'\n\s*\n',raw):

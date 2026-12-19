@@ -99,4 +99,6 @@ window.SINGLE_TESTS = [
   { n: 96, t: "Herbal Medicines", d: "5 Dec 2026", free: true },
   { n: 97, t: "Rebranding Art Museums", d: "5 Dec 2026", free: true },
   { n: 100, t: "Tasmanian Tiger", d: "12 Dec 2026", free: true },
+  { n: 99, t: "Urban Regeneration", d: "12 Dec 2026", free: true },
+  { n: 101, t: "The Good-Enough Mother", d: "12 Dec 2026", free: true },
 ];
