@@ -1,0 +1,562 @@
+{
+ "id": "pdf-childrens-literature",
+ "title": "Children's Literature",
+ "passage": [
+  "Who studies children’s literature and what is it that they study? The answers to this question are complex and messy, because of the many confounding factors which exist in this field.",
+  "Firstly, unlike literature for adults, Children’s literature is not generally written by its own readers. Adults write for children, and thus adult perceptions of what children are and of what they could and should be become woven into the literature.",
+  "Furthermore, some of those who study children’s literature (and those who write certain kinds of children’s books) are less interested in literary values than in the kinds of lessons it can teach— either in terms of creating better children or in terms of serving a particular curriculum. The issue of how a teacher can use a children’s book is often contentious, but even outside the classroom, much material for children is still didactic.",
+  "Thirdly, while almost all literature is currently promoted within a strong commercial matrix, children’s literature is often especially targeted for marketing initiatives. This fact means that readers are often recruited with a message that is negligibly literary and significantly oriented to ideas of consumption. Daniel Hade (2002) has raised useful questions about whether children’s experience of reading is altered when their books are part of a larger marketing framework involving the movie, the game, and the toy of a popular children’s book. How children perceive and respond to their stories in this new context is an important question.",
+  "It is also important to note that texts in an ever-increasing range of new media compete with print media for the attention of the child reader, and create definitional issues for scholars. Does the term literature’ exclusively imply a verbal text? If not, where are the limits? Could a literary computer game ever be considered a work of literature? If not, what kind of attention should be paid to it, since children themselves undoubtedly perceive their print literature as part of a broader continuum? The internet provides one forum through which children now communicate with each other. (In 2003, the internet search engine Google listed 7,920,000 sites relating to the Harry Potter novels; even allowing for duplication and dead ends, that is a number with revolutionary implications.)",
+  "Finally, in the context of the higher education institutions where the formal study of children’s literature of often located, at least three disciplinary frameworks (English, education, and librarianship) fragment the focus of scholarly study of children’s literature.",
+  "How is the value of the imaginative encounter with the work of literature sustained and honored among such a welter of conflicting interests? One route through this maze is to ask the child readers for help. As David Lewis (2001) has perceptively noted, what children think of reading is not usually the same as what adults think, whether teachers or parents. As Lewis points out children ‘sometimes see more and they often see differently’. If those who study reading can explore children’s perceptions as well as those of adults, their understanding of the nature of reading will be enhanced.",
+  "Lewis makes a further valid point when he adds that exploring children’s perceptions is usually justified for educational reasons: “It is true that a better understanding of how children read and how they learn to read, is a prerequisite to improved approaches to teaching. However, it can also be argued, as Lewis rightly does, that when children’s responses to literature are accessed and interpreted, they frequently lead to an understanding of how picture books appeal to children.",
+  "Young people’s accounts of what and how they read also enable a more sophisticated description of many of the complex processes involved in reading. All descriptions of reading run the risk of solipsism: i.e. this is how I read so this is what reading is for everyone. Asking other readers how they read, however, reduces that risk. For example, if I am a strong visualizer as I read, I may consider that visualization is a key component of successful reading and I may judge books by their capacity to evoke a vivid visual response. Other readers, however, may help me to realize that not everyone reads with mental pictures. Some readers respond to the patterns of the words, ‘hearing’ them inaudibly like a subliminal radio program. Others respond to the patterns of feelings in the story, responding with an emotional connection. Talking to competent readers, of all ages, provides a better understanding of reading experiences.",
+  "Children’s insights are even more important when it comes to understanding the significance of print literature as one aspect of literary culture. Too often adults assume that reading any book at all is a more worthwhile experience than playing a digital game of any kind. A humbler approach would include asking why the game appeals to the player. Many adults will probably never develop the automatic skills to precess a game as readily as they can read a book. This does not indicate that a book is better, but that a particular set of skills is absent Non-players must acknowledge that some fictional universes are thus closed to them, and a logical response would be to find someone who can guide them to the pleasures and challenges of the gaming world. Games need to be judged individually just as books do, and any evaluative framework needs to take this into account."
+ ],
+ "questions": [
+  {
+   "number": 1,
+   "text": "Which of the following best summarises the writer’s argument in the second paragraph?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Children are portrayed as adults see them."
+    },
+    {
+     "letter": "B",
+     "text": "Children are unable to write their own stories."
+    },
+    {
+     "letter": "C",
+     "text": "Adults fail to stimulate children’s imaginations."
+    },
+    {
+     "letter": "D",
+     "text": "Adult literature is too difficult for children."
+    }
+   ],
+   "type": "mcq",
+   "answer": "A",
+   "ngNote": false,
+   "evidence": "Adults write for children, and thus adult perceptions of what children are and of what they could and should be become woven into the literature."
+  },
+  {
+   "number": 2,
+   "text": "In the third paragraph, what does the writer say is the main interest of some people who study children’s literature?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "the quality of the writing"
+    },
+    {
+     "letter": "B",
+     "text": "the imaginative content of stories"
+    },
+    {
+     "letter": "C",
+     "text": "the instructive nature of children’s books"
+    },
+    {
+     "letter": "D",
+     "text": "the way children are written about in stories"
+    }
+   ],
+   "type": "mcq",
+   "answer": "C",
+   "ngNote": false,
+   "evidence": "are less interested in literary values than in the kinds of lessons it can teach"
+  },
+  {
+   "number": 3,
+   "text": "The main point of the writer’s argument in the fifth paragraph is to",
+   "options": [
+    {
+     "letter": "A",
+     "text": "demonstrate that academics consider computer games to be a logical extension of children’s literature."
+    },
+    {
+     "letter": "B",
+     "text": "explore the impact of computers on the boundaries of children’s literature."
+    },
+    {
+     "letter": "C",
+     "text": "illustrate that literature and computer games have from different origins."
+    },
+    {
+     "letter": "D",
+     "text": "prove that children are using computers more than they are reading literature."
+    }
+   ],
+   "type": "mcq",
+   "answer": "B",
+   "ngNote": false,
+   "evidence": "texts in an ever-increasing range of new media compete with print media for the attention of the child reader, and create definitional issues for scholars"
+  },
+  {
+   "number": 4,
+   "text": "Children tend to make a clear distinction between print literature and electronic media.",
+   "options": [
+    {
+     "letter": "YES",
+     "text": "YES"
+    },
+    {
+     "letter": "NO",
+     "text": "NO"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "yesno",
+   "answer": "NO",
+   "ngNote": false,
+   "evidence": "children themselves undoubtedly perceive their print literature as part of a broader continuum"
+  },
+  {
+   "number": 5,
+   "text": "The study of children’s literature at higher education institutions is restricted to one subject area.",
+   "options": [
+    {
+     "letter": "YES",
+     "text": "YES"
+    },
+    {
+     "letter": "NO",
+     "text": "NO"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "yesno",
+   "answer": "NO",
+   "ngNote": false,
+   "evidence": "at least three disciplinary frameworks (English, education, and librarianship) fragment the focus of scholarly study of children’s literature"
+  },
+  {
+   "number": 6,
+   "text": "Exploring children’s perceptions of reading will assist parents to choose suitable books for children.",
+   "options": [
+    {
+     "letter": "YES",
+     "text": "YES"
+    },
+    {
+     "letter": "NO",
+     "text": "NO"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "yesno",
+   "answer": "NOT GIVEN",
+   "ngNote": true,
+   "evidence": ""
+  },
+  {
+   "number": 7,
+   "text": "Adults may appreciate the appeal of illustrated stories better, if they have more information on how children read.",
+   "options": [
+    {
+     "letter": "YES",
+     "text": "YES"
+    },
+    {
+     "letter": "NO",
+     "text": "NO"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "yesno",
+   "answer": "YES",
+   "ngNote": false,
+   "evidence": "when children’s responses to literature are accessed and interpreted, they frequently lead to an understanding of how picture books appeal to children"
+  },
+  {
+   "number": 8,
+   "text": "Children should be asked what features they would like digital games to include.",
+   "options": [
+    {
+     "letter": "YES",
+     "text": "YES"
+    },
+    {
+     "letter": "NO",
+     "text": "NO"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "yesno",
+   "answer": "NOT GIVEN",
+   "ngNote": true,
+   "evidence": ""
+  },
+  {
+   "number": 9,
+   "text": "Young people’s accounts of how they read lead to",
+   "options": [
+    {
+     "letter": "A",
+     "text": "accepting that literature exists in a variety of forms today"
+    },
+    {
+     "letter": "B",
+     "text": "verbalising the words in their heads"
+    },
+    {
+     "letter": "C",
+     "text": "discovering the reading techniques used by others"
+    },
+    {
+     "letter": "D",
+     "text": "the style of written stories changing over time"
+    },
+    {
+     "letter": "E",
+     "text": "the lack of some specific abilities"
+    },
+    {
+     "letter": "F",
+     "text": "a deeper knowledge of the intricacies of reading"
+    },
+    {
+     "letter": "G",
+     "text": "children teaching adults to play computer games"
+    },
+    {
+     "letter": "H",
+     "text": "creating a variety of images in their minds."
+    }
+   ],
+   "type": "matching_endings",
+   "answer": "F",
+   "ngNote": false,
+   "evidence": "enable a more sophisticated description of many of the complex processes involved in reading"
+  },
+  {
+   "number": 10,
+   "text": "The risk of solipsism is reduced by",
+   "options": [
+    {
+     "letter": "A",
+     "text": "accepting that literature exists in a variety of forms today"
+    },
+    {
+     "letter": "B",
+     "text": "verbalising the words in their heads"
+    },
+    {
+     "letter": "C",
+     "text": "discovering the reading techniques used by others"
+    },
+    {
+     "letter": "D",
+     "text": "the style of written stories changing over time"
+    },
+    {
+     "letter": "E",
+     "text": "the lack of some specific abilities"
+    },
+    {
+     "letter": "F",
+     "text": "a deeper knowledge of the intricacies of reading"
+    },
+    {
+     "letter": "G",
+     "text": "children teaching adults to play computer games"
+    },
+    {
+     "letter": "H",
+     "text": "creating a variety of images in their minds."
+    }
+   ],
+   "type": "matching_endings",
+   "answer": "C",
+   "ngNote": false,
+   "evidence": "Asking other readers how they read, however, reduces that risk."
+  },
+  {
+   "number": 11,
+   "text": "Strong visualisers judge books on the basis that they are",
+   "options": [
+    {
+     "letter": "A",
+     "text": "accepting that literature exists in a variety of forms today"
+    },
+    {
+     "letter": "B",
+     "text": "verbalising the words in their heads"
+    },
+    {
+     "letter": "C",
+     "text": "discovering the reading techniques used by others"
+    },
+    {
+     "letter": "D",
+     "text": "the style of written stories changing over time"
+    },
+    {
+     "letter": "E",
+     "text": "the lack of some specific abilities"
+    },
+    {
+     "letter": "F",
+     "text": "a deeper knowledge of the intricacies of reading"
+    },
+    {
+     "letter": "G",
+     "text": "children teaching adults to play computer games"
+    },
+    {
+     "letter": "H",
+     "text": "creating a variety of images in their minds."
+    }
+   ],
+   "type": "matching_endings",
+   "answer": "H",
+   "ngNote": false,
+   "evidence": "I may judge books by their capacity to evoke a vivid visual response"
+  },
+  {
+   "number": 12,
+   "text": "Children’s insights are important in",
+   "options": [
+    {
+     "letter": "A",
+     "text": "accepting that literature exists in a variety of forms today"
+    },
+    {
+     "letter": "B",
+     "text": "verbalising the words in their heads"
+    },
+    {
+     "letter": "C",
+     "text": "discovering the reading techniques used by others"
+    },
+    {
+     "letter": "D",
+     "text": "the style of written stories changing over time"
+    },
+    {
+     "letter": "E",
+     "text": "the lack of some specific abilities"
+    },
+    {
+     "letter": "F",
+     "text": "a deeper knowledge of the intricacies of reading"
+    },
+    {
+     "letter": "G",
+     "text": "children teaching adults to play computer games"
+    },
+    {
+     "letter": "H",
+     "text": "creating a variety of images in their minds."
+    }
+   ],
+   "type": "matching_endings",
+   "answer": "A",
+   "ngNote": false,
+   "evidence": "Children’s insights are even more important when it comes to understanding the significance of print literature as one aspect of literary culture."
+  },
+  {
+   "number": 13,
+   "text": "When adults read a book more easily than they play a digital game it simply suggests",
+   "options": [
+    {
+     "letter": "A",
+     "text": "accepting that literature exists in a variety of forms today"
+    },
+    {
+     "letter": "B",
+     "text": "verbalising the words in their heads"
+    },
+    {
+     "letter": "C",
+     "text": "discovering the reading techniques used by others"
+    },
+    {
+     "letter": "D",
+     "text": "the style of written stories changing over time"
+    },
+    {
+     "letter": "E",
+     "text": "the lack of some specific abilities"
+    },
+    {
+     "letter": "F",
+     "text": "a deeper knowledge of the intricacies of reading"
+    },
+    {
+     "letter": "G",
+     "text": "children teaching adults to play computer games"
+    },
+    {
+     "letter": "H",
+     "text": "creating a variety of images in their minds."
+    }
+   ],
+   "type": "matching_endings",
+   "answer": "E",
+   "ngNote": false,
+   "evidence": "This does not indicate that a book is better, but that a particular set of skills is absent"
+  },
+  {
+   "number": 14,
+   "text": "What was the writer’s main purpose in writing this article?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "to evaluate how the process of reading fits into children’s literature studies"
+    },
+    {
+     "letter": "B",
+     "text": "to discuss the impact of the increasing commercial influence on children’s literature studies"
+    },
+    {
+     "letter": "C",
+     "text": "to review the challenges in the field of children’s literature studies and suggest how to proceed"
+    },
+    {
+     "letter": "D",
+     "text": "to provide arguments in favor of including computerized forms of children’s literature studies"
+    }
+   ],
+   "type": "mcq",
+   "answer": "C",
+   "ngNote": false,
+   "evidence": "One route through this maze is to ask the child readers for help."
+  }
+ ],
+ "groups": [
+  {
+   "start": 1,
+   "end": 3,
+   "title": "Questions 1–3",
+   "questionType": "multiple_choice",
+   "instructionSource": "source-pdf",
+   "instruction": "Choose the correct letter A, B, C or D.\nWrite the correct answer in boxes 1–3 on your answer sheet."
+  },
+  {
+   "start": 4,
+   "end": 8,
+   "title": "Questions 4–8",
+   "questionType": "yes_no_not_given",
+   "instructionSource": "source-pdf",
+   "instruction": "Do the following statements agree with the views of the writer in Reading Passage?\nIn boxes 4–8 on your answer sheet, write\nYES if the statement agrees with the views of the writer\nNO if the statement contradicts the views of the writer\nNOT GIVEN if it is impossible to say what the writer thinks about this"
+  },
+  {
+   "start": 9,
+   "end": 13,
+   "title": "Questions 9–13",
+   "questionType": "matching_sentence_endings",
+   "instructionSource": "source-pdf",
+   "instruction": "Complete each sentence with the correct ending, A–H, below.\nWrite the correct letter, A–H, in boxes 9–13 on your answer sheet."
+  },
+  {
+   "start": 14,
+   "end": 14,
+   "title": "Question 14",
+   "questionType": "multiple_choice",
+   "instructionSource": "source-pdf",
+   "instruction": "Choose the correct letter A, B, C or D.\nWrite the correct letter in box 14 on your answer sheet."
+  }
+ ],
+ "explain": {
+  "1": {
+   "ans": "A",
+   "question": "দ্বিতীয় প্যারাগ্রাফে লেখকের যুক্তির সারাংশ কোনটি?",
+   "explanation": "লেখক বলেছেন শিশুসাহিত্য সাধারণত শিশুরা নিজে লেখে না, প্রাপ্তবয়স্করা লেখে। ফলে শিশুরা কী এবং কেমন হওয়া উচিত, সে বিষয়ে বড়দের ধারণা সাহিত্যে মিশে যায়। অর্থাৎ শিশুদের বড়দের দৃষ্টিতে দেখানো হয়, তাই উত্তর A।",
+   "tip": "B ভুল: শিশুরা লিখতে অক্ষম—এমন কথা নেই, শুধু সাধারণত লেখে না বলা হয়েছে।"
+  },
+  "2": {
+   "ans": "C",
+   "question": "তৃতীয় প্যারাগ্রাফে লেখক বলেছেন কিছু গবেষকের মূল আগ্রহ কী?",
+   "explanation": "প্যাসেজে আছে তাঁরা সাহিত্যের মানের চেয়ে বইটি কী ধরনের শিক্ষা (lessons) দিতে পারে তাতে বেশি আগ্রহী। শিক্ষামূলক বা instructive বৈশিষ্ট্যই তাঁদের মূল আগ্রহ, তাই উত্তর C।",
+   "tip": "lessons it can teach = instructive nature।"
+  },
+  "3": {
+   "ans": "B",
+   "question": "পঞ্চম প্যারাগ্রাফের মূল বক্তব্য কী?",
+   "explanation": "এই প্যারাগ্রাফে বলা হয়েছে নতুন মিডিয়া (কম্পিউটার গেম, ইন্টারনেট) ছাপা সাহিত্যের সঙ্গে শিশুদের মনোযোগের জন্য প্রতিযোগিতা করছে এবং ‘সাহিত্য’ বলতে কী বোঝায়, তার সীমা নিয়ে প্রশ্ন তুলছে। অর্থাৎ কম্পিউটারের প্রভাবে সাহিত্যের সীমানা নিয়ে আলোচনা, তাই উত্তর B।",
+   "tip": "definitional issues ও limits মানে সীমানা/সংজ্ঞার প্রশ্ন।"
+  },
+  "4": {
+   "ans": "NO",
+   "question": "শিশুরা ছাপা সাহিত্য ও ইলেকট্রনিক মিডিয়ার মধ্যে স্পষ্ট পার্থক্য করে।",
+   "explanation": "লেখক বলেছেন শিশুরা নিজেরাই ছাপা সাহিত্যকে একটি বিস্তৃত ধারাবাহিকতার (broader continuum) অংশ হিসেবে দেখে। অর্থাৎ তারা আলাদা করে না, তাই উত্তর NO।",
+   "tip": "clear distinction বনাম broader continuum—বিপরীত।"
+  },
+  "5": {
+   "ans": "NO",
+   "question": "উচ্চশিক্ষা প্রতিষ্ঠানে শিশুসাহিত্য পড়া মাত্র একটি বিষয়ের মধ্যে সীমাবদ্ধ।",
+   "explanation": "প্যাসেজে বলা আছে অন্তত তিনটি বিষয়ভিত্তিক কাঠামো (English, education, librarianship) এই পড়াশোনাকে ভাগ করে দেয়। তাই এটি একটি বিষয়ে সীমাবদ্ধ নয়, উত্তর NO।",
+   "tip": "three বনাম one—সরাসরি বিরোধ।"
+  },
+  "6": {
+   "ans": "NOT GIVEN",
+   "question": "শিশুদের পড়ার ধারণা জানলে অভিভাবকরা শিশুদের জন্য উপযুক্ত বই বাছাই করতে পারবেন।",
+   "explanation": "প্যাসেজে শিক্ষা উন্নত করা এবং picture book কেন শিশুদের আকর্ষণ করে তা বোঝার কথা আছে। কিন্তু অভিভাবকদের বই বাছাইয়ে সাহায্যের কথা কোথাও নেই, তাই NOT GIVEN।",
+   "tip": "parents-এর বই বাছাইয়ের তথ্য প্যাসেজে খুঁজে পাওয়া যায় না।"
+  },
+  "7": {
+   "ans": "YES",
+   "question": "শিশুরা কীভাবে পড়ে সে সম্পর্কে বেশি জানলে বড়রা illustrated গল্পের আকর্ষণ ভালো বুঝতে পারেন।",
+   "explanation": "লেখক লুইসের কথা উদ্ধৃত করে বলেছেন শিশুদের প্রতিক্রিয়া জানা ও ব্যাখ্যা করা গেলে picture book কীভাবে শিশুদের আকর্ষণ করে তা বোঝা যায়। এটি বিবৃতির সঙ্গে মেলে, তাই YES।",
+   "tip": "picture books = illustrated stories।"
+  },
+  "8": {
+   "ans": "NOT GIVEN",
+   "question": "ডিজিটাল গেমে কী কী বৈশিষ্ট্য থাকা উচিত তা শিশুদের জিজ্ঞেস করা উচিত।",
+   "explanation": "শেষ প্যারাগ্রাফে বলা হয়েছে খেলোয়াড়ের কাছে গেমটি কেন আকর্ষণীয় তা জিজ্ঞেস করা উচিত। কিন্তু গেমে কী বৈশিষ্ট্য চায় তা জিজ্ঞেসের কথা নেই, তাই NOT GIVEN।",
+   "tip": "‘কেন আকর্ষণীয়’ এবং ‘কী ফিচার চায়’ আলাদা বিষয়।"
+  },
+  "9": {
+   "ans": "F",
+   "question": "তরুণদের নিজেদের পড়ার বিবরণ কীসের দিকে নিয়ে যায়?",
+   "explanation": "প্যাসেজে আছে তরুণদের বিবরণ পড়ার সঙ্গে জড়িত অনেক জটিল প্রক্রিয়ার আরও উন্নত বর্ণনা দিতে সাহায্য করে। অর্থাৎ পড়ার জটিলতা সম্পর্কে গভীরতর জ্ঞান, উত্তর F।",
+   "tip": "sophisticated description of complex processes = deeper knowledge of intricacies।"
+  },
+  "10": {
+   "ans": "C",
+   "question": "solipsism-এর ঝুঁকি কীভাবে কমে?",
+   "explanation": "লেখক বলেছেন, অন্য পাঠকদের কীভাবে পড়ে জিজ্ঞেস করলে এই ঝুঁকি কমে। অর্থাৎ অন্যদের পড়ার কৌশল জানা, তাই উত্তর C।",
+   "tip": "Asking other readers how they read = discovering reading techniques used by others।"
+  },
+  "11": {
+   "ans": "H",
+   "question": "যারা মনে ছবি দেখে পড়েন, তাঁরা বই বিচার করেন এই ভিত্তিতে যে বইগুলো—",
+   "explanation": "প্যাসেজে আছে strong visualizer বইকে তার স্পষ্ট দৃশ্যগত প্রতিক্রিয়া (vivid visual response) তৈরির ক্ষমতা দিয়ে বিচার করেন। অর্থাৎ মনে নানা ছবি তৈরি করা, উত্তর H।",
+   "tip": "mental pictures = images in their minds।"
+  },
+  "12": {
+   "ans": "A",
+   "question": "শিশুদের অন্তর্দৃষ্টি কীসে গুরুত্বপূর্ণ?",
+   "explanation": "প্যাসেজে আছে ছাপা সাহিত্য সাহিত্যিক সংস্কৃতির একটি অংশ মাত্র—এটি বোঝার ক্ষেত্রে শিশুদের অন্তর্দৃষ্টি আরও গুরুত্বপূর্ণ। অর্থাৎ সাহিত্য আজ নানা রূপে আছে তা মেনে নেওয়া, উত্তর A।",
+   "tip": "one aspect of literary culture = সাহিত্য নানা রূপে বিদ্যমান।"
+  },
+  "13": {
+   "ans": "E",
+   "question": "বড়রা যখন ডিজিটাল গেমের চেয়ে বই সহজে পড়তে পারেন, তা শুধু কী নির্দেশ করে?",
+   "explanation": "লেখক বলেছেন এর মানে বই ভালো তা নয়, বরং একটি বিশেষ দক্ষতার সেট অনুপস্থিত (absent)। অর্থাৎ নির্দিষ্ট কিছু সক্ষমতার অভাব, উত্তর E।",
+   "tip": "skills is absent = the lack of some specific abilities।"
+  },
+  "14": {
+   "ans": "C",
+   "question": "এই লেখাটি লেখার লেখকের মূল উদ্দেশ্য কী?",
+   "explanation": "লেখক শুরুতে শিশুসাহিত্য গবেষণার নানা জটিলতা (প্রাপ্তবয়স্কদের প্রভাব, শিক্ষা, বাণিজ্য, নতুন মিডিয়া, বিভিন্ন বিষয়) তুলে ধরেছেন। পরে ‘one route through this maze’ বলে শিশুদের মতামত জানার পথ দেখিয়েছেন। তাই উদ্দেশ্য সমস্যাগুলো পর্যালোচনা করা ও এগোনোর পথ বলা, উত্তর C।",
+   "tip": "শুরুতে challenges, শেষে way forward—এই কাঠামো দেখে উদ্দেশ্য ধরুন।"
+  }
+ }
+}

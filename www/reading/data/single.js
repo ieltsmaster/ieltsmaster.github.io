@@ -106,4 +106,7 @@ window.SINGLE_TESTS = [
   { n: 104, t: "Elephant Communication", d: "7 Nov 2026", free: true },
   { n: 105, t: "Boring Buildings", d: "24 Oct 2026", free: true },
   { n: 106, t: "How Do Plants Talk to Each Other", d: "5 Dec 2026", free: true },
+  { n: 107, t: "Agatha Christie", d: "21 Nov 2026", free: true },
+  { n: 108, t: "Can Hurricanes be Moderated or Diverted", d: "12 Sep 2026", free: true },
+  { n: 109, t: "Children's Literature", d: "28 Nov 2026", free: true },
 ];
