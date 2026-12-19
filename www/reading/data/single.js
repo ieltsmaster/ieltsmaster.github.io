@@ -104,4 +104,6 @@ window.SINGLE_TESTS = [
   { n: 102, t: "Roller Coaster", d: "19 Dec 2026", free: true },
   { n: 103, t: "African Coins", d: "19 Dec 2026", free: true },
   { n: 104, t: "Elephant Communication", d: "19 Dec 2026", free: true },
+  { n: 105, t: "Boring Buildings", d: "19 Dec 2026", free: true },
+  { n: 106, t: "How Do Plants Talk to Each Other", d: "19 Dec 2026", free: true },
 ];
