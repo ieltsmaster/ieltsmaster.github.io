@@ -96,4 +96,7 @@ window.SINGLE_TESTS = [
   { n: 94, t: "Playing Soccer", d: "10 Sep 2026", free: true },
   { n: 95, t: "The Science of Happiness", d: "28 Nov 2026", free: true },
   { n: 98, t: "Biology of Bitterness", d: "12 Sep 2026", free: true },
+  { n: 96, t: "Herbal Medicines", d: "5 Dec 2026", free: true },
+  { n: 97, t: "Rebranding Art Museums", d: "5 Dec 2026", free: true },
+  { n: 100, t: "Tasmanian Tiger", d: "12 Dec 2026", free: true },
 ];
