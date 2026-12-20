@@ -118,4 +118,5 @@ window.SINGLE_TESTS = [
   { n: 116, t: "Reclaiming the future of Aral Sea", d: "28 Nov 2026", free: true },
   { n: 117, t: "Shadow Puppet Theatre in Southeast Asia", d: "7 Nov 2026", free: true },
   { n: 118, t: "Should we stop eating meat", d: "5 Sep 2026", free: true },
+  { n: 119, t: "A Closer Examination of a Study on Verbal and Non-verbal Messages", d: "19 Dec 2026", free: true },
 ];
