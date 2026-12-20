@@ -32,7 +32,7 @@ function show(id,push,fn,tab,keep){
  if(push!==false&&(cur.id!==id||cur.fn!==fn))stack.push(cur);
  var ti=tab!=null?tab:(ORDER.indexOf(id)>=0?ORDER.indexOf(id):cur.tab);
  cur={id:id,fn:fn||null,tab:ti};
- $$('.scr').forEach(function(s){s.hidden=s.id!=='s-'+id});
+ $$('.scr').forEach(function(s){s.hidden=s.id!=='s-'+id});document.body.classList.toggle('onagent',id==='agent');
  $$('nav .tab').forEach(function(t,k){t.classList.toggle('on',k===ti)});
  $('nav').style.display=NOTAB.indexOf(id)>=0?'none':'';var gt=$('#gtop');if(gt)gt.style.display=(NOTAB.indexOf(id)>=0||ORDER.indexOf(id)<0)?'none':'';
  var y=keep?window.scrollY:0;

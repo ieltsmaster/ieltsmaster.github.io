@@ -1,12 +1,25 @@
-/* IELTS Master - AI Agent tab: chat + voice + image upload. Uses the same AI (IMApp.gem) as the rest of the app. */
+/* IELTS Master - AI Agent tab: chat + voice + image upload + chat history. Uses the same AI (IMApp.gem) as the rest of the app. */
 (function(){
 'use strict';
 var A=window.IMApp;if(!A)return;
 var $=A.$,$$=A.$$,esc=A.esc,LS=A.LS;
-var KEY='agent_chat',busy=false,voiceOut=LS.get('agent_voice',false),rec=null,listening=false,pending=null;
+var busy=false,rec=null,listening=false,pending=null,speakIdx=-1,drawerOpen=false,searchQ='';
 
-function chat(){return LS.get(KEY,[])}
-function save(c){LS.set(KEY,c.slice(-40))}
+/* ---- conversations (history) ---- */
+function convs(){return LS.get('agent_convs',[])}
+function saveConvs(c){LS.set('agent_convs',c.slice(0,30))}
+function uid(){return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+(function migrate(){var old=LS.get('agent_chat',null);if(old&&old.length&&!convs().length){saveConvs([{id:uid(),title:titleOf(old),ts:Date.now(),msgs:old}]);LS.set('agent_chat',[])}})();
+function titleOf(m){var u=(m||[]).filter(function(x){return x.r==='u'&&x.t})[0];return u?String(u.t).replace(/\s+/g,' ').slice(0,40):'New chat'}
+var activeId=LS.get('agent_active',null);
+function cur(){var c=convs(),x=c.filter(function(v){return v.id===activeId})[0];return x||null}
+function chat(){var x=cur();return x?x.msgs:[]}
+function save(msgs){
+  var c=convs(),x=c.filter(function(v){return v.id===activeId})[0];
+  if(!x){x={id:uid(),title:'New chat',ts:Date.now(),msgs:[]};activeId=x.id;LS.set('agent_active',activeId);c.unshift(x)}
+  x.msgs=msgs.slice(-60);x.ts=Date.now();x.title=titleOf(x.msgs);
+  c.sort(function(a,b){return b.ts-a.ts});saveConvs(c)}
+function newChat(){activeId=null;LS.set('agent_active',null);pending=null;stopSpeak()}
 
 /* ---- what the agent knows about the website ---- */
 function siteKnowledge(){
@@ -18,7 +31,7 @@ function siteKnowledge(){
   '- Learn: Paraphrasing, Sentence Structures, Writing Idea Generation, Learn Speaking, Vocabulary (Day sets of 50 words).\n'+
   '- Practice has 4 modules:\n'+
   '  * Reading: two tabs. "Full Test" ('+F.length+' recent-exam full tests, 3 passages, 40 questions, 60 min) and "Single Test" ('+S.length+' single passages). The Single Test tab has a search box (type a passage name), a Passage filter (All / Passage 1 / 2 / 3) and a Question Type filter (True/False/Not Given, Yes/No/Not Given, Multiple Choice, Matching Information, List of Headings, Matching Features, Matching Sentence Endings, Summary/Note/Table/Flow-chart/Sentence Completion, Short Answer, Diagram Labelling, Choose TWO). Each test has Practice mode and Exam mode, auto-marking, band score, evidence highlights and Bengali explanations in the detailed report.\n'+
-  '  * Listening: Tests 1-15 (4 parts, 40 questions, audio). Test N unlocks after you finish Full Mock Test N (Prime users can open directly). The detailed review shows a transcript; tap a transcript line to play the audio from there.\n'+
+  '  * Listening: Tests 1-15 (4 parts, 40 questions, audio). Test N unlocks after you finish Full Mock Test N (Prime users can open directly). The detailed review shows the transcript part by part; tap a transcript line to play the audio from there.\n'+
   '  * Writing: Task 1 and Task 2 practice with AI feedback (band score, strengths, fixes), Recent Exam Writing, and "Mock Test Writing" (Mock 1-15 writing tasks, unlocked after finishing that Full Mock).\n'+
   '  * Speaking: AI examiner (voice). Part 1, Part 2 (cue card, 1 min prep, 2 min speech), Part 3, Full Test and Coach mode. Feedback with band estimate.\n'+
   '- Mock Tests: Full Mock Test 1-15 = Listening + Reading + Writing + Speaking in sequence with real timers; result saved in My Results; finishing a mock unlocks the same-numbered Listening test and Mock Writing.\n'+
@@ -27,7 +40,6 @@ function siteKnowledge(){
   '- Login with email/username/Google. Progress syncs across devices. Free to use; AI feedback has a daily usage limit that the admin can set.\n'+
   '- Reading single passages on the site right now:\n'+list+'\n';
 }
-
 function systemPrompt(){
   return 'You are "IELTS Agent", the friendly expert assistant inside the IELTS Master app. '+
   'You help with EVERYTHING about IELTS (Academic and General): Reading, Listening, Writing Task 1 and 2, Speaking Parts 1-3, band descriptors and scoring, grammar, vocabulary, paraphrasing, time management, test-day rules, study plans, and questions about this website/app. '+
@@ -36,22 +48,45 @@ function systemPrompt(){
   'Reply in the same language the user writes in (Bengali -> simple Bengali with English IELTS terms kept in English; English -> clear English). Keep answers practical and not too long; use short paragraphs and simple lists. Say clearly that scores you give are AI estimates, not official. '+
   'If asked something unrelated to IELTS/the app, answer briefly and steer back. Never invent facts about the app that are not listed below; if unsure say so.\n\n'+siteKnowledge();
 }
-
 function buildPrompt(userText){
-  var c=chat().slice(-12),h='';
+  var c=chat().slice(-13,-1),h='';
   c.forEach(function(m){h+=(m.r==='u'?'User: ':'Agent: ')+(m.t||'')+(m.img?' [image attached]':'')+'\n'});
   return systemPrompt()+'\n\nCONVERSATION SO FAR:\n'+h+'\nUser: '+userText+'\nAgent:';
 }
 
-/* ---- UI ---- */
-var CSS='#s-agent{padding:64px 0 0}#ag{display:flex;flex-direction:column;height:calc(100dvh - 140px);max-width:720px;margin:0 auto}'+
-'.agh{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}.agh .ai{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#2563EB,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}.agh b{display:block;font-size:17px;font-weight:800}.agh small{display:block;font-size:12px;color:var(--mu)}.agh .sp{flex:1}'+
-'.agb{border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:10px;height:36px;padding:0 10px;font-size:13px;font-weight:700}.agb.on{background:#2563EB;color:#fff;border-color:#2563EB}'+
-'#agm{flex:1;overflow:auto;padding:6px 14px 10px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}'+
-'.agmsg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere}.agmsg.u{align-self:flex-end;background:#2563EB;color:#fff;border-bottom-right-radius:5px}.agmsg.a{align-self:flex-start;background:var(--cd);border:1px solid var(--ln);color:var(--tx);border-bottom-left-radius:5px}.agmsg img{max-width:100%;border-radius:10px;display:block;margin-bottom:6px}.agmsg .sp{display:inline-flex;gap:3px}.agmsg .sp i{width:6px;height:6px;border-radius:50%;background:#94A3B8;animation:agb 1s infinite}.agmsg .sp i:nth-child(2){animation-delay:.15s}.agmsg .sp i:nth-child(3){animation-delay:.3s}@keyframes agb{0%,80%,100%{opacity:.25}40%{opacity:1}}'+
-'.agsug{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0}.agsug button{border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600}'+
-'#agpv{display:none;padding:0 14px 6px}#agpv.on{display:flex;align-items:center;gap:8px}#agpv img{height:54px;border-radius:8px;border:1px solid var(--ln)}#agpv button{border:0;background:#EF4444;color:#fff;border-radius:50%;width:22px;height:22px;font-size:12px}'+
-'#agc{display:flex;align-items:flex-end;gap:8px;padding:8px 12px 12px;border-top:1px solid var(--ln);background:var(--bg)}#agc textarea{flex:1;min-height:42px;max-height:120px;border:1px solid var(--ln);border-radius:14px;padding:10px 12px;font-size:15px;background:var(--cd);color:var(--tx);resize:none;outline:none;font-family:inherit}#agc .ib2{width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:var(--cd);color:var(--tx);font-size:19px;flex:none}#agc .ib2.mic.on{background:#EF4444;color:#fff;border-color:#EF4444;animation:agp 1.2s infinite}#agc .send{width:42px;height:42px;border-radius:50%;border:0;background:#2563EB;color:#fff;font-size:18px;flex:none}@keyframes agp{50%{box-shadow:0 0 0 6px rgba(239,68,68,.25)}}';
+/* ---- styles ---- */
+var CSS='@media(max-width:899px){body.onagent #gtop,body.onagent #gsi{display:none!important}}@media(min-width:900px){body.onagent #s-agent{padding-top:64px}body.onagent #ag{height:calc(100dvh - 64px - 16px)}}#s-agent{padding:0}#ag{position:relative;display:flex;flex-direction:column;height:calc(100dvh - 76px);max-width:720px;margin:0 auto;background:var(--bg);overflow:hidden}'+
+'.agh{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--cd);border-bottom:1px solid var(--ln);flex:none}.agh .l{display:flex;align-items:center;gap:8px}.agh h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em;color:var(--tx)}'+
+'.agi{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--tx);display:flex;align-items:center;justify-content:center;flex:none}.agi:active{transform:scale(.94)}.agi.o{border:1px solid var(--ln);background:var(--cd)}.agi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.agi.o svg{width:18px;height:18px}'+
+'#agm{flex:1;overflow:auto;padding:16px 14px;display:flex;flex-direction:column;gap:14px;-webkit-overflow-scrolling:touch}'+
+'.agu{align-self:flex-end;max-width:82%;background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;padding:11px 15px;border-radius:18px 18px 4px 18px;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere;box-shadow:0 1px 4px rgba(15,23,42,.12)}.agu img{max-width:100%;border-radius:10px;display:block;margin-bottom:6px}'+
+'.aga{display:flex;gap:9px;align-items:flex-start}.aga .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#4F46E5);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;margin-top:3px}.aga .av svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2}.aga .bd{min-width:0;max-width:88%}'+
+'.agc2{background:var(--cd);border:1px solid var(--ln);color:var(--tx);padding:12px 15px;border-radius:4px 18px 18px 18px;font-size:14.3px;line-height:1.6;overflow-wrap:anywhere;box-shadow:0 2px 12px rgba(15,23,42,.05)}'+
+'.agw{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:16px;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(37,99,235,.06)}.agw:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#3B82F6,#6366F1,#8B5CF6)}.agw p{margin:0 0 10px;font-size:14.5px;line-height:1.6;color:var(--tx);font-weight:500}.agw ul{margin:0 0 12px;padding:0;list-style:none;font-size:13.5px;line-height:1.6;color:var(--mu)}.agw li{display:flex;gap:8px;margin-bottom:7px}.agw li:before{content:"-";color:#2563EB;font-weight:800}.agw .q{border-top:1px solid var(--ln);padding-top:10px;margin:0;font-weight:700}'+
+'.aab{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 0 0;color:var(--mu)}.aab .g{display:flex;gap:2px}.aab button{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:inherit;display:flex;align-items:center;justify-content:center}.aab button:active{transform:scale(.9)}.aab svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.aab .on{color:#2563EB;background:rgba(37,99,235,.1)}.aab .on svg{fill:currentColor}.aab .bad.on{color:#DC2626;background:rgba(220,38,38,.1)}.aab .ok{color:#059669}.aab .sp.on{animation:agpl 1.2s infinite}@keyframes agpl{50%{opacity:.5}}'+
+'.agwl{width:100%}.agchips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 0 0}.agchips button{padding:8px 13px;border-radius:999px;background:var(--cd);border:1px solid var(--ln);color:var(--tx);font-size:12.5px;font-weight:600;box-shadow:0 1px 3px rgba(15,23,42,.05)}'+
+'.agdots{display:inline-flex;gap:5px;padding:4px 0}.agdots i{width:8px;height:8px;border-radius:50%;background:#3B82F6;animation:agb 1.4s infinite ease-in-out both}.agdots i:nth-child(1){animation-delay:-.32s}.agdots i:nth-child(2){animation-delay:-.16s}@keyframes agb{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}'+
+'#agpv{display:none;padding:0 14px 4px}#agpv.on{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mu)}#agpv img{height:54px;border-radius:8px;border:1px solid var(--ln)}#agpv button{border:0;background:#EF4444;color:#fff;border-radius:50%;width:22px;height:22px;font-size:12px}'+
+'.agcw{padding:8px 12px 10px;flex:none}.agf{background:var(--cd);border:1px solid var(--ln);border-radius:26px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;box-shadow:0 8px 28px rgba(15,23,42,.09);transition:.15s}.agf:focus-within{border-color:#60A5FA;box-shadow:0 0 0 3px rgba(96,165,250,.25)}'+
+'#agt{width:100%;border:0;outline:0;background:transparent;resize:none;font:inherit;font-size:14.5px;line-height:1.45;color:var(--tx);padding:4px 8px 2px;max-height:220px;overflow-y:hidden;box-sizing:border-box;scrollbar-width:none}#agt::-webkit-scrollbar{display:none}'+
+'.agr{display:flex;align-items:center;justify-content:space-between}.agr .rt{display:flex;align-items:center;gap:4px}.agr button{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--tx);display:flex;align-items:center;justify-content:center;flex:none}.agr button:active{transform:scale(.9)}.agr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.agr .mic.on{background:#EF4444;color:#fff;animation:agp 1.2s infinite}.agr .send{background:#2563EB;color:#fff;box-shadow:0 2px 6px rgba(37,99,235,.35)}.agr .send svg{width:17px;height:17px;stroke-width:2.4}@keyframes agp{50%{box-shadow:0 0 0 6px rgba(239,68,68,.25)}}'+
+'#agbk{position:absolute;inset:0;background:rgba(15,23,42,.38);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}#agbk.on{opacity:1;pointer-events:auto}'+
+'#agdr{position:absolute;top:0;left:0;bottom:0;width:84%;max-width:320px;background:var(--cd);z-index:50;transform:translateX(-100%);transition:transform .28s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;}#agdr.on{transform:none;box-shadow:0 0 40px rgba(15,23,42,.3)}'+
+'#agdr .dh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--ln)}#agdr .dh b{font-size:19px;font-weight:800;color:var(--tx)}'+
+'#agdr .ds{margin:10px 14px 4px;display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:999px;padding:8px 14px;color:var(--mu)}#agdr .ds input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:var(--tx);min-width:0}'+
+'#agdr .dn{margin:4px 14px;display:flex;align-items:center;gap:10px;padding:10px;border:0;background:transparent;border-radius:12px;font:inherit;font-size:14.5px;font-weight:600;color:var(--tx);text-align:left}#agdr .dn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}'+
+'#agdr .dl{padding:8px 18px 4px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}#agdr .df{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-top:1px solid var(--ln)}#agdr .dg{width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:var(--mu);display:flex;align-items:center;justify-content:center}#agdr .dg svg,#agdr .dc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}#agdr .dc{display:flex;align-items:center;gap:8px;padding:11px 20px;border:0;border-radius:999px;background:#2563EB;color:#fff;font:inherit;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(37,99,235,.3)}#agdl{flex:1;overflow:auto;padding:0 10px 14px}.agit{display:flex;align-items:center;gap:6px;width:100%;padding:10px 12px;border-radius:12px;font-size:14px;color:var(--tx);cursor:pointer}.agit.on{background:rgba(37,99,235,.1);color:#2563EB;font-weight:600}.agit span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.agit button{border:0;background:transparent;color:var(--mu);font-size:16px;padding:2px 6px}.agit:hover{background:rgba(148,163,184,.14)}';
+
+function ic(p){return '<svg viewBox="0 0 24 24">'+p+'</svg>'}
+var I={menu:ic('<path d="M4 7h16M4 12h16M4 17h12"/>'),pen:ic('<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>'),
+ close:ic('<path d="M6 18L18 6M6 6l12 12"/>'),search:ic('<path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>'),plus:ic('<path d="M12 5v14M5 12h14"/>'),
+ mic:ic('<path d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/>'),send:ic('<path d="M12 19V5M5 12l7-7 7 7"/>'),
+ copy:ic('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),check:ic('<path d="M5 13l4 4L19 7"/>'),
+ up:ic('<path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>'),
+ down:ic('<path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/>'),
+ share:ic('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>'),
+ spk:ic('<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>'),
+ bot:ic('<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>')};
 
 function ensure(){
   if($('#s-agent'))return;
@@ -60,38 +95,87 @@ function ensure(){
   var nav=$('nav');nav.parentNode.insertBefore(sec,nav);
 }
 
-function bubble(m){
-  return '<div class="agmsg '+(m.r==='u'?'u':'a')+'">'+(m.img?'<img src="'+esc(m.img)+'" alt="">':'')+(m.r==='u'?esc(m.t||'').replace(/\n/g,'<br>'):A.md(m.t||''))+'</div>';
+/* ---- rendering ---- */
+function actionBar(i,m){
+  return '<div class="aab"><div class="g"><button type="button" data-a="copy" data-i="'+i+'" title="Copy">'+I.copy+'</button><button type="button" data-a="up" data-i="'+i+'" class="'+(m.fb===1?'on':'')+'" title="Like">'+I.up+'</button><button type="button" data-a="down" data-i="'+i+'" class="bad '+(m.fb===-1?'on':'')+'" title="Dislike">'+I.down+'</button><button type="button" data-a="share" data-i="'+i+'" title="Share">'+I.share+'</button></div><button type="button" data-a="spk" data-i="'+i+'" class="sp'+(speakIdx===i?' on':'')+'" title="Listen">'+I.spk+'</button></div>';
+}
+function wbar(){return '<div class="aab"><div class="g"><button type="button" data-w="copy">'+I.copy+'</button><button type="button" data-w="up">'+I.up+'</button><button type="button" data-w="down" class="bad">'+I.down+'</button><button type="button" data-w="share">'+I.share+'</button></div><button type="button" class="sp" data-w="spk">'+I.spk+'</button></div>'}
+function welcome(){
+  return '<div class="agwl"><div class="agw"><p>আপনি আমাকে আপনার IELTS প্রস্তুতির যেকোনো বিষয়ে প্রশ্ন করতে পারেন বা সাহায্য চাইতে পারেন! যেমন:</p><ul>'+
+   '<li><span>আপনার লেখা কোনো <b>Writing (Task 1 বা Task 2)</b> এখানে পেস্ট করে AI feedback এবং ব্যান্ড স্কোর দেখতে পারেন।</span></li>'+
+   '<li><span><b>Speaking</b> বা <b>Reading</b> নিয়ে যেকোনো টিপস বা প্রশ্ন করতে পারেন।</span></li>'+
+   '<li><span>অ্যাপের কোনো ফিচার (যেমন <b>Practice, Learn বা Mock Tests</b>) কীভাবে ব্যবহার করবেন তা জানতে পারেন।</span></li></ul>'+
+   '<p class="q">বলুন, আজ আপনাকে কোন বিষয়ে সাহায্য করব?</p></div>'+wbar()+'</div>'+
+   '<div class="agchips">'+[['✍️ Writing Task 2 Tips','Writing Task 2 Tips'],['🎤 Speaking Part 1','Speaking Part 1'],['📖 Reading Strategy','Reading Strategy'],['🎯 Mock Test Help','Mock Test Help']].map(function(q){return '<button type="button" data-q="'+esc(q[1])+'">'+q[0]+'</button>'}).join('')+'</div>';
 }
 function paint(){
-  var box=$('#agm');if(!box)return;var c=chat();
-  var h='';
-  if(!c.length){h+='<div class="agmsg a">👋 Hi! I am your IELTS Agent. Ask me anything about IELTS or this app — by text, voice 🎤 or a screenshot 📎.<br>আপনি বাংলাতেও প্রশ্ন করতে পারেন।</div><div class="agsug">'+
-   ['How is Writing Task 2 scored?','Which passages are Passage 3 type?','Give me a Speaking Part 2 tip','এই অ্যাপে কী কী আছে?','How to improve Listening score?'].map(function(q){return '<button type="button" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join('')+'</div>'}
-  c.forEach(function(m){h+=bubble(m)});
-  if(busy)h+='<div class="agmsg a"><span class="sp"><i></i><i></i><i></i></span></div>';
+  var box=$('#agm');if(!box)return;var c=chat(),h='';
+  if(!c.length)h+=welcome();
+  c.forEach(function(m,i){
+    if(m.r==='u')h+='<div class="agu">'+(m.img?'<img src="'+esc(m.img)+'" alt="">':'')+esc(m.t||'').replace(/\n/g,'<br>')+'</div>';
+    else h+='<div class="aga"><div class="av">'+I.bot+'</div><div class="bd"><div class="agc2">'+A.md(m.t||'')+'</div>'+actionBar(i,m)+'</div></div>';
+  });
+  if(busy)h+='<div class="aga"><div class="av">'+I.bot+'</div><div class="bd"><div class="agc2"><span class="agdots"><i></i><i></i><i></i></span></div></div></div>';
   box.innerHTML=h;box.scrollTop=box.scrollHeight;
-  $$('.agsug button',box).forEach(function(b){b.onclick=function(){send(b.dataset.q)}});
+  $$('.agchips button',box).forEach(function(b){b.onclick=function(){send(b.dataset.q)}});
+  $$('.aab button[data-a]',box).forEach(function(b){b.onclick=function(){act(b.dataset.a,+b.dataset.i,b)}});
+  $$('.aab button[data-w]',box).forEach(function(b){b.onclick=function(){var t=(b.closest('.agwl').querySelector('.agw').innerText||'');var k=b.dataset.w;
+    if(k==='copy'){copyText(t);A.toast('Copied!')}else if(k==='share'){if(navigator.share)navigator.share({title:'IELTS Agent',text:t}).catch(function(){});else{copyText(t);A.toast('শেয়ার করার জন্য কপি করা হয়েছে!')}}
+    else if(k==='spk'){speak(t,function(){})}else{b.classList.toggle('on')}}});
 }
+function drawerPaint(){
+  var l=$('#agdl');if(!l)return;var q=searchQ.trim().toLowerCase();
+  var c=convs().filter(function(x){return !q||String(x.title).toLowerCase().indexOf(q)>=0});
+  l.innerHTML=c.length?c.map(function(x){return '<div class="agit'+(x.id===activeId?' on':'')+'" data-id="'+x.id+'"><span>'+esc(x.title)+'</span><button type="button" data-del="'+x.id+'" title="Delete">✕</button></div>'}).join(''):'<p style="text-align:center;color:var(--mu);font-size:13px;padding:24px 0">কোনো চ্যাট পাওয়া যায়নি</p>';
+  $$('.agit',l).forEach(function(r){r.onclick=function(e){
+    if(e.target.dataset.del){var id=e.target.dataset.del;saveConvs(convs().filter(function(v){return v.id!==id}));if(activeId===id){newChat();paint()}drawerPaint();return}
+    activeId=r.dataset.id;LS.set('agent_active',activeId);stopSpeak();paint();closeDrawer()}});
+}
+function openDrawer(){drawerPaint();$('#agdr').classList.add('on');$('#agbk').classList.add('on')}
+function closeDrawer(){var d=$('#agdr'),b=$('#agbk');if(d)d.classList.remove('on');if(b)b.classList.remove('on')}
 
 function render(){
   ensure();
   var s=$('#s-agent');
-  s.innerHTML='<div id="ag"><div class="agh"><div class="ai">🤖</div><div><b>IELTS Agent</b><small>Ask anything · text, voice or image</small></div><div class="sp"></div><button class="agb'+(voiceOut?' on':'')+'" id="agv" type="button" title="Read answers aloud">🔊</button><button class="agb" id="agn" type="button">New</button></div>'+
+  s.innerHTML='<div id="ag"><div id="agbk"></div>'+
+   '<aside id="agdr"><div class="dh"><b>IELTS Agent</b><button class="agi" type="button" id="agdc" aria-label="Close">'+I.close+'</button></div>'+
+   '<div class="ds">'+I.search.replace('<svg','<svg width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2"')+'<input id="agds" type="text" placeholder="চ্যাট খুঁজুন..." value="'+esc(searchQ)+'"></div>'+
+   '<button class="dn" type="button" id="agdn">'+I.plus+' New chat</button><div class="dl">Recent Chats</div><div id="agdl"></div><div class="df"><button type="button" class="dg" id="agdg" aria-label="Settings">'+ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>')+'</button><button type="button" class="dc" id="agdq">'+I.pen+' Chat</button></div></aside>'+
+   '<header class="agh"><div class="l"><button class="agi" type="button" id="agmn" aria-label="Chat history">'+I.menu+'</button><h1>IELTS Agent</h1></div><button class="agi o" type="button" id="agnw" aria-label="New chat">'+I.pen+'</button></header>'+
    '<div id="agm"></div><div id="agpv"></div>'+
-   '<div id="agc"><button class="ib2" id="agimg" type="button" title="Upload image">📎</button><input id="agf" type="file" accept="image/*" hidden><textarea id="agt" rows="1" placeholder="Ask about IELTS or the app…"></textarea><button class="ib2 mic" id="agmic" type="button" title="Voice">🎤</button><button class="send" id="ags" type="button">➤</button></div></div>';
+   '<div class="agcw"><form class="agf" id="agform" onsubmit="return false"><input id="agf" type="file" accept="image/*" hidden>'+
+   '<textarea id="agt" rows="1" placeholder="Ask about IELTS or the app..."></textarea>'+
+   '<div class="agr"><button type="button" id="agimg" title="Attach image" aria-label="Attach">'+I.plus+'</button><div class="rt"><button type="button" class="mic" id="agmic" title="Voice" aria-label="Voice">'+I.mic+'</button><button type="button" class="send" id="ags" title="Send" aria-label="Send">'+I.send+'</button></div></div></form></div></div>';
   paint();pvPaint();
   var t=$('#agt');
-  t.oninput=function(){t.style.height='auto';t.style.height=Math.min(120,t.scrollHeight)+'px'};
-  t.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey&&window.innerWidth>700){e.preventDefault();doSend()}};
+  function resize(){t.style.height='auto';var h=Math.min(t.scrollHeight,220);t.style.height=h+'px';t.style.overflowY=t.scrollHeight>220?'auto':'hidden'}
+  t.oninput=resize;
+  /* Enter = new line (default). Messages are sent ONLY with the blue Send button. */
   $('#ags').onclick=doSend;
   $('#agimg').onclick=function(){$('#agf').click()};
   $('#agf').onchange=function(){var f=this.files&&this.files[0];this.value='';if(f)pickImage(f)};
-  $('#agn').onclick=function(){if(busy)return;stopSpeak();save([]);pending=null;paint();pvPaint()};
-  $('#agv').onclick=function(){voiceOut=!voiceOut;LS.set('agent_voice',voiceOut);this.classList.toggle('on',voiceOut);if(!voiceOut)stopSpeak();A.toast(voiceOut?'Voice replies on':'Voice replies off')};
+  $('#agnw').onclick=function(){if(busy)return;newChat();paint();pvPaint();A.toast('নতুন চ্যাট শুরু হয়েছে')};
+  $('#agmn').onclick=openDrawer;$('#agdc').onclick=closeDrawer;$('#agbk').onclick=closeDrawer;
+  $('#agdq').onclick=function(){if(busy)return;newChat();paint();closeDrawer()};$('#agdg').onclick=closeDrawer;
+  $('#agdn').onclick=function(){if(busy)return;newChat();paint();closeDrawer()};
+  $('#agds').oninput=function(){searchQ=this.value;drawerPaint()};
   $('#agmic').onclick=toggleMic;
 }
-function doSend(){var t=$('#agt');var v=(t.value||'').trim();if(!v&&!pending)return;t.value='';t.style.height='auto';send(v)}
+function doSend(){var t=$('#agt');var v=(t.value||'').trim();if(!v&&!pending){A.toast('অনুগ্রহ করে কিছু লিখুন...');return}t.value='';t.style.height='auto';t.style.overflowY='hidden';send(v)}
+
+/* ---- message actions ---- */
+function plainOf(i){var m=chat()[i];return m?String(m.t||'').replace(/\*\*/g,''):''}
+function copyText(t){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(function(){});return}}catch(e){}
+  try{var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');document.body.removeChild(ta)}catch(e){}
+}
+function act(a,i,btn){
+  var c=chat(),m=c[i];if(!m)return;
+  if(a==='copy'){copyText(plainOf(i));btn.innerHTML=I.check;btn.classList.add('ok');setTimeout(function(){btn.innerHTML=I.copy;btn.classList.remove('ok')},1500);A.toast('Copied!')}
+  else if(a==='up'||a==='down'){var v=a==='up'?1:-1;m.fb=m.fb===v?0:v;save(c);paint();if(m.fb)A.toast(v===1?'পছন্দ করার জন্য ধন্যবাদ!':'মতামত জানানোর জন্য ধন্যবাদ')}
+  else if(a==='share'){var t=plainOf(i);if(navigator.share)navigator.share({title:'IELTS Agent',text:t}).catch(function(){});else{copyText(t);A.toast('শেয়ার করার জন্য কপি করা হয়েছে!')}}
+  else if(a==='spk'){if(speakIdx===i){stopSpeak();speakIdx=-1;paint();return}speakIdx=i;paint();speak(plainOf(i),function(){if(speakIdx===i){speakIdx=-1;paint()}})}
+}
 
 /* ---- image ---- */
 function pickImage(f){
@@ -105,9 +189,12 @@ function pickImage(f){
     im.onerror=function(){A.toast('Could not read this image')};im.src=String(r.result)};
   r.readAsDataURL(f);
 }
-function pvPaint(){var p=$('#agpv');if(!p)return;if(pending){p.className='on';p.innerHTML='<img src="'+pending.url+'" alt=""><button type="button" id="agx">✕</button><small>Image ready — add a question and send</small>';$('#agx').onclick=function(){pending=null;pvPaint()}}else{p.className='';p.innerHTML=''}}
+function pvPaint(){var p=$('#agpv');if(!p)return;if(pending){p.className='on';p.innerHTML='<img src="'+pending.url+'" alt=""><button type="button" id="agx">✕</button><span>Image ready — add a question and send</span>';$('#agx').onclick=function(){pending=null;pvPaint()}}else{p.className='';p.innerHTML=''}}
 
 /* ---- sending ---- */
+var spokeByVoice=false;
+function done(ans){var c2=chat();c2.push({r:'a',t:ans});save(c2);busy=false;paint();if(spokeByVoice){spokeByVoice=false;speakIdx=c2.length-1;paint();speak(plainOf(c2.length-1),function(){speakIdx=-1;paint()})}}
+function fail(e){busy=false;spokeByVoice=false;var c2=chat();c2.push({r:'a',t:'⚠️ '+String(e&&e.message||e)+'\n\nPlease try again.'});save(c2);paint()}
 function send(text){
   if(busy)return;
   if(A.need&&A.need())return;
@@ -116,10 +203,8 @@ function send(text){
   var c=chat();c.push({r:'u',t:q,img:img?img.thumb:null});save(c);
   busy=true;paint();
   A.gem(buildPrompt(q),img?{mimeType:img.mimeType,data:img.data}:null).then(function(ans){
-    ans=String(ans||'').replace(/^\s*Agent:\s*/,'').trim()||'Sorry, I could not answer that. Please try again.';
-    var c2=chat();c2.push({r:'a',t:ans});save(c2);busy=false;paint();if(voiceOut)speak(ans)
-  }).catch(function(e){
-    busy=false;var c2=chat();c2.push({r:'a',t:'⚠️ '+String(e&&e.message||e)+'\n\nPlease try again.'});save(c2);paint()});
+    done(String(ans||'').replace(/^\s*Agent:\s*/,'').trim()||'Sorry, I could not answer that. Please try again.')
+  }).catch(fail);
 }
 
 /* ---- voice in ---- */
@@ -129,10 +214,9 @@ function toggleMic(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(SR){
     try{rec=new SR();rec.lang=/[\u0980-\u09FF]/.test(($('#agt').value||''))?'bn-BD':(LS.get('agent_lang','en-US'));rec.interimResults=true;rec.continuous=false;
-      var final='';
-      rec.onresult=function(e){var s='';for(var i=0;i<e.results.length;i++){s+=e.results[i][0].transcript;if(e.results[i].isFinal)final=s}$('#agt').value=s};
+      rec.onresult=function(e){var s='';for(var i=0;i<e.results.length;i++){s+=e.results[i][0].transcript}var t=$('#agt');t.value=s;t.dispatchEvent(new Event('input'))};
       rec.onerror=function(){listening=false;micUI()};
-      rec.onend=function(){listening=false;micUI();var v=($('#agt').value||'').trim();if(v)doSend()};
+      rec.onend=function(){listening=false;micUI();var v=($('#agt').value||'').trim();if(v){spokeByVoice=true;doSend()}};
       rec.start();listening=true;micUI();return}catch(e){}
   }
   recordFallback();
@@ -153,19 +237,18 @@ function recordFallback(){
 }
 function sendAudio(aud){
   if(busy)return;if(A.need&&A.need())return;
-  var c=chat();c.push({r:'u',t:'🎤 (voice message)'});save(c);busy=true;paint();
+  var c=chat();c.push({r:'u',t:'🎤 (voice message)'});save(c);busy=true;spokeByVoice=true;paint();
   A.gem(systemPrompt()+'\n\nThe user sent a VOICE message (audio attached). Listen to it, then answer it directly in the same language they spoke. Start your reply with one line: 🎤 "<what you heard>".\nAgent:',aud).then(function(ans){
-    ans=String(ans||'').trim()||'Sorry, I could not hear that clearly.';var c2=chat();c2.push({r:'a',t:ans});save(c2);busy=false;paint();if(voiceOut)speak(ans)
-  }).catch(function(e){busy=false;var c2=chat();c2.push({r:'a',t:'⚠️ '+String(e&&e.message||e)});save(c2);paint()});
+    done(String(ans||'').trim()||'Sorry, I could not hear that clearly.')}).catch(fail);
 }
 
 /* ---- voice out ---- */
 function plain(t){return String(t).replace(/\*\*|__|`|#+\s?/g,'').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'').replace(/\s+/g,' ').trim()}
-function speak(t){
-  try{var S=window.speechSynthesis;if(!S)return;S.cancel();var x=plain(t).slice(0,1200),u=new SpeechSynthesisUtterance(x);
-    u.lang=/[\u0980-\u09FF]/.test(x)?'bn-BD':'en-US';u.rate=1;S.speak(u)}catch(e){}
+function speak(t,onend){
+  try{var S=window.speechSynthesis;if(!S){A.toast('এই ডিভাইসে অডিও সাপোর্ট নেই');if(onend)onend();return}S.cancel();var x=plain(t).slice(0,1500),u=new SpeechSynthesisUtterance(x);
+    u.lang=/[\u0980-\u09FF]/.test(x)?'bn-BD':'en-US';u.rate=1;u.onend=u.onerror=function(){if(onend)onend()};S.speak(u)}catch(e){if(onend)onend()}
 }
-function stopSpeak(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+function stopSpeak(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}speakIdx=-1}
 
 ensure();
 window.IMAgent={render:render};
