@@ -45,7 +45,7 @@ function systemPrompt(){
   'You help with EVERYTHING about IELTS (Academic and General): Reading, Listening, Writing Task 1 and 2, Speaking Parts 1-3, band descriptors and scoring, grammar, vocabulary, paraphrasing, time management, test-day rules, study plans, and questions about this website/app. '+
   'If the user pastes a Writing answer, give an estimated band with criteria (Task Response/Achievement, Coherence, Lexical Resource, Grammar) and concrete corrections; if they ask for a model answer, write one. '+
   'If they send an image (screenshot of a question, chart, error or app screen), read it carefully and explain/solve it. '+
-  'Reply in the same language the user writes in (Bengali -> simple Bengali with English IELTS terms kept in English; English -> clear English). Keep answers practical and not too long; use short paragraphs and simple lists. Say clearly that scores you give are AI estimates, not official. '+
+  'Reply in the same language the user writes in (Bengali -> simple Bengali with English IELTS terms kept in English; English -> clear English). Keep answers practical and not too long; use short paragraphs and simple lists. Use **bold** VERY sparingly: only 1-3 truly key terms in the whole reply, never whole sentences, never every list item heading; everything else plain text. Say clearly that scores you give are AI estimates, not official. '+
   'If asked something unrelated to IELTS/the app, answer briefly and steer back. Never invent facts about the app that are not listed below; if unsure say so.\n\n'+siteKnowledge();
 }
 function buildPrompt(userText){
@@ -61,7 +61,7 @@ var CSS='@media(max-width:899px){body.onagent #gtop,body.onagent #gsi{display:no
 '#agm{flex:1;overflow:auto;padding:16px 14px;display:flex;flex-direction:column;gap:14px;-webkit-overflow-scrolling:touch}'+
 '.agu{align-self:flex-end;max-width:82%;background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;padding:11px 15px;border-radius:18px 18px 4px 18px;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere;box-shadow:0 1px 4px rgba(15,23,42,.12)}.agu img{max-width:100%;border-radius:10px;display:block;margin-bottom:6px}'+
 '.aga{display:flex;gap:9px;align-items:flex-start}.aga .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#4F46E5);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;margin-top:3px}.aga .av svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2}.aga .bd{min-width:0;max-width:88%}'+
-'.agc2{background:var(--cd);border:1px solid var(--ln);color:var(--tx);padding:12px 15px;border-radius:4px 18px 18px 18px;font-size:14.3px;line-height:1.6;overflow-wrap:anywhere;box-shadow:0 2px 12px rgba(15,23,42,.05)}'+
+'.agc2 b{font-weight:600}.agc2{font-weight:400;background:var(--cd);border:1px solid var(--ln);color:var(--tx);padding:12px 15px;border-radius:4px 18px 18px 18px;font-size:14.3px;line-height:1.6;overflow-wrap:anywhere;box-shadow:0 2px 12px rgba(15,23,42,.05)}'+
 '.agw{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:16px;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(37,99,235,.06)}.agw:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#3B82F6,#6366F1,#8B5CF6)}.agw p{margin:0 0 10px;font-size:14.5px;line-height:1.6;color:var(--tx);font-weight:500}.agw ul{margin:0 0 12px;padding:0;list-style:none;font-size:13.5px;line-height:1.6;color:var(--mu)}.agw li{display:flex;gap:8px;margin-bottom:7px}.agw li:before{content:"-";color:#2563EB;font-weight:800}.agw .q{border-top:1px solid var(--ln);padding-top:10px;margin:0;font-weight:700}'+
 '.aab{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 0 0;color:var(--mu)}.aab .g{display:flex;gap:2px}.aab button{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:inherit;display:flex;align-items:center;justify-content:center}.aab button:active{transform:scale(.9)}.aab svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.aab .on{color:#2563EB;background:rgba(37,99,235,.1)}.aab .on svg{fill:currentColor}.aab .bad.on{color:#DC2626;background:rgba(220,38,38,.1)}.aab .ok{color:#059669}.aab .sp.on{animation:agpl 1.2s infinite}@keyframes agpl{50%{opacity:.5}}'+
 '.agwl{width:100%}.agchips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 0 0}.agchips button{padding:8px 13px;border-radius:999px;background:var(--cd);border:1px solid var(--ln);color:var(--tx);font-size:12.5px;font-weight:600;box-shadow:0 1px 3px rgba(15,23,42,.05)}'+
@@ -108,12 +108,13 @@ function welcome(){
    '<p class="q">বলুন, আজ আপনাকে কোন বিষয়ে সাহায্য করব?</p></div>'+wbar()+'</div>'+
    '<div class="agchips">'+[['✍️ Writing Task 2 Tips','Writing Task 2 Tips'],['🎤 Speaking Part 1','Speaking Part 1'],['📖 Reading Strategy','Reading Strategy'],['🎯 Mock Test Help','Mock Test Help']].map(function(q){return '<button type="button" data-q="'+esc(q[1])+'">'+q[0]+'</button>'}).join('')+'</div>';
 }
+function boldCap(t){var n=0;return String(t).replace(/\*\*([\s\S]+?)\*\*/g,function(x,y){n++;return (y.length>40||n>4)?y:x})}
 function paint(){
   var box=$('#agm');if(!box)return;var c=chat(),h='';
   if(!c.length)h+=welcome();
   c.forEach(function(m,i){
     if(m.r==='u')h+='<div class="agu">'+(m.img?'<img src="'+esc(m.img)+'" alt="">':'')+esc(m.t||'').replace(/\n/g,'<br>')+'</div>';
-    else h+='<div class="aga"><div class="av">'+I.bot+'</div><div class="bd"><div class="agc2">'+A.md(m.t||'')+'</div>'+actionBar(i,m)+'</div></div>';
+    else h+='<div class="aga"><div class="av">'+I.bot+'</div><div class="bd"><div class="agc2">'+A.md(boldCap(m.t||''))+'</div>'+actionBar(i,m)+'</div></div>';
   });
   if(busy)h+='<div class="aga"><div class="av">'+I.bot+'</div><div class="bd"><div class="agc2"><span class="agdots"><i></i><i></i><i></i></span></div></div></div>';
   box.innerHTML=h;box.scrollTop=box.scrollHeight;
@@ -211,14 +212,6 @@ function send(text){
 function toggleMic(){
   if(busy)return;
   if(listening){stopMic();return}
-  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(SR){
-    try{rec=new SR();rec.lang=/[\u0980-\u09FF]/.test(($('#agt').value||''))?'bn-BD':(LS.get('agent_lang','en-US'));rec.interimResults=true;rec.continuous=false;
-      rec.onresult=function(e){var s='';for(var i=0;i<e.results.length;i++){s+=e.results[i][0].transcript}var t=$('#agt');t.value=s;t.dispatchEvent(new Event('input'))};
-      rec.onerror=function(){listening=false;micUI()};
-      rec.onend=function(){listening=false;micUI();var v=($('#agt').value||'').trim();if(v){spokeByVoice=true;doSend()}};
-      rec.start();listening=true;micUI();return}catch(e){}
-  }
   recordFallback();
 }
 function stopMic(){try{if(rec&&rec.stop)rec.stop()}catch(e){}if(rec&&rec.__mr){try{rec.__mr.stop()}catch(e){}}listening=false;micUI()}
@@ -231,15 +224,16 @@ function recordFallback(){
     mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
     mr.onstop=function(){stream.getTracks().forEach(function(t){t.stop()});listening=false;micUI();
       var b=new Blob(ch,{type:mr.mimeType||'audio/webm'});if(b.size<800){A.toast('Nothing recorded');return}
-      var fr=new FileReader();fr.onload=function(){sendAudio({mimeType:(b.type||'audio/webm').split(';')[0],data:String(fr.result).split(',')[1]})};fr.readAsDataURL(b)};
-    mr.start();setTimeout(function(){if(mr.state==='recording')mr.stop()},60000);
+      var fr=new FileReader();fr.onload=function(){transcribe({mimeType:(b.type||'audio/webm').split(';')[0],data:String(fr.result).split(',')[1]})};fr.readAsDataURL(b)};
+    mr.start();A.toast('শুনছি… শেষ হলে আবার মাইকে ক্লিক করুন');setTimeout(function(){if(mr.state==='recording')mr.stop()},60000);
   }).catch(function(){A.toast('Please allow the microphone')});
 }
-function sendAudio(aud){
-  if(busy)return;if(A.need&&A.need())return;
-  var c=chat();c.push({r:'u',t:'🎤 (voice message)'});save(c);busy=true;spokeByVoice=true;paint();
-  A.gem(systemPrompt()+'\n\nThe user sent a VOICE message (audio attached). Listen to it, then answer it directly in the same language they spoke. Start your reply with one line: 🎤 "<what you heard>".\nAgent:',aud).then(function(ans){
-    done(String(ans||'').trim()||'Sorry, I could not hear that clearly.')}).catch(fail);
+function transcribe(aud){
+  var t=$('#agt');if(A.need&&A.need())return;var old=t.value;
+  t.placeholder='শুনে লিখছি…';t.disabled=true;
+  function fin(txt){t.disabled=false;t.placeholder='Ask about IELTS or the app...';if(txt){t.value=(old?old.replace(/\s+$/,'')+' ':'')+txt;t.dispatchEvent(new Event('input'));t.focus()}}
+  A.gem('Transcribe this audio exactly as spoken. If the speech is Bengali, write it in Bengali script; if English, write it in English; if mixed, keep each part in its own language. Output ONLY the transcript text, nothing else (no quotes, no labels). If you hear nothing clear, output nothing.',aud)
+   .then(function(r){fin(String(r||'').replace(/^["“\s]+|["”\s]+$/g,''))}).catch(function(){fin('');A.toast('শুনতে পারিনি, আবার চেষ্টা করুন')});
 }
 
 /* ---- voice out ---- */

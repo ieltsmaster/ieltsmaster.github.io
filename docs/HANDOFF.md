@@ -83,3 +83,4 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 ## Dec 20 night – Agent UI redesign (video reference)
 - `www/agent.js` rewritten to match reference: hamburger drawer (history, search, New chat, footer gear+Chat), pen = New chat, action bar (Copy/Like/Dislike/Share + Speaker), auto-grow textarea (Enter = newline, only blue button sends), +/mic/send.
 - Top logo/notification bar (`#gtop`, `#gsi`) hidden on Agent page ONLY on mobile (<900px) via `body.onagent` class (set in `show()` in app.js). Desktop unchanged.
+- Agent voice: mic now records audio and Gemini transcribes (Bengali→Bengali script, English→English) into the text box; NO auto-send (only blue arrow sends). Bold limited (prompt rule + boldCap() unbolds long/extra bold).
