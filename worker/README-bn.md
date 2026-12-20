@@ -16,3 +16,9 @@ Cloudflare → Worker → Settings → Variables and Secrets-এ Secret হি�
 - `CEREBRAS_API_KEY` (cloud.cerebras.ai, ফ্রি)
 ঐচ্ছিক: `GROQ_MODEL`, `OPENROUTER_MODEL`, `CEREBRAS_MODEL` (মডেলের নাম বদলালে)।
 তারপর worker/gemini-proxy.js-এর নতুন কোড Worker-এ Deploy করুন।
+
+## একাধিক Gemini key (অটো অদল-বদল)
+একটা key-র কোটা শেষ হলে Worker নিজে থেকে পরের key, তারপর অন্য Gemini মডেল, তারপর Groq/OpenRouter/Cerebras চেষ্টা করে। ব্যবহারকারী কোনো ফেল মেসেজ দেখে না।
+Cloudflare → Worker → Settings → Variables and Secrets-এ Secret হিসেবে আরও key দিন: `GEMINI_API_KEY_2`, `GEMINI_API_KEY_3` … (সর্বোচ্চ `_8`)।
+(বা একটা Secret `GEMINI_API_KEYS`-এ কমা দিয়ে সব key)। আলাদা আলাদা Google অ্যাকাউন্টের key দিলে কোটা আলাদা হয়, তাই ভালো।
+কোড বদলালে `worker/gemini-proxy.js`-এর নতুন লেখা Worker-এ পেস্ট করে Deploy করতে হবে।

@@ -261,6 +261,11 @@ function candidates(k){
   if(!out.length)out=[MODEL_DEF];_cand=out.slice(0,5);return _cand})}).catch(function(e){if(e.fatal)throw e;_cand=[MODEL_DEF,'gemini-2.5-flash'];return _cand});
 }
 function gem(prompt,img){
+ /* auto-retry: a temporary AI problem is retried quietly (other keys/models are tried by the server too) so the user never has to press the button again */
+ var n=0;function go(){return gem1(prompt,img).catch(function(e){var m=String(e&&e.message||e);
+  if(n<2&&!/log in|Log in|API key|invalid|not permitted|switched off|daily AI usage|First add/i.test(m)){n++;return sleep(n*2500).then(go)}throw e})}
+ return go()}
+function gem1(prompt,img){
  var k=getKey();if(!IMAI.on()&&!k)return Promise.reject(new Error('First add your Gemini API key in Settings.'));
  return candidates(k).catch(function(e){throw new Error(friendly(e))}).then(function(list){
   var pm=LS.get('model','');if(pm&&list.indexOf(pm)<0)list=[pm].concat(list);

@@ -326,7 +326,12 @@ async function api(model,system,messages,max){
   const m=await pickModel();
   for(const lv of ['minimal','low',null]){
    try{return await call(m,system,contents,max,lv,45000)}
-   catch(e){if(e.status===400&&/think|level/i.test(e.message)&&lv!==null)continue;throw e}
+   catch(e){if(e.status===400&&/think|level/i.test(e.message)&&lv!==null)continue;
+    if(e.status===401||e.status===403&&/log in/i.test(e.message))throw e;
+    /* temporary problem (busy/quota/timeout/empty): retry quietly on the same and then other models */
+    for(const alt of [m,'gemini-2.5-flash','gemini-2.5-flash-lite']){
+     try{await new Promise(r=>setTimeout(r,1500));return await call(alt,system,contents,max,null,45000)}catch(e2){if(e2.status===400||e2.status===401)throw e2}}
+    throw e}
   }
  }finally{clearInterval(iv)}}
 

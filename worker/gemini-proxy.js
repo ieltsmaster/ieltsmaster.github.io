@@ -39,20 +39,49 @@ export default {
     const tok = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
     let user;
     try { user = await verify(tok); } catch (e) { return out({ error: { message: 'লগ ইন করুন (unauthorized)' } }, 401); }
-    if (!env.GEMINI_API_KEY) return out({ error: { message: 'Server key not set' } }, 500);
+    const keys = geminiKeys(env);
+    if (!keys.length) return out({ error: { message: 'Server key not set' } }, 500);
     const body = req.method === 'POST' ? await req.text() : undefined;
     if (body && body.length > 8e6) return out({ error: { message: 'too large' } }, 413);
-    const r = await fetch('https://generativelanguage.googleapis.com' + url.pathname + url.search, {
-      method: req.method, headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY }, body });
-    const txt = await r.text();
-    // Backup AIs: when Gemini is out of quota / busy, try Groq, then OpenRouter, then Cerebras (text only, no audio).
-    if ((r.status === 429 || r.status >= 500) && body && /:generateContent$/.test(url.pathname) && !/tts/.test(url.pathname) && !/inlineData|inline_data/.test(body)) {
+    const isGen = /:generateContent$/.test(url.pathname), isTts = /tts/.test(url.pathname);
+    // Try every Gemini key (rotating start), then other Gemini models, then backup AIs. The user never sees a failure unless everything is down.
+    const start = Math.floor(Math.random() * keys.length);
+    const paths = [url.pathname];
+    if (isGen && !isTts) ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'].forEach(m => { const p = '/v1beta/models/' + m + ':generateContent'; if (!paths.includes(p)) paths.push(p); });
+    let last = null, tries = 0;
+    for (const path of paths) {
+      for (let i = 0; i < keys.length; i++) {
+        if (++tries > 9) break;
+        const key = keys[(start + i) % keys.length];
+        let r, txt;
+        try {
+          r = await fetch('https://generativelanguage.googleapis.com' + path + url.search, { method: req.method, headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body });
+          txt = await r.text();
+        } catch (e) { continue; }
+        last = { r, txt };
+        if (r.ok) return new Response(txt, { status: 200, headers: { ...cors, 'content-type': 'application/json' } });
+        // a bad request (400 other than an invalid key) is the caller's problem: do not retry it elsewhere
+        if (r.status === 400 && !/API key|API_KEY|expired|invalid/i.test(txt)) return new Response(txt, { status: 400, headers: { ...cors, 'content-type': 'application/json' } });
+        if (r.status === 404 && path === url.pathname) break;
+      }
+    }
+    // Backup AIs: when Gemini is out of quota / busy, try Groq, then OpenRouter, then Cerebras (text only, no audio/images).
+    if (isGen && !isTts && body && !/inlineData|inline_data/.test(body)) {
       const fb = await backup(body, env);
       if (fb) return new Response(JSON.stringify(fb), { status: 200, headers: { ...cors, 'content-type': 'application/json', 'x-ai-provider': fb._p } });
     }
-    return new Response(txt, { status: r.status, headers: { ...cors, 'content-type': 'application/json' } });
+    if (last) return new Response(last.txt, { status: last.r.status, headers: { ...cors, 'content-type': 'application/json' } });
+    return out({ error: { message: 'The AI server is busy right now. Try again in a moment.' } }, 503);
   }
 };
+
+// All Gemini keys: GEMINI_API_KEY, GEMINI_API_KEY_2 .. GEMINI_API_KEY_8, and/or GEMINI_API_KEYS (comma separated).
+function geminiKeys(env) {
+  const k = [env.GEMINI_API_KEY];
+  for (let i = 2; i <= 8; i++) k.push(env['GEMINI_API_KEY_' + i]);
+  (env.GEMINI_API_KEYS || '').split(',').forEach(x => k.push(x.trim()));
+  return [...new Set(k.filter(Boolean))];
+}
 
 
 // ---- backup providers (OpenAI-compatible) ----
