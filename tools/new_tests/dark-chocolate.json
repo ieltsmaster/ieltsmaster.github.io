@@ -1,0 +1,448 @@
+{
+ "id": "pdf-dark-chocolate",
+ "title": "Dark Chocolate",
+ "passage": [
+  "A. Dark chocolate might be good for our health thanks to the microbes that live in our gut. New research suggests that beneficial bacteria that reside toward the end of our digestive tract ferment both the antioxidants* and the fiber in cocoa. In their deep-gut chemistry, these microbes create anti-inflammatory** compounds that have been linked to cardiovascular and other benefits from dark chocolate consumption. Other new research helps explain how some of cocoa's widespread health benefits, such as improving vascular function, may be linked, and good for even the young and the healthy.",
+  "B. Previous research suggested that cocoa components could be fermented, or chemically changed, to generate beneficial compounds. Daily consumption of dark chocolate or cocoa lowered people's blood pressure, according to a 2012 review of 20 different studies. John Finley, a professor of food sciences at Louisiana State University in the US, and his students took the work a step further to see what else the body might be getting from this common treat – and how. To follow cocoa through its digestive journey, they created a lab-built gut, and discovered that microbes feasted on what was left of the cocoa after its passage through the simulated digestive system. They fermented these compounds, called flavonols, into smaller anti-inflammatory chemicals that could be absorbed into the bloodstream.",
+  "C. This simulated bodily process seems plausible from both a biological and chemical standpoint, says Telmo Pereira of the Department of Cardiopneumology at the Superior College of Health Technology in Portugal. The next step, of course, will be more testing and looking for this transformation in humans, he notes. As Grace Farhat, a researcher in the Department of Dietetics, Nutrition and Biological Sciences at Queen Margaret University in Edinburgh, points out, we can't be entirely sure that each person's gut will undertake the same fermentation processes. 'The composition of bacteria will vary in different individuals,' she says. 'This will mean certain individuals may derive more benefits than others.'",
+  "D. These new findings, however, could help explain why dark chocolate improves vascular function and cardiovascular health in general. Other recent research has found that regular, moderate consumption of dark chocolate offers benefits even for the young and healthy. Pereira and colleagues found that healthy young adults who ate eight grams – about one small square – of 70 percent cocoa chocolate each day for a month had 'an obvious improvement' in vascular function compared to a control group. Those eating the extra chocolate saw their blood flow increasing, on average, from 14 percent to 23 percent. The findings were published earlier this year and could have substantial implications for health on a broader population scale. 'If consuming dark chocolate in moderate quantities has the ability to decrease the risk of heart disease, it could have a role to play in reducing medical costs as well,' Farhat says.",
+  "E. Of course, 'chocolate is not a substitute for prescribed medications', Pereira notes. He suggests cocoa might work best for people who fall in the middle of the bell curve for cardiovascular health. 'If you have a patient with severely impaired vascular function, you cannot expect benefits from chocolate,' he says. And likewise, those who are already exceedingly healthy might not see much of a boost from extra cocoa. But both he and Finley suggest that cocoa could help in the effort to prevent heart disease. 'Dark chocolate could well be a preventative nutritional supplement to consider,' Pereira says. 'Or a preventative snack.'",
+  "F. Not all chocolate is created equal, however. Dark chocolate gets all the good publicity because it has relatively lower added sugar and fats than milk chocolate. 'The benefits come from cocoa,' Pereira notes – thus, 'chocolates with the highest proportion of cocoa are better.' Even when it comes to pure cocoa, which can be used for a hot beverage or added as a topping, he acknowledges that no one knows the ideal amount. Even the darkest of the dark chocolates 'must be consumed in moderation to avoid weight gain', he notes. Finley and his team went straight for the pure, unsweetened cocoa to test its impact on gut microbes. Nevertheless, each type produced slightly different results. The researchers sent three types of cocoa down the lab-rigged digestive path: lightly processed, moderately processed and Dutch-processed. The more mildly treated the cocoa, the more it produced beneficial compounds in these experiments. Farhat also noted that likewise some brands of dark chocolate 'are low in antioxidants due to the methods of manufacturing'.",
+  "G. With the high levels of antioxidants, cocoa might also be good for the gut itself. 'It appears that if you were consuming some cocoas, it would actually stimulate the production of healthier microbes in the colon,' Finley says. Additionally, the microbes broke down the undigested fiber in the cocoa. 'The bottom line is that now I put cocoa on my oatmeal,' Finley says. Although his wife dismisses the non-traditional topping as a bit weird, Finley has science on his side for his breakfast combo: 'The anti-inflammatory compounds combined with dietary fiber is a synergistic effect – one and one makes three' in this case, he says. And combining cocoa with additional sources of dietary fiber might boost the effect even more. As Finley suggests, 'maybe chocolate-covered black beans?'"
+ ],
+ "questions": [
+  {
+   "number": 14,
+   "text": "A reference to the different kinds of cocoa used to produce chocolate.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A"
+    },
+    {
+     "letter": "B",
+     "text": "B"
+    },
+    {
+     "letter": "C",
+     "text": "C"
+    },
+    {
+     "letter": "D",
+     "text": "D"
+    },
+    {
+     "letter": "E",
+     "text": "E"
+    },
+    {
+     "letter": "F",
+     "text": "F"
+    },
+    {
+     "letter": "G",
+     "text": "G"
+    }
+   ],
+   "type": "matching_information",
+   "answer": "F",
+   "ngNote": false,
+   "evidence": "The researchers sent three types of cocoa down the lab-rigged digestive path: lightly processed, moderately processed and Dutch-processed."
+  },
+  {
+   "number": 15,
+   "text": "An explanation regarding chemicals produced from digesting cocoa which reduce inflammation.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A"
+    },
+    {
+     "letter": "B",
+     "text": "B"
+    },
+    {
+     "letter": "C",
+     "text": "C"
+    },
+    {
+     "letter": "D",
+     "text": "D"
+    },
+    {
+     "letter": "E",
+     "text": "E"
+    },
+    {
+     "letter": "F",
+     "text": "F"
+    },
+    {
+     "letter": "G",
+     "text": "G"
+    }
+   ],
+   "type": "matching_information",
+   "answer": "B",
+   "ngNote": false,
+   "evidence": "They fermented these compounds, called flavonols, into smaller anti-inflammatory chemicals that could be absorbed into the bloodstream."
+  },
+  {
+   "number": 16,
+   "text": "A reference to people whose health may not be improved by eating chocolate.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A"
+    },
+    {
+     "letter": "B",
+     "text": "B"
+    },
+    {
+     "letter": "C",
+     "text": "C"
+    },
+    {
+     "letter": "D",
+     "text": "D"
+    },
+    {
+     "letter": "E",
+     "text": "E"
+    },
+    {
+     "letter": "F",
+     "text": "F"
+    },
+    {
+     "letter": "G",
+     "text": "G"
+    }
+   ],
+   "type": "matching_information",
+   "answer": "E",
+   "ngNote": false,
+   "evidence": "you cannot expect benefits from chocolate"
+  },
+  {
+   "number": 17,
+   "text": "An example of an unconventional use of cocoa.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A"
+    },
+    {
+     "letter": "B",
+     "text": "B"
+    },
+    {
+     "letter": "C",
+     "text": "C"
+    },
+    {
+     "letter": "D",
+     "text": "D"
+    },
+    {
+     "letter": "E",
+     "text": "E"
+    },
+    {
+     "letter": "F",
+     "text": "F"
+    },
+    {
+     "letter": "G",
+     "text": "G"
+    }
+   ],
+   "type": "matching_information",
+   "answer": "G",
+   "ngNote": false,
+   "evidence": "now I put cocoa on my oatmeal"
+  },
+  {
+   "number": 18,
+   "text": "A reference to the differences in people's digestive processes.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A"
+    },
+    {
+     "letter": "B",
+     "text": "B"
+    },
+    {
+     "letter": "C",
+     "text": "C"
+    },
+    {
+     "letter": "D",
+     "text": "D"
+    },
+    {
+     "letter": "E",
+     "text": "E"
+    },
+    {
+     "letter": "F",
+     "text": "F"
+    },
+    {
+     "letter": "G",
+     "text": "G"
+    }
+   ],
+   "type": "matching_information",
+   "answer": "C",
+   "ngNote": false,
+   "evidence": "The composition of bacteria will vary in different individuals"
+  },
+  {
+   "number": 19,
+   "text": "Health benefits may be gained by consuming extra fibre together with cocoa.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "John Finley"
+    },
+    {
+     "letter": "B",
+     "text": "Telmo Pereira"
+    },
+    {
+     "letter": "C",
+     "text": "Grace Farhat"
+    }
+   ],
+   "type": "matching_features",
+   "answer": "A",
+   "ngNote": false,
+   "evidence": "combining cocoa with additional sources of dietary fiber might boost the effect even more"
+  },
+  {
+   "number": 20,
+   "text": "Healthcare expenses could be reduced by eating dark chocolate.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "John Finley"
+    },
+    {
+     "letter": "B",
+     "text": "Telmo Pereira"
+    },
+    {
+     "letter": "C",
+     "text": "Grace Farhat"
+    }
+   ],
+   "type": "matching_features",
+   "answer": "C",
+   "ngNote": false,
+   "evidence": "it could have a role to play in reducing medical costs as well"
+  },
+  {
+   "number": 21,
+   "text": "Chocolate cannot be used to replace drugs.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "John Finley"
+    },
+    {
+     "letter": "B",
+     "text": "Telmo Pereira"
+    },
+    {
+     "letter": "C",
+     "text": "Grace Farhat"
+    }
+   ],
+   "type": "matching_features",
+   "answer": "B",
+   "ngNote": false,
+   "evidence": "chocolate is not a substitute for prescribed medications"
+  },
+  {
+   "number": 22,
+   "text": "It is unclear exactly how much cocoa is good for health.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "John Finley"
+    },
+    {
+     "letter": "B",
+     "text": "Telmo Pereira"
+    },
+    {
+     "letter": "C",
+     "text": "Grace Farhat"
+    }
+   ],
+   "type": "matching_features",
+   "answer": "B",
+   "ngNote": false,
+   "evidence": "no one knows the ideal amount"
+  },
+  {
+   "number": 23,
+   "text": "23. Even for young and healthy people, eating dark chocolate regularly and in moderation provides ----------.",
+   "options": [],
+   "type": "completion",
+   "answer": "benefits",
+   "ngNote": false,
+   "evidence": "regular, moderate consumption of dark chocolate offers benefits even for the young and healthy"
+  },
+  {
+   "number": 24,
+   "text": "24. Dark chocolate is preferred as it is not as sweet and has fewer ----------.",
+   "options": [],
+   "type": "completion",
+   "answer": "fats",
+   "ngNote": false,
+   "evidence": "relatively lower added sugar and fats than milk chocolate"
+  },
+  {
+   "number": 25,
+   "text": "25. Due to the way they are produced, certain brands of chocolate have only a limited amount of ---------- in the cocoa.",
+   "options": [],
+   "type": "completion",
+   "answer": "antioxidants",
+   "ngNote": false,
+   "evidence": "are low in antioxidants due to the methods of manufacturing"
+  },
+  {
+   "number": 26,
+   "text": "26. During the digestion process, microbes break down ---------- that has been undigested.",
+   "options": [],
+   "type": "completion",
+   "answer": "fiber",
+   "ngNote": false,
+   "evidence": "the microbes broke down the undigested fiber in the cocoa"
+  }
+ ],
+ "groups": [
+  {
+   "start": 14,
+   "end": 18,
+   "title": "Questions 14–18",
+   "questionType": "matching_information",
+   "instructionSource": "source-pdf",
+   "instruction": "The text has seven paragraphs, A–G.\nWhich paragraph contains the following information?"
+  },
+  {
+   "start": 19,
+   "end": 22,
+   "title": "Questions 19–22",
+   "questionType": "matching_features",
+   "instructionSource": "source-pdf",
+   "instruction": "Choose the correct person, A–C, for each statement.\nYou may choose any person more than once.\n\nList of People\nA. John Finley\nB. Telmo Pereira\nC. Grace Farhat",
+   "options": [
+    {
+     "letter": "A",
+     "text": "John Finley"
+    },
+    {
+     "letter": "B",
+     "text": "Telmo Pereira"
+    },
+    {
+     "letter": "C",
+     "text": "Grace Farhat"
+    }
+   ]
+  },
+  {
+   "start": 23,
+   "end": 26,
+   "title": "Questions 23–26",
+   "questionType": "summary_completion",
+   "instructionSource": "source-pdf",
+   "instruction": "Complete the sentences.\nWrite ONE WORD ONLY from the text for each answer.",
+   "renderMode": "numbered_tokens",
+   "summaryText": "Even for young and healthy people, eating dark chocolate regularly and in moderation provides {{23}}.\nDark chocolate is preferred as it is not as sweet and has fewer {{24}}.\nDue to the way they are produced, certain brands of chocolate have only a limited amount of {{25}} in the cocoa.\nDuring the digestion process, microbes break down {{26}} that has been undigested."
+  }
+ ],
+ "explain": {
+  "14": {
+   "ans": "F",
+   "question": "চকলেট তৈরিতে ব্যবহৃত বিভিন্ন ধরনের কোকোর উল্লেখ।",
+   "explanation": "Paragraph F-এ বলা হয়েছে গবেষকেরা তিন ধরনের কোকো ব্যবহার করেছেন: lightly processed, moderately processed ও Dutch-processed। different kinds = three types, তাই উত্তর F।",
+   "tip": "different kinds = three types"
+  },
+  "15": {
+   "ans": "B",
+   "question": "কোকো হজম হলে যে রাসায়নিক পদার্থ তৈরি হয় এবং প্রদাহ কমায়, তার ব্যাখ্যা।",
+   "explanation": "Paragraph B-তে আছে, অন্ত্রের জীবাণু flavonols-কে ছোট anti-inflammatory chemicals-এ রূপান্তর করে, যা রক্তে শোষিত হয়। reduce inflammation = anti-inflammatory, তাই উত্তর B।",
+   "tip": "anti-inflammatory মানে প্রদাহ কমানো"
+  },
+  "16": {
+   "ans": "E",
+   "question": "যাদের স্বাস্থ্য চকলেট খেয়ে উন্নত নাও হতে পারে তাদের উল্লেখ।",
+   "explanation": "Paragraph E-তে Pereira বলেছেন, যাদের রক্তনালির কার্যক্ষমতা গুরুতর ক্ষতিগ্রস্ত তারা চকলেট থেকে উপকার আশা করতে পারে না, আর যারা আগে থেকেই খুব সুস্থ তারাও তেমন লাভ পাবে না। তাই উত্তর E।",
+   "tip": "may not be improved = cannot expect benefits"
+  },
+  "17": {
+   "ans": "G",
+   "question": "কোকোর অপ্রচলিত ব্যবহারের একটি উদাহরণ।",
+   "explanation": "Paragraph G-তে Finley বলেছেন তিনি এখন তার oatmeal-এ কোকো ছিটিয়ে খান, যা তার স্ত্রীর কাছে অদ্ভুত মনে হয়। এটি non-traditional ব্যবহার, তাই উত্তর G।",
+   "tip": "unconventional = non-traditional"
+  },
+  "18": {
+   "ans": "C",
+   "question": "মানুষের হজম প্রক্রিয়ার পার্থক্যের উল্লেখ।",
+   "explanation": "Paragraph C-তে Farhat বলেছেন, বিভিন্ন মানুষের অন্ত্রে ব্যাকটেরিয়ার গঠন আলাদা হয়, তাই সবার একই fermentation হবে কিনা নিশ্চিত নয়। তাই উত্তর C।",
+   "tip": "vary in different individuals = পার্থক্য"
+  },
+  "19": {
+   "ans": "A",
+   "question": "কোকোর সঙ্গে বাড়তি আঁশ (fibre) খেলে স্বাস্থ্য উপকার পাওয়া যেতে পারে।",
+   "explanation": "Paragraph G-তে Finley বলেছেন কোকোর সঙ্গে additional sources of dietary fiber মেলালে প্রভাব আরও বাড়তে পারে। তাই উত্তর A (John Finley)।",
+   "tip": "extra fibre = additional dietary fiber"
+  },
+  "20": {
+   "ans": "C",
+   "question": "ডার্ক চকলেট খেলে স্বাস্থ্যসেবার খরচ কমতে পারে।",
+   "explanation": "Paragraph D-র শেষে Farhat বলেছেন, মাঝারি পরিমাণে ডার্ক চকলেট হৃদরোগের ঝুঁকি কমালে তা medical costs কমাতেও ভূমিকা রাখতে পারে। তাই উত্তর C (Grace Farhat)।",
+   "tip": "healthcare expenses = medical costs"
+  },
+  "21": {
+   "ans": "B",
+   "question": "চকলেট ওষুধের বিকল্প হিসেবে ব্যবহার করা যায় না।",
+   "explanation": "Paragraph E-তে Pereira বলেছেন, চকলেট prescribed medications-এর substitute নয়। replace = substitute, তাই উত্তর B (Telmo Pereira)।",
+   "tip": "replace = substitute"
+  },
+  "22": {
+   "ans": "B",
+   "question": "স্বাস্থ্যের জন্য ঠিক কতটা কোকো ভালো তা অস্পষ্ট।",
+   "explanation": "Paragraph F-এ Pereira স্বীকার করেছেন, কোকোর আদর্শ পরিমাণ কত, তা কেউ জানে না। unclear = no one knows, তাই উত্তর B (Telmo Pereira)।",
+   "tip": "unclear = no one knows"
+  },
+  "23": {
+   "ans": "benefits",
+   "question": "তরুণ ও সুস্থ মানুষের জন্যও নিয়মিত ও পরিমিত ডার্ক চকলেট খাওয়া _____ দেয়।",
+   "explanation": "Paragraph D-তে আছে, নিয়মিত ও পরিমিত ডার্ক চকলেট খাওয়া তরুণ ও সুস্থদেরও benefits দেয়। provides = offers, তাই উত্তর benefits।"
+  },
+  "24": {
+   "ans": "fats",
+   "question": "ডার্ক চকলেট বেশি পছন্দ করা হয় কারণ এতে মিষ্টি কম এবং কম _____ থাকে।",
+   "explanation": "Paragraph F-এ বলা হয়েছে ডার্ক চকলেটে milk chocolate-এর চেয়ে added sugar ও fats কম থাকে। তাই উত্তর fats।"
+  },
+  "25": {
+   "ans": "antioxidants",
+   "question": "উৎপাদন পদ্ধতির কারণে কিছু ব্র্যান্ডের কোকোয় _____ কম থাকে।",
+   "explanation": "Paragraph F-এর শেষে Farhat বলেছেন, উৎপাদন পদ্ধতির কারণে কিছু ডার্ক চকলেট ব্র্যান্ডে antioxidants কম থাকে। তাই উত্তর antioxidants।"
+  },
+  "26": {
+   "ans": "fiber",
+   "question": "হজমের সময় জীবাণু কোকোর অপরিপাকিত _____ ভেঙে ফেলে।",
+   "explanation": "Paragraph G-তে আছে, জীবাণুগুলো কোকোর undigested fiber ভেঙে ফেলে। প্যাসেজে বানান fiber, তাই উত্তর fiber।",
+   "tip": "প্যাসেজের বানান fiber লিখুন।"
+  }
+ }
+}

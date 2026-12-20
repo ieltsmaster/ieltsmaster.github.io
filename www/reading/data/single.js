@@ -109,4 +109,7 @@ window.SINGLE_TESTS = [
   { n: 107, t: "Agatha Christie", d: "21 Nov 2026", free: true },
   { n: 108, t: "Can Hurricanes be Moderated or Diverted", d: "12 Sep 2026", free: true },
   { n: 109, t: "Children's Literature", d: "28 Nov 2026", free: true },
+  { n: 110, t: "Dark Chocolate", d: "5 Dec 2026", free: true },
+  { n: 111, t: "How Sleep Helps Us Learn", d: "10 Oct 2026", free: true },
+  { n: 112, t: "Malaria", d: "22 Aug 2026", free: true },
 ];

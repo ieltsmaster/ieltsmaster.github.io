@@ -1,0 +1,294 @@
+{
+ "id": "pdf-malaria",
+ "title": "Malaria",
+ "passage": [
+  "Over many centuries of human existence, one infectious disease has been responsible for more fatalities and misery than any other—malaria. It is still rife today, with 300 million cases a year, despite a cure (quinine from the bark of the cinchona tree) having been found in Peru in the 1600s and despite the discovery in 1897 that it was carried by mosquitos and not \"bad air\" (mal aria in Italian). Sonia Shah, a journalist with a lifelong interest in malaria, posits three main reasons for the continued existence and prevalence of malaria.",
+  "The first reason is scientific. The protozoan parasite plasmodium that causes malaria is not only complex, but also devious. The pathogen is unusual in that it spends half its life in the gut of a cold-blooded mosquito and the other half inside a warm-blooded person. It metamorphoses seven times during its life cycle, presenting a different physiology at each stage, so a drug designed to attack the parasite in one phase may be ineffective in the other six. It can also remain dormant in the human body from days to decades. The vector for plasmodium is the anopheles mosquito and, as it is known that mosquitos generally breed in wet habitats, it would seem logical to carry out an extermination campaign directed at these. The problem is that different species of anopheles prefer different environments. Dirty stagnant water is an obvious target, but some prefer saline water and others breed in fresh, flowing water. Different species of anopheles mosquitos have different habits, too. Some remain exclusively outdoors, others are a menace indoors, while some species are not fussy at all. Although mosquitos are mostly associated with warm humid weather, some hibernate (with their parasites) through northern winters.",
+  "Malaria poses an enormous economic problem as it thrives in many of the world's poorest and most remote communities. There is a vicious but almost inescapable malaria-poverty cycle. Poor people do not have the resources to protect themselves from the mosquitos and malaria tends to hit hardest when farmers should be out harvesting their crops. Even if an affordable and effective vaccine were available, there is no infrastructure in these places to effect delivery no roads, no electricity (for refrigeration), no clinics and no clinicians.",
+  "The third challenge is cultural. In malarious regions, this potentially lethal disease is 'normal' just as getting a cold or flu in winter is normal for people who live in temperate zones. As Sonia Shah points out: \"if people think it's normal to have malaria, then how do you get them to run to the doctor to get diagnosed, to pick up their prescription, to get it filled, to take the drugs, to put on the repellents, to tuck in the bed nets?\" assuming, of course, these resources are available.",
+  "Taken together, the scientific, economic and cultural challenges generate a huge, paralysing political problem for the governors of malarious territories. Thus, the main assaults on malaria have been initiated by outside groups. The first large organised eradication campaign was begun in the 1950s by the U.S. State Department using DDT which they sprayed liberally everywhere, dousing human dwellings, mosquito breeding grounds and crops. Although the majority of mosquitos perished, those that survived the chemical bred new generations of mutated mosquitos until, by the mid-1960s, DDT-resistant mosquitos were everywhere.",
+  "The World Health Organisation (WHO) renewed the chemical assault but targeted only the parasite this time. They had developed a synthetic antimalarial drug, chloroquine, which they distributed in parts of South America, Asia and Africa. The dissemination (as an addition to common table salt) was prolific and as it turned out reckless because, a few generations of plasmodium later, mutant parasites emerged and proliferated throughout the world.",
+  "Previously, many people living in societies plagued by malaria had developed partial immunity to the disease through being exposed to it and surviving. Now, however, owing to years of freedom from illness brought about by the DDT and chloroquine crusades, everyone was vulnerable and the death toll was huge. Since the late 1990s, a new fight has begun. This time, sidestepping the scientific and economic challenges by using a relatively inexpensive and practical instrument - insecticide-laced mosquito netting - the problem is overcoming the cultural obstacle. Because malaria is not regarded as a killer disease in susceptible communities, the population has to be encouraged to use the nets, and use them meticulously, despite the fact that they are hotter to sleep under, require rearrangement if disturbed, and may actually be problematical to hang - in a round hut, for instance.",
+  "Sonia Shah suggests that an alternative to destroying the mosquitos and/or their parasites is to eradicate the environmental conditions that harbour malarial mosquitos while at the same time improving the human habitat. This ecological tactic has led to removal of algae and rubbish from rivers and streams, drainage of swamps and stagnant ponds, coating puddles with larvae-suffocating oil, and clearing of vegetation from around homes and waterways. This method relies on recognition of the local conditions for mosquito breeding that is, identifying the specific habitat whether it be fresh or brackish, stagnant or flowing water. Anything that reduces mosquito longevity by removing breeding facilities or exposing them to predators could effectively reduce malaria transmission because the plasmodium parasite does not become infective until the end of a 7-12 day cycle of development."
+ ],
+ "questions": [
+  {
+   "number": 1,
+   "text": "17th century – 1. ---------- discovered to effectively treat malaria.",
+   "options": [],
+   "type": "completion",
+   "answer": "Quinine",
+   "ngNote": false,
+   "evidence": "quinine from the bark of the cinchona tree"
+  },
+  {
+   "number": 2,
+   "text": "Plasmodium pathogen: 2. ---------- and tricky; lives in both mosquito (cold-blooded) and human (warm-blooded).",
+   "options": [],
+   "type": "completion",
+   "answer": "Complex",
+   "ngNote": false,
+   "evidence": "is not only complex, but also devious"
+  },
+  {
+   "number": 3,
+   "text": "7-stage life cycle; alters its 3. ---------- during each phase.",
+   "options": [],
+   "type": "completion",
+   "answer": "Physiology",
+   "ngNote": false,
+   "evidence": "presenting a different physiology at each stage"
+  },
+  {
+   "number": 4,
+   "text": "Ability to stay 4. ---------- for a short or long time.",
+   "options": [],
+   "type": "completion",
+   "answer": "Dormant",
+   "ngNote": false,
+   "evidence": "It can also remain dormant in the human body"
+  },
+  {
+   "number": 5,
+   "text": "Anopheles mosquitos like watery places for reproduction – should be focus for 5. ----------.",
+   "options": [],
+   "type": "completion",
+   "answer": "Extermination campaign",
+   "ngNote": false,
+   "evidence": "it would seem logical to carry out an extermination campaign directed at these"
+  },
+  {
+   "number": 6,
+   "text": "Different habits: most like it hot, but some can 6. ---------- in cold weather.",
+   "options": [],
+   "type": "completion",
+   "answer": "Hibernate",
+   "ngNote": false,
+   "evidence": "some hibernate (with their parasites) through northern winters"
+  },
+  {
+   "number": 7,
+   "text": "Malaria often occurs in poor places without any 7. ---------- to allow distribution of treatment.",
+   "options": [],
+   "type": "completion",
+   "answer": "Infrastructure",
+   "ngNote": false,
+   "evidence": "there is no infrastructure in these places to effect delivery"
+  },
+  {
+   "number": 8,
+   "text": "Malaria, although life-threatening, is considered 8. ---------- by those most likely to get it.",
+   "options": [],
+   "type": "completion",
+   "answer": "Normal",
+   "ngNote": false,
+   "evidence": "this potentially lethal disease is"
+  },
+  {
+   "number": 9,
+   "text": "DDT failed to kill all the mosquitos that were sprayed.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "Although the majority of mosquitos perished, those that survived the chemical bred new generations of mutated mosquitos"
+  },
+  {
+   "number": 10,
+   "text": "The WHO tried to kill mosquitos using chloroquine.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "FALSE",
+   "ngNote": false,
+   "evidence": "They had developed a synthetic antimalarial drug, chloroquine"
+  },
+  {
+   "number": 11,
+   "text": "After the use of DDT and chloroquine, some people became immune to the disease.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "FALSE",
+   "ngNote": false,
+   "evidence": "everyone was vulnerable and the death toll was huge"
+  },
+  {
+   "number": 12,
+   "text": "People in malarious areas refuse to use the bed nets.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "NOT GIVEN",
+   "ngNote": true,
+   "evidence": ""
+  },
+  {
+   "number": 13,
+   "text": "One aim of the environmental approach is to shorten the lives of mosquitos.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "Anything that reduces mosquito longevity by removing breeding facilities"
+  }
+ ],
+ "groups": [
+  {
+   "start": 1,
+   "end": 8,
+   "title": "Questions 1–8",
+   "questionType": "summary_completion",
+   "instructionSource": "source-pdf",
+   "instruction": "Complete the notes below.\nChoose NO MORE THAN TWO WORDS from the passage for each answer.",
+   "summaryTitle": "The fight against Malaria",
+   "summaryTitleStyle": "center-bold",
+   "summaryText": "• Age-old disease still widespread today.\n• 17th century – {{1}} discovered to effectively treat malaria.\n• 19th century – mosquitos revealed as the carrier (not mal aria).\nThree problems to overcoming malaria:\n1. Scientific\n• Plasmodium pathogen: {{2}} and tricky; lives in both mosquito (cold-blooded) and human (warm-blooded).\n• 7-stage life cycle; alters its {{3}} during each phase.\n• Ability to stay {{4}} for a short or long time.\n• Anopheles mosquitos like watery places for reproduction – should be focus for {{5}}.\n• But different species favour different kinds of water.\n• Different habits: most like it hot, but some can {{6}} in cold weather.\n2. Economic\n• Malaria often occurs in poor places without any {{7}} to allow distribution of treatment.\n3. Cultural\n• Malaria, although life-threatening, is considered {{8}} by those most likely to get it.\n• All these problems add up to a fourth, political challenge.",
+   "renderMode": "numbered_tokens"
+  },
+  {
+   "start": 9,
+   "end": 13,
+   "title": "Questions 9–13",
+   "questionType": "true_false_not_given",
+   "instructionSource": "source-pdf",
+   "instruction": "Do the following statements agree with the information given in the passage?\nWrite TRUE, FALSE or NOT GIVEN."
+  }
+ ],
+ "explain": {
+  "1": {
+   "ans": "Quinine",
+   "question": "১৭শ শতাব্দীতে ম্যালেরিয়ার কার্যকর চিকিৎসা হিসেবে _____ আবিষ্কৃত হয়।",
+   "explanation": "প্যাসেজের প্রথম প্যারাগ্রাফে আছে, ১৬০০-এর দশকে পেরুতে সিনকোনা গাছের ছাল থেকে quinine পাওয়া গিয়েছিল। 1600s মানে ১৭শ শতাব্দী, আর cure মানে চিকিৎসা। তাই উত্তর Quinine।",
+   "tip": "প্রশ্নে century থাকলে প্যাসেজে সাল বা দশক খুঁজুন।"
+  },
+  "2": {
+   "ans": "Complex",
+   "question": "Plasmodium রোগজীবাণুটি _____ এবং চতুর।",
+   "explanation": "প্যাসেজে আছে plasmodium শুধু complex নয়, devious-ও। প্রশ্নের tricky শব্দটি devious-এর কাছাকাছি, তাই এর আগে বসবে complex।",
+   "tip": "প্রশ্নের শব্দের synonym খুঁজুন।"
+  },
+  "3": {
+   "ans": "Physiology",
+   "question": "সাতটি ধাপের জীবনচক্রে প্রতিটি ধাপে এটি নিজের _____ বদলায়।",
+   "explanation": "প্যাসেজে আছে এটি সাতবার রূপান্তরিত হয় এবং প্রতিটি ধাপে আলাদা physiology দেখায়। alters = বদলায়, তাই উত্তর Physiology।"
+  },
+  "4": {
+   "ans": "Dormant",
+   "question": "এটি অল্প বা দীর্ঘ সময় _____ অবস্থায় থাকতে পারে।",
+   "explanation": "প্যাসেজে আছে এটি মানবদেহে কয়েক দিন থেকে কয়েক দশক পর্যন্ত dormant (সুপ্ত) থাকতে পারে। days to decades = short or long time।"
+  },
+  "5": {
+   "ans": "Extermination campaign",
+   "question": "Anopheles মশা জলাভূমিতে বংশবৃদ্ধি করে, তাই এটিই হওয়া উচিত _____ এর লক্ষ্য।",
+   "explanation": "প্যাসেজে আছে মশা ভেজা জায়গায় বংশবৃদ্ধি করে, তাই সেগুলোর বিরুদ্ধে extermination campaign চালানো যুক্তিসঙ্গত মনে হয়। উত্তর সর্বোচ্চ দুই শব্দ: Extermination campaign।"
+  },
+  "6": {
+   "ans": "Hibernate",
+   "question": "বেশিরভাগ মশা গরম পছন্দ করলেও কিছু মশা ঠান্ডা আবহাওয়ায় _____ করতে পারে।",
+   "explanation": "প্যাসেজে আছে কিছু মশা (পরজীবীসহ) উত্তরের শীতকালে hibernate করে, অর্থাৎ শীতনিদ্রায় যায়। প্রশ্নে can-এর পরে verb-এর মূল রূপ বসে, তাই Hibernate।"
+  },
+  "7": {
+   "ans": "Infrastructure",
+   "question": "দরিদ্র এলাকায় চিকিৎসা পৌঁছানোর মতো কোনো _____ নেই।",
+   "explanation": "তৃতীয় প্যারাগ্রাফে আছে, সেসব জায়গায় delivery করার মতো infrastructure নেই: রাস্তা, বিদ্যুৎ, ক্লিনিক বা চিকিৎসক নেই। without any = no, তাই উত্তর Infrastructure।"
+  },
+  "8": {
+   "ans": "Normal",
+   "question": "প্রাণঘাতী হলেও যাদের ম্যালেরিয়া হওয়ার ঝুঁকি বেশি, তারা এটিকে _____ মনে করে।",
+   "explanation": "চতুর্থ প্যারাগ্রাফে আছে, ম্যালেরিয়াপ্রবণ এলাকায় এই potentially lethal রোগকে ‘normal’ ধরা হয়। life-threatening = potentially lethal, তাই উত্তর Normal।"
+  },
+  "9": {
+   "ans": "TRUE",
+   "question": "DDT স্প্রে করা সব মশাকে মারতে ব্যর্থ হয়েছিল।",
+   "explanation": "প্যাসেজে আছে অধিকাংশ মশা মারা গেলেও যেগুলো বেঁচে ছিল তারা নতুন পরিবর্তিত (mutated) মশার বংশধর তৈরি করে। অর্থাৎ সব মশা মরেনি, তাই TRUE।",
+   "tip": "all-এর বিপরীতে majority, survived এমন শব্দ দেখুন।"
+  },
+  "10": {
+   "ans": "FALSE",
+   "question": "WHO ক্লোরোকুইন ব্যবহার করে মশা মারার চেষ্টা করেছিল।",
+   "explanation": "প্যাসেজে আছে WHO এবার শুধু পরজীবী (parasite)-কে লক্ষ্য করেছিল এবং chloroquine একটি antimalarial drug। মশা মারার কথা নয়, তাই FALSE।",
+   "tip": "মশা আর পরজীবীর পার্থক্য খেয়াল করুন।"
+  },
+  "11": {
+   "ans": "FALSE",
+   "question": "DDT ও ক্লোরোকুইন ব্যবহারের পর কিছু মানুষ রোগপ্রতিরোধী হয়ে ওঠে।",
+   "explanation": "প্যাসেজে আছে আগে আংশিক রোগপ্রতিরোধ ক্ষমতা ছিল, কিন্তু DDT ও chloroquine অভিযানের কারণে রোগমুক্ত থাকায় এখন সবাই ঝুঁকিতে (vulnerable) পড়ে। তাই উত্তর FALSE।",
+   "tip": "Previously ও Now, however দেখে সময়ের তফাত বুঝুন।"
+  },
+  "12": {
+   "ans": "NOT GIVEN",
+   "question": "ম্যালেরিয়াপ্রবণ এলাকার মানুষ মশারি ব্যবহার করতে অস্বীকার করে।",
+   "explanation": "প্যাসেজে আছে মানুষকে মশারি ব্যবহারে উৎসাহিত করতে হয় এবং মশারি অস্বস্তিকর। কিন্তু তারা অস্বীকার (refuse) করে, এমন কথা কোথাও নেই। তাই NOT GIVEN।",
+   "tip": "encourage আর refuse এক নয়।"
+  },
+  "13": {
+   "ans": "TRUE",
+   "question": "পরিবেশগত পদ্ধতির একটি লক্ষ্য মশার আয়ু কমানো।",
+   "explanation": "শেষ প্যারাগ্রাফে আছে যা কিছু mosquito longevity (মশার আয়ু) কমায়, যেমন প্রজননস্থল সরানো, তা ম্যালেরিয়া ছড়ানো কমাতে পারে। shorten the lives = reduces longevity, তাই TRUE।",
+   "tip": "longevity মানে আয়ু।"
+  }
+ }
+}
