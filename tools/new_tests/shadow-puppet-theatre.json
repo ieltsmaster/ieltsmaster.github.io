@@ -1,0 +1,302 @@
+{
+ "id": "pdf-shadow-puppet-theatre",
+ "title": "Shadow Puppet Theatre in Southeast Asia",
+ "passage": [
+  "In many cultures today, people view puppets as simply toys for children. In Southeast Asia, however, shadow-puppet theatre and shadow-puppet imagery, which date back some 1,200 years, fulfil many roles—from ceremonial and ritual purposes to entertainment. Performances are usually held at night, and people of all ages and from all walks of life watch as a puppeteer creates shadow-plots by manipulating puppets between a light source and a white cloth screen, while simultaneously conducting the orchestra. The music highlights the action and dramatic moments, accompanies the singing and evokes appropriate moods.",
+  "Shadow puppets are flat objects traditionally created from the skin of an animal that has been cleaned, stretched and dried. This usually comes from the skin of a buffalo or cow, but bear, deer and other animals are sometimes used too. The shape of the puppet is first drawn onto the skin and then cut out. Holes are punched all over the puppet to create the appearance and textures of the character's clothes. Finally, these features are painted in, and the puppets are fitted with the rods the puppeteers use to move them. Puppeteers can have 200 or more puppets in their collections. While many of these puppets are generic, playing different roles as necessary, others represent specific characters, some of which have special status. These are treated accordingly, often being separately wrapped in cloth or thread, or kept with offerings such as flowers or money.",
+  "Maintaining hierarchy and social organisation, and thus harmony, has always formed part of the conventions of shadow-puppet theatre. This is established through the performance itself, as well as through the stage set-up. For example, puppets are arranged with the honourable characters on the right of the screen, and more negative characters on the left; noble characters are placed close to the screen, and more mundane ones further away and so less clear to the audience. When placed in a travelling case, Thai puppets are traditionally organised with the animals and scenery on the bottom, and the sacred and royal figures on the top. Shadow-puppet theatre thus represents the surrounding universe, presenting its struggles between harmony and chaos in the performance and striving to achieve a balance between them. Individuals and communities still commission shadow-puppet theatre performances, often for major life transitions, such as marriage, as well as to celebrate the harvest and to fulfil vows.",
+  "The plays performed today include stories that originated in India and travelled to Southeast Asia via trade routes, as well as locally developed stories based on characters from these narratives. More recently, completely original stories based on local events have emerged, in which the conventional balance between chaos and harmony is not necessarily established during the course of the performance. Stories are primarily performed orally, and puppeteers usually do not use a written script when performing. They rely instead on memorising basic stories, and often improvise during shows, inventing extra material as they go along. Electricity is now widely used to illuminate the screens, replacing candles or oil lamps in many performances. In some instances, electric instruments are played alongside earlier musical forms. While in Java and southern Burma, the theatre has successfully adapted to modern-day needs and interests, in Malaysia public performances have declined dramatically since the 1930s.",
+  "Reinterpretations of stories and puppet imagery have resulted in the creation of interesting new forms. Thai puppets from the late 20th century are a particularly interesting example. Some of these present traditional forms, but are made of plastic instead of animal skin. Others obviously reflect the fashion of the era—for example, Thai puppets made of animal skin and with traditional body shapes, yet dressed in 1970s-style flared trousers and high-heeled shoes, are still to be found performing today.",
+  "Shadow theatre's popularity in Southeast Asian society has also led to its imagery and characters being adopted outside their original context. For instance, the legendary warrior figure known as Bima, which originated in India as a character in the epic poem Mahabharata, came to be widely revered beyond the world of puppet theatre as a symbol of strength, courage and righteousness over a thousand miles away in Java. Imagery related to the shadow-puppet form of Bima can still be found there on stone reliefs dating to the 1400s.",
+  "Shadow-puppet characters and images have also appeared in many other settings. Coins and medallions with shadow-puppet figures on them were once worn in Malaysia and Indonesia as talismans. Today, shadow-puppet-theatre imagery and puppets form such an integral part of local culture that they are often used commercially. In Thailand, famous clown puppets have become part of local identity and are used in advertising campaigns. Mass media has made some puppeteers celebrities, and performances are now broadcast online. The use and reuse of shadow-theatre elements have a long history and continue to the present day."
+ ],
+ "questions": [
+  {
+   "number": 1,
+   "text": "In Southeast Asia, shadow-puppet theatre attracts a wide audience.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "people of all ages and from all walks of life watch"
+  },
+  {
+   "number": 2,
+   "text": "Audiences can learn something about the character of each shadow puppet from its relative position on the screen.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "puppets are arranged with the honourable characters on the right of the screen, and more negative characters on the left"
+  },
+  {
+   "number": 3,
+   "text": "There are certain customs about the correct storage of Thai shadow puppets between performances.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "When placed in a travelling case, Thai puppets are traditionally organised with the animals and scenery on the bottom, and the sacred and royal figures on the top"
+  },
+  {
+   "number": 4,
+   "text": "Weddings are an area of growing success for shadow-puppet theatre.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "NOT GIVEN",
+   "ngNote": true,
+   "evidence": ""
+  },
+  {
+   "number": 5,
+   "text": "Puppet performers follow a fixed storyline during their shows.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "FALSE",
+   "ngNote": false,
+   "evidence": "and often improvise during shows, inventing extra material as they go along"
+  },
+  {
+   "number": 6,
+   "text": "6. Create the puppet's basic 6. ---------- before cutting it out.",
+   "options": [],
+   "type": "completion",
+   "answer": "shape",
+   "ngNote": false,
+   "evidence": "The shape of the puppet is first drawn onto the skin and then cut out"
+  },
+  {
+   "number": 7,
+   "text": "7. Make a series of 7. ---------- to add detail.",
+   "options": [],
+   "type": "completion",
+   "answer": "holes",
+   "ngNote": false,
+   "evidence": "Holes are punched all over the puppet"
+  },
+  {
+   "number": 8,
+   "text": "8. Add 8. ---------- to the puppet.",
+   "options": [],
+   "type": "completion",
+   "answer": "rods",
+   "ngNote": false,
+   "evidence": "the puppets are fitted with the rods the puppeteers use to move them"
+  },
+  {
+   "number": 9,
+   "text": "9. Technical changes: 9. ---------- is widely used as a source of light in puppet theatre.",
+   "options": [],
+   "type": "completion",
+   "answer": "electricity",
+   "ngNote": false,
+   "evidence": "Electricity is now widely used to illuminate the screens"
+  },
+  {
+   "number": 10,
+   "text": "10. Regional popularity: Notable decline in audiences in 10. ----------.",
+   "options": [],
+   "type": "completion",
+   "answer": "Malaysia",
+   "ngNote": false,
+   "evidence": "in Malaysia public performances have declined dramatically since the 1930s"
+  },
+  {
+   "number": 11,
+   "text": "11. Costumes: Clear influence of the 11. ---------- of the time.",
+   "options": [],
+   "type": "completion",
+   "answer": "fashion",
+   "ngNote": false,
+   "evidence": "Others obviously reflect the fashion of the era"
+  },
+  {
+   "number": 12,
+   "text": "12. Commercial use: Shadow-puppet imagery is used in 12. ---------- in Thailand.",
+   "options": [],
+   "type": "completion",
+   "answer": "advertising",
+   "ngNote": false,
+   "evidence": "are used in advertising campaigns"
+  },
+  {
+   "number": 13,
+   "text": "13. New media: Puppet theatre can now be watched 13. ----------.",
+   "options": [],
+   "type": "completion",
+   "answer": "online",
+   "ngNote": false,
+   "evidence": "performances are now broadcast online"
+  }
+ ],
+ "groups": [
+  {
+   "start": 1,
+   "end": 5,
+   "title": "Questions 1–5",
+   "questionType": "true_false_not_given",
+   "instructionSource": "source-pdf",
+   "instruction": "Do the following statements agree with the information given in Reading Passage 1?\nIn boxes 1–5 on your answer sheet, write\nTRUE if the statement agrees with the information\nFALSE if the statement contradicts the information\nNOT GIVEN if there is no information on this"
+  },
+  {
+   "start": 6,
+   "end": 8,
+   "title": "Questions 6–8",
+   "questionType": "flow_chart_completion",
+   "instructionSource": "source-pdf",
+   "instruction": "Complete the flow chart below.\nChoose ONE WORD ONLY from the passage for each answer.\nWrite your answers in boxes 6–8 on your answer sheet.",
+   "summaryTitle": "Making Shadow Puppets",
+   "summaryTitleStyle": "center-bold",
+   "summaryText": "1. Prepare the chosen type of animal skin for use.\n↓\n2. Create the puppet's basic {{6}} before cutting it out.\n↓\n3. Make a series of {{7}} to add detail.\n↓\n4. Paint the shadow puppet.\n↓\n5. Add {{8}} to the puppet."
+  },
+  {
+   "start": 9,
+   "end": 13,
+   "title": "Questions 9–13",
+   "questionType": "note_completion",
+   "instructionSource": "source-pdf",
+   "instruction": "Complete the notes below.\nChoose ONE WORD ONLY from the passage for each answer.\nWrite your answers in boxes 9–13 on your answer sheet.",
+   "summaryTitle": "20th-Century Developments in Shadow-Puppet Theatre",
+   "summaryTitleStyle": "center-bold",
+   "summaryText": "• Technical changes: {{9}} is widely used as a source of light in puppet theatre.\n• Regional popularity: Notable decline in audiences in {{10}}.\n• Costumes: Clear influence of the {{11}} of the time.\n• Commercial use: Shadow-puppet imagery is used in {{12}} in Thailand.\n• New media: Puppet theatre can now be watched {{13}}."
+  }
+ ],
+ "explain": {
+  "1": {
+   "ans": "TRUE",
+   "question": "দক্ষিণ-পূর্ব এশিয়ায় ছায়া-পুতুলের নাটক বিস্তৃত দর্শকগোষ্ঠীকে আকর্ষণ করে।",
+   "explanation": "প্রথম প্যারাগ্রাফে বলা আছে, ‘people of all ages and from all walks of life watch’। মানে সব বয়সের ও সব পেশার মানুষ এই নাটক দেখে। তাই দর্শকগোষ্ঠী বিস্তৃত, উত্তর TRUE।",
+   "tip": "wide audience মানে নানা ধরনের দর্শক।"
+  },
+  "2": {
+   "ans": "TRUE",
+   "question": "পর্দায় আপেক্ষিক অবস্থান দেখে দর্শকেরা প্রতিটি পুতুলের চরিত্র সম্পর্কে কিছু জানতে পারে।",
+   "explanation": "তৃতীয় প্যারাগ্রাফে আছে, সম্মানিত চরিত্র পর্দার ডানে, নেতিবাচক চরিত্র বামে থাকে; আর মহৎ চরিত্র পর্দার কাছে, সাধারণ চরিত্র দূরে থাকে। তাই অবস্থান দেখে চরিত্র বোঝা যায়। উত্তর TRUE।",
+   "tip": "relative position মানে অন্যদের তুলনায় অবস্থান।"
+  },
+  "3": {
+   "ans": "TRUE",
+   "question": "থাই ছায়া-পুতুল পরিবেশনার মাঝে সংরক্ষণের ক্ষেত্রে কিছু নির্দিষ্ট রীতি আছে।",
+   "explanation": "তৃতীয় প্যারাগ্রাফে বলা আছে, ভ্রমণের বাক্সে থাই পুতুল ঐতিহ্যগতভাবে সাজানো হয়: নিচে পশু ও দৃশ্যপট, উপরে পবিত্র ও রাজকীয় চরিত্র। এটাই একটি রীতি। উত্তর TRUE।",
+   "tip": "customs মানে প্রচলিত রীতি।"
+  },
+  "4": {
+   "ans": "NOT GIVEN",
+   "question": "বিয়ের অনুষ্ঠান ছায়া-পুতুল নাটকের জন্য ক্রমবর্ধমান সাফল্যের ক্ষেত্র।",
+   "explanation": "প্যাসেজে বলা আছে বিয়ের মতো জীবনের বড় পরিবর্তনের সময় মানুষ এই নাটকের আয়োজন করে। কিন্তু এতে সাফল্য বাড়ছে কি না, সে তথ্য নেই। তাই NOT GIVEN।",
+   "tip": "আয়োজন হয় আর সাফল্য বাড়ছে, এক কথা নয়।"
+  },
+  "5": {
+   "ans": "FALSE",
+   "question": "পুতুল শিল্পীরা পরিবেশনার সময় একটি নির্দিষ্ট কাহিনি অনুসরণ করেন।",
+   "explanation": "চতুর্থ প্যারাগ্রাফে আছে, শিল্পীরা লিখিত স্ক্রিপ্ট ব্যবহার করেন না, বরং ‘improvise’ করেন এবং নতুন বিষয় যোগ করেন। তাই কাহিনি স্থির নয়। উত্তর FALSE।",
+   "tip": "fixed মানে স্থির, অপরিবর্তিত।"
+  },
+  "6": {
+   "ans": "shape",
+   "question": "কাটার আগে পুতুলের মৌলিক _____ তৈরি করা হয়।",
+   "explanation": "দ্বিতীয় প্যারাগ্রাফে আছে ‘The shape of the puppet is first drawn onto the skin and then cut out’। কাটার আগে চামড়ায় আঁকা হয় পুতুলের shape (আকৃতি)। উত্তর shape।"
+  },
+  "7": {
+   "ans": "holes",
+   "question": "বিস্তারিত রূপ দিতে একসারি _____ করা হয়।",
+   "explanation": "দ্বিতীয় প্যারাগ্রাফে আছে ‘Holes are punched all over the puppet’ পোশাকের গড়ন ফোটাতে। series of এর পরে বহুবচন দরকার, তাই holes।",
+   "tip": "a series of এর পরে বহুবচন শব্দ বসে।"
+  },
+  "8": {
+   "ans": "rods",
+   "question": "পুতুলের সঙ্গে _____ যুক্ত করা হয়।",
+   "explanation": "দ্বিতীয় প্যারাগ্রাফে আছে ‘the puppets are fitted with the rods’, যা দিয়ে শিল্পীরা পুতুল নাড়ান। fitted with = add করা। উত্তর rods।"
+  },
+  "9": {
+   "ans": "electricity",
+   "question": "প্রযুক্তিগত পরিবর্তন: পুতুল নাটকে আলোর উৎস হিসেবে ব্যাপকভাবে _____ ব্যবহৃত হয়।",
+   "explanation": "চতুর্থ প্যারাগ্রাফে আছে ‘Electricity is now widely used to illuminate the screens’। মোমবাতি ও তেলের বাতির জায়গায় বিদ্যুৎ এসেছে। উত্তর electricity।"
+  },
+  "10": {
+   "ans": "Malaysia",
+   "question": "আঞ্চলিক জনপ্রিয়তা: _____ এ দর্শক উল্লেখযোগ্যভাবে কমেছে।",
+   "explanation": "চতুর্থ প্যারাগ্রাফে আছে ‘in Malaysia public performances have declined dramatically since the 1930s’। declined = কমেছে। উত্তর Malaysia।"
+  },
+  "11": {
+   "ans": "fashion",
+   "question": "পোশাক: সেই সময়ের _____ এর স্পষ্ট প্রভাব।",
+   "explanation": "পঞ্চম প্যারাগ্রাফে আছে কিছু পুতুল ‘reflect the fashion of the era’, যেমন ১৯৭০-এর ফ্লেয়ার্ড ট্রাউজার ও হাইহিল জুতা পরা পুতুল। of the time = of the era। উত্তর fashion।"
+  },
+  "12": {
+   "ans": "advertising",
+   "question": "বাণিজ্যিক ব্যবহার: থাইল্যান্ডে ছায়া-পুতুলের ছবি _____ এ ব্যবহৃত হয়।",
+   "explanation": "শেষ দিকের প্যারাগ্রাফে আছে থাইল্যান্ডের বিখ্যাত clown puppet ‘used in advertising campaigns’। উত্তর advertising।"
+  },
+  "13": {
+   "ans": "online",
+   "question": "নতুন মাধ্যম: এখন পুতুল নাটক _____ দেখা যায়।",
+   "explanation": "শেষ প্যারাগ্রাফে আছে ‘performances are now broadcast online’। broadcast = সম্প্রচার, watched = দেখা। উত্তর online।"
+  }
+ }
+}

@@ -115,4 +115,7 @@ window.SINGLE_TESTS = [
   { n: 113, t: "Mystery Drawing", d: "14 Nov 2026", free: true },
   { n: 114, t: "The Early History of Olive Oil", d: "29 Aug 2026", free: true },
   { n: 115, t: "Pollution! In the Bay", d: "17 Oct 2026", free: true },
+  { n: 116, t: "Reclaiming the future of Aral Sea", d: "28 Nov 2026", free: true },
+  { n: 117, t: "Shadow Puppet Theatre in Southeast Asia", d: "7 Nov 2026", free: true },
+  { n: 118, t: "Should we stop eating meat", d: "5 Sep 2026", free: true },
 ];
