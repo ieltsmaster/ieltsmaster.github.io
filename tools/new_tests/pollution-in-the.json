@@ -1,0 +1,533 @@
+{
+ "id": "pdf-pollution",
+ "title": "Pollution! In the Bay",
+ "passage": [
+  "A. Pouring water into the sea sounds harmless enough. But in Florida Bay, a large and shallow section of the Gulf of Mexico that lies between the southern end of the Everglades and the Florida Keys, it is proving highly controversial. That is because researchers are divided over whether it will help or hinder the plants and animals that live in the bay.",
+  "B. What is at risk is the future of the bay’s extensive beds of seagrasses. These grow on the bay’s muddy floor and act as nurseries for the larvae of shrimps, lobsters and fish – many of the important sport and commercial-fishing species. Also in danger is an impressive range of coral reefs that run the length of the Florida Keys and form the third-largest barrier reef in the world. Since the 1980s, coral cover has dropped by 40%, and a third of the coral species have gone. This has had a damaging effect on the animals that depend on the reef, such as crabs, turtles and nearly 600 species of fish.",
+  "C. What is causing such ecological change is a matter of much debate. And the answer is of no small consequence. This is because the American government is planning to devote $8 billion over the next 30 years to revitalise the Everglades. Seasonal freshwater flows into the Everglades are to be restored in order to improve the region’s health. But they will then run off into the bay.",
+  "D. Joseph Zieman, a marine ecologist at the University of Virginia, thinks this is a good idea. He believes that a lack of fresh water in the bay is its main problem. The blame, he says, lies with a century of drainage in the Everglades aimed at turning the marshes into farmland and areas for development. This has caused the flow of fresh water into Florida Bay to dwindle, making the water in the bay, overall, more saline. This, he argues, kills the seagrasses, and as these rot, nutrients are released that feed the microscopic plants and animals that live in the water. This, he says, is why the bay’s once crystal-clear waters often resemble pea soup. And in a vicious circle, these turbid blooms block out sunlight, causing more seagrasses to die and yet more turbidity.",
+  "E. Brian Lapointe, a marine scientist at the Harbour Branch Oceanographic Institution at Fort Pierce in Florida, disagrees. He thinks seagrasses can tolerate much higher levels of salinity than the bay actually displays. Furthermore, he notes that when freshwater flows through the Everglades were increased experimentally in the 1990s, it led to massive plankton blooms. Freshwater running off from well-fertilised farmlands, he says, caused a fivefold rise in nitrogen levels in the bay. This was like pouring fuel on a fire. The result was mass mortality of seagrasses because of increased turbidity from the plankton. Dr Lapointe adds that, because corals thrive only in waters where nutrient levels are low, restoring freshwater rich in nitrogen will do more damage to the reef.",
+  "F. It is a plausible theory. The water flowing off crops that are grown on the 750,000 acres of heavily fertilised farmland on the northern edge of the Everglades is rich in nitrogen, half of which ends up in the bay. But Bill Kruczynski, of America’s Environmental Protection Agency, is convinced that nitrogen from farmlands is not the chief problem. Some coral reefs well away from any nitrogen pollution are dying and, curiously, a few are thriving. Dr Kruczynski thinks that increased nutrients arriving from local sewage discharges from the thousands of cesspits along the Florida Keys are part of the problem.",
+  "G. Such claims and counterclaims make the impact of the restoration plan difficult to predict. If increased salinity is the main problem, the bay’s ecology will benefit from the Everglades restoration project. If, however, nitrogen is the problem, increasing the flow of freshwater could make matters much worse.",
+  "H. If this second hypothesis proves correct, the cure is to remove nitrogen from farmland or sewage discharges, or perhaps both. Neither will be easy. Man-made wetlands, at present being built to reduce phosphate runoff into the bay—also from fertilisers—would need an algal culture (a sort of contained algal bloom) added to them to deal with discharges from farmlands. That would be costly. So too would be the replacement of cesspits with proper sewerage—one estimate puts the cost at $650m. Either way, it is clear that when, on December 1st, 3,000 square miles of sea around the reef are designated as a “protective zone” by the deputy secretary of commerce, Sam Bodman, this will do nothing to protect the reef from pollution.",
+  "I. Some argue, though, that there is a more fundamental flaw in the plans for the bay: the very idea of returning it to a Utopian ideal before man wrought his damage. Nobody knows what Florida Bay was like before the 1950s when engineers cut the largest canals in the Everglades and took most of the water away. Dr Kruczynski suspects it was more like an estuary. The bay that many people wish to re-create could have been nothing more than a changing phase in the bay’s history.",
+  "J. These arguments do not merely threaten to create ecological problems but economic ones as well. The economy of the Florida Keys depends on tourism—the local tourist industry has an annual turnover of $2.5 billion. People come for fishing-boat trips, for manatee watching, or for scuba diving and snorkeling to view the exotically coloured corals. If the plan to restore the Everglades makes problems in the bay and the reef worse, it could prove a very expensive mistake."
+ ],
+ "questions": [
+  {
+   "number": 1,
+   "text": "Seagrass is believed to be more resistant to the saline water level in the bay.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A"
+    },
+    {
+     "letter": "B",
+     "text": "B"
+    },
+    {
+     "letter": "C",
+     "text": "C"
+    },
+    {
+     "letter": "D",
+     "text": "D"
+    },
+    {
+     "letter": "E",
+     "text": "E"
+    },
+    {
+     "letter": "F",
+     "text": "F"
+    },
+    {
+     "letter": "G",
+     "text": "G"
+    },
+    {
+     "letter": "H",
+     "text": "H"
+    },
+    {
+     "letter": "I",
+     "text": "I"
+    },
+    {
+     "letter": "J",
+     "text": "J"
+    }
+   ],
+   "type": "matching_paragraphs",
+   "answer": "E",
+   "ngNote": false,
+   "evidence": "He thinks seagrasses can tolerate much higher levels of salinity than the bay actually displays"
+  },
+  {
+   "number": 2,
+   "text": "The significance of finding a specific reason for the controversy.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A"
+    },
+    {
+     "letter": "B",
+     "text": "B"
+    },
+    {
+     "letter": "C",
+     "text": "C"
+    },
+    {
+     "letter": "D",
+     "text": "D"
+    },
+    {
+     "letter": "E",
+     "text": "E"
+    },
+    {
+     "letter": "F",
+     "text": "F"
+    },
+    {
+     "letter": "G",
+     "text": "G"
+    },
+    {
+     "letter": "H",
+     "text": "H"
+    },
+    {
+     "letter": "I",
+     "text": "I"
+    },
+    {
+     "letter": "J",
+     "text": "J"
+    }
+   ],
+   "type": "matching_paragraphs",
+   "answer": "C",
+   "ngNote": false,
+   "evidence": "the answer is of no small consequence"
+  },
+  {
+   "number": 3,
+   "text": "Expensive proposals raised to solve the nitrogen dilemma.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A"
+    },
+    {
+     "letter": "B",
+     "text": "B"
+    },
+    {
+     "letter": "C",
+     "text": "C"
+    },
+    {
+     "letter": "D",
+     "text": "D"
+    },
+    {
+     "letter": "E",
+     "text": "E"
+    },
+    {
+     "letter": "F",
+     "text": "F"
+    },
+    {
+     "letter": "G",
+     "text": "G"
+    },
+    {
+     "letter": "H",
+     "text": "H"
+    },
+    {
+     "letter": "I",
+     "text": "I"
+    },
+    {
+     "letter": "J",
+     "text": "J"
+    }
+   ],
+   "type": "matching_paragraphs",
+   "answer": "H",
+   "ngNote": false,
+   "evidence": "That would be costly"
+  },
+  {
+   "number": 4,
+   "text": "A statistic of ecological changes in both the coral area and species.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A"
+    },
+    {
+     "letter": "B",
+     "text": "B"
+    },
+    {
+     "letter": "C",
+     "text": "C"
+    },
+    {
+     "letter": "D",
+     "text": "D"
+    },
+    {
+     "letter": "E",
+     "text": "E"
+    },
+    {
+     "letter": "F",
+     "text": "F"
+    },
+    {
+     "letter": "G",
+     "text": "G"
+    },
+    {
+     "letter": "H",
+     "text": "H"
+    },
+    {
+     "letter": "I",
+     "text": "I"
+    },
+    {
+     "letter": "J",
+     "text": "J"
+    }
+   ],
+   "type": "matching_paragraphs",
+   "answer": "B",
+   "ngNote": false,
+   "evidence": "coral cover has dropped by 40%, and a third of the coral species have gone"
+  },
+  {
+   "number": 5,
+   "text": "The drainage system in the Everglades actually results in highly saline water in the bay.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Bill Kruczynski"
+    },
+    {
+     "letter": "B",
+     "text": "Brian Lapointe"
+    },
+    {
+     "letter": "C",
+     "text": "Joseph Zieman"
+    }
+   ],
+   "type": "matching_features",
+   "answer": "C",
+   "ngNote": false,
+   "evidence": "making the water in the bay, overall, more saline"
+  },
+  {
+   "number": 6,
+   "text": "Restoring water with high nitrogen levels will cause more ecological damage.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Bill Kruczynski"
+    },
+    {
+     "letter": "B",
+     "text": "Brian Lapointe"
+    },
+    {
+     "letter": "C",
+     "text": "Joseph Zieman"
+    }
+   ],
+   "type": "matching_features",
+   "answer": "B",
+   "ngNote": false,
+   "evidence": "restoring freshwater rich in nitrogen will do more damage to the reef"
+  },
+  {
+   "number": 7,
+   "text": "High nitrogen levels may be caused by nearby farmland.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Bill Kruczynski"
+    },
+    {
+     "letter": "B",
+     "text": "Brian Lapointe"
+    },
+    {
+     "letter": "C",
+     "text": "Joseph Zieman"
+    }
+   ],
+   "type": "matching_features",
+   "answer": "B",
+   "ngNote": false,
+   "evidence": "Freshwater running off from well-fertilised farmlands, he says, caused a fivefold rise in nitrogen levels in the bay"
+  },
+  {
+   "number": 8,
+   "text": "Sewage discharges, rather than nutrients from agricultural areas, may increase the nitrogen level.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Bill Kruczynski"
+    },
+    {
+     "letter": "B",
+     "text": "Brian Lapointe"
+    },
+    {
+     "letter": "C",
+     "text": "Joseph Zieman"
+    }
+   ],
+   "type": "matching_features",
+   "answer": "A",
+   "ngNote": false,
+   "evidence": "increased nutrients arriving from local sewage discharges from the thousands of cesspits along the Florida Keys are part of the problem"
+  },
+  {
+   "number": 9,
+   "text": "Everyone agrees that pouring water into the sea is harmless, even in the Florida Bay area.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "FALSE",
+   "ngNote": false,
+   "evidence": "researchers are divided over whether it will help or hinder"
+  },
+  {
+   "number": 10,
+   "text": "Nitrogen is carried into the bay from different types of crops as water flows through the area.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "NOT GIVEN",
+   "ngNote": true,
+   "evidence": ""
+  },
+  {
+   "number": 11,
+   "text": "The Everglades restoration project can be effective regardless of the cause of the pollution.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "FALSE",
+   "ngNote": false,
+   "evidence": "If, however, nitrogen is the problem, increasing the flow of freshwater could make matters much worse."
+  },
+  {
+   "number": 12,
+   "text": "Humans have changed Florida Bay, and its condition before the 1950s is no longer known.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "Nobody knows what Florida Bay was like before the 1950s"
+  },
+  {
+   "number": 13,
+   "text": "Tourism contributes fundamentally to the Florida Bay area.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "The economy of the Florida Keys depends on tourism"
+  }
+ ],
+ "groups": [
+  {
+   "start": 1,
+   "end": 4,
+   "title": "Questions 1–4",
+   "questionType": "matching_information",
+   "instructionSource": "source-pdf",
+   "instruction": "The Reading Passage has ten paragraphs, A–J.\nWhich paragraph contains the following information?"
+  },
+  {
+   "start": 5,
+   "end": 8,
+   "title": "Questions 5–8",
+   "questionType": "matching_features",
+   "instructionSource": "source-pdf",
+   "instruction": "Use the information in the passage to match the people (listed A–C) with the opinions or deeds below.\nWrite the appropriate letters A–C.",
+   "optionsTitle": "List of People",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Bill Kruczynski"
+    },
+    {
+     "letter": "B",
+     "text": "Brian Lapointe"
+    },
+    {
+     "letter": "C",
+     "text": "Joseph Zieman"
+    }
+   ]
+  },
+  {
+   "start": 9,
+   "end": 13,
+   "title": "Questions 9–13",
+   "questionType": "true_false_not_given",
+   "instructionSource": "source-pdf",
+   "instruction": "Do the following statements agree with the information given in the Reading Passage?\nWrite\nTRUE if the statement agrees with the information\nFALSE if the statement contradicts the information\nNOT GIVEN if there is no information on this"
+  }
+ ],
+ "explain": {
+  "1": {
+   "ans": "E",
+   "question": "সমুদ্রঘাসকে বে-র পানির লবণাক্ততার প্রতি বেশি সহনশীল মনে করা হয়।",
+   "explanation": "E প্যারাগ্রাফে Lapointe বলেন, সমুদ্রঘাস বে-তে থাকা লবণাক্ততার চেয়ে অনেক বেশি লবণাক্ততা সহ্য করতে পারে। resistant = tolerate, saline = salinity। তাই উত্তর E।",
+   "tip": "প্রশ্নের ‘resistant’ প্যাসেজে ‘tolerate’ হয়ে এসেছে।"
+  },
+  "2": {
+   "ans": "C",
+   "question": "বিতর্কের নির্দিষ্ট কারণ খুঁজে বের করার গুরুত্ব।",
+   "explanation": "C প্যারাগ্রাফে বলা আছে পরিবর্তনের কারণ নিয়ে অনেক বিতর্ক, আর উত্তরটির ‘no small consequence’ অর্থাৎ অনেক গুরুত্ব আছে। কারণ সরকার ৮ বিলিয়ন ডলার খরচ করবে। তাই উত্তর C।",
+   "tip": "no small consequence = অনেক গুরুত্বপূর্ণ।"
+  },
+  "3": {
+   "ans": "H",
+   "question": "নাইট্রোজেন সমস্যা সমাধানের জন্য ব্যয়বহুল প্রস্তাবগুলো।",
+   "explanation": "H প্যারাগ্রাফে খামার বা পয়ঃনিষ্কাশন থেকে নাইট্রোজেন সরানোর উপায়গুলোকে costly বলা হয়েছে এবং cesspit বদলে সুয়ারেজ বসানোর খরচ ৬৫০ মিলিয়ন ডলার বলা হয়েছে। তাই উত্তর H।",
+   "tip": "expensive = costly।"
+  },
+  "4": {
+   "ans": "B",
+   "question": "প্রবাল এলাকা ও প্রজাতি উভয়ের পরিবেশগত পরিবর্তনের পরিসংখ্যান।",
+   "explanation": "B প্যারাগ্রাফে আছে ১৯৮০-র দশক থেকে প্রবালের আবরণ ৪০% কমেছে এবং এক-তৃতীয়াংশ প্রবাল প্রজাতি হারিয়ে গেছে। এটাই পরিসংখ্যান, তাই উত্তর B।",
+   "tip": "statistic দেখলে সংখ্যা/শতাংশ খুঁজুন।"
+  },
+  "5": {
+   "ans": "C",
+   "question": "এভারগ্লেডসের পানি নিষ্কাশন ব্যবস্থার কারণে বে-র পানি অত্যন্ত লবণাক্ত হয়।",
+   "explanation": "D প্যারাগ্রাফে Zieman বলেন, এভারগ্লেডসে পানি নিষ্কাশনের ফলে বে-তে মিষ্টি পানির প্রবাহ কমেছে এবং পানি আরও saline (লবণাক্ত) হয়েছে। তাই উত্তর C (Joseph Zieman)।"
+  },
+  "6": {
+   "ans": "B",
+   "question": "বেশি নাইট্রোজেনযুক্ত পানি ফিরিয়ে দিলে আরও বেশি পরিবেশগত ক্ষতি হবে।",
+   "explanation": "E প্যারাগ্রাফে Lapointe বলেন, নাইট্রোজেন-সমৃদ্ধ মিষ্টি পানি ফিরিয়ে দিলে প্রবালপ্রাচীরের আরও বেশি ক্ষতি হবে। তাই উত্তর B (Brian Lapointe)।"
+  },
+  "7": {
+   "ans": "B",
+   "question": "কাছের খামারজমি থেকে নাইট্রোজেনের মাত্রা বাড়তে পারে।",
+   "explanation": "Lapointe বলেন, সার দেওয়া খামারজমি থেকে বয়ে আসা পানির কারণে বে-তে নাইট্রোজেন পাঁচগুণ বেড়েছে। তাই উত্তর B (Brian Lapointe)। Kruczynski এই মতকে প্রধান সমস্যা মনে করেন না।",
+   "tip": "এখানে F প্যারাগ্রাফের Kruczynski এর সঙ্গে গুলিয়ে ফেলবেন না।"
+  },
+  "8": {
+   "ans": "A",
+   "question": "কৃষিজমির পুষ্টির বদলে পয়ঃনিষ্কাশনের বর্জ্য নাইট্রোজেনের মাত্রা বাড়াতে পারে।",
+   "explanation": "F প্যারাগ্রাফে Kruczynski মনে করেন খামারের নাইট্রোজেন প্রধান সমস্যা নয়; ফ্লোরিডা কিজের হাজার হাজার cesspit থেকে আসা পয়ঃনিষ্কাশনের বর্জ্য সমস্যার অংশ। তাই উত্তর A (Bill Kruczynski)।"
+  },
+  "9": {
+   "ans": "FALSE",
+   "question": "সবাই একমত যে সমুদ্রে পানি ঢালা ক্ষতিকর নয়, ফ্লোরিডা বে-র ক্ষেত্রেও।",
+   "explanation": "প্রথম প্যারাগ্রাফে আছে, সমুদ্রে পানি ঢালা নিরীহ শোনালেও ফ্লোরিডা বে-তে এটি বিতর্কিত, কারণ গবেষকেরা বিভক্ত। তাই ‘সবাই একমত’ কথাটি ভুল, উত্তর FALSE।",
+   "tip": "Everyone/সবাই শব্দ থাকলে সতর্ক হন।"
+  },
+  "10": {
+   "ans": "NOT GIVEN",
+   "question": "পানি বয়ে যাওয়ার সময় বিভিন্ন ধরনের ফসল থেকে নাইট্রোজেন বে-তে আসে।",
+   "explanation": "প্যাসেজে সার দেওয়া ফসলের জমি থেকে নাইট্রোজেন আসার কথা আছে, কিন্তু ‘বিভিন্ন ধরনের ফসল’ (different types of crops) নিয়ে কিছু বলা হয়নি। তাই NOT GIVEN।",
+   "tip": "এই তথ্য প্যাসেজে নেই।"
+  },
+  "11": {
+   "ans": "FALSE",
+   "question": "দূষণের কারণ যা-ই হোক, এভারগ্লেডস পুনরুদ্ধার প্রকল্প কার্যকর হতে পারে।",
+   "explanation": "G প্যারাগ্রাফে বলা আছে লবণাক্ততা সমস্যা হলে প্রকল্প উপকারী, কিন্তু নাইট্রোজেন সমস্যা হলে আরও মিষ্টি পানি ছাড়লে পরিস্থিতি আরও খারাপ হবে। অর্থাৎ কারণের ওপর নির্ভর করে, তাই FALSE।",
+   "tip": "regardless of = কারণ যা-ই হোক।"
+  },
+  "12": {
+   "ans": "TRUE",
+   "question": "মানুষ ফ্লোরিডা বে বদলে দিয়েছে, এবং ১৯৫০-এর আগে এর অবস্থা আর জানা নেই।",
+   "explanation": "I প্যারাগ্রাফে আছে, ১৯৫০-এর দশকে প্রকৌশলীরা খাল কেটে পানি সরিয়ে নেওয়ার আগে বে-টি কেমন ছিল তা কেউ জানে না (Nobody knows)। তাই TRUE।"
+  },
+  "13": {
+   "ans": "TRUE",
+   "question": "ফ্লোরিডা বে এলাকার অর্থনীতিতে পর্যটনের মৌলিক অবদান আছে।",
+   "explanation": "J প্যারাগ্রাফে বলা আছে ফ্লোরিডা কিজের অর্থনীতি পর্যটনের ওপর নির্ভরশীল (depends on), বার্ষিক আয় ২.৫ বিলিয়ন ডলার। তাই TRUE।",
+   "tip": "depends on ≈ contributes fundamentally।"
+  }
+ }
+}

@@ -112,4 +112,7 @@ window.SINGLE_TESTS = [
   { n: 110, t: "Dark Chocolate", d: "5 Dec 2026", free: true },
   { n: 111, t: "How Sleep Helps Us Learn", d: "10 Oct 2026", free: true },
   { n: 112, t: "Malaria", d: "22 Aug 2026", free: true },
+  { n: 113, t: "Mystery Drawing", d: "14 Nov 2026", free: true },
+  { n: 114, t: "The Early History of Olive Oil", d: "29 Aug 2026", free: true },
+  { n: 115, t: "Pollution! In the Bay", d: "17 Oct 2026", free: true },
 ];

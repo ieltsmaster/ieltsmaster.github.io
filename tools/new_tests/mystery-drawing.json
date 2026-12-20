@@ -1,0 +1,308 @@
+{
+ "id": "pdf-mystery-drawing",
+ "title": "Mystery Drawing",
+ "passage": [
+  "On January 30, 1998, an art auction was held in New York City. One drawing depicted a pretty girl, but it attracted little attention. The catalogue listed the work as a German drawing executed in ink and coloured chalk, dating back to the early 19th century, with a style borrowed from the much earlier Renaissance period. A New York dealer, Kate Ganz, purchased the picture for $21,850. The price had barely changed almost ten years later when a Canadian collector, Peter Silverman, bought it. Silverman thought the drawing might actually date from the Renaissance. Ganz herself had mentioned Leonardo da Vinci as an influence on the artist. Silverman wondered whether it might be the work of Leonardo himself, but discovering an authentic Da Vinci is truly rare. At the time of Silverman's purchase, it had been more than 75 years since the last authentication of one of the artist's paintings. No major work of this kind by Da Vinci had ever been recorded, and no copies were known to exist. If this image was an authentic Leonardo, where had it been hidden for 500 years?",
+  "Silverman emailed a digital image of the drawing to Martin Kemp, a professor of art history at Oxford University and a renowned Leonardo scholar. Kemp immediately flew to Zurich, where Silverman kept the drawing in a bank vault. Kemp was excited and began his own investigation. He was assisted by Pascal Cotte of Lumière Technology in Paris, who used high-resolution multispectral scans that allowed Kemp to study the drawing's different layers. The more Kemp examined it, the more evidence of Leonardo's hand he believed he could see: the beautiful tones of the colours, the precise lines, and the distinctive strokes in the shaded areas, which resembled Leonardo's work. The girl's expression appeared self-confident but thoughtful. She seemed to be someone growing up too quickly and conveyed Leonardo's belief that a portrait should reveal the “motion of the mind”. Kemp also needed proof that the portrait had been made during Leonardo's lifetime (1452–1519) and that its historical details fitted the artist's biography. Material analysis strongly suggested that the artist had used calfskin, which was normal for the period, and this was then carbon-dated. Its origin was placed somewhere between 1440 and 1650. Costume research then revealed that the girl belonged specifically to the Milanese court of the 1490s, when elaborately bound hairstyles were fashionable. Leonardo lived in Milan during this period and accepted commissions to paint portraits of people at the royal court. Stitch marks on the edge of the portrait suggested that it had come from a book, possibly one of the commemorative volumes, common at the time, that marked a royal marriage.",
+  "Kemp's detective work led him to a name: Bianca Sforza. The daughter of the Duke of Milan, she married Galeazzo Sanseverino, commander of the Milanese troops and a patron of Leonardo, in 1496. Tragically, she died a few months later. In 2010, Kemp and Cotte published their findings in a book. Several prominent Leonardo scholars agreed with their conclusions, while others remained sceptical. The possibility that the drawing was a high-quality forgery was raised. Doubts centred on the drawing's sudden, almost miraculous appearance. Where had it come from?",
+  "Kemp did not know. Then, quite unexpectedly, a message arrived from David Wright, a professor of art history at the University of South Florida. Having followed the very public dispute, Wright suggested to Kemp, whom he had never met, that the answer might lie in the National Library of Poland in Warsaw, inside a book called the Sforziad. Wright, an expert on Renaissance iconography, described it as a commemorative volume produced for Bianca Sforza's marriage—a suitable occasion for a portrait by Leonardo.",
+  "Kemp and Cotte travelled to Warsaw. Cotte's macrophotography revealed that a page had been removed from the exact place in the Sforziad where a portrait would have been inserted. The crucial moment came when they placed a copy of Bianca's portrait into the open book. It fitted perfectly. For Kemp, this was proof: a portrait by Leonardo had been inserted into a book and later placed on a shelf.",
+  "According to Wright, the volume reached Poland in the early 1500s, when a member of the Sforza family married into Polish royalty. The page was removed, possibly when the book was rebound in the 17th or 18th century. The trail becomes unclear at this point. What is known is that the drawing was eventually acquired by an Italian man who specialised in art restoration, and his widow later put it up for auction.",
+  "These are exciting times for admirers of Leonardo. Recently, London's National Gallery exhibited Leonardo's painting of Jesus Christ holding a globe, a work that had been lost for centuries. In Florence, researchers searching for Leonardo's Battle of Anghiari, last seen in the mid-1500s, are using technology to investigate whether the painting might be hidden behind a wall in the Palazzo Vecchio. However, the issue has not yet been resolved. Authenticating a centuries-old artwork is rarely an objective process. Ego, personal taste and fear of legal disputes all influence the judgement. To achieve broader agreement, Kemp sent his latest findings to a number of leading specialists, almost all of whom declined to comment. Kemp acknowledges that agreement “will take time”, but says he has strong confidence in the research they have conducted. One thing is certain: if the day comes when Bianca Sforza's face hangs in a museum as an authentic Leonardo, everyone will stare."
+ ],
+ "questions": [
+  {
+   "number": 1,
+   "text": "No new Da Vinci work had been authenticated for over 1. ---------- years.",
+   "options": [],
+   "type": "completion",
+   "answer": "75",
+   "ngNote": false,
+   "evidence": "it had been more than 75 years since the last authentication of one of the artist's paintings"
+  },
+  {
+   "number": 2,
+   "text": "No 2. ---------- of the portrait were believed to exist.",
+   "options": [],
+   "type": "completion",
+   "answer": "copies",
+   "ngNote": false,
+   "evidence": "no copies were known to exist"
+  },
+  {
+   "number": 3,
+   "text": "The 3. ---------- used in the drawing's darker shaded areas.",
+   "options": [],
+   "type": "completion",
+   "answer": "strokes",
+   "ngNote": false,
+   "evidence": "the distinctive strokes in the shaded areas"
+  },
+  {
+   "number": 4,
+   "text": "The 4. ---------- on the girl's face.",
+   "options": [],
+   "type": "completion",
+   "answer": "expression",
+   "ngNote": false,
+   "evidence": "The girl's expression appeared self-confident but thoughtful"
+  },
+  {
+   "number": 5,
+   "text": "The age of the 5. ---------- used as the material.",
+   "options": [],
+   "type": "completion",
+   "answer": "calfskin",
+   "ngNote": false,
+   "evidence": "the artist had used calfskin"
+  },
+  {
+   "number": 6,
+   "text": "The style of the girl's clothing and 6. ----------.",
+   "options": [],
+   "type": "completion",
+   "answer": "hairstyles",
+   "ngNote": false,
+   "evidence": "elaborately bound hairstyles were fashionable"
+  },
+  {
+   "number": 7,
+   "text": "The type of 7. ---------- from which the drawing had been taken.",
+   "options": [],
+   "type": "completion",
+   "answer": "book",
+   "ngNote": false,
+   "evidence": "it had come from a book"
+  },
+  {
+   "number": 8,
+   "text": "In 2010, there were mixed reactions to Kemp and Cotte's research on the drawing.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "Several prominent Leonardo scholars agreed with their conclusions, while others remained sceptical"
+  },
+  {
+   "number": 9,
+   "text": "Kemp contacted Professor David Wright for his advice on the drawing.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "FALSE",
+   "ngNote": false,
+   "evidence": "a message arrived from David Wright"
+  },
+  {
+   "number": 10,
+   "text": "An Italian art restorer attempted to restore the colour to the drawing.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "NOT GIVEN",
+   "ngNote": true,
+   "evidence": ""
+  },
+  {
+   "number": 11,
+   "text": "Research has revealed the location of Da Vinci's painting Battle of Anghiari.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "FALSE",
+   "ngNote": false,
+   "evidence": "are using technology to investigate whether the painting might be hidden behind a wall in the Palazzo Vecchio"
+  },
+  {
+   "number": 12,
+   "text": "Most Da Vinci experts refused to respond to Kemp's findings.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "almost all of whom declined to comment"
+  },
+  {
+   "number": 13,
+   "text": "Kemp now doubts whether the drawing was really done by Da Vinci.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "FALSE",
+   "ngNote": false,
+   "evidence": "he has strong confidence in the research they have conducted"
+  }
+ ],
+ "groups": [
+  {
+   "start": 1,
+   "end": 7,
+   "title": "Questions 1–7",
+   "questionType": "summary_completion",
+   "instructionSource": "source-pdf",
+   "instruction": "Complete the notes below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.\nWrite your answers in boxes 1–7 on your answer sheet.",
+   "summaryTitle": "The Drawing’s Discovery and Early Research",
+   "summaryTitleStyle": "center-bold",
+   "summaryText": "Art dealer Kate Ganz bought a drawing of a girl made using chalk and ink. Ganz later sold the drawing to art collector Peter Silverman.\nSilverman suspected that the portrait was by Leonardo da Vinci but knew that:\n• No new Da Vinci work had been authenticated for over {{1}} years.\n• No {{2}} of the portrait were believed to exist.\nMartin Kemp believed that the drawing might be by Da Vinci because of:\n• The lines and colours.\n• The {{3}} used in the drawing's darker shaded areas.\n• The {{4}} on the girl's face.\nEvidence that the drawing had been produced during Da Vinci's lifetime came from:\n• The age of the {{5}} used as the material.\n• The style of the girl's clothing and {{6}}.\n• The type of {{7}} from which the drawing had been taken.",
+   "renderMode": "numbered_tokens"
+  },
+  {
+   "start": 8,
+   "end": 13,
+   "title": "Questions 8–13",
+   "questionType": "true_false_not_given",
+   "instructionSource": "source-pdf",
+   "instruction": "Do the following statements agree with the information given in Reading Passage 1?\nIn boxes 8–13 on your answer sheet, write\nTRUE if the statement agrees with the information\nFALSE if the statement contradicts the information\nNOT GIVEN if there is no information on this"
+  }
+ ],
+ "explain": {
+  "1": {
+   "ans": "75",
+   "question": "লিওনার্দো দা ভিঞ্চির কোনো নতুন কাজ ______ বছরেরও বেশি সময় ধরে প্রামাণিক বলে স্বীকৃত হয়নি।",
+   "explanation": "প্যাসেজের প্রথম প্যারাগ্রাফে আছে, সিলভারম্যানের কেনার সময় দা ভিঞ্চির কোনো ছবির সর্বশেষ প্রামাণ্যতা যাচাইয়ের পর ৭৫ বছরেরও বেশি সময় পার হয়ে গিয়েছিল। তাই উত্তর 75।",
+   "tip": "more than 75 years = over ___ years।"
+  },
+  "2": {
+   "ans": "copies",
+   "question": "ছবিটির কোনো ______ আছে বলে জানা ছিল না।",
+   "explanation": "প্রথম প্যারাগ্রাফে বলা আছে ‘no copies were known to exist’। অর্থাৎ ছবির কোনো অনুলিপি ছিল বলে জানা ছিল না। তাই উত্তর copies।"
+  },
+  "3": {
+   "ans": "strokes",
+   "question": "ছবির গাঢ় ছায়াযুক্ত অংশে ব্যবহৃত ______।",
+   "explanation": "দ্বিতীয় প্যারাগ্রাফে কেম্প ছবির নিখুঁত রেখা এবং ছায়াযুক্ত অংশে ব্যবহৃত বিশেষ strokes (টান) দেখে লিওনার্দোর হাতের ছাপ পেয়েছিলেন। তাই উত্তর strokes।",
+   "tip": "shaded areas এর সঙ্গে মিলিয়ে উত্তর খুঁজুন।"
+  },
+  "4": {
+   "ans": "expression",
+   "question": "মেয়েটির মুখের ______।",
+   "explanation": "দ্বিতীয় প্যারাগ্রাফে বলা হয়েছে মেয়েটির expression (মুখের ভাব) আত্মবিশ্বাসী কিন্তু চিন্তাশীল মনে হয়েছিল। ‘on the girl's face’ মানে মুখের ভাব, তাই উত্তর expression।"
+  },
+  "5": {
+   "ans": "calfskin",
+   "question": "উপাদান হিসেবে ব্যবহৃত ______ এর বয়স।",
+   "explanation": "তৃতীয় প্যারাগ্রাফে আছে, উপাদান বিশ্লেষণে বোঝা গেছে শিল্পী calfskin (বাছুরের চামড়া) ব্যবহার করেছিলেন, তারপর তার কার্বন ডেটিং করা হয়। তাই উত্তর calfskin।",
+   "tip": "age = carbon-dated।"
+  },
+  "6": {
+   "ans": "hairstyles",
+   "question": "মেয়েটির পোশাক এবং ______ এর ধরন।",
+   "explanation": "তৃতীয় প্যারাগ্রাফে পোশাক-গবেষণায় দেখা গেছে মেয়েটি ১৪৯০-এর দশকের মিলানের রাজদরবারের, যখন জটিলভাবে বাঁধা hairstyles (চুলের স্টাইল) প্রচলিত ছিল। তাই উত্তর hairstyles।"
+  },
+  "7": {
+   "ans": "book",
+   "question": "যে ______ থেকে ছবিটি নেওয়া হয়েছিল তার ধরন।",
+   "explanation": "তৃতীয় প্যারাগ্রাফে ছবির কিনারায় সেলাইয়ের চিহ্ন দেখে ধারণা করা হয় ছবিটি একটি book (বই) থেকে এসেছে। তাই উত্তর book।"
+  },
+  "8": {
+   "ans": "TRUE",
+   "question": "২০১০ সালে ছবিটি নিয়ে কেম্প ও কোটের গবেষণায় মিশ্র প্রতিক্রিয়া দেখা গিয়েছিল।",
+   "explanation": "চতুর্থ প্যারাগ্রাফে আছে ২০১০ সালে তাঁদের গবেষণা প্রকাশের পর কয়েকজন বিশিষ্ট বিশেষজ্ঞ একমত হন, অন্যরা সন্দেহ প্রকাশ করেন। দুই ধরনের প্রতিক্রিয়া থাকায় উত্তর TRUE।",
+   "tip": "mixed reactions = কেউ পক্ষে, কেউ বিপক্ষে।"
+  },
+  "9": {
+   "ans": "FALSE",
+   "question": "ছবিটি সম্পর্কে পরামর্শের জন্য কেম্প অধ্যাপক ডেভিড রাইটের সঙ্গে যোগাযোগ করেছিলেন।",
+   "explanation": "প্যাসেজে আছে রাইটই কেম্পকে বার্তা পাঠিয়েছিলেন, যাঁর সঙ্গে তাঁর আগে কখনো দেখা হয়নি। কেম্প রাইটের সঙ্গে যোগাযোগ করেননি, তাই উত্তর FALSE।",
+   "tip": "কে কাকে যোগাযোগ করেছে, দিকটা খেয়াল করুন।"
+  },
+  "10": {
+   "ans": "NOT GIVEN",
+   "question": "একজন ইতালীয় শিল্পকর্ম পুনরুদ্ধারকারী ছবিটির রং পুনরুদ্ধারের চেষ্টা করেছিলেন।",
+   "explanation": "প্যাসেজে বলা আছে ছবিটি শিল্পকর্ম পুনরুদ্ধারে বিশেষজ্ঞ একজন ইতালীয় ব্যক্তি পান। কিন্তু তিনি রং ফেরানোর চেষ্টা করেছিলেন কি না, সে তথ্য নেই। তাই NOT GIVEN।",
+   "tip": "বিশেষজ্ঞ হওয়া মানে সেই কাজ করেছেন, এমন নয়।"
+  },
+  "11": {
+   "ans": "FALSE",
+   "question": "গবেষণায় দা ভিঞ্চির ‘Battle of Anghiari’ চিত্রকর্মটি কোথায় আছে তা জানা গেছে।",
+   "explanation": "শেষের দিকের প্যারাগ্রাফে বলা হয়েছে গবেষকেরা প্রযুক্তি দিয়ে পরীক্ষা করছেন ছবিটি Palazzo Vecchio-র দেয়ালের পেছনে লুকানো আছে কি না, এবং বিষয়টির সমাধান এখনো হয়নি। তাই অবস্থান জানা যায়নি, উত্তর FALSE।",
+   "tip": "investigate whether মানে এখনো নিশ্চিত নয়।"
+  },
+  "12": {
+   "ans": "TRUE",
+   "question": "দা ভিঞ্চি বিশেষজ্ঞদের অধিকাংশই কেম্পের গবেষণার ফলাফলে সাড়া দিতে অস্বীকার করেন।",
+   "explanation": "শেষ প্যারাগ্রাফে আছে কেম্প কয়েকজন শীর্ষ বিশেষজ্ঞের কাছে ফলাফল পাঠান, যাঁদের প্রায় সবাই (almost all) মন্তব্য করতে অস্বীকার করেন। almost all = most, তাই উত্তর TRUE।",
+   "tip": "declined to comment = refused to respond।"
+  },
+  "13": {
+   "ans": "FALSE",
+   "question": "কেম্প এখন সন্দেহ করছেন ছবিটি সত্যিই দা ভিঞ্চির আঁকা কি না।",
+   "explanation": "শেষ প্যারাগ্রাফে কেম্প বলেছেন সবার একমত হতে সময় লাগবে, কিন্তু তাঁদের গবেষণার ওপর তাঁর দৃঢ় আস্থা আছে। তিনি সন্দেহ করছেন না, তাই উত্তর FALSE।",
+   "tip": "strong confidence মানে সন্দেহের উল্টো।"
+  }
+ }
+}

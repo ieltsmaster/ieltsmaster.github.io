@@ -1,0 +1,313 @@
+{
+ "id": "pdf-olive-oil",
+ "title": "The Early History of Olive Oil",
+ "passage": [
+  "Olive oil is produced from the fruit of the olive tree, which is a member of the Oleaceae plant family. The trees require some cold weather during the year, but also tolerate hot, dry conditions, and do not like moisture when they are flowering. They actually produce better when subjected to these stressful conditions, and as a result, olive trees have traditionally been grown on land where little else will survive.",
+  "Archaeologists today are divided over exactly where the first domestication of the olive occurred: some say it was in the area which is now Iran, Syria, Jordan and Egypt, while others contend it was in mainland Greece or on the island of Crete. The one thing that can be said with certainty is that cultivation began at least 6,000 years ago and spread slowly westward across the lands bordering on the Mediterranean Sea. Olive oil was used for a variety of purposes during these early times, including as a pharmacological ointment and in rituals for anointing royalty.",
+  "The ancient Greeks believed the olive tree was a priceless gift from the goddess Athena and used its oil in sacred religious rituals. In fact, the Greek poet Homer called olive oil 'liquid gold', and during the 6th and 7th centuries BC Greek law forbade the cutting down of olive trees and made it punishable by death. The ancient Middle Eastern ruler King David valued his groves of olive trees and his olive oil warehouses so much that he posted guards around the clock to protect them.",
+  "Over the years, olive oil developed other uses. Its employment in cooking dates at least as far back as the 5th century BC, as described by the Greek philosopher Plato. Its use as an aid to beauty and health later became ingrained in many Mediterranean cultures. The Romans, for example, are said to have used generous amounts on their bodies to moisturise their skin after bathing. With the spread of the Roman Empire, olive oil became a major commodity and its trade promoted commerce throughout the ancient world. It is generally believed that in the 1st-2nd century BC, olive trees were taken to North Africa and then to Spain, which was later to become the world's largest producer of olive oil. Artefacts found at various Mediterranean archaeological sites include olive oil storage vessels with olive plant residue still in them. Historical evidence still in existence in the form of wall paintings and ancient manuscripts (including the works of the Roman naturalist and philosopher, Pliny the Elder) all record production techniques and the various uses of olive oil.",
+  "Making olive oil in those early days was a laborious process accomplished without mechanisation. Processing or milling the fruit involved several distinct stages to extract the liquid. The olives were harvested from the trees by hand or by beating the fruit from the trees with long sticks. The olives were then rinsed and crushed to separate out the large seed found in the centre of each. The remaining seedless flesh was put in woven bags and pressed. Hot water was then poured over the bags to separate the oil from the solid bits of olive. The liquid produced in this process, consisting of oil and water, was drained into stone basins or tanks, where it was allowed to settle and separate. In cold weather a bit of salt was added to speed up the process. As much oil as possible was drawn off the water, but the result was still not pure oil. Therefore, this impure mixture was allowed once more to settle in vats and then separated in order to refine the product.",
+  "The waste water from the milling process, which is called amurca, is a bitter-tasting and foul-smelling liquid. In many ancient civilisations it was often simply discarded, causing serious pollution because of its acidity and high salt content. However, in the Roman period it was regarded as a very useful substance. When spread on surfaces, amurca forms a hard finish and therefore it was often applied to the floors of grain storage buildings where it hardened, keeping out water, mud and pests. When boiled down amurca was applied to leather to soften it so that it was easier to shape into articles of clothing and shoes. It could also be eaten by farm animals and was, in fact, fed to livestock suffering from malnutrition. According to ancient texts, amurca was also utilised in moderate amounts by farmers as a fertiliser or as a pesticide helping them to protect their crops from insects and even small rodents."
+ ],
+ "questions": [
+  {
+   "number": 1,
+   "text": "Dry conditions can be beneficial to the cultivation of olives.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "They actually produce better when subjected to these stressful conditions"
+  },
+  {
+   "number": 2,
+   "text": "The most fertile fields are usually chosen for growing olives.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "FALSE",
+   "ngNote": false,
+   "evidence": "olive trees have traditionally been grown on land where little else will survive"
+  },
+  {
+   "number": 3,
+   "text": "In ancient Greece, the olive tree was believed to have divine origins.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "The ancient Greeks believed the olive tree was a priceless gift from the goddess Athena"
+  },
+  {
+   "number": 4,
+   "text": "Olive oil was more expensive to buy in Greece than gold.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "NOT GIVEN",
+   "ngNote": true,
+   "evidence": ""
+  },
+  {
+   "number": 5,
+   "text": "Plato mentions the use of olive oil in cooking.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "Its employment in cooking dates at least as far back as the 5th century BC, as described by the Greek philosopher Plato"
+  },
+  {
+   "number": 6,
+   "text": "North African farmers initially resisted the introduction of olive trees.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "NOT GIVEN",
+   "ngNote": true,
+   "evidence": ""
+  },
+  {
+   "number": 7,
+   "text": "7. Harvest: Olives are collected by hand or by 7. ---------- the fruit from the trees.",
+   "options": [],
+   "type": "completion",
+   "answer": "beating",
+   "ngNote": false,
+   "evidence": "by beating the fruit from the trees with long sticks"
+  },
+  {
+   "number": 8,
+   "text": "8. Pressing: The remaining seedless olive flesh is placed in 8. ---------- and pressed.",
+   "options": [],
+   "type": "completion",
+   "answer": "bags",
+   "ngNote": false,
+   "evidence": "The remaining seedless flesh was put in woven bags and pressed"
+  },
+  {
+   "number": 9,
+   "text": "9. Separation: ... and 9. ---------- is added in cold weather to speed up the process.",
+   "options": [],
+   "type": "completion",
+   "answer": "salt",
+   "ngNote": false,
+   "evidence": "In cold weather a bit of salt was added to speed up the process"
+  },
+  {
+   "number": 10,
+   "text": "10. In ancient times, amurca was often discarded, causing serious 10. ----------.",
+   "options": [],
+   "type": "completion",
+   "answer": "pollution",
+   "ngNote": false,
+   "evidence": "causing serious pollution because of its acidity and high salt content"
+  },
+  {
+   "number": 11,
+   "text": "11. It was applied to the 11. ---------- of grain-storage buildings.",
+   "options": [],
+   "type": "completion",
+   "answer": "floors",
+   "ngNote": false,
+   "evidence": "it was often applied to the floors of grain storage buildings"
+  },
+  {
+   "number": 12,
+   "text": "12. It was applied to 12. ---------- to soften the material for making clothing and shoes.",
+   "options": [],
+   "type": "completion",
+   "answer": "leather",
+   "ngNote": false,
+   "evidence": "applied to leather to soften it so that it was easier to shape into articles of clothing and shoes"
+  },
+  {
+   "number": 13,
+   "text": "13. It was used on farms as a 13. ---------- to protect crops from insects and small rodents.",
+   "options": [],
+   "type": "completion",
+   "answer": "pesticide",
+   "ngNote": false,
+   "evidence": "as a fertiliser or as a pesticide helping them to protect their crops from insects and even small rodents"
+  }
+ ],
+ "groups": [
+  {
+   "start": 1,
+   "end": 6,
+   "title": "Questions 1–6",
+   "questionType": "true_false_not_given",
+   "instructionSource": "source-pdf",
+   "instruction": "Do the following statements agree with the information given in Reading Passage 1?\nIn boxes 1–6 on your answer sheet, write\nTRUE if the statement agrees with the information\nFALSE if the statement contradicts the information\nNOT GIVEN if there is no information on this"
+  },
+  {
+   "start": 7,
+   "end": 9,
+   "title": "Questions 7–9",
+   "questionType": "summary_completion",
+   "instructionSource": "source-pdf",
+   "instruction": "Complete the flow chart below.\nWrite ONE WORD ONLY from the passage for each answer.\nWrite your answers in boxes 7–9 on your answer sheet.",
+   "summaryTitle": "The Process of Making Olive Oil",
+   "summaryTitleStyle": "center-bold",
+   "summaryText": "1. Harvest: Olives are collected by hand or by {{7}} the fruit from the trees.\n↓\n2. Milling: The olives are washed and crushed, and their seeds are removed.\n↓\n3. Pressing: The remaining seedless olive flesh is placed in {{8}} and pressed.\n↓\n4. Separation: Hot water is poured over the bags. The resulting liquid is allowed to settle and separate, and {{9}} is added in cold weather to speed up the process.\n↓\n5. Refining: The oil is drawn off, and the separation process is repeated to refine the product."
+  },
+  {
+   "start": 10,
+   "end": 13,
+   "title": "Questions 10–13",
+   "questionType": "summary_completion",
+   "instructionSource": "source-pdf",
+   "instruction": "Complete the notes below.\nWrite ONE WORD ONLY from the passage for each answer.\nWrite your answers in boxes 10–13 on your answer sheet.",
+   "summaryTitle": "Amurca",
+   "summaryTitleStyle": "center-bold",
+   "summaryText": "In ancient times, amurca was often discarded, causing serious {{10}}.\nDuring the Roman period, however, it had several practical uses:\n• When spread on surfaces, it formed a hard finish and was applied to the {{11}} of grain-storage buildings.\n• It was applied to {{12}} to soften the material for making clothing and shoes.\n• It was fed to livestock.\n• It was used on farms as a {{13}} to protect crops from insects and small rodents."
+  }
+ ],
+ "explain": {
+  "1": {
+   "ans": "TRUE",
+   "question": "শুষ্ক পরিবেশ জলপাই চাষের জন্য উপকারী হতে পারে।",
+   "explanation": "প্যাসেজের প্রথম প্যারাগ্রাফে বলা আছে, জলপাই গাছ প্রতিকূল (stressful) পরিবেশে আরও ভালো ফলন দেয়। গাছ গরম ও শুষ্ক অবস্থাও সহ্য করে। তাই বক্তব্যটি সঠিক।",
+   "tip": "beneficial = produce better, অর্থ মিলিয়ে দেখুন।"
+  },
+  "2": {
+   "ans": "FALSE",
+   "question": "জলপাই চাষের জন্য সাধারণত সবচেয়ে উর্বর জমি বেছে নেওয়া হয়।",
+   "explanation": "প্যাসেজে আছে জলপাই গাছ সাধারণত এমন জমিতে চাষ হয় যেখানে অন্য গাছ খুব কমই টিকে থাকে। অর্থাৎ উর্বর জমির কথা উল্টো, তাই উত্তর FALSE।",
+   "tip": "বিপরীত তথ্য থাকলে FALSE।"
+  },
+  "3": {
+   "ans": "TRUE",
+   "question": "প্রাচীন গ্রিসে বিশ্বাস করা হতো জলপাই গাছের উৎপত্তি দেবতার কাছ থেকে।",
+   "explanation": "প্যাসেজে আছে গ্রিকরা বিশ্বাস করত জলপাই গাছ দেবী অ্যাথেনার একটি অমূল্য উপহার। divine origins মানে ঐশ্বরিক উৎস, তাই বক্তব্যটি সঠিক।",
+   "tip": "শব্দ আলাদা হলেও অর্থ এক হলে TRUE।"
+  },
+  "4": {
+   "ans": "NOT GIVEN",
+   "question": "গ্রিসে জলপাই তেল সোনার চেয়ে বেশি দামে বিক্রি হতো।",
+   "explanation": "হোমার জলপাই তেলকে ‘liquid gold’ বলেছিলেন, কিন্তু দাম সোনার চেয়ে বেশি ছিল কি না, তা প্যাসেজে নেই। তাই NOT GIVEN।",
+   "tip": "উপমাকে বাস্তব তথ্য ধরবেন না।"
+  },
+  "5": {
+   "ans": "TRUE",
+   "question": "প্লেটো রান্নায় জলপাই তেলের ব্যবহারের কথা উল্লেখ করেছেন।",
+   "explanation": "প্যাসেজে স্পষ্ট আছে রান্নায় এর ব্যবহার অন্তত খ্রিষ্টপূর্ব ৫ম শতক থেকে, যা গ্রিক দার্শনিক প্লেটো বর্ণনা করেছেন। তাই TRUE।"
+  },
+  "6": {
+   "ans": "NOT GIVEN",
+   "question": "উত্তর আফ্রিকার কৃষকেরা শুরুতে জলপাই গাছ আনার বিরোধিতা করেছিল।",
+   "explanation": "প্যাসেজে শুধু বলা আছে জলপাই গাছ উত্তর আফ্রিকা ও পরে স্পেনে নেওয়া হয়। কৃষকরা বাধা দিয়েছিল কি না, তার কোনো তথ্য নেই। তাই NOT GIVEN।"
+  },
+  "7": {
+   "ans": "beating",
+   "question": "ফসল হাতে বা গাছ থেকে ফল _____ করে সংগ্রহ করা হতো।",
+   "explanation": "প্যাসেজে আছে জলপাই হাতে বা লম্বা লাঠি দিয়ে গাছ থেকে ফল ‘beating’ (পিটিয়ে ফেলে) সংগ্রহ করা হতো। ONE WORD ONLY, তাই উত্তর beating।"
+  },
+  "8": {
+   "ans": "bags",
+   "question": "বীজহীন শাঁস _____ এর মধ্যে রেখে চাপ দেওয়া হতো।",
+   "explanation": "প্যাসেজে আছে বীজহীন শাঁস woven bags (বোনা ব্যাগ) এ রেখে চাপ দেওয়া হতো। এক শব্দ লাগবে, তাই bags।"
+  },
+  "9": {
+   "ans": "salt",
+   "question": "ঠান্ডা আবহাওয়ায় প্রক্রিয়া দ্রুত করতে _____ যোগ করা হতো।",
+   "explanation": "প্যাসেজে আছে ঠান্ডা আবহাওয়ায় প্রক্রিয়া দ্রুত করার জন্য সামান্য salt (লবণ) মেশানো হতো। তাই উত্তর salt।"
+  },
+  "10": {
+   "ans": "pollution",
+   "question": "amurca ফেলে দেওয়ার ফলে গুরুতর _____ হতো।",
+   "explanation": "প্যাসেজে আছে amurca ফেলে দেওয়ায় এর অম্লতা ও লবণাক্ততার কারণে serious pollution (দূষণ) হতো। তাই pollution।"
+  },
+  "11": {
+   "ans": "floors",
+   "question": "শস্য গুদামের _____ এ amurca লাগানো হতো।",
+   "explanation": "প্যাসেজে আছে এটি grain storage buildings এর floors (মেঝে) এ লাগানো হতো, যাতে পানি, কাদা ও পোকামাকড় ঢুকতে না পারে। তাই floors।"
+  },
+  "12": {
+   "ans": "leather",
+   "question": "পোশাক ও জুতা বানানোর জন্য নরম করতে amurca _____ এ লাগানো হতো।",
+   "explanation": "প্যাসেজে আছে ফুটিয়ে ঘন করা amurca leather (চামড়া) এ লাগানো হতো, যাতে তা নরম হয়ে পোশাক ও জুতার আকার দেওয়া সহজ হয়। তাই leather।"
+  },
+  "13": {
+   "ans": "pesticide",
+   "question": "ফসলকে পোকামাকড় ও ছোট ইঁদুর থেকে রক্ষায় খামারে amurca _____ হিসেবে ব্যবহৃত হতো।",
+   "explanation": "প্যাসেজে আছে কৃষকরা এটি fertiliser বা pesticide হিসেবে ব্যবহার করত, যা পোকামাকড় ও ইঁদুর থেকে ফসল রক্ষা করত। রক্ষা করার অর্থ pesticide, তাই উত্তর pesticide।",
+   "tip": "fertiliser ও pesticide দুটোই আছে, প্রশ্নের অর্থ দেখে বেছে নিন।"
+  }
+ }
+}
