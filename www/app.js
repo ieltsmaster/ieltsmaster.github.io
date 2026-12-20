@@ -184,15 +184,46 @@ setTimeout(function(){try{fetch('mock.js?v=8');fetch('mock/mocks.js?v=6')}catch(
 window.IMApp={openAdmin:function(){if(window.IMAdmin&&IMAdmin.goTab)IMAdmin.goTab('inbox');sub(rAdmin,5)},openMocks:openMocks,openRecent:function(){if(need())return;sub(rRecentList,2)},gem:gem,$:$,$$:$$,esc:esc,md:md,bn:bn,head:head,wireBack:wireBack,sub:sub,show:show,toast:toast,LS:LS,addHist:addHist,hist:hist,fbHTML:fbHTML,imgData:imgData,jparse:jparse,SKH:SKH,glock:glock,ghide:ghide,need:need,fdate:fdate,back:back};
 /* ---------- Reading ---------- */
 var rtab='full';
+var RF={q:'',p:'all',ty:'all'};
+function tbar(){
+ var M=window.SINGLE_META||{},T={};Object.keys(M).forEach(function(k){(M[k].types||[]).forEach(function(x){T[x]=1})});
+ var types=Object.keys(T).sort();
+ function dd(id,label,opts,cur){return '<div class="rdd" id="'+id+'"><button type="button" class="rdb">'+esc(label(cur))+' <span>▾</span></button><div class="rdm" hidden>'+opts.map(function(o){return '<div class="rdo'+(o[0]===cur?' on':'')+'" data-v="'+esc(o[0])+'">'+esc(o[1])+'</div>'}).join('')+'</div></div>'}
+ var po=[['all','All Passages'],['1','Passage 1'],['2','Passage 2'],['3','Passage 3']],to=[['all','All Question Types']].concat(types.map(function(x){return [x,x]}));
+ return '<div class="rtb"><div class="rsb"><span>🔍</span><input id="rq" type="search" placeholder="Search passage name..." autocomplete="off" value="'+esc(RF.q)+'"></div><div class="rfr">'+dd('rdp',function(c){return c==='all'?'All Passages':'Passage '+c},po,RF.p)+dd('rdt',function(c){return c==='all'?'All Question Types':c},to,RF.ty)+'</div><div class="rmeta" id="rmeta"></div></div>';
+}
+function wireFilters(s,base,cardOf){
+ var M=window.SINGLE_META||{},g=$('#rgrid',s);
+ function apply(){
+  var q=RF.q.trim().toLowerCase();
+  var L=base.filter(function(t){var m=M[t.n]||{};
+   if(q&&((t.t||'')+' test '+t.n).toLowerCase().indexOf(q)<0)return false;
+   if(RF.p!=='all'&&String(m.p)!==RF.p)return false;
+   if(RF.ty!=='all'&&(m.types||[]).indexOf(RF.ty)<0)return false;return true});
+  g.innerHTML=L.length?L.map(cardOf).join(''):'<div class="empty" style="grid-column:1/-1;text-align:center;padding:26px 10px;opacity:.75"><b>No passage found</b><br>Try another name or clear filters</div>';
+  $('#rmeta',s).textContent='Showing '+L.length+' of '+base.length+' passages';
+  $$('.rcard',g).forEach(function(r){r.onclick=function(){if(window.IMGate&&IMGate.locked(r.dataset.f)){IMGate.deny(r.dataset.f);return}openTest(r.dataset.f,r.dataset.t)}});
+ }
+ var inp=$('#rq',s);inp.oninput=function(){RF.q=inp.value;apply()};
+ function close(){$$('.rdm',s).forEach(function(m){m.hidden=true})}
+ [['rdp','p'],['rdt','ty']].forEach(function(x){var box=$('#'+x[0],s),btn=$('.rdb',box),menu=$('.rdm',box);
+  btn.onclick=function(e){e.stopPropagation();var h=menu.hidden;close();menu.hidden=!h};
+  $$('.rdo',menu).forEach(function(o){o.onclick=function(e){e.stopPropagation();RF[x[1]]=o.dataset.v;$$('.rdo',menu).forEach(function(y){y.classList.toggle('on',y===o)});btn.firstChild.nodeValue=(x[1]==='p'?(o.dataset.v==='all'?'All Passages':'Passage '+o.dataset.v):(o.dataset.v==='all'?'All Question Types':o.dataset.v))+' ';menu.hidden=true;apply()}})});
+ s.onclick=function(e){if(!e.target.closest('.rdd'))close()};
+ apply();
+}
 function rReading(){
  var s=$('#s-sub'),F=window.FULL_TESTS||[],S=window.SINGLE_TESTS||[],H=hist().filter(function(h){return h.mod==='Reading'});
  function bestOf(file){var b=H.filter(function(h){return h.file===file&&h.band}).map(function(h){return h.band});return b.length?Math.max.apply(0,b):null}
  var full=rtab==='full';
  var G=window.IMGate||{hidden:function(){return false},locked:function(){return false},isPrimeOnly:function(){return false}};
- var cards=(full?F.slice().sort(function(a,b){return a.n-b.n}):S.slice().sort(function(a,b){return a.n-b.n})).filter(function(t){return !G.hidden((full?'full-test-':'test-')+String(t.n).padStart(2,'0')+'.html')}).map(function(t){var nn=String(t.n).padStart(2,'0'),f=(full?'full-test-':'test-')+nn+'.html',bb=bestOf(f),lk=G.locked(f),img='reading/cards/'+(full?'full/full-test-':'single/test-')+nn+'.jpg';
-  return '<div class="rcard" data-f="'+f+'" data-t="'+(full?'Full Test '+t.n:'Single Test '+t.n)+'"><div class="rimg" style="background-image:url('+img+')"><span class="rbd">'+(G.isAdminOnly&&G.isAdminOnly(f)?(lk?'🛡️ ADMIN PERMISSION':'🛡️ ADMIN · Unlocked'):G.isPrimeOnly&&G.isPrimeOnly(f)?(lk?'🔒 PRIME':'⭐ PRIME · Unlocked'):'FREE')+'</span>'+(bb?'<span class="rbb">Band '+bb.toFixed(1)+'</span>':'')+'</div><div class="rbody"><h3>'+(full?'Full Test ':'Test ')+nn+'</h3>'+(full?'<span class="rhot">🔥 RECENT EXAM TEST</span><div class="rtm">📖 Academic · Reading · 3 Passages<br>⏱ 60 min · 📅 '+esc(t.d)+'</div>':'<div class="rtt">'+esc(t.t||'')+'</div><div class="rtm">📖 Academic · Reading<br>📅 '+esc(t.d)+'</div>')+'<button class="btn f'+(lk?' pmb':'')+'" type="button">'+(lk?lkt(f):full?'Start Full Test →':'Start Test →')+'</button></div></div>'}).join('');
- s.innerHTML='<div class="in wide">'+head('Reading',(full?'🏆 Recent Exam Full Tests':'🔥 Recent Exam Passages')+' · '+bn(full?F.length:S.length))+'<div class="chips"><div class="chip'+(full?' on':'')+'" data-t="full">Full Test '+bn(F.length)+'</div><div class="chip'+(!full?' on':'')+'" data-t="single">Single Test '+bn(S.length)+'</div></div><div class="rgrid">'+cards+'</div></div>';
+ var base=(full?F.slice().sort(function(a,b){return a.n-b.n}):S.slice().sort(function(a,b){return a.n-b.n})).filter(function(t){return !G.hidden((full?'full-test-':'test-')+String(t.n).padStart(2,'0')+'.html')});
+ function cardOf(t){var nn=String(t.n).padStart(2,'0'),f=(full?'full-test-':'test-')+nn+'.html',bb=bestOf(f),lk=G.locked(f),img='reading/cards/'+(full?'full/full-test-':'single/test-')+nn+'.jpg';
+  return '<div class="rcard" data-f="'+f+'" data-t="'+(full?'Full Test '+t.n:'Single Test '+t.n)+'"><div class="rimg" style="background-image:url('+img+')"><span class="rbd">'+(G.isAdminOnly&&G.isAdminOnly(f)?(lk?'🛡️ ADMIN PERMISSION':'🛡️ ADMIN · Unlocked'):G.isPrimeOnly&&G.isPrimeOnly(f)?(lk?'🔒 PRIME':'⭐ PRIME · Unlocked'):'FREE')+'</span>'+(bb?'<span class="rbb">Band '+bb.toFixed(1)+'</span>':'')+'</div><div class="rbody"><h3>'+(full?'Full Test ':'Test ')+nn+'</h3>'+(full?'<span class="rhot">🔥 RECENT EXAM TEST</span><div class="rtm">📖 Academic · Reading · 3 Passages<br>⏱ 60 min · 📅 '+esc(t.d)+'</div>':'<div class="rtt">'+esc(t.t||'')+'</div><div class="rtm">📖 Academic · Reading<br>📅 '+esc(t.d)+'</div>')+'<button class="btn f'+(lk?' pmb':'')+'" type="button">'+(lk?lkt(f):full?'Start Full Test →':'Start Test →')+'</button></div></div>'}
+ var cards=base.map(cardOf).join('');
+s.innerHTML='<div class="in wide">'+head('Reading',(full?'🏆 Recent Exam Full Tests':'🔥 Recent Exam Passages')+' · '+bn(full?F.length:S.length))+'<div class="chips"><div class="chip'+(full?' on':'')+'" data-t="full">Full Test '+bn(F.length)+'</div><div class="chip'+(!full?' on':'')+'" data-t="single">Single Test '+bn(S.length)+'</div></div>'+(full?'':tbar())+'<div class="rgrid" id="rgrid">'+cards+'</div></div>';
  wireBack(s);$$('.chip',s).forEach(function(c){c.onclick=function(){rtab=c.dataset.t;rReading()}});
+ if(!full)wireFilters(s,base,cardOf);
  $$('.rcard',s).forEach(function(r){r.onclick=function(){if(window.IMGate&&IMGate.locked(r.dataset.f)){IMGate.deny(r.dataset.f);return}openTest(r.dataset.f,r.dataset.t)}});
 }
 
