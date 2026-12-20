@@ -1,0 +1,492 @@
+{
+ "id": "pdf-voynich-manuscript",
+ "title": "Voynich Manuscript",
+ "passage": [
+  "A. The starkly modern Beinecke Library at Yale University is home to some of the most valuable books in the world — first folios of Shakespeare, Gutenberg Bibles and manuscripts from the early Middle Ages. Yet the library’s most controversial possession is an unprepossessing vellum manuscript about the size of a hardback book, containing 240-odd pages of drawings and text of unknown age and authorship. Catalogued as MS408, the manuscript would attract little attention were it not for the fact that the drawings hint at esoteric knowledge, while the text seems to be some sort of code — one that no one has been able to break. It’s known to scholars as the Voynich Manuscript, after the American book dealer Wilfrid Voynich, who bought the manuscript from a Jesuit college in Italy in 1912.",
+  "B. Over the years, the manuscript has attracted the attention of everyone from amateur dabblers to top codebreakers, all determined to succeed where countless others have failed. Academic research papers, books and websites are devoted to making sense of the contents of the manuscript, which are freely available to all. “Most other mysteries involve second-hand reports,” says Dr Gordon Rugg of Keele University, a leading Voynich expert. “But this is one that you can see for yourself.”",
+  "C. It is certainly strange: page after page of drawings of weird plants, astrological symbolism and human figures, accompanied by a script that looks like some form of shorthand. What does it say and what are the drawings about? Voynich himself believed that the manuscript was the work of the 13th-century English monk Roger Bacon, famed for his knowledge of alchemy, philosophy and science. In 1921, Voynich’s view that Bacon was the writer appeared to win support from the work of William Newbold, professor of philosophy at the University of Pennsylvania, who claimed to have found the key to the cipher system used by Bacon. According to Newbold, the manuscript proved that Bacon had access to microscopes centuries before they were supposedly first invented. His claim that this medieval monk had observed living cells created a sensation. It soon became clear, however, that Newbold had fallen victim to wishful thinking. Other scholars showed that his “decoding” methods produced a host of possible interpretations. The Voynich Manuscript has continued to defy the efforts of world-class experts. In 1944, a team was assembled to tackle the mystery, led by William Friedman, the renowned American codebreaker. They began with the most basic codebreaking task: analysing the relative frequencies of the characters making up the text, looking for signs of an underlying structure. Yet Friedman’s team soon found themselves in deep water. The precise size of the “alphabet” of the Voynich Manuscript was unclear: it’s possible to make out more than 70 distinct symbols among the 170,000-character text. Furthermore, Friedman discovered that some words and phrases appeared more often than expected in a standard language, casting doubt on claims that the manuscript concealed a real language, as encryption typically reduces word frequencies.",
+  "D. Friedman concluded that the most plausible resolution of this paradox was that “Voynichese” is some sort of specially created artificial language, whose words are devised from concepts rather than linguistics. So, could the Voynich Manuscript be the earliest known example of an artificial language? Friedman’s hypothesis commands respect because of the lifetime of cryptanalytical expertise he brought to bear, says Rob Churchill, co-author of The Voynich Manuscript. That still leaves a host of questions unanswered, however, such as the identity of the author and the meaning of the bizarre drawings. “It does little to advance our understanding of the manuscript as a whole,” says Churchill. Even though Friedman was working more than 60 years ago, he suspected that major insights would come from the device that had already transformed codebreaking: the computer. In this, he was right — it is now the key tool for uncovering clues about the manuscript’s language.",
+  "E. The insights so far have been perplexing. For example, in 2001, another leading Voynich scholar, Dr Gabriel Landini of Birmingham University in the UK, published the results of his study of the manuscript using a pattern- detecting method called spectral analysis. This revealed evidence that the manuscript contains genuine words, rather than random nonsense, consistent with the existence of some underlying natural language. Yet the following year, Voynich expert Ren Zandbergen of the European Space Agency in Darmstadt, Germany, showed that the entropy of the text — a measure of the rate of transfer of information — was consistent with Friedman’s suspicions that an artificial language had been used.",
+  "F. Many are convinced that the Voynich Manuscript isn’t a hoax. For how could a medieval hoaxer create so many telltale signs of a message from random nonsense? Yet even this has been challenged in new research by Rugg.",
+  "G. Using a system first published by the Italian mathematician Girolamo Cardano in 1550, in which a specially constructed grille is used to pick out symbols from a table, Rugg found he could readily generate text with many of the basic traits of the Voynich Manuscript. Publishing his results in 2004, Rugg stresses that he hadn’t set out to prove that the manuscript was a hoax. Rather, he wanted to demonstrate that it was feasible to create something this complex in a few months, he says. Inevitably, others beg to differ. Some scholars, such as Zandbergen, still suspect the text has genuine meaning, though they believe it may never be decipherable. Others, such as Churchill, have suggested that the sheer weirdness of the illustrations and text hints at an author who had lost touch with reality. What is clear is that the book-sized manuscript kept under lock and key at Yale University has lost none of its fascination. “Many derive great intellectual pleasure from solving puzzles,” says Rugg. The Voynich Manuscript is as challenging a puzzle as anyone could ask for."
+ ],
+ "questions": [
+  {
+   "number": 27,
+   "text": "It is uncertain when the Voynich Manuscript was written.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "text of unknown age and authorship"
+  },
+  {
+   "number": 28,
+   "text": "Wilfrid Voynich donated the manuscript to the Beinecke Library.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "NOT GIVEN",
+   "ngNote": true,
+   "evidence": "who bought the manuscript from a Jesuit college in Italy in 1912"
+  },
+  {
+   "number": 29,
+   "text": "Interest in the Voynich Manuscript extends beyond that of academics and professional codebreakers.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "the manuscript has attracted the attention of everyone from amateur dabblers to top codebreakers"
+  },
+  {
+   "number": 30,
+   "text": "The text of the Voynich Manuscript contains just under 70 symbols.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "FALSE",
+   "ngNote": false,
+   "evidence": "it’s possible to make out more than 70 distinct symbols among the 170,000-character text"
+  },
+  {
+   "number": 31,
+   "text": "The number of times that some words occur makes it unlikely that the manuscript is based on an authentic language.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Gordon Rugg"
+    },
+    {
+     "letter": "B",
+     "text": "Roger Bacon"
+    },
+    {
+     "letter": "C",
+     "text": "William Newbold"
+    },
+    {
+     "letter": "D",
+     "text": "William Friedman"
+    },
+    {
+     "letter": "E",
+     "text": "Rob Churchill"
+    },
+    {
+     "letter": "F",
+     "text": "Gabriel Landini"
+    },
+    {
+     "letter": "G",
+     "text": "Ren Zandbergen"
+    },
+    {
+     "letter": "H",
+     "text": "Girolamo Cardano"
+    }
+   ],
+   "type": "matching_features",
+   "answer": "D",
+   "ngNote": false,
+   "evidence": "some words and phrases appeared more often than expected in a standard language, casting doubt on claims that the manuscript concealed a real language"
+  },
+  {
+   "number": 32,
+   "text": "Unlike some other similar objects of fascination, people can gain direct access to the Voynich Manuscript.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Gordon Rugg"
+    },
+    {
+     "letter": "B",
+     "text": "Roger Bacon"
+    },
+    {
+     "letter": "C",
+     "text": "William Newbold"
+    },
+    {
+     "letter": "D",
+     "text": "William Friedman"
+    },
+    {
+     "letter": "E",
+     "text": "Rob Churchill"
+    },
+    {
+     "letter": "F",
+     "text": "Gabriel Landini"
+    },
+    {
+     "letter": "G",
+     "text": "Ren Zandbergen"
+    },
+    {
+     "letter": "H",
+     "text": "Girolamo Cardano"
+    }
+   ],
+   "type": "matching_features",
+   "answer": "A",
+   "ngNote": false,
+   "evidence": "Most other mysteries involve second-hand reports"
+  },
+  {
+   "number": 33,
+   "text": "The person who wrote the manuscript may not have been entirely sane.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Gordon Rugg"
+    },
+    {
+     "letter": "B",
+     "text": "Roger Bacon"
+    },
+    {
+     "letter": "C",
+     "text": "William Newbold"
+    },
+    {
+     "letter": "D",
+     "text": "William Friedman"
+    },
+    {
+     "letter": "E",
+     "text": "Rob Churchill"
+    },
+    {
+     "letter": "F",
+     "text": "Gabriel Landini"
+    },
+    {
+     "letter": "G",
+     "text": "Ren Zandbergen"
+    },
+    {
+     "letter": "H",
+     "text": "Girolamo Cardano"
+    }
+   ],
+   "type": "matching_features",
+   "answer": "E",
+   "ngNote": false,
+   "evidence": "hints at an author who had lost touch with reality"
+  },
+  {
+   "number": 34,
+   "text": "It is likely that the author of the manuscript is the same person as suggested by Wilfrid Voynich.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Gordon Rugg"
+    },
+    {
+     "letter": "B",
+     "text": "Roger Bacon"
+    },
+    {
+     "letter": "C",
+     "text": "William Newbold"
+    },
+    {
+     "letter": "D",
+     "text": "William Friedman"
+    },
+    {
+     "letter": "E",
+     "text": "Rob Churchill"
+    },
+    {
+     "letter": "F",
+     "text": "Gabriel Landini"
+    },
+    {
+     "letter": "G",
+     "text": "Ren Zandbergen"
+    },
+    {
+     "letter": "H",
+     "text": "Girolamo Cardano"
+    }
+   ],
+   "type": "matching_features",
+   "answer": "C",
+   "ngNote": false,
+   "evidence": "Voynich’s view that Bacon was the writer appeared to win support from the work of William Newbold"
+  },
+  {
+   "number": 35,
+   "text": "William Newbold believed that the author of the Voynich Manuscript had been able to look at cells through a 35. ----------",
+   "options": [],
+   "type": "completion",
+   "answer": "microscope",
+   "ngNote": false,
+   "evidence": "Bacon had access to microscopes centuries before they were supposedly first invented"
+  },
+  {
+   "number": 36,
+   "text": "William Friedman concluded that the manuscript was written in an artificial language that was based on 36. ----------",
+   "options": [],
+   "type": "completion",
+   "answer": "concepts",
+   "ngNote": false,
+   "evidence": "whose words are devised from concepts rather than linguistics"
+  },
+  {
+   "number": 37,
+   "text": "he believed that the 37. ---------- would continue to bring advances in codebreaking",
+   "options": [],
+   "type": "completion",
+   "answer": "computer",
+   "ngNote": false,
+   "evidence": "major insights would come from the device that had already transformed codebreaking: the computer"
+  },
+  {
+   "number": 38,
+   "text": "Dr Gabriel Landini used a system known as 38. ----------",
+   "options": [],
+   "type": "completion",
+   "answer": "spectral analysis",
+   "ngNote": false,
+   "evidence": "detecting method called spectral analysis"
+  },
+  {
+   "number": 39,
+   "text": "select symbols that appeared in a 39. ----------",
+   "options": [],
+   "type": "completion",
+   "answer": "table",
+   "ngNote": false,
+   "evidence": "a specially constructed grille is used to pick out symbols from a table"
+  },
+  {
+   "number": 40,
+   "text": "The writer’s main aim in this passage is to",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Explain the meaning of the manuscript."
+    },
+    {
+     "letter": "B",
+     "text": "Determine the true identity of the manuscript’s author."
+    },
+    {
+     "letter": "C",
+     "text": "Describe the numerous attempts to decode the manuscript."
+    },
+    {
+     "letter": "D",
+     "text": "Identify which research into the manuscript has had the most media coverage."
+    }
+   ],
+   "type": "mcq",
+   "answer": "C",
+   "ngNote": false,
+   "evidence": "the manuscript has attracted the attention of everyone from amateur dabblers to top codebreakers, all determined to succeed where countless others have failed"
+  }
+ ],
+ "groups": [
+  {
+   "start": 27,
+   "end": 30,
+   "title": "Questions 27–30",
+   "questionType": "true_false_not_given",
+   "instructionSource": "source-pdf",
+   "instruction": "Do the following statements agree with the information given in Reading Passage?\nIn boxes 27–30 on your answer sheet, write:\nTRUE if the statement agrees with the information\nFALSE if the statement contradicts the information\nNOT GIVEN if there is no information on this"
+  },
+  {
+   "start": 31,
+   "end": 34,
+   "title": "Questions 31–34",
+   "questionType": "matching_features",
+   "instructionSource": "source-pdf",
+   "instruction": "Look at the following statements (Questions 31–34) and the list of people below.\nMatch each statement with the correct person, A–H.\nWrite the correct letter, A–H, in boxes 31–34 on your answer sheet.",
+   "optionsTitle": "List of People",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Gordon Rugg"
+    },
+    {
+     "letter": "B",
+     "text": "Roger Bacon"
+    },
+    {
+     "letter": "C",
+     "text": "William Newbold"
+    },
+    {
+     "letter": "D",
+     "text": "William Friedman"
+    },
+    {
+     "letter": "E",
+     "text": "Rob Churchill"
+    },
+    {
+     "letter": "F",
+     "text": "Gabriel Landini"
+    },
+    {
+     "letter": "G",
+     "text": "Ren Zandbergen"
+    },
+    {
+     "letter": "H",
+     "text": "Girolamo Cardano"
+    }
+   ]
+  },
+  {
+   "start": 35,
+   "end": 39,
+   "title": "Questions 35–39",
+   "questionType": "summary_completion",
+   "instructionSource": "source-pdf",
+   "instruction": "Choose NO MORE THAN TWO WORDS from the passage for each answer.\nWrite your answers in boxes 35–39 on your answer sheet.",
+   "summaryTitle": "Voynich Researchers",
+   "summaryTitleStyle": "center-bold",
+   "renderMode": "numbered_tokens",
+   "summaryText": "William Newbold believed that the author of the Voynich Manuscript had been able to look at cells through a {{35}}. Other researchers later demonstrated that there were flaws in his argument.\nWilliam Friedman concluded that the manuscript was written in an artificial language that was based on {{36}}. He couldn’t find out the meaning of this language, but he believed that the {{37}} would continue to bring advances in codebreaking.\nDr Gabriel Landini used a system known as {{38}} in his research and claimed to have demonstrated the presence of genuine words.\nDr Gordon Rugg’s system involved a grille that made it possible to quickly select symbols that appeared in a {{39}}. Rugg’s conclusion was that the manuscript lacked genuine meaning."
+  },
+  {
+   "start": 40,
+   "end": 40,
+   "title": "Question 40",
+   "questionType": "multiple_choice",
+   "instructionSource": "source-pdf",
+   "instruction": "Choose the correct letter, A, B, C or D.\nWrite the correct letter in box 40 on your answer sheet."
+  }
+ ],
+ "explain": {
+  "27": {
+   "ans": "TRUE",
+   "question": "Voynich Manuscript কখন লেখা হয়েছিল তা কি অনিশ্চিত?",
+   "explanation": "অনুচ্ছেদ A-তে বলা হয়েছে পাণ্ডুলিপিটির বয়স ও লেখক অজানা (unknown age and authorship)। uncertain when = unknown age, তাই উত্তর TRUE।",
+   "tip": "uncertain, unknown, unclear জাতীয় শব্দ খুঁজুন।"
+  },
+  "28": {
+   "ans": "NOT GIVEN",
+   "question": "Wilfrid Voynich কি পাণ্ডুলিপিটি Beinecke Library-কে দান করেছিলেন?",
+   "explanation": "অনুচ্ছেদ A-তে শুধু বলা আছে তিনি ১৯১২ সালে ইতালির একটি Jesuit college থেকে এটি কিনেছিলেন। তিনি লাইব্রেরিকে দান করেছিলেন কি না, সে তথ্য নেই, তাই উত্তর NOT GIVEN।",
+   "tip": "অনুমান করবেন না; তথ্য না থাকলে NOT GIVEN।"
+  },
+  "29": {
+   "ans": "TRUE",
+   "question": "আগ্রহ কি শুধু শিক্ষাবিদ ও পেশাদার কোডব্রেকারদের মধ্যে সীমাবদ্ধ নয়?",
+   "explanation": "অনুচ্ছেদ B-তে আছে amateur dabblers থেকে top codebreakers পর্যন্ত সবাই এতে আগ্রহী। extends beyond = everyone from amateurs to..., তাই উত্তর TRUE।"
+  },
+  "30": {
+   "ans": "FALSE",
+   "question": "পাণ্ডুলিপির লেখায় কি ৭০-এর সামান্য কম প্রতীক আছে?",
+   "explanation": "অনুচ্ছেদ C-তে আছে ৭০টির বেশি (more than 70) আলাদা প্রতীক শনাক্ত করা সম্ভব। just under 70 এর বিপরীত, তাই উত্তর FALSE।",
+   "tip": "সংখ্যার শব্দ খেয়াল করুন: under, more than, at least।"
+  },
+  "31": {
+   "ans": "D",
+   "question": "কিছু শব্দের ঘন ঘন ব্যবহার থেকে কে মনে করেছিলেন যে পাণ্ডুলিপিটি আসল ভাষার ওপর ভিত্তি করে নয়?",
+   "explanation": "অনুচ্ছেদ C-তে Friedman লক্ষ করেন কিছু শব্দ ও বাক্যাংশ স্বাভাবিকের চেয়ে বেশি বার এসেছে, যা আসল ভাষা লুকানোর ধারণায় সন্দেহ তৈরি করে। তাই উত্তর D।"
+  },
+  "32": {
+   "ans": "A",
+   "question": "অন্যান্য রহস্যের মতো নয়, মানুষ নিজেই পাণ্ডুলিপিটি দেখতে পারে, এ কথা কে বলেছেন?",
+   "explanation": "অনুচ্ছেদ B-তে Gordon Rugg বলেছেন অন্য রহস্যে দ্বিতীয় হাতের বিবরণ থাকে, কিন্তু এটি নিজে দেখা যায়। তাই উত্তর A।"
+  },
+  "33": {
+   "ans": "E",
+   "question": "পাণ্ডুলিপির লেখক সম্পূর্ণ সুস্থ না-ও থাকতে পারেন, এ কথা কে বলেছেন?",
+   "explanation": "অনুচ্ছেদ G-তে Churchill বলেছেন অদ্ভুত চিত্র ও লেখা ইঙ্গিত দেয় লেখক বাস্তবতার সঙ্গে যোগ হারিয়েছিলেন। not entirely sane = lost touch with reality, তাই উত্তর E।"
+  },
+  "34": {
+   "ans": "C",
+   "question": "Voynich-এর প্রস্তাবিত লেখকই যে আসল লেখক, এই ধারণাকে কে সমর্থন করেছিলেন?",
+   "explanation": "অনুচ্ছেদ C-তে Voynich মনে করতেন লেখক Bacon, আর Newbold-এর কাজ সেই ধারণাকে সমর্থন করেছিল বলে মনে হয়েছিল। তাই উত্তর C (Bacon নন)।",
+   "tip": "লেখকের নাম (Bacon) আর সমর্থনকারীর নাম (Newbold) গুলিয়ে ফেলবেন না।"
+  },
+  "35": {
+   "ans": "microscope",
+   "question": "Newbold-এর মতে লেখক কীসের মাধ্যমে কোষ দেখেছিলেন?",
+   "explanation": "অনুচ্ছেদ C-তে আছে Bacon-এর microscopes-এ প্রবেশাধিকার ছিল। প্রশ্নে a আছে, তাই একবচন microscope।",
+   "tip": "a-এর পরে একবচন বসবে।"
+  },
+  "36": {
+   "ans": "concepts",
+   "question": "Friedman-এর মতে কৃত্রিম ভাষাটি কীসের ওপর ভিত্তি করে তৈরি?",
+   "explanation": "অনুচ্ছেদ D-তে আছে এর শব্দগুলো concepts থেকে তৈরি, ভাষাতত্ত্ব থেকে নয়। based on = devised from, তাই উত্তর concepts।"
+  },
+  "37": {
+   "ans": "computer",
+   "question": "Friedman কী কোডব্রেকিংয়ে অগ্রগতি আনবে বলে বিশ্বাস করতেন?",
+   "explanation": "অনুচ্ছেদ D-তে আছে বড় অন্তর্দৃষ্টি আসবে যে যন্ত্র কোডব্রেকিং বদলে দিয়েছে তা থেকে, অর্থাৎ computer।"
+  },
+  "38": {
+   "ans": "spectral analysis",
+   "question": "Landini কোন পদ্ধতি ব্যবহার করেছিলেন?",
+   "explanation": "অনুচ্ছেদ E-তে আছে pattern-detecting method called spectral analysis। known as = called, তাই উত্তর spectral analysis।"
+  },
+  "39": {
+   "ans": "table",
+   "question": "Rugg-এর grille দিয়ে প্রতীক বাছাই করা হতো কোথা থেকে?",
+   "explanation": "অনুচ্ছেদ G-তে আছে grille দিয়ে a table থেকে প্রতীক বেছে নেওয়া হয়। select = pick out, তাই উত্তর table।"
+  },
+  "40": {
+   "ans": "C",
+   "question": "লেখকের মূল উদ্দেশ্য কী?",
+   "explanation": "পুরো প্যাসেজে পাণ্ডুলিপির রহস্য ভাঙার বিভিন্ন গবেষকের নানা প্রচেষ্টার বর্ণনা আছে। A ভুল (অর্থ উদ্ধার হয়নি), B ভুল (লেখক অজানা), D-এর কোনো উল্লেখ নেই। তাই উত্তর C।"
+  }
+ }
+}

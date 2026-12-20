@@ -119,4 +119,10 @@ window.SINGLE_TESTS = [
   { n: 117, t: "Shadow Puppet Theatre in Southeast Asia", d: "7 Nov 2026", free: true },
   { n: 118, t: "Should we stop eating meat", d: "5 Sep 2026", free: true },
   { n: 119, t: "A Closer Examination of a Study on Verbal and Non-verbal Messages", d: "19 Dec 2026", free: true },
+  { n: 120, t: "Voynich Manuscript", d: "12 Sep 2026", free: true },
+  { n: 121, t: "The art of deception", d: "26 Sep 2026", free: true },
+  { n: 122, t: "The origin and development of applause", d: "3 Oct 2026", free: true },
+  { n: 123, t: "Traditional Maori Fishing Hooks", d: "17 Oct 2026", free: true },
+  { n: 124, t: "What Makes a Musical Expert", d: "7 Nov 2026", free: true },
+  { n: 125, t: "Who wrote Shakespeare's plays", d: "28 Nov 2026", free: true },
 ];

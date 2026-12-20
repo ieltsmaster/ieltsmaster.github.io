@@ -1,0 +1,515 @@
+{
+ "id": "pdf-who-wrote-shakespeare",
+ "title": "Who wrote Shakespeare's plays?",
+ "passage": [
+  "Experts suggest 'Shakespeare' may have been a pseudonym — a pen-name — for another writer. Robert Matthews investigates",
+  "A. Even today, almost 400 years after his death, the works of the famous English dramatist William Shakespeare have lost none of their appeal, nor have questions about the source of his genius. For is it really credible that an ordinary actor from the small town of Stratford-upon-Avon should metamorphose into so extraordinary a dramatist? For some, the answer is obvious: Shakespeare was a genius whose gift is no more suspicious than that of the physicist Albert Einstein, the German salesman's son who devised the theory of relativity. But others have insisted that a mere school leaver simply could not have penned such sophisticated works. They believe that Shakespeare was a pseudonym for someone with far more impressive qualifications who wrote the plays that still play to packed theatres today. But after long and largely fruitless debate, researchers are now turning to scientific methods to resolve the controversies surrounding Shakespeare. Ways of identifying the literary fingerprint of writers are currently being developed using computers. This analysis of features of literary style is known as 'stylometry' and with it researchers can recognise the work of Shakespeare and his contemporaries with impressive reliability.",
+  "B. The idea of using these basic scientific techniques to probe questions of authorship dates back to 1851, when the Victorian mathematician Augustus de Morgan suggested that different authors might be identified through the frequency with which they used words of different lengths. His idea attracted the attention of Thomas Mendenhall, an American physicist who decided to use word length to investigate one of the oldest controversies about the works of Shakespeare: were they actually written by someone else?",
+  "C. As long as ago as 1785, the Elizabethan writer and philosopher Sir Francis Bacon was identified as a possible contender for having written Shakespeare's works. Bacon's possible motivation for not wanting to be known as the author of such masterpieces is far from clear, but Mendenhall believed his methods might at least reveal telltale signs of Bacon's hand in the plays. However, his results, published in 1901, revealed Bacon's writing style to be quite unlike that of Shakespeare. But Mendenhall's methods also revealed some key concerns. Recognising the need to include large samples of writing from both authors, Mendenhall lumped all their works together, despite the fact that literary style can vary enormously between plays, poetry and philosophy, for example. His focus on word length as the sole 'fingerprint' of writing style was also questionable — for how could he be sure that some other characteristics would not give different results? But Mendenhall's biggest fault was perhaps simply that he was too far ahead of his time — he was attempting a task that cried out for the kind of computers not even conceivable over 100 years ago. More recently with their development scholars have been able to look for subtle peculiarities among the complete works of authors, which, in Shakespeare's case, amount to over 800,000 words.",
+  "D. One of the key controversies now being probed is Shakespeare's relationship with other dramatists. Was he a lone genius or was his work the result of collaboration? Traditional methods of investigating such questions have relied on traits like the use of metaphor, but these may be shared by different authors simply on cultural grounds. In contrast, modern stylometry focuses on far more fundamental characteristics which are less likely to be shared by others. The text-crunching power of computers allows researchers to pinpoint phrases, words or even individual letters by their frequency in the work of different authors. Pattern recognition techniques are then used to develop a 'fingerprint' for each author.",
+  "E. Stylometry has come up with little to encourage the continual number of experts who insist Shakespeare was simply too uneducated to create works of enduring brilliance. In 1996, literary scholar Ward Elliott and mathematician Robert Valenza of Claremont McKenna College, California, published the results of a stylometric comparison of the works of Shakespeare with those of over 30 of the proposed 'real' authors. Elliott and Valenza applied a battery of 51 tests to computerised texts and found that none of the claimants had a stylometric 'fingerprint' similar to that of Shakespeare. 'I think these claims were driven initially by a sense that Shakespeare is too \"important\" to be an ordinary person', says Professor Kate McLuskie, director of the Shakespeare Institute at the University of Birmingham.",
+  "F. Elliott and Valenza's research found something else too. Some of the earliest plays, notably Henry VI and the notoriously violent Titus Andronicus, seem to be a combination of Shakespeare and his brilliant contemporary the playwright Christopher Marlowe, who was born in the same year as Shakespeare. 'Traditional scholars accept that Marlowe influenced Shakespeare's early work,' says Dr Thomas Merriam, one of Britain's leading stylometry experts. He explains that, provisionally at least, stylometric studies suggest some of Marlowe's actual text exists within the early plays of Shakespeare.",
+  "G. Some scholars remain cautious about basing new views of Shakespeare's career on stylometric analysis of centuries-old texts: 'If they have been edited, amended or shortened, then the data from them is highly compromised,' says Dr Markus Dahl of London University. Even so the results to date are in line with the growing view of Shakespeare as a hardworking professional who perfected his skills throughout his career."
+ ],
+ "questions": [
+  {
+   "number": 14,
+   "text": "Uncertainty about why an author would wish to remain anonymous",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A"
+    },
+    {
+     "letter": "B",
+     "text": "B"
+    },
+    {
+     "letter": "C",
+     "text": "C"
+    },
+    {
+     "letter": "D",
+     "text": "D"
+    },
+    {
+     "letter": "E",
+     "text": "E"
+    },
+    {
+     "letter": "F",
+     "text": "F"
+    },
+    {
+     "letter": "G",
+     "text": "G"
+    }
+   ],
+   "type": "matching_paragraphs",
+   "answer": "C",
+   "ngNote": false,
+   "evidence": "Bacon's possible motivation for not wanting to be known as the author of such masterpieces is far from clear"
+  },
+  {
+   "number": 15,
+   "text": "A reference to the continuing popularity of Shakespeare's work",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A"
+    },
+    {
+     "letter": "B",
+     "text": "B"
+    },
+    {
+     "letter": "C",
+     "text": "C"
+    },
+    {
+     "letter": "D",
+     "text": "D"
+    },
+    {
+     "letter": "E",
+     "text": "E"
+    },
+    {
+     "letter": "F",
+     "text": "F"
+    },
+    {
+     "letter": "G",
+     "text": "G"
+    }
+   ],
+   "type": "matching_paragraphs",
+   "answer": "A",
+   "ngNote": false,
+   "evidence": "the works of the famous English dramatist William Shakespeare have lost none of their appeal"
+  },
+  {
+   "number": 16,
+   "text": "The reasons why a particular researcher's approach proved unsatisfactory",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A"
+    },
+    {
+     "letter": "B",
+     "text": "B"
+    },
+    {
+     "letter": "C",
+     "text": "C"
+    },
+    {
+     "letter": "D",
+     "text": "D"
+    },
+    {
+     "letter": "E",
+     "text": "E"
+    },
+    {
+     "letter": "F",
+     "text": "F"
+    },
+    {
+     "letter": "G",
+     "text": "G"
+    }
+   ],
+   "type": "matching_paragraphs",
+   "answer": "C",
+   "ngNote": false,
+   "evidence": "Mendenhall's biggest fault was perhaps simply that he was too far ahead of his time"
+  },
+  {
+   "number": 17,
+   "text": "Mention of the time when the use of stylometry was first proposed",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A"
+    },
+    {
+     "letter": "B",
+     "text": "B"
+    },
+    {
+     "letter": "C",
+     "text": "C"
+    },
+    {
+     "letter": "D",
+     "text": "D"
+    },
+    {
+     "letter": "E",
+     "text": "E"
+    },
+    {
+     "letter": "F",
+     "text": "F"
+    },
+    {
+     "letter": "G",
+     "text": "G"
+    }
+   ],
+   "type": "matching_paragraphs",
+   "answer": "B",
+   "ngNote": false,
+   "evidence": "The idea of using these basic scientific techniques to probe questions of authorship dates back to 1851"
+  },
+  {
+   "number": 18,
+   "text": "Support for the opinion that Shakespeare became more skilful as he grew older",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A"
+    },
+    {
+     "letter": "B",
+     "text": "B"
+    },
+    {
+     "letter": "C",
+     "text": "C"
+    },
+    {
+     "letter": "D",
+     "text": "D"
+    },
+    {
+     "letter": "E",
+     "text": "E"
+    },
+    {
+     "letter": "F",
+     "text": "F"
+    },
+    {
+     "letter": "G",
+     "text": "G"
+    }
+   ],
+   "type": "matching_paragraphs",
+   "answer": "G",
+   "ngNote": false,
+   "evidence": "Shakespeare as a hardworking professional who perfected his skills throughout his career"
+  },
+  {
+   "number": 19,
+   "text": "A similarity between Shakespeare and a scientist with exceptional ability",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A"
+    },
+    {
+     "letter": "B",
+     "text": "B"
+    },
+    {
+     "letter": "C",
+     "text": "C"
+    },
+    {
+     "letter": "D",
+     "text": "D"
+    },
+    {
+     "letter": "E",
+     "text": "E"
+    },
+    {
+     "letter": "F",
+     "text": "F"
+    },
+    {
+     "letter": "G",
+     "text": "G"
+    }
+   ],
+   "type": "matching_paragraphs",
+   "answer": "A",
+   "ngNote": false,
+   "evidence": "Shakespeare was a genius whose gift is no more suspicious than that of the physicist Albert Einstein"
+  },
+  {
+   "number": 20,
+   "text": "in 20. ---------- with others",
+   "options": [],
+   "type": "completion",
+   "answer": "collaboration",
+   "ngNote": false,
+   "evidence": "Was he a lone genius or was his work the result of collaboration?"
+  },
+  {
+   "number": 21,
+   "text": "invention of 21. ----------",
+   "options": [],
+   "type": "completion",
+   "answer": "computers",
+   "ngNote": false,
+   "evidence": "The text-crunching power of computers allows researchers to pinpoint phrases, words or even individual letters"
+  },
+  {
+   "number": 22,
+   "text": "a so-called 22. ---------- of a writer",
+   "options": [],
+   "type": "completion",
+   "answer": "fingerprint",
+   "ngNote": false,
+   "evidence": "Pattern recognition techniques are then used to develop a 'fingerprint' for each author."
+  },
+  {
+   "number": 23,
+   "text": "People search for a more distinguished author because they cannot accept that a normal individual could write such brilliant plays.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Thomas Mendenhall"
+    },
+    {
+     "letter": "B",
+     "text": "Ward Elliott and Robert Valenza"
+    },
+    {
+     "letter": "C",
+     "text": "Professor Kate McLuskie"
+    },
+    {
+     "letter": "D",
+     "text": "Dr Thomas Merriam"
+    },
+    {
+     "letter": "E",
+     "text": "Dr Markus Dahl"
+    }
+   ],
+   "type": "matching_features",
+   "answer": "C",
+   "ngNote": false,
+   "evidence": "I think these claims were driven initially by a sense that Shakespeare is too \"important\" to be an ordinary person"
+  },
+  {
+   "number": 24,
+   "text": "It should be possible to recognise writers by examining the number of letters in the words they use.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Thomas Mendenhall"
+    },
+    {
+     "letter": "B",
+     "text": "Ward Elliott and Robert Valenza"
+    },
+    {
+     "letter": "C",
+     "text": "Professor Kate McLuskie"
+    },
+    {
+     "letter": "D",
+     "text": "Dr Thomas Merriam"
+    },
+    {
+     "letter": "E",
+     "text": "Dr Markus Dahl"
+    }
+   ],
+   "type": "matching_features",
+   "answer": "A",
+   "ngNote": false,
+   "evidence": "different authors might be identified through the frequency with which they used words of different lengths"
+  },
+  {
+   "number": 25,
+   "text": "The fact that Shakespeare's works are likely to have been altered over the years raises doubts about any stylometric analysis.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Thomas Mendenhall"
+    },
+    {
+     "letter": "B",
+     "text": "Ward Elliott and Robert Valenza"
+    },
+    {
+     "letter": "C",
+     "text": "Professor Kate McLuskie"
+    },
+    {
+     "letter": "D",
+     "text": "Dr Thomas Merriam"
+    },
+    {
+     "letter": "E",
+     "text": "Dr Markus Dahl"
+    }
+   ],
+   "type": "matching_features",
+   "answer": "E",
+   "ngNote": false,
+   "evidence": "If they have been edited, amended or shortened, then the data from them is highly compromised"
+  },
+  {
+   "number": 26,
+   "text": "Analysis proves that Shakespeare's style differs from those of writers who have been suggested as the authors of the plays.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Thomas Mendenhall"
+    },
+    {
+     "letter": "B",
+     "text": "Ward Elliott and Robert Valenza"
+    },
+    {
+     "letter": "C",
+     "text": "Professor Kate McLuskie"
+    },
+    {
+     "letter": "D",
+     "text": "Dr Thomas Merriam"
+    },
+    {
+     "letter": "E",
+     "text": "Dr Markus Dahl"
+    }
+   ],
+   "type": "matching_features",
+   "answer": "B",
+   "ngNote": false,
+   "evidence": "found that none of the claimants had a stylometric 'fingerprint' similar to that of Shakespeare"
+  }
+ ],
+ "groups": [
+  {
+   "start": 14,
+   "end": 19,
+   "title": "Questions 14–19",
+   "questionType": "matching_information",
+   "instructionSource": "source-pdf",
+   "instruction": "Reading Passage 2 has seven paragraphs, A–G.\nWhich paragraph contains the following information?\nNB: You may use any letter more than once.\nWrite the correct letter, A–G, in boxes 14–19 on your answer sheet."
+  },
+  {
+   "start": 20,
+   "end": 22,
+   "title": "Questions 20–22",
+   "questionType": "summary_completion",
+   "instructionSource": "source-pdf",
+   "instruction": "Complete the summary below.\nChoose ONE WORD ONLY from the passage for each answer.\nWrite your answers in boxes 20–22 on your answer sheet.",
+   "summaryTitle": "Stylometry",
+   "summaryTitleStyle": "center-bold",
+   "renderMode": "numbered_tokens",
+   "summaryText": "A key controversy is Shakespeare's relationships with other writers. It has always been uncertain whether he worked in {{20}} with others or not. To investigate this issue, literary experts traditionally looked at stylistic features such as the writer's choice of metaphor, although it was recognised that this choice may have been influenced by cultural factors.\n\nCurrent stylometric analysis has been made possible by the invention of {{21}}. These can identify different features of writing such as the frequency with which particular letters, words or phrases are used by different writers. By using stylometric analysis of particular characteristics and pattern recognition systems, a so-called {{22}} of a writer can be identified."
+  },
+  {
+   "start": 23,
+   "end": 26,
+   "title": "Questions 23–26",
+   "questionType": "matching_features",
+   "instructionSource": "source-pdf",
+   "instruction": "Look at the following statements (Questions 23–26) and the list of people below.\nMatch each statement with the correct person, A–E.\nWrite the correct letter, A–E, in boxes 23–26 on your answer sheet.",
+   "optionsTitle": "List of People",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Thomas Mendenhall"
+    },
+    {
+     "letter": "B",
+     "text": "Ward Elliott and Robert Valenza"
+    },
+    {
+     "letter": "C",
+     "text": "Professor Kate McLuskie"
+    },
+    {
+     "letter": "D",
+     "text": "Dr Thomas Merriam"
+    },
+    {
+     "letter": "E",
+     "text": "Dr Markus Dahl"
+    }
+   ]
+  }
+ ],
+ "explain": {
+  "14": {
+   "ans": "C",
+   "question": "লেখক কেন নিজের পরিচয় গোপন রাখতে চাইবেন, সে সম্পর্কে অনিশ্চয়তা কোথায় আছে?",
+   "explanation": "অনুচ্ছেদ C-তে বলা হয়েছে Bacon কেন এত অসাধারণ সাহিত্যকর্মের লেখক হিসেবে পরিচিত হতে চাইবেন না, তার সম্ভাব্য কারণ স্পষ্ট নয় (far from clear)। motivation = কারণ, তাই উত্তর C।",
+   "tip": "motivation for not wanting to be known = why wish to remain anonymous।"
+  },
+  "15": {
+   "ans": "A",
+   "question": "Shakespeare-এর কাজের জনপ্রিয়তা এখনো অটুট, এমন তথ্য কোন অনুচ্ছেদে?",
+   "explanation": "অনুচ্ছেদ A-তে বলা হয়েছে প্রায় ৪০০ বছর পরেও তাঁর রচনা appeal হারায়নি (lost none of their appeal)। continuing popularity = lost none of their appeal, তাই উত্তর A।"
+  },
+  "16": {
+   "ans": "C",
+   "question": "একজন গবেষকের পদ্ধতি কেন সন্তোষজনক ছিল না, তার কারণ কোথায়?",
+   "explanation": "অনুচ্ছেদ C-তে Mendenhall-এর পদ্ধতির একাধিক সীমাবদ্ধতা দেখানো হয়েছে: সব রচনা একসঙ্গে মেশানো, শুধু শব্দের দৈর্ঘ্যের ওপর নির্ভরতা এবং সময়ের তুলনায় এগিয়ে থাকা। reasons বহুবচন, তাই উত্তর C।"
+  },
+  "17": {
+   "ans": "B",
+   "question": "stylometry ব্যবহারের প্রস্তাব প্রথম কখন এসেছিল?",
+   "explanation": "অনুচ্ছেদ B-তে বলা হয়েছে এই বৈজ্ঞানিক কৌশল ব্যবহারের ধারণা ১৮৫১ সাল পর্যন্ত পিছিয়ে যায় (dates back to 1851)। তাই উত্তর B।",
+   "tip": "first proposed = dates back to 1851।"
+  },
+  "18": {
+   "ans": "G",
+   "question": "Shakespeare বয়সের সঙ্গে আরও দক্ষ হয়েছেন, এই মতের সমর্থন কোথায়?",
+   "explanation": "অনুচ্ছেদ G-তে বলা হয়েছে ফলাফল এই ক্রমবর্ধমান ধারণার সঙ্গে সামঞ্জস্যপূর্ণ যে তিনি ছিলেন পরিশ্রমী পেশাদার, যিনি পুরো কর্মজীবনে দক্ষতা পরিপূর্ণ করেছেন (perfected his skills)। তাই উত্তর G।"
+  },
+  "19": {
+   "ans": "A",
+   "question": "অসাধারণ প্রতিভাবান এক বিজ্ঞানীর সঙ্গে Shakespeare-এর মিল কোথায়?",
+   "explanation": "অনুচ্ছেদ A-তে Shakespeare-এর প্রতিভাকে পদার্থবিজ্ঞানী Albert Einstein-এর প্রতিভার মতোই অসন্দেহজনক বলা হয়েছে। তাই উত্তর A।"
+  },
+  "20": {
+   "ans": "collaboration",
+   "question": "Shakespeare অন্যদের সঙ্গে কীসের মাধ্যমে কাজ করেছিলেন কি না, তা অনিশ্চিত।",
+   "explanation": "অনুচ্ছেদ D-তে প্রশ্ন তোলা হয়েছে, তিনি একক প্রতিভা ছিলেন নাকি তাঁর কাজ collaboration-এর ফল। 'in collaboration with others' ফাঁকা স্থানে বসে, তাই উত্তর collaboration।"
+  },
+  "21": {
+   "ans": "computers",
+   "question": "আধুনিক stylometric বিশ্লেষণ কোন জিনিসের আবিষ্কারে সম্ভব হয়েছে?",
+   "explanation": "অনুচ্ছেদ D-তে বলা হয়েছে computers-এর text-crunching ক্ষমতা গবেষকদের বিভিন্ন লেখকের শব্দ, বাক্যাংশ ও অক্ষরের ব্যবহারের হার চিহ্নিত করতে দেয়। These বহুবচন, তাই উত্তর computers।",
+   "tip": "These can identify... বহুবচন, তাই computers।"
+  },
+  "22": {
+   "ans": "fingerprint",
+   "question": "pattern recognition ব্যবহার করে লেখকের কোন পরিচিতি তৈরি হয়?",
+   "explanation": "অনুচ্ছেদ D-তে আছে pattern recognition কৌশল দিয়ে প্রত্যেক লেখকের জন্য একটি 'fingerprint' তৈরি করা হয়। তাই উত্তর fingerprint।"
+  },
+  "23": {
+   "ans": "C",
+   "question": "মানুষ কেন আরও বিখ্যাত কাউকে প্রকৃত লেখক খোঁজে?",
+   "explanation": "অনুচ্ছেদ E-তে Professor Kate McLuskie বলেছেন, এসব দাবি শুরুতে এই ধারণা থেকে এসেছে যে Shakespeare সাধারণ মানুষ হওয়ার পক্ষে অতি 'important'। তাই উত্তর C।"
+  },
+  "24": {
+   "ans": "A",
+   "question": "শব্দের অক্ষরসংখ্যা বিশ্লেষণ করে লেখক চেনা সম্ভব, এই ধারণা কার?",
+   "explanation": "অনুচ্ছেদ B-তে Augustus de Morgan শব্দের দৈর্ঘ্যের ভিত্তিতে লেখক শনাক্ত করার প্রস্তাব দেন, কিন্তু তালিকায় তাঁর নাম নেই। সেই ধারণা অনুসরণ করে word length দিয়ে গবেষণা করেন Thomas Mendenhall। তাই উত্তর A।",
+   "tip": "de Morgan তালিকায় নেই; Mendenhall-ই word length ব্যবহার করেছেন।"
+  },
+  "25": {
+   "ans": "E",
+   "question": "Shakespeare-এর রচনা বছরের পর বছর পরিবর্তিত হয়ে থাকতে পারে, তাই stylometric বিশ্লেষণে সন্দেহ।",
+   "explanation": "অনুচ্ছেদ G-তে Dr Markus Dahl বলেছেন, লেখাগুলো edited, amended বা shortened হয়ে থাকলে তা থেকে পাওয়া তথ্য মারাত্মকভাবে ক্ষতিগ্রস্ত (compromised)। altered = edited, amended, shortened, তাই উত্তর E।"
+  },
+  "26": {
+   "ans": "B",
+   "question": "বিশ্লেষণে প্রমাণ, প্রস্তাবিত লেখকদের শৈলী Shakespeare-এর থেকে আলাদা।",
+   "explanation": "অনুচ্ছেদ E-তে Ward Elliott ও Robert Valenza ৫১টি পরীক্ষা চালিয়ে দেখেছেন কোনো দাবিদারের stylometric fingerprint Shakespeare-এর মতো নয়। তাই উত্তর B।"
+  }
+ }
+}

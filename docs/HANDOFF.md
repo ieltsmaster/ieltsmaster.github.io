@@ -85,3 +85,4 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Top logo/notification bar (`#gtop`, `#gsi`) hidden on Agent page ONLY on mobile (<900px) via `body.onagent` class (set in `show()` in app.js). Desktop unchanged.
 - Agent voice: mic now records audio and Gemini transcribes (Bengali→Bengali script, English→English) into the text box; NO auto-send (only blue arrow sends). Bold limited (prompt rule + boldCap() unbolds long/extra bold).
 - Agent mic UI now like Claude app: X cancel, waveform, stop, arrow (arrow = stop+transcribe into box, never sends).
+- Reading tests 120-125 (Voynich, Art of deception, Applause, Maori hooks, Musical expert, Shakespeare) built, checked PASS, added to single.js. All 25 unbuilt PDFs now done.

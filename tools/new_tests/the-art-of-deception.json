@@ -1,0 +1,606 @@
+{
+ "id": "pdf-the-art-of-deception",
+ "title": "The art of deception",
+ "passage": [
+  "Forty years ago, the research psychologist Dr Paul Ekman was addressing a group of young psychiatrists in training when he was asked a question, the answer to which has kept him busy ever since. Suppose the group wanted to know, a particular patient swears they are telling the truth. They look and sound since. So here is the question is there any way you can be sure they are telling the truth? Ekman did not know the answer then, but wanted to find out.",
+  "As part of his research, he had already filmed a series of 12-minutes interview with psychiatric patients. In a subsequent conversation, one of the patients sold him that she had lied to him. So, Ekman sat and looked at the film but saw nothing noteworthy. Then he slowed it down and looked again. Then he slowed it even further. And suddenly, there, across just two frames of the film, he saw it: an intense expression of extreme anguish. It lasted less than a 15th of a second, but once he had spotted the first expression, he soon found three more examples in that same interview. He termed his discovery \"micro-expression: very rapid intense demonstrations of emotion that the subject intended to be concealed.",
+  "Over the course of the next four-decade Ekman successfully demonstrated a proposition first suggested by Charles Darwin: that the ways in which we express rage, disgust, contempt, fear, surprise, happiness and sadness are universal. The facial muscles triggered by those seven basic emotions are, he has shown, essentially standard, regardless of language and culture, from the US to Japan and Brazil to Papua New Guinea. What is more, expressions of emotion are impossible to suppress and, particularly when we are lying, micro-expressions of powerfully felt emotions will inevitably flit across our face before we get the chance to stop them.",
+  "Fortunately for liars, most people will fail to spot these fleeting signals of inner torment. Of the 15000 Ekman has tested, only 50 people, whom he calls \"naturals\", have been able to do it. But given a little more training. Ekman says, almost anyone can develop the skill. He should know, since these tests were completed in the mid-1980s and the first publication of his research, he has been called in by the FBI and CIA (among countless more law-enforcement and other agencies around the world), not just to solve cases, but to teach them how to use his technique for themselves. He has held workshops for defense and prosecution lawyers, health professionals, even jealous spouses, all of them wanting to know exactly when someone is not being 100 per cent candid.",
+  "Most recently, Ekman's research has resulted in a new television series about the exploits of the fictional Dr Cal Lightman, a scientist who studies involuntary body language to discover not only if you are lying. But why you might have been motivated to do so. According to the publicity blurb, Lightman is a human lie detector, even more accurate than a polygraph test. Ekman concedes has was skeptical when the producer first approached him with the idea of turning his life's work into a TV series, and initially would have stopped the project if he could. In particular, he was fearful that the show would exaggerate the effectiveness of his techniques and create the quite inaccurate impression among audiences that criminals could no longer hope to get away with lying. In the worst-case scenario, he was concerned about unfair convictions, that one day someone not properly trained in his techniques might be sitting on a jury and wrongly find someone guilty of a crime simply on the basis of a television programme.",
+  "In the end though, he was won over because the series is unusual in several respects. It is the first time, as far as Ekman is aware, that a commercial TV drama has been based on the work of just one scientist. That scientist is also deeply involved in the project, talking through plot ideas and checking five successive drafts of each script to ensure details are correct. He was also impressed with the producer's manifestly serious and well-intentioned reasons for making the programme. Now that the first series has been completed, he believes probably 80-90 per cent of the show is based on fact and that's good enough for what is. After all, a drama, not a documentary.",
+  "Ekman, incidentally, professes to have been a terrible liar ever since he was a small boy and observes that ability to detect a lie and the ability to lie successfully are completely unrelated. He has been asked by people running for high office if he could teach them to become\" more credible with the public but has always refused to use his skills in that way on ethical grounds. He also insists that there are various kinds of lies. A \"true\" lie can be identified by having two essential characteristics there must be a deliberate intent to mislead and there must be no notification that this is what is occurring. This means that an actor or a poker player isn't a true liar. They' are supposed to deceiving you, it's part of the game, and the same is true of flattery. He prefers to focus on the kinds of lies where the liar would be on grave trouble if they were found out, and where the target would feel properly aggrieved if they knew."
+ ],
+ "questions": [
+  {
+   "number": 27,
+   "text": "According to the writer, Ekman became interested in lying after a question from his",
+   "options": [
+    {
+     "letter": "A",
+     "text": "peers"
+    },
+    {
+     "letter": "B",
+     "text": "patients"
+    },
+    {
+     "letter": "C",
+     "text": "students"
+    },
+    {
+     "letter": "D",
+     "text": "teachers"
+    }
+   ],
+   "type": "mcq",
+   "answer": "C",
+   "ngNote": false,
+   "evidence": "addressing a group of young psychiatrists in training when he was asked a question"
+  },
+  {
+   "number": 28,
+   "text": "The writer refers to the 12-minute interviews in order to",
+   "options": [
+    {
+     "letter": "A",
+     "text": "illustrate how frequently patients lie"
+    },
+    {
+     "letter": "B",
+     "text": "describe the origins of Ekman’s theories"
+    },
+    {
+     "letter": "C",
+     "text": "compare Ekman’s research to previous studies"
+    },
+    {
+     "letter": "D",
+     "text": "show how patients’ behaviour is affected by filming"
+    }
+   ],
+   "type": "mcq",
+   "answer": "B",
+   "ngNote": false,
+   "evidence": "He termed his discovery"
+  },
+  {
+   "number": 29,
+   "text": "What is the writer’s point in the third paragraph?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Micro-expressions are common to all people."
+    },
+    {
+     "letter": "B",
+     "text": "Recent research has refuted an old idea."
+    },
+    {
+     "letter": "C",
+     "text": "With practice we can learn to control our micro-expressions."
+    },
+    {
+     "letter": "D",
+     "text": "Human society is too complex to allow for generalisations."
+    }
+   ],
+   "type": "mcq",
+   "answer": "A",
+   "ngNote": false,
+   "evidence": "are universal"
+  },
+  {
+   "number": 30,
+   "text": "What are we told about Ekman’s conclusions from his tests?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "It’s natural for people to lie."
+    },
+    {
+     "letter": "B",
+     "text": "Few untrained people can detect lying."
+    },
+    {
+     "letter": "C",
+     "text": "Most liars suffer from periods of depression."
+    },
+    {
+     "letter": "D",
+     "text": "All of his subjects were trained to identify micro-expressions."
+    }
+   ],
+   "type": "mcq",
+   "answer": "B",
+   "ngNote": false,
+   "evidence": "only 50 people, whom he calls"
+  },
+  {
+   "number": 31,
+   "text": "What point does the writer make about Ekman’s techniques in the fourth paragraph?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "They take decades to teach."
+    },
+    {
+     "letter": "B",
+     "text": "They have been in great demand."
+    },
+    {
+     "letter": "C",
+     "text": "They have aroused the suspicions of some agencies."
+    },
+    {
+     "letter": "D",
+     "text": "They can be used by a limited range of occupations."
+    }
+   ],
+   "type": "mcq",
+   "answer": "B",
+   "ngNote": false,
+   "evidence": "he has been called in by the FBI and CIA"
+  },
+  {
+   "number": 32,
+   "text": "Initially, Ekman was unenthusiastic about the TV project because he feared the possibility of encouraging viewers 32. ________",
+   "options": [
+    {
+     "letter": "A",
+     "text": "consequences"
+    },
+    {
+     "letter": "B",
+     "text": "crimes"
+    },
+    {
+     "letter": "C",
+     "text": "false beliefs"
+    },
+    {
+     "letter": "D",
+     "text": "motives"
+    },
+    {
+     "letter": "E",
+     "text": "justice"
+    },
+    {
+     "letter": "F",
+     "text": "accuracy"
+    },
+    {
+     "letter": "G",
+     "text": "acting"
+    },
+    {
+     "letter": "H",
+     "text": "research"
+    },
+    {
+     "letter": "I",
+     "text": "ratings"
+    }
+   ],
+   "type": "matching_options",
+   "answer": "C",
+   "ngNote": false,
+   "evidence": "create the quite inaccurate impression among audiences"
+  },
+  {
+   "number": 33,
+   "text": "For example, he was worried that one day the programme could result in 33. __________ not being carried out.",
+   "options": [
+    {
+     "letter": "A",
+     "text": "consequences"
+    },
+    {
+     "letter": "B",
+     "text": "crimes"
+    },
+    {
+     "letter": "C",
+     "text": "false beliefs"
+    },
+    {
+     "letter": "D",
+     "text": "motives"
+    },
+    {
+     "letter": "E",
+     "text": "justice"
+    },
+    {
+     "letter": "F",
+     "text": "accuracy"
+    },
+    {
+     "letter": "G",
+     "text": "acting"
+    },
+    {
+     "letter": "H",
+     "text": "research"
+    },
+    {
+     "letter": "I",
+     "text": "ratings"
+    }
+   ],
+   "type": "matching_options",
+   "answer": "E",
+   "ngNote": false,
+   "evidence": "he was concerned about unfair convictions"
+  },
+  {
+   "number": 34,
+   "text": "he is not aware of any other comparable programme based on a single person’s 34. __________",
+   "options": [
+    {
+     "letter": "A",
+     "text": "consequences"
+    },
+    {
+     "letter": "B",
+     "text": "crimes"
+    },
+    {
+     "letter": "C",
+     "text": "false beliefs"
+    },
+    {
+     "letter": "D",
+     "text": "motives"
+    },
+    {
+     "letter": "E",
+     "text": "justice"
+    },
+    {
+     "letter": "F",
+     "text": "accuracy"
+    },
+    {
+     "letter": "G",
+     "text": "acting"
+    },
+    {
+     "letter": "H",
+     "text": "research"
+    },
+    {
+     "letter": "I",
+     "text": "ratings"
+    }
+   ],
+   "type": "matching_options",
+   "answer": "H",
+   "ngNote": false,
+   "evidence": "a commercial TV drama has been based on the work of just one scientist"
+  },
+  {
+   "number": 35,
+   "text": "The 35. __________ of the show’s producer have been another pleasant surprise",
+   "options": [
+    {
+     "letter": "A",
+     "text": "consequences"
+    },
+    {
+     "letter": "B",
+     "text": "crimes"
+    },
+    {
+     "letter": "C",
+     "text": "false beliefs"
+    },
+    {
+     "letter": "D",
+     "text": "motives"
+    },
+    {
+     "letter": "E",
+     "text": "justice"
+    },
+    {
+     "letter": "F",
+     "text": "accuracy"
+    },
+    {
+     "letter": "G",
+     "text": "acting"
+    },
+    {
+     "letter": "H",
+     "text": "research"
+    },
+    {
+     "letter": "I",
+     "text": "ratings"
+    }
+   ],
+   "type": "matching_options",
+   "answer": "D",
+   "ngNote": false,
+   "evidence": "the producer's manifestly serious and well-intentioned reasons for making the programme"
+  },
+  {
+   "number": 36,
+   "text": "considering the genre of the programme, Ekman is happy with the show’s overall 36. __________",
+   "options": [
+    {
+     "letter": "A",
+     "text": "consequences"
+    },
+    {
+     "letter": "B",
+     "text": "crimes"
+    },
+    {
+     "letter": "C",
+     "text": "false beliefs"
+    },
+    {
+     "letter": "D",
+     "text": "motives"
+    },
+    {
+     "letter": "E",
+     "text": "justice"
+    },
+    {
+     "letter": "F",
+     "text": "accuracy"
+    },
+    {
+     "letter": "G",
+     "text": "acting"
+    },
+    {
+     "letter": "H",
+     "text": "research"
+    },
+    {
+     "letter": "I",
+     "text": "ratings"
+    }
+   ],
+   "type": "matching_options",
+   "answer": "F",
+   "ngNote": false,
+   "evidence": "probably 80-90 per cent of the show is based on fact"
+  },
+  {
+   "number": 37,
+   "text": "Ekman regrets the lies he told as a child.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "NOT GIVEN",
+   "ngNote": true,
+   "evidence": ""
+  },
+  {
+   "number": 38,
+   "text": "People who are good at lying tend to be good at detecting lies.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "FALSE",
+   "ngNote": false,
+   "evidence": "ability to detect a lie and the ability to lie successfully are completely unrelated"
+  },
+  {
+   "number": 39,
+   "text": "Ekman has worked with poker players to help them lie more convincingly.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "NOT GIVEN",
+   "ngNote": true,
+   "evidence": ""
+  },
+  {
+   "number": 40,
+   "text": "Ekman is more interested in the types of lies with serious consequences.",
+   "options": [
+    {
+     "letter": "TRUE",
+     "text": "TRUE"
+    },
+    {
+     "letter": "FALSE",
+     "text": "FALSE"
+    },
+    {
+     "letter": "NOT GIVEN",
+     "text": "NOT GIVEN"
+    }
+   ],
+   "type": "tfng",
+   "answer": "TRUE",
+   "ngNote": false,
+   "evidence": "He prefers to focus on the kinds of lies where the liar would be on grave trouble if they were found out"
+  }
+ ],
+ "groups": [
+  {
+   "start": 27,
+   "end": 31,
+   "title": "Questions 27–31",
+   "questionType": "multiple_choice",
+   "instructionSource": "source-pdf",
+   "instruction": "Choose the correct letter, A, B, C or D.\nWrite the correct letter in boxes 27–31 on your answer sheet."
+  },
+  {
+   "start": 32,
+   "end": 36,
+   "title": "Questions 32–36",
+   "questionType": "summary_completion",
+   "instructionSource": "source-pdf",
+   "instruction": "Complete the summary using the list of words, A–I, below.\nWrite the correct letter, A–I, in boxes 32–36 on your answer sheet.",
+   "summaryTitle": "The television series based on Ekman’s work",
+   "summaryTitleStyle": "center-bold",
+   "optionsTitle": "List of Words",
+   "options": [
+    {
+     "letter": "A",
+     "text": "consequences"
+    },
+    {
+     "letter": "B",
+     "text": "crimes"
+    },
+    {
+     "letter": "C",
+     "text": "false beliefs"
+    },
+    {
+     "letter": "D",
+     "text": "motives"
+    },
+    {
+     "letter": "E",
+     "text": "justice"
+    },
+    {
+     "letter": "F",
+     "text": "accuracy"
+    },
+    {
+     "letter": "G",
+     "text": "acting"
+    },
+    {
+     "letter": "H",
+     "text": "research"
+    },
+    {
+     "letter": "I",
+     "text": "ratings"
+    }
+   ],
+   "summaryText": "A new TV series based on Ekman’s work features a hero named Lightman, who detects lies. Initially, Ekman was unenthusiastic about the TV project because he feared the possibility of encouraging viewers {{32}} For example, he was worried that one day the programme could result in {{33}} not being carried out. Ultimately, though, he has given the show his blessing because he is not aware of any other comparable programme based on a single person’s {{34}} The {{35}} of the show’s producer have been another pleasant surprise and, considering the genre of the programme, Ekman is happy with the show’s overall {{36}}"
+  },
+  {
+   "start": 37,
+   "end": 40,
+   "title": "Questions 37–40",
+   "questionType": "true_false_not_given",
+   "instructionSource": "source-pdf",
+   "instruction": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nWrite the correct answer in boxes 37–40 on your answer sheet.\nWrite\nTRUE if the statement is true\nFALSE if the statement is false\nNOT GIVEN if the information is not given in the passage"
+  }
+ ],
+ "explain": {
+  "27": {
+   "ans": "C",
+   "question": "Ekman কার প্রশ্নের পর মিথ্যা নিয়ে আগ্রহী হন?",
+   "explanation": "প্রথম অনুচ্ছেদে বলা হয়েছে Ekman প্রশিক্ষণরত তরুণ psychiatrists-দের সামনে বক্তব্য দিচ্ছিলেন এবং তাদেরই একজন প্রশ্নটি করেন। তারা training-এ থাকা শিক্ষার্থী, তাই উত্তর C (students)।",
+   "tip": "patients শব্দটি passage-এ আছে, কিন্তু প্রশ্নকারী patient নয়।"
+  },
+  "28": {
+   "ans": "B",
+   "question": "12-minute interview কেন উল্লেখ করা হয়েছে?",
+   "explanation": "দ্বিতীয় অনুচ্ছেদে ওই interview ফিল্ম ধীর করে দেখে Ekman প্রথম micro-expression আবিষ্কার করেন। অর্থাৎ interview তাঁর তত্ত্বের সূচনা (origin) দেখায়, তাই উত্তর B।",
+   "tip": "'কেন উল্লেখ' প্রশ্নে উদ্দেশ্য বুঝতে হয়।"
+  },
+  "29": {
+   "ans": "A",
+   "question": "তৃতীয় অনুচ্ছেদের মূল বক্তব্য কী?",
+   "explanation": "এখানে বলা হয়েছে সাতটি মৌলিক আবেগের মুখের পেশি ভাষা ও সংস্কৃতি নির্বিশেষে একই। universal = সবার মধ্যে common, তাই উত্তর A।",
+   "tip": "B ভুল, কারণ গবেষণা Darwin-এর পুরনো ধারণাকে সমর্থন করেছে, খণ্ডন করেনি।"
+  },
+  "30": {
+   "ans": "B",
+   "question": "Ekman-এর test থেকে কী জানা যায়?",
+   "explanation": "১৫০০০ জনের মধ্যে মাত্র ৫০ জন এই ক্ষণস্থায়ী সংকেত ধরতে পেরেছেন। অর্থাৎ প্রশিক্ষণহীন খুব কম মানুষ মিথ্যা ধরতে পারে, তাই উত্তর B।"
+  },
+  "31": {
+   "ans": "B",
+   "question": "চতুর্থ অনুচ্ছেদে Ekman-এর কৌশল সম্পর্কে কী বলা হয়েছে?",
+   "explanation": "FBI, CIA ও অসংখ্য সংস্থা তাঁকে ডেকেছে, কর্মশালাও করেছেন। অর্থাৎ কৌশলটির চাহিদা অনেক বেশি (in great demand), তাই উত্তর B।"
+  },
+  "32": {
+   "ans": "C",
+   "question": "শুরুতে Ekman কেন টিভি প্রকল্প নিয়ে অনুৎসাহী ছিলেন?",
+   "explanation": "তিনি ভয় পেয়েছিলেন দর্শকদের মধ্যে ভুল ধারণা তৈরি হবে যে অপরাধীরা আর মিথ্যা বলে পার পাবে না। inaccurate impression = false beliefs, তাই উত্তর C।"
+  },
+  "33": {
+   "ans": "E",
+   "question": "অনুষ্ঠানের কারণে কী যথাযথভাবে বাস্তবায়িত না হওয়ার আশঙ্কা ছিল?",
+   "explanation": "তিনি অন্যায় দণ্ডের (unfair convictions) আশঙ্কা করেছিলেন, অর্থাৎ ন্যায়বিচার (justice) ঠিকভাবে না হওয়ার, তাই উত্তর E।"
+  },
+  "34": {
+   "ans": "H",
+   "question": "একজনের কীসের ওপর ভিত্তি করে এমন অনুষ্ঠান আর নেই?",
+   "explanation": "প্রথমবার একটি টিভি নাটক একজন বিজ্ঞানীর কাজের ওপর ভিত্তি করে তৈরি হয়েছে। বিজ্ঞানীর কাজ = research, তাই উত্তর H।"
+  },
+  "35": {
+   "ans": "D",
+   "question": "প্রযোজকের কোন বিষয় তাঁকে মুগ্ধ করেছে?",
+   "explanation": "প্রযোজকের manifestly serious ও well-intentioned reasons, অর্থাৎ motives, তাই উত্তর D।"
+  },
+  "36": {
+   "ans": "F",
+   "question": "অনুষ্ঠানের সামগ্রিক কীসে Ekman সন্তুষ্ট?",
+   "explanation": "তাঁর মতে ৮০-৯০ শতাংশ তথ্য বাস্তবভিত্তিক, নাটকের জন্য যথেষ্ট। এটি accuracy বোঝায়, তাই উত্তর F।"
+  },
+  "37": {
+   "ans": "NOT GIVEN",
+   "question": "ছোটবেলায় বলা মিথ্যার জন্য Ekman অনুতপ্ত।",
+   "explanation": "passage-এ তিনি ছোটবেলা থেকেই খারাপ মিথ্যাবাদী ছিলেন বলা আছে, কিন্তু অনুতাপের কোনো তথ্য নেই। তাই NOT GIVEN।"
+  },
+  "38": {
+   "ans": "FALSE",
+   "question": "যারা ভালো মিথ্যা বলে তারা মিথ্যা ধরতেও ভালো।",
+   "explanation": "passage বলছে মিথ্যা ধরার ও সফলভাবে মিথ্যা বলার ক্ষমতা সম্পূর্ণ সম্পর্কহীন (completely unrelated)। তাই FALSE।"
+  },
+  "39": {
+   "ans": "NOT GIVEN",
+   "question": "Ekman poker player-দের আরও বিশ্বাসযোগ্যভাবে মিথ্যা বলতে সাহায্য করেছেন।",
+   "explanation": "poker player-এর কথা আছে, কিন্তু তাদের সঙ্গে Ekman কাজ করেছেন এমন তথ্য নেই। তাই NOT GIVEN।"
+  },
+  "40": {
+   "ans": "TRUE",
+   "question": "Ekman গুরুতর পরিণতির মিথ্যায় বেশি আগ্রহী।",
+   "explanation": "তিনি এমন মিথ্যায় মনোযোগ দিতে পছন্দ করেন যেখানে ধরা পড়লে মিথ্যাবাদী grave trouble-এ পড়ত। তাই TRUE।"
+  }
+ }
+}
