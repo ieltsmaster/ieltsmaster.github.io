@@ -10,6 +10,7 @@ def body(fn):
     m=re.search(r'<div class="app[^"]*">(.*?)</div>\s*</x-dc>',s,re.S).group(1)
     return re.sub(r'<nav>.*?</nav>','',m,flags=re.S).strip()
 nav=re.search(r'<nav>.*?</nav>',main,re.S).group(0)
+nav=nav.replace('</nav>','<div class="tab" id="agtab"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4"/><circle cx="12" cy="3.500" r="1"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M9.500 16.500h5"/></svg>Agent</div></nav>')
 names={'home':'Main','learn':'learn','practice':'practice','reading':'reading','listening':'listening','writing':'writing','speaking':'speaking','progress':'progress','history':'history','settings':'settings'}
 secs='<section class="scr" id="s-sub" hidden></section>'+''.join(f'<section class="scr" id="s-{k}" hidden>{body(v+".dc.html")}</section>' for k,v in names.items())
 extra='''
@@ -244,7 +245,7 @@ html=f'''<!doctype html>
 <style>{css}{dark}{extra}</style></head>
 <body><noscript><h1>IELTS Master</h1><p>Free IELTS practice for Reading, Listening, Writing and Speaking. Take full IELTS mock tests, check your band score and get AI feedback on your Writing and Speaking. Please enable JavaScript to use the app.</p></noscript><div class="app" id="app">{secs}{nav}</div>
 <div id="viewer" hidden><div class="vb"><button id="vback" type="button">‹ ফিরে যান</button><span id="vtitle"></span></div><iframe id="vf" title="test"></iframe></div>
-<script src="tts-bridge.js?v={VER}" onerror="this.remove()"></script><script src="reading/data/single.js?v={VER}"></script><script src="reading/data/single-meta.js?v={VER}"></script><script src="reading/data/full.js?v={VER}"></script><script src="listening/tests.js"></script><script src="auth.js?v={VER}"></script><script src="sync.js?v={VER}"></script><script src="app.js?v={VER}"></script><script src="admin.js?v={VER}"></script><script src="extras.js?v={VER}"></script></body></html>'''
+<script src="tts-bridge.js?v={VER}" onerror="this.remove()"></script><script src="reading/data/single.js?v={VER}"></script><script src="reading/data/single-meta.js?v={VER}"></script><script src="reading/data/full.js?v={VER}"></script><script src="listening/tests.js"></script><script src="auth.js?v={VER}"></script><script src="sync.js?v={VER}"></script><script src="app.js?v={VER}"></script><script src="admin.js?v={VER}"></script><script src="extras.js?v={VER}"></script><script src="agent.js?v={VER}"></script></body></html>'''
 import sys;sys.path.insert(0,'tools');from tr_ui import translate
 html=translate(html)
 open('www/index.html','w').write(html)

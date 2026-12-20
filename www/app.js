@@ -5,7 +5,7 @@ var LS={get:function(k,d){try{var v=localStorage.getItem('im_'+k);return v===nul
 function getKey(){try{return localStorage.getItem('ielts_gkey')||''}catch(e){return ''}}
 function setKey(v){try{localStorage.setItem('ielts_gkey',v)}catch(e){}}
 var MODEL_DEF='gemini-3.8-flash';
-var ORDER=['home','learn','practice','progress','history','settings'];
+var ORDER=['home','learn','practice','progress','history','settings','agent'];
 var NOTAB=[];
 var cur={id:'home',fn:null,tab:0},stack=[];
 (function(){if(document.getElementById('gtop'))return;var g=document.createElement('div');g.id='gtop';g.innerHTML='<div class="gl"><img src="icons/logo-mark.png" alt=""><span>IELTS Master</span></div><div class="gr"></div>';document.body.appendChild(g)})();
@@ -56,14 +56,15 @@ function lockUI(){function pm(e,k,on,off){if(e)e.textContent=glock(k)?lkt(k):off
  var lb=$('#s-learn .lhero button');if(lb){lb.textContent=glock('f:learnspeaking')?lkt('f:learnspeaking'):'Get started';lb.classList.toggle('pmb',glock('f:learnspeaking'))}
  var M={'Paraphrasing':'f:para','Sentence Structures':'f:struct','Writing Idea Generation':'f:idea'};$$('#s-learn .lcard').forEach(function(c){var k=M[c.dataset.n];if(!k)return;var b=$('.lbd b',c),m=$('.pm',c);if(glock(k)&&!m){var e=document.createElement('em');e.className='pm';e.textContent=lkt(k);b.appendChild(e)}if(!glock(k)&&m)m.remove()});
  pm($('#hxrc em'),'f:recent','›');pm($('#rcb em'),'f:recent','›')}
-function hideFeats(){lockUI();var T=[['#hxrc','f:recent'],['#rcb','f:recent'],['#s-practice .mod .mr:nth-child(4)','f:speaking']];T.forEach(function(x){var e=$(x[0]);if(e)e.style.display=ghide(x[1])?'none':''});
+function hideFeats(){lockUI();var T=[['#agtab','f:agent'],['#hxrc','f:recent'],['#rcb','f:recent'],['#s-practice .mod .mr:nth-child(4)','f:speaking']];T.forEach(function(x){var e=$(x[0]);if(e)e.style.display=ghide(x[1])?'none':''});
  var M={'Paraphrasing':'f:para','Sentence Structures':'f:struct','Writing Idea Generation':'f:idea'};$$('#s-learn .lcard').forEach(function(c){var k=M[c.dataset.n];if(k)c.style.display=ghide(k)?'none':''});
  var lh=$('#s-learn .lhero');if(lh)lh.style.display=ghide('f:learnspeaking')?'none':'';
  var Q={'Structures':'f:struct','Paraphrasing':'f:para'};$$('#s-home .hxt').forEach(function(c){var k=Q[(c.textContent||'').trim().replace(/^\S+\s*/,'')]||Q[(c.textContent||'').trim()];if(k)c.style.display=ghide(k)?'none':''});
  $$('#s-home .rec>*').forEach(function(c){if(/Learn Speaking/.test(c.textContent))c.style.display=ghide('f:learnspeaking')?'none':''})}
 $$('nav .tab').forEach(function(t){if(/History/.test(t.textContent))t.lastChild.textContent='My Results'});
 $$('nav .tab').forEach(function(t,k){t.onclick=function(){stack=[];show(ORDER[k],false)}});
-function render(id){var f={home:rHome,learn:rLearn,progress:rProgress,history:rHistory,settings:rSettings,practice:rPractice}[id];if(f)f()}
+function rAgent(){if(gl(['f:agent']))return;if(window.IMAgent)IMAgent.render()}
+function render(id){var f={home:rHome,learn:rLearn,progress:rProgress,history:rHistory,settings:rSettings,practice:rPractice,agent:rAgent}[id];if(f)f()}
 
 /* ---------- history ---------- */
 function hist(){return LS.get('hist',[]).filter(function(h){return h.ts&&!/শুরু করা হয়েছে/.test(h.sub||'')})}
