@@ -98,3 +98,4 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - `tools/patch_blank_css.py` (idempotent) made all answer boxes 76px fixed width and text after blank stays on same line (listening/ + mock/listening/).
 - Audio uploaded by user: Test 13–16, 18–20 (Test 17 MISSING; 21–26 none). Transcript time-align for 13–16,18–20 still to run (`tools/align_transcripts.py`).
 - Specs 16–20 title fixed (no "IELTS IELTS" duplication).
+- Transcripts time-aligned with real audio for tests 13–16,18–20 (align_transcripts.py; Test 19 shift large—unverified by ear).
