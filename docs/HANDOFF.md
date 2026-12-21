@@ -100,3 +100,4 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Specs 16–20 title fixed (no "IELTS IELTS" duplication).
 - Transcripts time-aligned with real audio for tests 13–16,18–20 (align_transcripts.py; Test 19 shift large—unverified by ear).
 - Listening images placed: 21 greensville map (George Avenue), 23 plan A–J, 26 map (car parks) + courtroom.
+- Map/diagram/letter questions now exam-style grid table (rows=questions, columns=letters, radio circles) via tools/patch_grid.py (idempotent; hidden original buttons keep scoring). Applied to listening/ + mock/listening/ incl. template test-10.
