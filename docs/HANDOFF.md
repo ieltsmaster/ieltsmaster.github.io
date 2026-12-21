@@ -102,3 +102,6 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Listening images placed: 21 greensville map (George Avenue), 23 plan A–J, 26 map (car parks) + courtroom.
 - Map/diagram/letter questions now exam-style grid table (rows=questions, columns=letters, radio circles) via tools/patch_grid.py (idempotent; hidden original buttons keep scoring). Applied to listening/ + mock/listening/ incl. template test-10.
 - Desktop (>=900px) Listening pages: full width, bigger text/options via tools/patch_desktop.py (idempotent).
+
+## RULE (user got angry twice): Listening transcript MUST be split per part
+- `TRANSCRIPTS` must have keys "1".."4", each part's lines in its own key (Detailed Report shows Part 1/2/3/4 separately). `tools/make_listening_n.py` now splits automatically at "Part N –" header lines and asserts 4 headers; `tools/check_listening_test.py` FAILS if not 4 parts. Tests 16–26 rebuilt + re-aligned (16,18,19,20). Never ship a listening test without running the checker.

@@ -85,7 +85,15 @@ for i,sx in enumerate(sents):
     lines.append({'t':int(t),'html':h})
     w=len(sx.split());t+=max(1.2,w/2.6)
     if re.search(r'(look at questions|check your answers)',sx,re.I): t+=25 if 'look at' in sx else 40
-TR='const TRANSCRIPTS = '+json.dumps({'1':lines},ensure_ascii=False)+';'
+# split into parts 1..4 at the 'Part N –' header lines (Detailed Report shows each part's script in its own tab)
+pidx={}
+for i,sx in enumerate(sents):
+    mm=re.match(r'^(?:PART|Part) (\d) – ',sx)
+    if mm and int(mm.group(1)) not in pidx: pidx[int(mm.group(1))]=i
+assert sorted(pidx)==[1,2,3,4],'transcript needs Part 1..4 headers, found %s'%sorted(pidx)
+bnd=[pidx[1],pidx[2],pidx[3],pidx[4],len(lines)]
+TRD={str(k):lines[bnd[k-1]:bnd[k]] for k in (1,2,3,4)}
+TR='const TRANSCRIPTS = '+json.dumps(TRD,ensure_ascii=False)+';'
 m=re.search(r'const TRANSCRIPTS = \{.*?\};\n',s,re.S)
 s=s[:m.start()]+TR+'\n'+s[m.end():]
 open(('www/listening/test-%02d.html' if STAND else 'www/mock/listening/test-%02d.html')%N,'w',encoding='utf-8').write(s)

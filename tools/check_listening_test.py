@@ -32,4 +32,7 @@ with sync_playwright() as p:
     sc=pg.inner_text('#statCorrect')
     print('wrong:',pg.evaluate("Object.entries(results.detail).filter(([k,v])=>!v.correct).map(([k,v])=>k+':'+JSON.stringify(v.user)+' vs '+JSON.stringify(v.key))"))
     print('score',sc,'missing keys',missing,'errors',errs)
+    tp=pg.evaluate("Object.values(TRANSCRIPTS).map(a=>a.length)")
+    if len(tp)!=4 or min(tp)<10: errs.append('TRANSCRIPT NOT SPLIT INTO 4 PARTS: %s'%tp)
+    print('transcript parts',tp)
     print('PASS' if sc.startswith('40 /') and not errs and not missing else 'FAIL')
