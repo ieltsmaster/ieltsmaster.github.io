@@ -1,0 +1,602 @@
+{
+ "title": "IELTS Listening September 2026 Test 20",
+ "transcript": "test-20-transcript.txt",
+ "parts": [
+  [
+   {
+    "type": "title",
+    "text": "Questions 1–10"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below.<br>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "Hengrave International Weekend",
+    "lines": [
+     {
+      "sub": "Sports event"
+     },
+     "• Saturday afternoon: rugby — tickets available at £{{1}}",
+     {
+      "sub": "Arts events"
+     },
+     "• {{2}} festival",
+     "• Outdoor venue: the {{3}}",
+     "• Prize for best review: a collection of DVDs",
+     "• Contact number: {{4}}",
+     {
+      "sub": "Music events"
+     },
+     "• Saturday evening: music from different parts of {{5}}",
+     "• Sunday afternoon: Brazilian music — jazz group",
+     "• Sunday evening: local club — music from {{6}}, traditional songs",
+     {
+      "sub": "Other events"
+     },
+     "• A market with people making and selling international {{7}}",
+     "• Special exhibition about the role of shipping in international trade at the {{8}}",
+     {
+      "sub": "Information"
+     },
+     "• Sunday: literature events including discussion on problems of {{9}}",
+     "• Website: hengrave.international@{{10}}.com"
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 11–15"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B or C</strong>."
+   },
+   {
+    "type": "mcq",
+    "q": 11,
+    "text": "The speaker stresses the importance to Clifton Bird Park of",
+    "options": {
+     "A": "birds that are now endangered.",
+     "B": "birds from all over the world.",
+     "C": "birds that are common in the local area."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 12,
+    "text": "People who volunteer to help with gardening at the park",
+    "options": {
+     "A": "must work at weekends.",
+     "B": "need to come at least once a month.",
+     "C": "will only be required in the busy season."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 13,
+    "text": "According to the speaker, who would be the ideal gardening volunteer?",
+    "options": {
+     "A": "someone who can work independently.",
+     "B": "someone who is willing to work in any weather.",
+     "C": "someone who knows a lot about plants."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 14,
+    "text": "Volunteer guides will mainly be working with",
+    "options": {
+     "A": "international visitors.",
+     "B": "local people from Clifton.",
+     "C": "school groups."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 15,
+    "text": "What is still required for the Maintenance Day at the bird park?",
+    "options": {
+     "A": "food and drink.",
+     "B": "transport.",
+     "C": "tools."
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 16–20"
+   },
+   {
+    "type": "instructions",
+    "html": "Label the map below.<br>Write the correct letter, <strong>A–H</strong>, next to Questions 16–20."
+   },
+   {
+    "type": "map",
+    "image": "test-20-map.png",
+    "alt": "Map of Clifton Bird Park",
+    "letters": "ABCDEFGH",
+    "rows": [
+     [
+      16,
+      "Wooden bridge"
+     ],
+     [
+      17,
+      "Observation tower"
+     ],
+     [
+      18,
+      "Visitor cabins"
+     ],
+     [
+      19,
+      "Nesting boxes"
+     ],
+     [
+      20,
+      "Boat sheds"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 21–26"
+   },
+   {
+    "type": "instructions",
+    "html": "Label the diagram below.<br>Choose <strong>SIX</strong> answers from the box and write the correct letter, <strong>A–I</strong>, next to Questions 21–26."
+   },
+   {
+    "type": "map",
+    "image": "test-20-diagram.png",
+    "alt": "Diagram of Education House",
+    "letters": "A",
+    "rows": []
+   },
+   {
+    "type": "matching",
+    "id": "m1",
+    "rows": [
+     [
+      21,
+      "Cooling Tower"
+     ],
+     [
+      22,
+      "Weather Station"
+     ],
+     [
+      23,
+      "Shower Tower"
+     ],
+     [
+      24,
+      "Tank"
+     ],
+     [
+      25,
+      "Balcony"
+     ],
+     [
+      26,
+      "Windows"
+     ]
+    ],
+    "options": {
+     "A": "fresh air is removed",
+     "B": "fresh air is pulled in",
+     "C": "heat loss is reduced",
+     "D": "rainwater is checked",
+     "E": "rainwater is used",
+     "F": "old air is removed",
+     "G": "temperature is checked",
+     "H": "water temperature is reduced",
+     "I": "water is stored"
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 27–30"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B or C</strong>."
+   },
+   {
+    "type": "mcq",
+    "q": 27,
+    "text": "What do John and Debbie think will surprise visitors to the Education House building?",
+    "options": {
+     "A": "how high the building is",
+     "B": "where the main entrance is",
+     "C": "what is on the outside walls"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 28,
+    "text": "What is their reaction to the findings on staff productivity in the building?",
+    "options": {
+     "A": "They think the findings are predictable.",
+     "B": "They believe more research should be done.",
+     "C": "They suggest the findings are reported in the media."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 29,
+    "text": "What do they think about the 'edge space' in the building?",
+    "options": {
+     "A": "It might be unpopular with staff.",
+     "B": "It is a surprising part of the design.",
+     "C": "It is an area for managers."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 30,
+    "text": "What could be a problem for the building's water system?",
+    "options": {
+     "A": "Staff's reaction",
+     "B": "Cost of recycling",
+     "C": "Health risks"
+    }
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 31–36"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below.<br>Write <strong>ONE WORD ONLY</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "Natural rubber production",
+    "lines": [
+     "\"Tapping\" — tree is cut and a layer of bark is removed.",
+     "31. Cup (e.g. made of a {{31}} shell) is attached to collect latex.",
+     "↓",
+     "Latex is transferred to the \"factory\".",
+     "↓",
+     "32. Latex is poured into a {{32}}.",
+     "↓",
+     "Formic acid is added to thicken the latex.",
+     "↓",
+     "33. Rubber is {{33}} by hand to make it into a thin sheet.",
+     "↓",
+     "Rubber sheet is put through a mangle.",
+     "↓",
+     "34. (N.B. the only {{34}} in the process)",
+     "↓",
+     "35. Rubber sheets are taken to be {{35}} in a special room.",
+     "↓",
+     "36. Rubber sheets are purchased by {{36}}."
+    ]
+   },
+   {
+    "type": "title",
+    "text": "Questions 37–40"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below.<br>Write <strong>NO MORE THAN TWO WORDS</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "History of Rubber",
+    "lines": [
+     {
+      "sub": "Earliest use"
+     },
+     "37. 1525: rubber {{37}} were used in Mexico.",
+     {
+      "sub": "19th century"
+     },
+     "38. Key discovery: \"vulcanisation\" made rubber stronger and {{38}}.",
+     "39. Increase in demand when rubber {{39}} were invented.",
+     {
+      "sub": "20th century"
+     },
+     "40. Substitute for natural rubber was first developed in {{40}} during First World War."
+    ]
+   }
+  ]
+ ],
+ "answers": {
+  "1": [
+   "15",
+   "fifteen"
+  ],
+  "2": [
+   "film"
+  ],
+  "3": [
+   "park"
+  ],
+  "4": [
+   "01744955321",
+   "0 1744 955321"
+  ],
+  "5": [
+   "Africa"
+  ],
+  "6": [
+   "India"
+  ],
+  "7": [
+   "food"
+  ],
+  "8": [
+   "library"
+  ],
+  "9": [
+   "translating",
+   "translation"
+  ],
+  "10": [
+   "Beaumond"
+  ],
+  "11": [
+   "A"
+  ],
+  "12": [
+   "B"
+  ],
+  "13": [
+   "B"
+  ],
+  "14": [
+   "A"
+  ],
+  "15": [
+   "B"
+  ],
+  "16": [
+   "F"
+  ],
+  "17": [
+   "H"
+  ],
+  "18": [
+   "C"
+  ],
+  "19": [
+   "E"
+  ],
+  "20": [
+   "B"
+  ],
+  "21": [
+   "F"
+  ],
+  "22": [
+   "G"
+  ],
+  "23": [
+   "B"
+  ],
+  "24": [
+   "H"
+  ],
+  "25": [
+   "E"
+  ],
+  "26": [
+   "C"
+  ],
+  "27": [
+   "B"
+  ],
+  "28": [
+   "A"
+  ],
+  "29": [
+   "B"
+  ],
+  "30": [
+   "A"
+  ],
+  "31": [
+   "coconut"
+  ],
+  "32": [
+   "mold",
+   "mould"
+  ],
+  "33": [
+   "pressed"
+  ],
+  "34": [
+   "machinery"
+  ],
+  "35": [
+   "dried"
+  ],
+  "36": [
+   "traders"
+  ],
+  "37": [
+   "balls"
+  ],
+  "38": [
+   "more elastic",
+   "elastic"
+  ],
+  "39": [
+   "tires",
+   "tyres"
+  ],
+  "40": [
+   "Germany"
+  ]
+ },
+ "evidence": {
+  "1": [
+   "pretty|still a few at 15 pounds|few at 15",
+   "15 pounds"
+  ],
+  "2": [
+   "film festival",
+   "film"
+  ],
+  "3": [
+   "outside in the park",
+   "park"
+  ],
+  "4": [
+   "oh one 7 double 4",
+   "oh one 7 double 4 9 double 5 3 two one"
+  ],
+  "5": [
+   "various regions of Africa",
+   "Africa"
+  ],
+  "6": [
+   "traditional songs from India",
+   "India"
+  ],
+  "7": [
+   "cooking and selling food",
+   "food"
+  ],
+  "8": [
+   "At the library",
+   "library"
+  ],
+  "9": [
+   "difficulties of translating",
+   "translating"
+  ],
+  "10": [
+   "B-E-A-U-M-O-N-D",
+   "B-E-A-U-M-O-N-D"
+  ],
+  "11": [
+   "there aren't many still alive|help their numbers",
+   "aren't many still alive in the wild"
+  ],
+  "12": [
+   "one day every four weeks",
+   "one day every four weeks"
+  ],
+  "13": [
+   "no matter whether it's raining",
+   "no matter whether it's raining or baking hot"
+  ],
+  "14": [
+   "foreign tour group",
+   "people in a foreign tour group"
+  ],
+  "15": [
+   "drive\\s+some other volunteers",
+   "drive some other volunteers"
+  ],
+  "16": [
+   "wooden bridge runs between",
+   "between those two ponds"
+  ],
+  "17": [
+   "tower's on the south side",
+   "south side of the larger pond"
+  ],
+  "18": [
+   "visitors cabins are marked",
+   "between the woods and the railway station"
+  ],
+  "19": [
+   "on the right of that pond",
+   "right of that pond"
+  ],
+  "20": [
+   "boat sheds are on the same side",
+   "same side of the pond as the woods"
+  ],
+  "21": [
+   "hot, stale air",
+   "hot, stale air from inside the building rises"
+  ],
+  "22": [
+   "monitors how cool",
+   "monitors how cool the outside air is"
+  ],
+  "23": [
+   "sucking in air from outside",
+   "sucking in air from outside"
+  ],
+  "24": [
+   "balls absorb the heat",
+   "absorb the heat from the water"
+  ],
+  "25": [
+   "used to water the plants",
+   "used to water the plants"
+  ],
+  "26": [
+   "not as much heat is wasted",
+   "not as much heat is wasted"
+  ],
+  "27": [
+   "access to the building through a shopping arcade",
+   "access to the building through a shopping arcade"
+  ],
+  "28": [
+   "pretty obvious",
+   "pretty obvious"
+  ],
+  "29": [
+   "amazed the management allowed it",
+   "amazed the management allowed it"
+  ],
+  "30": [
+   "staff are gonna respond well",
+   "staff are gonna respond well"
+  ],
+  "31": [
+   "made out of something simple like a coconut",
+   "coconut"
+  ],
+  "32": [
+   "Here it is poured into a mold",
+   "mold"
+  ],
+  "33": [
+   "pressed manually",
+   "pressed"
+  ],
+  "34": [
+   "apart from this, no other machinery",
+   "machinery"
+  ],
+  "35": [
+   "special smoke room",
+   "dried"
+  ],
+  "36": [
+   "sold to traders",
+   "traders"
+  ],
+  "37": [
+   "rubber balls",
+   "balls"
+  ],
+  "38": [
+   "more elastic",
+   "more elastic"
+  ],
+  "39": [
+   "car tires",
+   "tires"
+  ],
+  "40": [
+   "Germany developed",
+   "Germany"
+  ]
+ }
+}

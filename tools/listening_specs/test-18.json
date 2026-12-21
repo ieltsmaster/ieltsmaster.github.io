@@ -1,0 +1,575 @@
+{
+ "title": "IELTS Listening September 2026 Test 18",
+ "transcript": "test-18-transcript.txt",
+ "parts": [
+  [
+   {
+    "type": "title",
+    "text": "Questions 1–10"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below.<br>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "Customer Complaint Form",
+    "lines": [
+     "• <b>Type of appliance:</b> fridge",
+     "• <b>Name:</b> Jessica Brown",
+     "• <b>Tel:</b> 5823 2210",
+     "• <b>Under warranty:</b> yes",
+     "• <b>Model type:</b> a {{1}} mount",
+     "• <b>Model number:</b> S 654 391 X",
+     "• <b>Colour:</b> {{2}}",
+     "• <b>Date of purchase:</b> {{3}}",
+     {
+      "sub": "Problems:"
+     },
+     "• The {{4}} in the fridge sounded.",
+     "• Freezer temperature is {{5}} degrees.",
+     "• Main fridge not working.",
+     "<b>Nearest service centre:</b> Ken's Appliances (near the {{6}})",
+     {
+      "sub": "Comments:"
+     },
+     "• Customer needs the fridge to store food for her {{7}} shop.",
+     "• Value of food in fridge: $ {{8}}",
+     {
+      "sub": "To do:"
+     },
+     "• Get the {{9}} to call her today.",
+     "• Replace damaged {{10}}."
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 11–14"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B or C</strong>."
+   },
+   {
+    "type": "mcq",
+    "q": 11,
+    "text": "On the day of the race the speaker recommends parking",
+    "options": {
+     "A": "in the sports ground.",
+     "B": "by the river.",
+     "C": "in the shopping centre."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 12,
+    "text": "The timing chip should be attached to",
+    "options": {
+     "A": "the shirt or singlet.",
+     "B": "a shoe.",
+     "C": "the wristband."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 13,
+    "text": "Which group will run first?",
+    "options": {
+     "A": "Yellow",
+     "B": "Red",
+     "C": "Purple"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 14,
+    "text": "The race organisers still need to find volunteers to help with",
+    "options": {
+     "A": "giving first aid.",
+     "B": "handing out water.",
+     "C": "starting the race."
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 15–20"
+   },
+   {
+    "type": "instructions",
+    "html": "Label the map below.<br>Write the correct letter, <strong>A–I</strong>, next to Questions 15–20."
+   },
+   {
+    "type": "map",
+    "image": "test-18-map.png",
+    "alt": "Map of Race Village",
+    "letters": "ABCDEFGHI",
+    "rows": [
+     [
+      15,
+      "Stage"
+     ],
+     [
+      16,
+      "T-shirt Stand"
+     ],
+     [
+      17,
+      "Bag Collection Area"
+     ],
+     [
+      18,
+      "Information Centre"
+     ],
+     [
+      19,
+      "Prize Draw Box"
+     ],
+     [
+      20,
+      "Water station"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 21–24"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B or C</strong>."
+   },
+   {
+    "type": "mcq",
+    "q": 21,
+    "text": "Why did buildings made of plastic fail to please the public in the 1960s?",
+    "options": {
+     "A": "Their environmental credentials were poor.",
+     "B": "People didn't like the idea of living in them.",
+     "C": "Their appearance was too modern."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 22,
+    "text": "In the 1960s and 1970s, engineers were unable to overcome the problem of",
+    "options": {
+     "A": "windy weather.",
+     "B": "damage caused by light and rain.",
+     "C": "the weight of the material."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 23,
+    "text": "Luke and Millie agree to try to get more information about present-day plastics from",
+    "options": {
+     "A": "journals in the library.",
+     "B": "PhD students.",
+     "C": "the Internet."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 24,
+    "text": "What do Luke and Millie agree about the article by Peterson?",
+    "options": {
+     "A": "It had useful illustrations.",
+     "B": "It was clearly organized.",
+     "C": "It was very technical."
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 25–30"
+   },
+   {
+    "type": "instructions",
+    "html": "What description applies to each of the following structures?<br>Choose <strong>SIX</strong> answers from the box and write the correct letter, <strong>A–G</strong>, next to Questions 25–30."
+   },
+   {
+    "type": "matching",
+    "id": "m1",
+    "rows": [
+     [
+      25,
+      "The 'house of the future' (1957)"
+     ],
+     [
+      26,
+      "The 'wonder house' (1964)"
+     ],
+     [
+      27,
+      "Spaceship houses (1968–78)"
+     ],
+     [
+      28,
+      "Foam houses (1979–83)"
+     ],
+     [
+      29,
+      "Plastic exhibition hall"
+     ],
+     [
+      30,
+      "New Zealand house"
+     ]
+    ],
+    "options": {
+     "A": "easy to transport",
+     "B": "not much room inside",
+     "C": "made from recycled materials",
+     "D": "designed to promote technology",
+     "E": "never actually built",
+     "F": "easy to keep clean",
+     "G": "very strong construction"
+    }
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 31–40"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below.<br>Write <strong>ONE WORD ONLY</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "The Early History of Salt",
+    "lines": [
+     {
+      "sub": "Introduction"
+     },
+     "31. Salt is essential for human {{31}}.",
+     {
+      "sub": "Ancient Rome"
+     },
+     "32. The word {{32}} comes from the Latin word's <i>salarium argentum</i>, which was used to describe the payment to Roman soldiers.",
+     {
+      "sub": "Ancient Sweden"
+     },
+     "33. Animals were kept in the local {{33}} at the right time of year.",
+     "34. Fresh meat was only available in {{34}}.",
+     "35. Salt has been used widely: we can tell from the diet of the {{35}} in Sweden.",
+     "36. {{36}} consumption increased rapidly because the food was much too salty.",
+     {
+      "sub": "Salt source"
+     },
+     "37. People mainly extract salt from oceans and {{37}} in the basins.",
+     "38. Salt from spring water is more {{38}} and purer compared to that from sea water.",
+     {
+      "sub": "Salt distribution"
+     },
+     {
+      "sub": "In ancient Sweden"
+     },
+     "39. Locals needed to protect the {{39}} by which they imported salt.",
+     {
+      "sub": "In other ancient countries"
+     },
+     "40. People carrying salt around were seen as a natural means of {{40}}."
+    ]
+   }
+  ]
+ ],
+ "answers": {
+  "1": [
+   "top"
+  ],
+  "2": [
+   "silver"
+  ],
+  "3": [
+   "January 12th",
+   "12th January",
+   "January 12",
+   "12 January",
+   "12th of January",
+   "January the 12th",
+   "Jan 12"
+  ],
+  "4": [
+   "alarm"
+  ],
+  "5": [
+   "10",
+   "ten"
+  ],
+  "6": [
+   "station"
+  ],
+  "7": [
+   "sandwich"
+  ],
+  "8": [
+   "180",
+   "one hundred and eighty"
+  ],
+  "9": [
+   "manager"
+  ],
+  "10": [
+   "door"
+  ],
+  "11": [
+   "A"
+  ],
+  "12": [
+   "B"
+  ],
+  "13": [
+   "A"
+  ],
+  "14": [
+   "B"
+  ],
+  "15": [
+   "F"
+  ],
+  "16": [
+   "A"
+  ],
+  "17": [
+   "B"
+  ],
+  "18": [
+   "H"
+  ],
+  "19": [
+   "G"
+  ],
+  "20": [
+   "I"
+  ],
+  "21": [
+   "B"
+  ],
+  "22": [
+   "B"
+  ],
+  "23": [
+   "A"
+  ],
+  "24": [
+   "B"
+  ],
+  "25": [
+   "G"
+  ],
+  "26": [
+   "E"
+  ],
+  "27": [
+   "B"
+  ],
+  "28": [
+   "D"
+  ],
+  "29": [
+   "A"
+  ],
+  "30": [
+   "C"
+  ],
+  "31": [
+   "health"
+  ],
+  "32": [
+   "salary"
+  ],
+  "33": [
+   "forests",
+   "forest"
+  ],
+  "34": [
+   "October"
+  ],
+  "35": [
+   "king"
+  ],
+  "36": [
+   "beer"
+  ],
+  "37": [
+   "deserts",
+   "desert"
+  ],
+  "38": [
+   "concentrated"
+  ],
+  "39": [
+   "shipping"
+  ],
+  "40": [
+   "transport"
+  ]
+ },
+ "evidence": {
+  "1": [
+   "top mount, a bottom mount",
+   "top mount"
+  ],
+  "2": [
+   "it's silver in color",
+   "silver"
+  ],
+  "3": [
+   "bought it on January the twelfth",
+   "January the twelfth"
+  ],
+  "4": [
+   "fitted with an alarm",
+   "alarm"
+  ],
+  "5": [
+   "It's ten degrees",
+   "ten"
+  ],
+  "6": [
+   "station one would be closer",
+   "station"
+  ],
+  "7": [
+   "I run a sandwich shop",
+   "sandwich"
+  ],
+  "8": [
+   "hundred and eighty dollars",
+   "hundred and eighty"
+  ],
+  "9": [
+   "ask my manager to ring you back",
+   "manager"
+  ],
+  "10": [
+   "door has a dent",
+   "door"
+  ],
+  "11": [
+   "Jack Gray Sports Field",
+   "Jack Gray Sports Field"
+  ],
+  "12": [
+   "clipped onto one of their shoes",
+   "shoes"
+  ],
+  "13": [
+   "yellow group are our elite athletes",
+   "yellow"
+  ],
+  "14": [
+   "distribute water\\s+bottles",
+   "distribute water bottles"
+  ],
+  "15": [
+   "stage on your right",
+   "stage"
+  ],
+  "16": [
+   "T-shirt stand at the end",
+   "T-shirt stand"
+  ],
+  "17": [
+   "building on Bowen Road",
+   "Bowen Road"
+  ],
+  "18": [
+   "building in the center of the map",
+   "center of the map"
+  ],
+  "19": [
+   "entry box is between the shade tents",
+   "between the shade tents and the corporate catering"
+  ],
+  "20": [
+   "third exit through to Gregory Terrace",
+   "to the left of the corporate catering area"
+  ],
+  "21": [
+   "People liked their modern design",
+   "didn't appeal"
+  ],
+  "22": [
+   "exposed to the light",
+   "rain"
+  ],
+  "23": [
+   "journals we have in the library",
+   "journals"
+  ],
+  "24": [
+   "liked the way it was organized",
+   "organized"
+  ],
+  "25": [
+   "really built to last",
+   "built to last"
+  ],
+  "26": [
+   "Noyes only made a small model",
+   "design wasn't implemented"
+  ],
+  "27": [
+   "living area was quite limited",
+   "limited"
+  ],
+  "28": [
+   "partly built to show what computers",
+   "show what computers could do"
+  ],
+  "29": [
+   "packed away in a relatively small container",
+   "packed away"
+  ],
+  "30": [
+   "built from household and industrial waste",
+   "waste"
+  ],
+  "31": [
+   "plays an indispensable role in the health",
+   "health"
+  ],
+  "32": [
+   "from which we derived the English word salary",
+   "salary"
+  ],
+  "33": [
+   "raise animals in the surrounding forests",
+   "forests"
+  ],
+  "34": [
+   "That's in October",
+   "October"
+  ],
+  "35": [
+   "Swedish king's everyday meals",
+   "king's"
+  ],
+  "36": [
+   "annual sales of beer",
+   "beer"
+  ],
+  "37": [
+   "oceans and basins",
+   "oceans and basins"
+  ],
+  "38": [
+   "much more concentrated",
+   "concentrated"
+  ],
+  "39": [
+   "attach great importance to shipping",
+   "shipping"
+  ],
+  "40": [
+   "considered as a mode of transport",
+   "transport"
+  ]
+ }
+}

@@ -237,13 +237,13 @@ function lisStateK(n,pre){
 function rListening(){
  var s=$('#s-sub'),H=hist().filter(function(h){return h.mod==='Listening'&&h.file});
  function best(f){var b=H.filter(function(h){return h.file===f&&h.band}).map(function(h){return h.band});return b.length?Math.max.apply(0,b):null}
- var rows=[];for(var n=1;n<=15;n++){(function(n){var st=lisState(n);if(st.hidden)return;var f='listening/test-'+String(n).padStart(2,'0')+'.html',bb=best(f);
-  var sub=st.ok?(st.open?'Open · 40 questions':st.done?'Unlocked · 40 questions':'⭐ Prime · 40 questions'):(st.adm?'🛡️ Admin permission needed':st.prime?'🔒 Prime only · or finish Mock Test '+n:'🔒 Finish Mock Test '+n+' to unlock');
+ var rows=[];for(var n=1;n<=20;n++){(function(n){var st=lisState(n);if(st.hidden)return;var f='listening/test-'+String(n).padStart(2,'0')+'.html',bb=best(f);
+  var sub=st.ok?(st.open?'Open · 40 questions':st.done?'Unlocked · 40 questions':'⭐ Prime · 40 questions'):(st.adm?'🛡️ Admin permission needed':st.prime?(n>15?'🔒 Prime only':'🔒 Prime only · or finish Mock Test '+n):(n>15?'🔒 Locked for now':'🔒 Finish Mock Test '+n+' to unlock'));
   rows.push('<div class="mr'+(st.ok?'':' lk')+'" data-f="'+f+'" data-n="'+n+'" style="'+(st.ok?'':'opacity:.72')+'"><div class="ic" style="background:var(--lb);color:var(--lc)"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg></div><div class="ct"><b>Listening Test '+n+'</b><span>'+esc(sub)+'</span></div><div class="sc">'+(st.ok?(bb?'<b>'+bb.toFixed(1)+'</b>':'<span>›</span>'):'<span>🔒</span>')+'</div></div>')})(n)}
  var body=rows.length?rows.join(''):'<div class="empty"><b>No Listening tests are available right now.</b></div>';
- s.innerHTML='<div class="in">'+head('Listening','Practice and Exam mode')+'<div class="cd mod">'+body+'</div><div class="note" style="margin:10px 4px;font-size:13px;opacity:.75">Listening Test N unlocks after you complete Full Mock Test N.</div></div>';wireBack(s);
+ s.innerHTML='<div class="in">'+head('Listening','Practice and Exam mode')+'<div class="cd mod">'+body+'</div><div class="note" style="margin:10px 4px;font-size:13px;opacity:.75">Listening Test N unlocks after you complete Full Mock Test N (Tests 16–20: locked for now).</div></div>';wireBack(s);
  $$('.mr[data-f]',s).forEach(function(r){r.onclick=function(){var n=+r.dataset.n,st=lisState(n);
-  if(!st.ok){if(st.adm){IMGate.deny('lis:'+n);return}if(st.prime&&window.IMExtras){toast('Prime users can open this test, or finish Mock Test '+n);IMExtras.prime();return}toast('Finish Full Mock Test '+n+' to unlock this test');openMocks();return}
+  if(!st.ok){if(st.adm){IMGate.deny('lis:'+n);return}if(st.prime&&window.IMExtras){toast('Prime users can open this test, or finish Mock Test '+n);IMExtras.prime();return}if(n>15){toast('This test is locked for now');return}toast('Finish Full Mock Test '+n+' to unlock this test');openMocks();return}
   openTest(r.dataset.f,'Listening Test '+n)}});
 }
 

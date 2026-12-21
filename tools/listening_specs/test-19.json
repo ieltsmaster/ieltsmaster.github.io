@@ -1,0 +1,552 @@
+{
+ "title": "IELTS Listening September 2026 Test 19",
+ "transcript": "test-19-transcript.txt",
+ "parts": [
+  [
+   {
+    "type": "title",
+    "text": "Questions 1–10"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the form below.<br>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "Foxton Bay Resort",
+    "lines": [
+     "Near a beach, which is beautiful and {{1}}.",
+     {
+      "sub": "Amenities:"
+     },
+     "• A swimming pool, which can be {{2}} so swimmers feel comfortable.",
+     "• Tennis courts.",
+     "• {{3}} hire services.",
+     {
+      "sub": "Accommodation:"
+     },
+     "Self-catering cottages with:",
+     "• Two bedrooms.",
+     "• A kitchen with facilities such as {{4}}.",
+     "• A living room with TV and a collection of family {{5}}.",
+     "A welcome pack includes {{6}}, tea and other beverages.",
+     {
+      "sub": "Other Information:"
+     },
+     "• Takes {{7}} minutes to drive to the nearest town.",
+     "• A {{8}} is a five-minute drive from the holiday park.",
+     "• The nearest town has:",
+     "&nbsp;&nbsp;&nbsp;&nbsp;○ Good restaurants by the harbour.",
+     "&nbsp;&nbsp;&nbsp;&nbsp;○ Amusement parks and a {{9}}.",
+     {
+      "sub": "Cost"
+     },
+     "For the week beginning 22 August: £{{10}}"
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 11–13"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the summary below.<br>Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "Charity Art Sale",
+    "lines": [
+     "The paintings will be displayed in the Star Gallery and in a nearby {{11}}.",
+     "The sale of pictures will begin at {{12}} on Thursday, and there will be refreshments beforehand.",
+     "The money raised will all be used to help the {{13}} children in New Zealand and other countries."
+    ]
+   },
+   {
+    "type": "title",
+    "text": "Questions 14–20"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below.<br>Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "Artists",
+    "lines": [
+     {
+      "sub": "Don Studley"
+     },
+     "• Personal information: daughter is recovering from a problem with her back; self-taught artist.",
+     "• Type of painting: pictures of the {{14}} of New Zealand.",
+     {
+      "sub": "James Chang"
+     },
+     "• Personal information: originally from Taiwan; had a number of {{15}} there.",
+     "• Type of painting: {{16}} paintings; strong colours.",
+     {
+      "sub": "Natalie Stevens"
+     },
+     "• Personal information: has shown pictures in many countries; is an artist and a website {{17}}.",
+     "• Type of painting: soft colours, various media; mainly does {{18}}.",
+     {
+      "sub": "Christine Shin"
+     },
+     "• Personal information: Korean; lived in New Zealand for {{19}}.",
+     "• Type of painting: watercolours of New Zealand landscapes; paintings are based on {{20}}."
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 21–25"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B or C</strong>."
+   },
+   {
+    "type": "mcq",
+    "q": 21,
+    "text": "Why is Beth unconvinced that allergies are linked to vitamin D deficiency?",
+    "options": {
+     "A": "Because people stopped taking cod liver oil in the 1950s.",
+     "B": "Because allergies have increased in all countries.",
+     "C": "Because the evidence only applies to Britain."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 22,
+    "text": "Eliot explains that rising CO2 levels",
+    "options": {
+     "A": "have less impact than milder winters.",
+     "B": "reduce the amount of pollen produced.",
+     "C": "lead to more pollen being produced."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 23,
+    "text": "What does Beth say about seasonal changes?",
+    "options": {
+     "A": "Spring does not come earlier every year.",
+     "B": "Spring always comes earlier now.",
+     "C": "Spring comes later every year."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 24,
+    "text": "What point is made about the plant ragweed?",
+    "options": {
+     "A": "It is spreading to new areas due to climate change.",
+     "B": "It is the most widespread allergen globally.",
+     "C": "It is less allergenic than tree pollen."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 25,
+    "text": "Why is tree pollen a more serious problem in cities?",
+    "options": {
+     "A": "Because more trees are planted in cities.",
+     "B": "Because pollen is not absorbed and stays in the air.",
+     "C": "Because there are more allergy sufferers in cities."
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 26–30"
+   },
+   {
+    "type": "instructions",
+    "html": "What comment is made about the seasonal changes in pollen in each of the following European countries?<br>Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–G</strong>, next to Questions 26–30."
+   },
+   {
+    "type": "matching",
+    "id": "m1",
+    "rows": [
+     [
+      26,
+      "Austria"
+     ],
+     [
+      27,
+      "France"
+     ],
+     [
+      28,
+      "The Netherlands"
+     ],
+     [
+      29,
+      "Switzerland"
+     ],
+     [
+      30,
+      "UK"
+     ]
+    ],
+    "options": {
+     "A": "Greatest change recorded for oak pollen",
+     "B": "Changes identified for two pollen types only",
+     "C": "A longer season for grass pollen",
+     "D": "Earlier start dates for all pollen types",
+     "E": "Significant change in start date of birch pollen",
+     "F": "Little difference in start dates",
+     "G": "Information only available for birch pollen"
+    }
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 31–40"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the following sentences.<br>Write <strong>ONE WORD ONLY</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "Research on Laughter",
+    "lines": [
+     {
+      "sub": "Background of the research"
+     },
+     "31. The course aimed to study the {{31}} used in the survey of laughter.",
+     "Expenders laughed more often than their audiences.",
+     "32. Everyday comments can cause more laughter than a {{32}}.",
+     "33. It was reported that {{33}} tend to laugh more frequently.",
+     "34. The students were asked to keep a {{34}} on the occasions they laughed.",
+     "35. Laughter also functions as a {{35}} to others.",
+     {
+      "sub": "General observations"
+     },
+     "• If one person laughs, others around tend to laugh as well.",
+     "36. Laughter is likely to happen at the {{36}} of sentences or phrases.",
+     "• It shows that various parts of the brain get involved in speech.",
+     "37. It suggests that laughter depends on {{37}}.",
+     {
+      "sub": "Medical benefits of laughter"
+     },
+     "• Temporarily raises blood pressure.",
+     "38. Increases the levels of some chemicals linked with {{38}}.",
+     "39. Its best application is to reduce the feeling of {{39}}.",
+     "• Patients viewing comedies require less medication than others watching dramatic films.",
+     "40. The prefrontal cortex of the brain produces a kind of {{40}}."
+    ]
+   }
+  ]
+ ],
+ "answers": {
+  "1": [
+   "safe"
+  ],
+  "2": [
+   "heated"
+  ],
+  "3": [
+   "bicycle",
+   "bicycles",
+   "bike",
+   "bikes"
+  ],
+  "4": [
+   "microwave"
+  ],
+  "5": [
+   "games"
+  ],
+  "6": [
+   "milk"
+  ],
+  "7": [
+   "40",
+   "forty"
+  ],
+  "8": [
+   "supermarket"
+  ],
+  "9": [
+   "cinema"
+  ],
+  "10": [
+   "915",
+   "nine hundred and fifteen",
+   "nine hundred fifteen"
+  ],
+  "11": [
+   "cafe",
+   "café",
+   "the cafe"
+  ],
+  "12": [
+   "7:30 pm",
+   "7:30pm",
+   "7.30 pm",
+   "7.30",
+   "7:30",
+   "seven thirty",
+   "seven-thirty",
+   "half past seven",
+   "19:30"
+  ],
+  "13": [
+   "disabled"
+  ],
+  "14": [
+   "birds"
+  ],
+  "15": [
+   "exhibitions",
+   "art exhibitions",
+   "exhibition"
+  ],
+  "16": [
+   "abstract"
+  ],
+  "17": [
+   "designer"
+  ],
+  "18": [
+   "portraits"
+  ],
+  "19": [
+   "two years",
+   "2 years",
+   "2"
+  ],
+  "20": [
+   "photographs",
+   "photos",
+   "photographs"
+  ],
+  "21": [
+   "C"
+  ],
+  "22": [
+   "C"
+  ],
+  "23": [
+   "A"
+  ],
+  "24": [
+   "A"
+  ],
+  "25": [
+   "B"
+  ],
+  "26": [
+   "G"
+  ],
+  "27": [
+   "B"
+  ],
+  "28": [
+   "A"
+  ],
+  "29": [
+   "D"
+  ],
+  "30": [
+   "C"
+  ],
+  "31": [
+   "methodology"
+  ],
+  "32": [
+   "joke"
+  ],
+  "33": [
+   "females",
+   "women"
+  ],
+  "34": [
+   "diary"
+  ],
+  "35": [
+   "signal"
+  ],
+  "36": [
+   "end"
+  ],
+  "37": [
+   "emotion"
+  ],
+  "38": [
+   "stress"
+  ],
+  "39": [
+   "pain"
+  ],
+  "40": [
+   "hormone"
+  ]
+ },
+ "evidence": {
+  "1": [
+   "indeed a safe place",
+   "safe"
+  ],
+  "2": [
+   "swimming pool that can be heated",
+   "heated"
+  ],
+  "3": [
+   "bicycle rentals",
+   "bicycle"
+  ],
+  "4": [
+   "kitchen,\\s*including a microwave",
+   "microwave"
+  ],
+  "5": [
+   "selection of family games",
+   "games"
+  ],
+  "6": [
+   "welcome pack of beverages",
+   "milk"
+  ],
+  "7": [
+   "closest town is just a forty minutes",
+   "forty"
+  ],
+  "8": [
+   "there's a supermarket conveniently",
+   "supermarket"
+  ],
+  "9": [
+   "there is a cinema",
+   "cinema"
+  ],
+  "10": [
+   "bringing the price down to nine hundred and fifteen",
+   "nine hundred and fifteen"
+  ],
+  "11": [
+   "we're also showing some in the cafe",
+   "cafe"
+  ],
+  "12": [
+   "sales starting at seven-thirty",
+   "seven-thirty"
+  ],
+  "13": [
+   "support children who are disabled",
+   "disabled"
+  ],
+  "14": [
+   "paintings depict some of our New Zealand birds",
+   "birds"
+  ],
+  "15": [
+   "thirteen exhibitions in Taiwan",
+   "exhibitions"
+  ],
+  "16": [
+   "If you like abstract pictures",
+   "abstract"
+  ],
+  "17": [
+   "she's a website designer",
+   "designer"
+  ],
+  "18": [
+   "Most of her pictures are portraits",
+   "portraits"
+  ],
+  "19": [
+   "only started to learn English two years",
+   "two years"
+  ],
+  "20": [
+   "She usually works from photographs",
+   "photographs"
+  ],
+  "21": [
+   "it was only in Britain that cod liver oil",
+   "only in Britain"
+  ],
+  "22": [
+   "they produce more pollen",
+   "produce more pollen"
+  ],
+  "23": [
+   "that doesn't mean that spring will come earlier every year",
+   "doesn't mean that spring will come earlier every year"
+  ],
+  "24": [
+   "plant species moving into new areas",
+   "moving into new areas"
+  ],
+  "25": [
+   "pollen doesn't get absorbed so much",
+   "doesn't get absorbed"
+  ],
+  "26": [
+   "we've only got data for birch pollen",
+   "only got data for birch pollen"
+  ],
+  "27": [
+   "starts earlier for both oak and birch",
+   "both oak and birch"
+  ],
+  "28": [
+   "oak pollen is starting much",
+   "oak pollen is starting much"
+  ],
+  "29": [
+   "starts here earlier than in the past for oak, birch, and grass",
+   "oak, birch, and grass"
+  ],
+  "30": [
+   "extended the grass pollen season",
+   "grass pollen season"
+  ],
+  "31": [
+   "focus on the methodology",
+   "methodology"
+  ],
+  "32": [
+   "far more likely to precede laughter than a joke",
+   "joke"
+  ],
+  "33": [
+   "females laugh one hundred and twenty-six",
+   "females"
+  ],
+  "34": [
+   "note down in a diary",
+   "diary"
+  ],
+  "35": [
+   "laughter is a signal we send to others",
+   "signal"
+  ],
+  "36": [
+   "laugh usually occurs at the end of sentences",
+   "end"
+  ],
+  "37": [
+   "laughter, which is based on emotion",
+   "emotion"
+  ],
+  "38": [
+   "associated with stress",
+   "stress"
+  ],
+  "39": [
+   "reduction of the extent to which we feel pain",
+   "pain"
+  ],
+  "40": [
+   "release a certain hormone",
+   "hormone"
+  ]
+ }
+}

@@ -1,0 +1,576 @@
+{
+ "title": "IELTS Listening September 2026 Test 16",
+ "transcript": "test-16-transcript.txt",
+ "parts": [
+  [
+   {
+    "type": "title",
+    "text": "Questions 1–10"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below.<br>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "Getting a job with an airline",
+    "lines": [
+     "<b>Example</b>",
+     "Job: cabin crew attendant",
+     {
+      "sub": "Duties include"
+     },
+     "• Giving the safety demonstration",
+     "• Some responsibility for <b>(1)</b> {{1}} from sales during the flight",
+     "• Serving food",
+     {
+      "sub": "Requirements"
+     },
+     "2. Must be over age 19 and at least {{2}} cm tall.",
+     "3. Basic academic requirements: English and {{3}}.",
+     "4. At least one other {{4}} is desirable.",
+     "5. Must be able to {{5}}.",
+     {
+      "sub": "Training will include"
+     },
+     "6. What to do in case of {{6}} during a flight.",
+     "7. Awareness of different {{7}}.",
+     {
+      "sub": "Application"
+     },
+     "8. The airline is called {{8}}.",
+     "• Can download application form from website.",
+     "• Mention experience of:",
+     "&nbsp;&nbsp;&nbsp;○ Dealing with questions from supermarket customers.",
+     "&nbsp;&nbsp;&nbsp;○ <b>(9)</b> {{9}} (voluntary work).",
+     {
+      "sub": "Other information"
+     },
+     "10. You don't have to buy a {{10}}."
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 11–14"
+   },
+   {
+    "type": "instructions",
+    "html": "Which type of accommodation includes the following features?<br>Write the correct letter, <strong>A, B or C</strong>, next to Questions 11–14.<br>You may use any letter more than once.<br><b>A.</b> The flat &nbsp; <b>B.</b> The house &nbsp; <b>C.</b> The hostel"
+   },
+   {
+    "type": "letters",
+    "letters": "ABC",
+    "rows": [
+     [
+      11,
+      "A garden"
+     ],
+     [
+      12,
+      "A garage"
+     ],
+     [
+      13,
+      "An alarm system"
+     ],
+     [
+      14,
+      "New furniture"
+     ]
+    ]
+   },
+   {
+    "type": "title",
+    "text": "Questions 15–20"
+   },
+   {
+    "type": "instructions",
+    "html": "Label the map below.<br>Write the correct letter, <strong>A–J</strong>, next to Questions 15–20."
+   },
+   {
+    "type": "map",
+    "image": "test-16-map.png",
+    "alt": "Map of High Street, West Street and St Ann's Road",
+    "letters": "ABCDEFGHIJ",
+    "rows": [
+     [
+      15,
+      "The bank"
+     ],
+     [
+      16,
+      "The house"
+     ],
+     [
+      17,
+      "The hostel"
+     ],
+     [
+      18,
+      "The flat"
+     ],
+     [
+      19,
+      "The post office"
+     ],
+     [
+      20,
+      "The bus stop"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Biogas Plant – Questions 21–25"
+   },
+   {
+    "type": "instructions",
+    "html": "Label the diagram below.<br>Write the correct letter, <strong>A–G</strong>, next to Questions 21–25."
+   },
+   {
+    "type": "map",
+    "image": "test-16-biogas.png",
+    "alt": "Biogas plant diagram",
+    "letters": "ABCDEFG",
+    "rows": [
+     [
+      21,
+      "Waste container"
+     ],
+     [
+      22,
+      "Slurry"
+     ],
+     [
+      23,
+      "Water inlet"
+     ],
+     [
+      24,
+      "Gas"
+     ],
+     [
+      25,
+      "Overflow tank"
+     ]
+    ]
+   },
+   {
+    "type": "title",
+    "text": "Irrigation Machine – Questions 26–30"
+   },
+   {
+    "type": "instructions",
+    "html": "Label the diagram below.<br>Write the correct letter, <strong>A–F</strong>, next to Questions 26–30."
+   },
+   {
+    "type": "map",
+    "image": "test-16-irrigation.png",
+    "alt": "Irrigation machine diagram",
+    "letters": "ABCDEF",
+    "rows": [
+     [
+      26,
+      "Inlet pipe"
+     ],
+     [
+      27,
+      "Treadle"
+     ],
+     [
+      28,
+      "Cylinder"
+     ],
+     [
+      29,
+      "Piston"
+     ],
+     [
+      30,
+      "Discharge pipe"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 31–34"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the sentences below.<br>Write <strong>ONE WORD ONLY</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "American Salt Marshes",
+    "lines": [
+     "31. The salt content in marshes can be as high as that of the {{31}}.",
+     "32. At different times of the day, there are changes in salinity and in the {{32}} and warmth of the water.",
+     "33. Animals such as worms and shrimps feed on the {{33}} that grow in the marsh.",
+     "34. Marshland in the US has been used in the past for {{34}} cultivation."
+    ]
+   },
+   {
+    "type": "title",
+    "text": "Questions 35–38"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B or C</strong>."
+   },
+   {
+    "type": "mcq",
+    "q": 35,
+    "text": "The speaker says that one result of erecting artificial walls in salt marshes is that",
+    "options": {
+     "A": "The water level becomes too high.",
+     "B": "The space for wildlife is reduced.",
+     "C": "The water becomes less salty."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 36,
+    "text": "Some people have complained about the building of dikes because",
+    "options": {
+     "A": "Walkers have less access to the marshes.",
+     "B": "The dikes are ugly.",
+     "C": "The dikes attract insects."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 37,
+    "text": "In the 20th century, a large proportion of marshes in America became",
+    "options": {
+     "A": "Nature reserves.",
+     "B": "Housing developments.",
+     "C": "Insect sanctuaries."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 38,
+    "text": "There are now laws which help to prevent",
+    "options": {
+     "A": "Erosion of land.",
+     "B": "The building of walls.",
+     "C": "The extinction of marine life."
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 39–40"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below.<br>Write <strong>NO MORE THAN TWO WORDS</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "The Horseshoe Crab",
+    "lines": [
+     "Related to: Spider",
+     "39. Most common food: {{39}}",
+     "40. Time of year when female lays eggs: {{40}}"
+    ]
+   }
+  ]
+ ],
+ "answers": {
+  "1": [
+   "money"
+  ],
+  "2": [
+   "168",
+   "one hundred and sixty-eight",
+   "one hundred sixty-eight"
+  ],
+  "3": [
+   "maths",
+   "math",
+   "mathematics"
+  ],
+  "4": [
+   "language",
+   "languages"
+  ],
+  "5": [
+   "swim"
+  ],
+  "6": [
+   "illness"
+  ],
+  "7": [
+   "cultures",
+   "culture"
+  ],
+  "8": [
+   "Eurontas"
+  ],
+  "9": [
+   "team"
+  ],
+  "10": [
+   "uniform"
+  ],
+  "11": [
+   "A"
+  ],
+  "12": [
+   "A"
+  ],
+  "13": [
+   "B"
+  ],
+  "14": [
+   "B"
+  ],
+  "15": [
+   "E"
+  ],
+  "16": [
+   "I"
+  ],
+  "17": [
+   "J"
+  ],
+  "18": [
+   "A"
+  ],
+  "19": [
+   "C"
+  ],
+  "20": [
+   "G"
+  ],
+  "21": [
+   "C"
+  ],
+  "22": [
+   "G"
+  ],
+  "23": [
+   "A"
+  ],
+  "24": [
+   "E"
+  ],
+  "25": [
+   "F"
+  ],
+  "26": [
+   "D"
+  ],
+  "27": [
+   "E"
+  ],
+  "28": [
+   "B"
+  ],
+  "29": [
+   "A"
+  ],
+  "30": [
+   "C"
+  ],
+  "31": [
+   "ocean",
+   "the ocean"
+  ],
+  "32": [
+   "depth"
+  ],
+  "33": [
+   "plants"
+  ],
+  "34": [
+   "rice"
+  ],
+  "35": [
+   "B"
+  ],
+  "36": [
+   "A"
+  ],
+  "37": [
+   "B"
+  ],
+  "38": [
+   "A"
+  ],
+  "39": [
+   "shellfish"
+  ],
+  "40": [
+   "spring"
+  ]
+ },
+ "evidence": {
+  "1": [
+   "you'd be dealing with money|buy\\s+anything",
+   "money"
+  ],
+  "2": [
+   "one hundred and sixty-eight",
+   "one hundred and sixty-eight"
+  ],
+  "3": [
+   "English, that's written and spoken, and also maths",
+   "maths"
+  ],
+  "4": [
+   "advantage if you can speak another language",
+   "language"
+  ],
+  "5": [
+   "can you swim",
+   "swim"
+  ],
+  "6": [
+   "sudden(ly)? has some sort of illness",
+   "illness"
+  ],
+  "7": [
+   "variety of cultures",
+   "cultures"
+  ],
+  "8": [
+   "small airline called Eurontas",
+   "Eurontas"
+  ],
+  "9": [
+   "voluntary work as part of a team",
+   "team"
+  ],
+  "10": [
+   "pay for your own uniform",
+   "uniform"
+  ],
+  "11": [
+   "flat has a communal garden",
+   "garden"
+  ],
+  "12": [
+   "each flat is allotted a garage",
+   "garage"
+  ],
+  "13": [
+   "house is the only one which is alarmed",
+   "alarmed"
+  ],
+  "14": [
+   "furniture and fittings in the house have just been replaced",
+   "replaced"
+  ],
+  "15": [
+   "Directly opposite us is the bank",
+   "bank"
+  ],
+  "16": [
+   "next but one to the swimming pool",
+   "next but one"
+  ],
+  "17": [
+   "hostel is on the corner of West Street",
+   "hostel"
+  ],
+  "18": [
+   "To get to the flat you go down West Street",
+   "flat"
+  ],
+  "19": [
+   "There's a post office just round the corner",
+   "post office"
+  ],
+  "20": [
+   "get the bus from here",
+   "bus"
+  ],
+  "21": [
+   "smaller container on the left",
+   "smaller container"
+  ],
+  "22": [
+   "slurry on the base of the larger tank",
+   "slurry"
+  ],
+  "23": [
+   "pipe at the bottom where the water comes in",
+   "Yes, it is"
+  ],
+  "24": [
+   "produces gas, and that rises to the top of the dome",
+   "gas"
+  ],
+  "25": [
+   "That's the overflow tank",
+   "overflow tank"
+  ],
+  "26": [
+   "First, the inlet pipe",
+   "inlet pipe"
+  ],
+  "27": [
+   "Next, we have the treadle",
+   "treadle"
+  ],
+  "28": [
+   "Now let's look at the cylinder",
+   "cylinder"
+  ],
+  "29": [
+   "we find the piston",
+   "piston"
+  ],
+  "30": [
+   "Finally, the discharge pipe",
+   "discharge pipe"
+  ],
+  "31": [
+   "ranges from ocean strength",
+   "ocean"
+  ],
+  "32": [
+   "rises and falls, as does the depth and warmth",
+   "depth"
+  ],
+  "33": [
+   "This food comes in the form of plants",
+   "plants"
+  ],
+  "34": [
+   "so that rice could be grown there",
+   "rice"
+  ],
+  "35": [
+   "natural habitat of local aquatic life is reduced",
+   "reduced"
+  ],
+  "36": [
+   "more difficult for walkers",
+   "walkers"
+  ],
+  "37": [
+   "filling the marshes to create more land for housing developments",
+   "housing developments"
+  ],
+  "38": [
+   "limit the amount of land lost to the sea",
+   "limit the amount of land lost"
+  ],
+  "39": [
+   "main diet is one of shellfish",
+   "shellfish"
+  ],
+  "40": [
+   "process takes place in spring",
+   "spring"
+  ]
+ }
+}

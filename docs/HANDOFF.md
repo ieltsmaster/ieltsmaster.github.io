@@ -86,3 +86,8 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Agent voice: mic now records audio and Gemini transcribes (Bengali→Bengali script, English→English) into the text box; NO auto-send (only blue arrow sends). Bold limited (prompt rule + boldCap() unbolds long/extra bold).
 - Agent mic UI now like Claude app: X cancel, waveform, stop, arrow (arrow = stop+transcribe into box, never sends).
 - Reading tests 120-125 (Voynich, Art of deception, Applause, Maori hooks, Musical expert, Shakespeare) built, checked PASS, added to single.js. All 25 unbuilt PDFs now done.
+
+## Dec 21 – Listening tests 16–20 (PDFs "September 2026 Test 16–20")
+- Spec-based builder: `tools/build_listening_spec.py spec.json N` → `www/listening/test-NN.html`; specs in `tools/listening_specs/` (+ `_TEMPLATE.json`), checker `tools/check_listening_test.py N` (40/40). Doc: `docs/LISTENING-TEMPLATE.md`.
+- Tests 16–20 built, answer keys verified against PDF keys, PASS. Audio NOT uploaded yet (`www/audio/Test 16..20.mp3` needed). Transcript times are rough until audio exists → run `tools/align_transcripts.py`.
+- app.js Listening list now 1..20; tests 16–20 show "Locked for now" (no mock yet); admin lisAdmin + g_lis lists 1..20 (open/prime/hide).

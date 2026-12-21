@@ -1,0 +1,586 @@
+{
+ "title": "IELTS Listening September 2026 Test 17",
+ "transcript": "test-17-transcript.txt",
+ "parts": [
+  [
+   {
+    "type": "title",
+    "text": "Questions 1–10"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below.<br>Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "Customer Booking Request Form",
+    "lines": [
+     "<b>Travelling to:</b> Dubai",
+     "<b>Name:</b> Sarah Carter",
+     "1. Contact phone number: {{1}}",
+     "2. Best day to call: {{2}} morning",
+     "3. Number of people travelling: {{3}}",
+     "4. Date of outward journey: {{4}}",
+     "<b>Day of return journey:</b> 25 November",
+     "5. Purpose of trip: {{5}}",
+     "6. Special requirements: one passenger can’t eat {{6}}",
+     {
+      "sub": "Market Research"
+     },
+     "Number of trips in last 12 months: six",
+     "7. Last country visited: {{7}}",
+     "8. Purpose of last foreign trip: {{8}}",
+     "9. Customer feedback on website: too {{9}}",
+     "10. Email address: carter.s@{{10}}.com"
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 11–14"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B or C</strong>."
+   },
+   {
+    "type": "mcq",
+    "q": 11,
+    "text": "According to Claire, what makes the Emperor Hotel attractive to people?",
+    "options": {
+     "A": "The famous people who visit",
+     "B": "The location by the harbor",
+     "C": "The luxurious surroundings"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 12,
+    "text": "The Emperor blend of tea is",
+    "options": {
+     "A": "famous all over the world",
+     "B": "made exclusively for the hotel",
+     "C": "only sold in a few places"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 13,
+    "text": "Why are the tea tables special?",
+    "options": {
+     "A": "They have red covers to match the walls",
+     "B": "They have unusual white tablecloths",
+     "C": "They are made from recycled wood"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 14,
+    "text": "The cups and saucers that are used at the hotel",
+    "options": {
+     "A": "were made in England",
+     "B": "can be bought in the hotel shop",
+     "C": "have pictures of the King and Queen"
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 15–20"
+   },
+   {
+    "type": "instructions",
+    "html": "What is the highlight of each of the following tea parties?<br>Choose <strong>SIX</strong> answers from the box and write the correct letter, <strong>A–H</strong>, next to Questions 15–20."
+   },
+   {
+    "type": "matching",
+    "id": "m1",
+    "rows": [
+     [
+      15,
+      "Playtime Tea"
+     ],
+     [
+      16,
+      "Bridal Tea"
+     ],
+     [
+      17,
+      "Summer Tea"
+     ],
+     [
+      18,
+      "Canadian Tea"
+     ],
+     [
+      19,
+      "Farmers Tea"
+     ],
+     [
+      20,
+      "Seniors Tea"
+     ]
+    ],
+    "options": {
+     "A": "fresh ingredients",
+     "B": "sampling warm foods",
+     "C": "feeling like royalty",
+     "D": "being in a garden",
+     "E": "listening to music",
+     "F": "finding out about previous guests",
+     "G": "having a special cake",
+     "H": "capturing happy memories"
+    }
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 21–24"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B or C</strong>."
+   },
+   {
+    "type": "mcq",
+    "q": 21,
+    "text": "What do the students agree about defining forensic linguistics?",
+    "options": {
+     "A": "The dictionary definition was not very useful.",
+     "B": "They could provide an example of the kind of work involved.",
+     "C": "They should read about the subject to see how it is described."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 22,
+    "text": "Jen thinks it will be difficult to analyse the voice recording because",
+    "options": {
+     "A": "it is not of good quality.",
+     "B": "the accent is difficult to understand.",
+     "C": "she doesn’t know if the speaker is male or female."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 23,
+    "text": "Why does Jen think that the ‘suspect’ might vary their voice patterns?",
+    "options": {
+     "A": "because they’re being recorded",
+     "B": "because they’ve been told to",
+     "C": "because they feel uncomfortable about their accent"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 24,
+    "text": "What does Rob think about Jen’s approach to study?",
+    "options": {
+     "A": "She worries too much about her ability.",
+     "B": "She often ignores the most important issues.",
+     "C": "She has trouble getting started."
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 25–26"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose <strong>TWO</strong> letters, <strong>A–E</strong>."
+   },
+   {
+    "type": "multi",
+    "q1": 25,
+    "q2": 26,
+    "text": "Which <strong>TWO</strong> books do Jen and Rob decide to get from the library?",
+    "options": {
+     "A": "Voice Identification",
+     "B": "Modern Forensic Techniques",
+     "C": "Language and Crime",
+     "D": "Forensics Today",
+     "E": "Research Methods in Forensic Linguistics"
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 27–28"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose <strong>TWO</strong> letters, <strong>A–E</strong>."
+   },
+   {
+    "type": "multi",
+    "q1": 27,
+    "q2": 28,
+    "text": "Which <strong>TWO</strong> practical considerations are both Jen and Rob concerned about?",
+    "options": {
+     "A": "how much time they have for writing up the project",
+     "B": "being able to do enough research",
+     "C": "only speaking to the ‘suspect’ once",
+     "D": "using recording equipment",
+     "E": "how easy it will be to contact the ‘suspect’"
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 29–30"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose <strong>TWO</strong> letters, <strong>A–E</strong>."
+   },
+   {
+    "type": "multi",
+    "q1": 29,
+    "q2": 30,
+    "text": "Which <strong>TWO</strong> sections of the project will Rob write alone?",
+    "options": {
+     "A": "Methodology",
+     "B": "Literature review",
+     "C": "Introduction",
+     "D": "Analysis",
+     "E": "Discussion and conclusions"
+    }
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 31–40"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below.<br>Write <strong>ONE WORD ONLY</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "Canadian maple syrup",
+    "lines": [
+     {
+      "sub": "Description"
+     },
+     "It is a sweet liquid poured over pancakes, etc.",
+     "31. The production of sap needs a climate where night and day temperatures are very {{31}}.",
+     {
+      "sub": "History"
+     },
+     "32. Folk stories claim that maple syrup was first used to cook {{32}}.",
+     "33. Sap collection in spring developed into a First Nations {{33}}.",
+     "The sap was collected in buckets.",
+     "The sap was concentrated into syrup by:",
+     "34. using hot stones to produce {{34}}.",
+     "35. leaving it outside at night and then removing the layer of {{35}} on top.",
+     {
+      "sub": "Uses"
+     },
+     "First Nations people drank the fresh sap to give them energy.",
+     "36. European settlers put the syrup in various types of {{36}}.",
+     "They also used it for drinks and for candy.",
+     "37. Its use for making sugar declined after 1880, when the {{37}} on Caribbean sugar was removed.",
+     {
+      "sub": "Threats"
+     },
+     "<b>Natural:</b>",
+     "38. Harvests may be affected by storms and destructive {{38}}.",
+     "Climate change may also affect sap production.",
+     "<b>Social:</b>",
+     "39. Maple syrup is expensive and faces considerable {{39}}.",
+     "The obesity issue is affecting sales.",
+     {
+      "sub": "Reasons for optimism"
+     },
+     "Maple syrup is an important export.",
+     "40. It is quite {{40}} compared with other sweeteners.",
+     "Its taste is the main reason for its popularity."
+    ]
+   }
+  ]
+ ],
+ "answers": {
+  "1": [
+   "07958847222",
+   "0795 884 7222",
+   "oh seven nine five eight eight four seven two double two"
+  ],
+  "2": [
+   "Thursday"
+  ],
+  "3": [
+   "7",
+   "seven"
+  ],
+  "4": [
+   "November 22",
+   "22 November",
+   "22nd November",
+   "November 22nd",
+   "22 Nov",
+   "Nov 22"
+  ],
+  "5": [
+   "wedding",
+   "a wedding"
+  ],
+  "6": [
+   "cheese"
+  ],
+  "7": [
+   "India"
+  ],
+  "8": [
+   "business"
+  ],
+  "9": [
+   "slow"
+  ],
+  "10": [
+   "speedtech"
+  ],
+  "11": [
+   "C"
+  ],
+  "12": [
+   "B"
+  ],
+  "13": [
+   "C"
+  ],
+  "14": [
+   "B"
+  ],
+  "15": [
+   "C"
+  ],
+  "16": [
+   "H"
+  ],
+  "17": [
+   "D"
+  ],
+  "18": [
+   "A"
+  ],
+  "19": [
+   "B"
+  ],
+  "20": [
+   "F"
+  ],
+  "21": [
+   "B"
+  ],
+  "22": [
+   "A"
+  ],
+  "23": [
+   "B"
+  ],
+  "24": [
+   "A"
+  ],
+  "31": [
+   "different"
+  ],
+  "32": [
+   "meat"
+  ],
+  "33": [
+   "tradition"
+  ],
+  "34": [
+   "steam"
+  ],
+  "35": [
+   "ice"
+  ],
+  "36": [
+   "medicine",
+   "medicines"
+  ],
+  "37": [
+   "tax"
+  ],
+  "38": [
+   "insects"
+  ],
+  "39": [
+   "competition"
+  ],
+  "40": [
+   "healthy"
+  ],
+  "25-26": [
+   "B",
+   "E"
+  ],
+  "27-28": [
+   "A",
+   "D"
+  ],
+  "29-30": [
+   "C",
+   "E"
+  ]
+ },
+ "evidence": {
+  "1": [
+   "Oh seven nine five eight eight four seven two double two",
+   "seven two double two"
+  ],
+  "2": [
+   "Thursday before twelve",
+   "Thursday"
+  ],
+  "3": [
+   "Three adults and four children",
+   "seven altogether"
+  ],
+  "4": [
+   "leave the UK on the twenty-second",
+   "twenty-second"
+  ],
+  "5": [
+   "We're going to a wedding",
+   "wedding"
+  ],
+  "6": [
+   "allergic to cheese",
+   "cheese"
+  ],
+  "7": [
+   "Then most recently, India",
+   "India"
+  ],
+  "8": [
+   "it was for business this time",
+   "business"
+  ],
+  "9": [
+   "I found it terribly slow",
+   "slow"
+  ],
+  "11": [
+   "expensive fabrics, antique carpets",
+   "expensive fabrics, antique carpets, and beautiful handmade furniture"
+  ],
+  "12": [
+   "created exclusively for the hotel",
+   "exclusively for the hotel"
+  ],
+  "13": [
+   "kept the wood from the original floor",
+   "wood from the original floor"
+  ],
+  "14": [
+   "available for sale in the hotel store",
+   "hotel store"
+  ],
+  "15": [
+   "bubblegum tea and cookies",
+   "experience of being kings and queens"
+  ],
+  "16": [
+   "photographer will be there",
+   "pictures of the best moments"
+  ],
+  "17": [
+   "lovely hotel grounds",
+   "hotel grounds"
+  ],
+  "18": [
+   "strawberries and peaches grown in the neighborhood",
+   "strawberries and peaches grown in the neighborhood"
+  ],
+  "19": [
+   "meat and egg pies hot from the oven",
+   "hot from the oven"
+  ],
+  "20": [
+   "look at the photos of famous actors",
+   "photos of famous actors and musicians that have visited our hotel"
+  ],
+  "21": [
+   "Then we can add something about what forensic linguists actually do",
+   "what forensic linguists actually do"
+  ],
+  "22": [
+   "the recording is very unclear",
+   "very unclear"
+  ],
+  "23": [
+   "because the tutor suggests they do that",
+   "tutor suggests they do that"
+  ],
+  "24": [
+   "don't start your usual self-doubt",
+   "self-doubt"
+  ],
+  "25": [
+   "Research Methods in Forensic Linguistics, I guess we ought to borrow",
+   "Research Methods in Forensic Linguistics"
+  ],
+  "26": [
+   "we should get out Modern Forensic Techniques",
+   "Modern Forensic Techniques"
+  ],
+  "27": [
+   "I'm more worried about fitting in the writing up",
+   "fitting in the writing up"
+  ],
+  "28": [
+   "I'm not too good on the technical side",
+   "technical side"
+  ],
+  "29": [
+   "Okay, leave that to me",
+   "leave that to me"
+  ],
+  "30": [
+   "doing the discussion and conclusions",
+   "discussion and conclusions"
+  ],
+  "31": [
+   "so they.re hugely different",
+   "hugely different"
+  ],
+  "32": [
+   "His wife used this sap to boil meat",
+   "boil meat"
+  ],
+  "33": [
+   "became a tradition among them",
+   "tradition"
+  ],
+  "34": [
+   "hot stones from a fire into the buckets to create steam",
+   "steam"
+  ],
+  "35": [
+   "thick layer of ice would form on top",
+   "layer of ice"
+  ],
+  "36": [
+   "they incorporated it into medicine",
+   "medicine"
+  ],
+  "37": [
+   "stop charging tax on Caribbean sugar",
+   "tax"
+  ],
+  "38": [
+   "arrival of invasive insects",
+   "insects"
+  ],
+  "39": [
+   "a lot of competition from cheaper",
+   "competition"
+  ],
+  "40": [
+   "still relatively healthy",
+   "healthy"
+  ]
+ }
+}
