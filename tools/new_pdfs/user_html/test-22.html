@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>IELTS Listening – September 2026 Test 7</title>
+<style>
+:root{--primary:#2563eb;--success:#16a34a;--success-bg:#dcfce7;--danger:#dc2626;--danger-bg:#fee2e2;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-300:#cbd5e1;--gray-500:#64748b;--gray-700:#334155;--gray-900:#0f172a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#fff;color:var(--gray-900);line-height:1.45;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;padding:8px 12px;height:48px}
+.exit-btn{background:var(--gray-100);border:none;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--gray-700);cursor:pointer}
+.clear-top-btn{background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;color:#be123c;cursor:pointer;margin-left:6px}
+.timer{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+.timer .dot{width:8px;height:8px;background:#22c55e;border-radius:50%}
+.audio-bar{background:#f0f7ff;border-bottom:1px solid #dbeafe;padding:8px 12px;position:sticky;top:48px;z-index:90}
+.audio-row{display:flex;align-items:center;gap:8px}
+.part-label{font-weight:600;font-size:14px;white-space:nowrap}
+.play-btn{width:34px;height:34px;border-radius:50%;border:none;background:var(--primary);color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.time-display{font-size:12px;color:var(--gray-500);min-width:72px;white-space:nowrap}
+.progress-wrap{flex:1;height:5px;background:#bfdbfe;border-radius:3px;position:relative;cursor:pointer;min-width:40px}
+.progress-fill{height:100%;background:var(--primary);border-radius:3px;width:0%}
+.speed-btn{background:var(--gray-100);border:none;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600;cursor:pointer}
+.audio-load-row{margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.audio-load-row label{font-size:12px;color:var(--primary);font-weight:600;cursor:pointer;background:#eff6ff;padding:4px 10px;border-radius:6px;border:1px solid #bfdbfe}
+.audio-status{font-size:11px;color:var(--gray-500)}
+.split-wrap{display:flex;flex-direction:column;height:calc(100vh - 160px)}
+.split-top{overflow-y:auto;background:#fafafa;border-bottom:2px solid var(--gray-200);padding:12px 16px;font-size:13px;line-height:1.55;color:var(--gray-700);max-height:38vh;min-height:80px}
+.split-handle{height:14px;background:var(--gray-100);cursor:ns-resize;display:flex;align-items:center;justify-content:center;border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);user-select:none;flex-shrink:0}
+.split-handle::before{content:'';width:40px;height:4px;background:var(--gray-300);border-radius:2px}
+.split-bottom{flex:1;overflow-y:auto;padding:12px 16px 120px}
+.transcript-line{margin-bottom:5px;cursor:pointer;border-radius:4px;padding:4px 6px;transition:background .15s}
+.transcript-line:hover{background:#f1f5f9}
+.transcript-line.active-line{background:#dbeafe;outline:1px solid #93c5fd}
+.transcript-line.has-answer{background:#f0fdf4;border-left:3px solid #16a34a;padding:6px 8px;margin:6px 0}
+.transcript-line.active-line.has-answer{background:#bbf7d0;outline:1px solid #16a34a}
+.answer-evidence{background:#bbf7d0;color:#14532d;border-radius:3px;padding:1px 2px;font-weight:600;text-decoration:underline;text-decoration-color:#16a34a;text-underline-offset:3px}
+.q-evidence-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:10px;background:#16a34a;color:#fff;font-size:11px;font-weight:700;vertical-align:middle}
+.main{max-width:680px;margin:0 auto;padding:16px 16px 130px}
+.section-title{font-size:16px;font-weight:700;margin-bottom:4px}
+.section-meta{font-size:13px;color:var(--gray-500);margin-bottom:10px}
+.practice-badge{background:#eff6ff;color:var(--primary);font-size:11px;font-weight:600;padding:2px 8px;border-radius:12px}
+.instructions{font-size:14px;color:var(--gray-700);margin-bottom:14px;line-height:1.5}
+.instructions strong{color:var(--gray-900)}
+.notes-card{background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.notes-card .heading{font-weight:700;font-size:15px;margin-bottom:12px}
+.notes-card .subheading{font-weight:600;font-size:14px;margin:14px 0 8px;color:var(--gray-700)}
+.note-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:10px 0;font-size:14.5px;line-height:1.6}
+.q-box{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 5px;background:var(--gray-900);color:#fff;font-size:12px;font-weight:700;border-radius:4px;margin:0 3px}
+.blank{display:inline-block;border:1.5px solid var(--gray-300);border-radius:6px;padding:5px 10px;min-width:110px;max-width:170px;font-size:14px;outline:none;background:#fff}
+.blank:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.blank.correct{border-color:var(--success);background:var(--success-bg);color:#166534;font-weight:600}
+.blank.incorrect{border-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.correct-tag{display:inline-block;font-size:12px;color:var(--success);font-weight:600;margin-left:6px}
+.mcq-block{margin-bottom:22px}
+.mcq-q{font-size:14.5px;font-weight:500;margin-bottom:10px;display:flex;gap:8px;align-items:flex-start}
+.mcq-option{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:4px 0;border-radius:10px;cursor:pointer;border:1.5px solid transparent}
+.mcq-option:hover{background:var(--gray-50)}
+.mcq-option .letter{width:28px;height:28px;border-radius:50%;border:2px solid var(--gray-300);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--gray-500);flex-shrink:0}
+.mcq-option.selected .letter{background:var(--primary);border-color:var(--primary);color:#fff}
+.mcq-option.correct-opt{background:var(--success-bg);border-color:#86efac}
+.mcq-option.correct-opt .letter{background:var(--success);border-color:var(--success);color:#fff}
+.mcq-option.wrong-opt{background:var(--danger-bg);border-color:#fca5a5}
+.mcq-option.wrong-opt .letter{background:var(--danger);border-color:var(--danger);color:#fff}
+.mcq-option .text{font-size:14px}
+.match-row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+.match-label{font-size:14px;min-width:100px}
+.drop-zone{border:1.5px dashed var(--gray-300);border-radius:8px;padding:8px 12px;min-width:150px;min-height:38px;font-size:13.5px;color:var(--gray-500);display:flex;align-items:center;gap:6px;cursor:pointer;background:#fafafa}
+.drop-zone.has-value{border-style:solid;border-color:var(--primary);background:#eff6ff;color:var(--gray-900);font-weight:500}
+.drop-zone.correct{border-color:var(--success);background:var(--success-bg);color:#166534}
+.drop-zone.incorrect{border-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.options-pool{margin-top:14px;background:var(--gray-50);border-radius:12px;padding:12px;border:1px solid var(--gray-200);margin-bottom:16px}
+.options-pool .hint{font-size:12px;color:var(--gray-500);margin-bottom:8px}
+.opt-chip{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--gray-200);border-radius:8px;padding:10px 14px;margin:5px 0;font-size:14px;cursor:pointer}
+.opt-chip:hover{border-color:var(--primary);background:#eff6ff}
+.opt-chip.picked{background:#dbeafe;border-color:var(--primary)}
+.opt-chip.used{opacity:.35;pointer-events:none}
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fff;border-top:1px solid var(--gray-200);padding:8px 10px 10px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.bottom-inner{display:flex;align-items:center;gap:6px;max-width:720px;margin:0 auto}
+.nav-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--gray-200);background:#fff;font-size:15px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.nav-btn:disabled{opacity:.3}
+.q-numbers{display:flex;flex-wrap:nowrap;gap:3px;flex:1;overflow-x:auto;padding:2px 0;-webkit-overflow-scrolling:touch}
+.q-num-btn{width:26px;height:26px;border-radius:6px;flex-shrink:0;border:1px solid var(--gray-200);background:#fff;font-size:10px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-700)}
+.q-num-btn.answered{background:var(--gray-700);color:#fff;border-color:var(--gray-700)}
+.q-num-btn.correct{background:var(--success);color:#fff;border-color:var(--success)}
+.q-num-btn.wrong{background:var(--danger);color:#fff;border-color:var(--danger)}
+.q-num-btn.current{outline:2px solid var(--primary);outline-offset:1px}
+.submit-btn{background:#16a34a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.results-page{display:none;max-width:680px;margin:0 auto;padding:22px 16px 40px;color:#111827}
+.results-page.show{display:block}
+.report-heading{font-size:20px;font-weight:750;padding:0 2px 16px;border-bottom:1px solid #e5e7eb;margin-bottom:18px}
+.report-summary{display:grid;grid-template-columns:174px 1fr;gap:18px;align-items:center;margin-bottom:22px}
+.band-circle{width:150px;height:150px;border-radius:50%;border:8px solid #e2e8f0;border-right-color:#2563eb;border-top-color:#2563eb;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#111827;margin:0}
+.band-circle small{font-size:13px;font-weight:500;color:#64748b}
+.report-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.report-pill{background:#eff6ff;color:#1d4ed8;border-radius:18px;padding:7px 13px;font-size:13px;font-weight:650}
+.report-pill.exam{background:#f1f5f9;color:#475569}
+.results-title{text-align:left;font-size:25px;font-weight:800;margin-bottom:7px}
+.results-sub{text-align:left;font-size:15px;color:#64748b;line-height:1.45;margin:0}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 22px;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;background:#fff}
+.stat-card{background:#fff;border-right:1px solid #e5e7eb;padding:17px 18px;text-align:left}
+.stat-card:last-child{border-right:0}
+.stat-card .val{font-size:25px;font-weight:800;color:#111827}
+.stat-card .lbl{font-size:14px;color:#64748b;margin-top:2px}
+.answer-review-title{font-size:22px;font-weight:800;margin:26px 0 12px}
+.results-actions-mid{display:flex;gap:10px;margin:0 0 16px}
+.results-actions-mid button{flex:1;padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:none}
+.btn-details{background:var(--primary);color:#fff}
+.btn-exit{background:var(--gray-100);color:var(--gray-700)}
+.btn-result{background:#0f172a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.review-tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding:6px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:17px}
+.review-tab{flex:1;white-space:nowrap;padding:12px 14px;border-radius:12px;border:0;font-size:14px;font-weight:700;background:transparent;color:#475569;cursor:pointer}
+.review-tab.active{background:#111827;color:#fff}
+.answer-item{background:#fff;border:1px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:8px}
+.answer-item.wrong-item{border-color:#fecaca;background:#fff5f5}
+.answer-item.skip-item{border-color:#fde68a;background:#fffbeb}
+.answer-item .q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.answer-item .num{font-weight:700;font-size:14px}
+.badge-correct{background:var(--success-bg);color:#166534;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.badge-wrong{background:var(--danger-bg);color:#991b1b;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.badge-skip{background:#fef3c7;color:#92400e;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.ans-row{display:flex;gap:8px;flex-wrap:wrap}
+.ans-box{flex:1;min-width:120px;background:var(--gray-50);border-radius:8px;padding:8px 10px}
+.ans-box .lbl{font-size:10px;color:var(--gray-500);text-transform:uppercase;font-weight:600;margin-bottom:2px}
+.ans-box .val{font-size:14px;font-weight:500}
+.ans-box.correct-ans{background:var(--success-bg)}
+.ans-box.wrong-ans{background:var(--danger-bg)}
+.review-banner{display:none;background:#fef3c7;color:#92400e;text-align:center;padding:8px;font-size:13px;font-weight:600;position:sticky;top:0;z-index:95}
+.review-banner.show{display:block}
+.hidden{display:none!important}
+.part-panel{display:none}
+.part-panel.active{display:block}
+::highlight(learner-yellow){background-color:#fde047;color:inherit}
+.selection-menu{position:fixed;z-index:9999;display:flex;align-items:stretch;gap:0;padding:5px;background:#050505;border:1px solid #111;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.selection-menu.hidden{display:none!important}
+.selection-menu button{border:0;border-radius:5px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer;background:#050505;color:#fff}
+.selection-menu button:disabled{opacity:.38;cursor:default}
+.selection-divider{width:1px;background:#737373;margin:3px 4px}
+.transcript-line{cursor:text;border-radius:4px;padding:2px 3px}
+.markable{user-select:text;-webkit-user-select:text}
+@media(max-width:520px){
+  .report-summary{grid-template-columns:118px 1fr;gap:12px}
+  .band-circle{width:112px;height:112px;border-width:7px;font-size:29px}
+  .results-title{font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<div class="review-banner" id="reviewBanner">Detailed Report · Green sentences = answers · Click line to play audio</div>
+
+<div class="topbar" id="topbar">
+  <div style="display:flex;align-items:center">
+    <button class="exit-btn" onclick="if(confirm('Exit test?')) location.reload()">← Exit</button>
+    <button class="clear-top-btn" onclick="clearAttempt()">Clear</button>
+  </div>
+  <div class="timer"><span class="dot"></span> <span id="timerText">30:00</span></div>
+  <div style="width:60px"></div>
+</div>
+
+<div class="audio-bar" id="audioBar">
+  <div class="audio-row">
+    <span class="part-label" id="audioPartLabel">Part 1:</span>
+    <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+    <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+    <div class="progress-wrap" id="progressWrap" onclick="seekAudio(event)">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <button class="speed-btn" id="speedBtn" onclick="cycleSpeed()">1x</button>
+  </div>
+  <div class="audio-load-row" id="audioLoadRow">
+    <label>📁 Load Audio File
+      <input type="file" accept="audio/*,.mp3" id="audioFileInput" style="display:none" onchange="loadAudioFile(this)">
+    </label>
+    <span class="audio-status" id="audioStatus">Audio not loaded — click to select the MP3 file</span>
+  </div>
+  <audio id="audio" preload="metadata"></audio>
+</div>
+
+<div id="testArea">
+  <div class="main" id="testMain">
+
+    <!-- PART 1 -->
+    <div class="part-panel active" id="part1">
+      <div class="section-title">Questions 1–10</div>
+      <div class="section-meta"><span class="practice-badge">Practice this section only</span></div>
+      <div class="instructions">Complete the form below.<br>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</div>
+      <div class="notes-card">
+        <div class="heading">Hot Air Balloon Trip Booking</div>
+        <div class="note-line">The lowest price: £<span class="q-box">1</span><input class="blank" data-q="1" type="text" autocomplete="off" spellcheck="false"> per person</div>
+        <div class="note-line">Each participant will be given a free <span class="q-box">2</span><input class="blank" data-q="2" type="text" autocomplete="off" spellcheck="false"> at the end of the flight.</div>
+        <div class="note-line">The exact date can only be booked <span class="q-box">3</span><input class="blank" data-q="3" type="text" autocomplete="off" spellcheck="false">.</div>
+        <div class="note-line">The balloon can fly a maximum height of <span class="q-box">4</span><input class="blank" data-q="4" type="text" autocomplete="off" spellcheck="false"> metres.</div>
+        <div class="note-line">There are no flights at <span class="q-box">5</span><input class="blank" data-q="5" type="text" autocomplete="off" spellcheck="false">.</div>
+        <div class="note-line">The best time of year to go is in <span class="q-box">6</span><input class="blank" data-q="6" type="text" autocomplete="off" spellcheck="false">.</div>
+        <div class="note-line">Flights may be cancelled because of bad weather, e.g., <span class="q-box">7</span><input class="blank" data-q="7" type="text" autocomplete="off" spellcheck="false">.</div>
+        <div class="note-line">It is advised to wear a jacket and a <span class="q-box">8</span><input class="blank" data-q="8" type="text" autocomplete="off" spellcheck="false">.</div>
+        <div class="note-line">There is no <span class="q-box">9</span><input class="blank" data-q="9" type="text" autocomplete="off" spellcheck="false"> restriction for adults.</div>
+        <div class="note-line">Participants must be able to <span class="q-box">10</span><input class="blank" data-q="10" type="text" autocomplete="off" spellcheck="false"> throughout the flight.</div>
+      </div>
+    </div>
+
+    <!-- PART 2 -->
+    <div class="part-panel" id="part2">
+      <div class="section-title">Questions 11–15</div>
+      <div class="section-meta"><span class="practice-badge">Practice this section only</span></div>
+      <div class="instructions">Choose the correct letter, <strong>A, B or C</strong>.</div>
+
+      <div class="mcq-block" data-q="11">
+        <div class="mcq-q"><span class="q-box">11</span> What is the basic requirement for applying for a UK driving licence?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,11,'A')"><span class="letter">A</span><span class="text">a medical report.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,11,'B')"><span class="letter">B</span><span class="text">a valid licence from another country.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,11,'C')"><span class="letter">C</span><span class="text">current residency in the UK.</span></label>
+      </div>
+      <div class="mcq-block" data-q="12">
+        <div class="mcq-q"><span class="q-box">12</span> What is true about the translation of original licences?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,12,'A')"><span class="letter">A</span><span class="text">applicants need to go to a recognised organisation.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,12,'B')"><span class="letter">B</span><span class="text">it is not always necessary for foreigners when applying for a UK licence.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,12,'C')"><span class="letter">C</span><span class="text">applicants need to pay an extra fee for translation services.</span></label>
+      </div>
+      <div class="mcq-block" data-q="13">
+        <div class="mcq-q"><span class="q-box">13</span> When applying for a UK licence, which type of photos will NOT be approved?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,13,'A')"><span class="letter">A</span><span class="text">photos in which the applicant is wearing glasses.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,13,'B')"><span class="letter">B</span><span class="text">photos with a cream background.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,13,'C')"><span class="letter">C</span><span class="text">photos that are undersized.</span></label>
+      </div>
+      <div class="mcq-block" data-q="14">
+        <div class="mcq-q"><span class="q-box">14</span> What does the speaker think of the license checking service?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,14,'A')"><span class="letter">A</span><span class="text">the process is too slow.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,14,'B')"><span class="letter">B</span><span class="text">the application form is confusing.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,14,'C')"><span class="letter">C</span><span class="text">some of the steps are unnecessary.</span></label>
+      </div>
+      <div class="mcq-block" data-q="15">
+        <div class="mcq-q"><span class="q-box">15</span> What does the speaker recommend about making an application?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,15,'A')"><span class="letter">A</span><span class="text">choosing a quiet location.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,15,'B')"><span class="letter">B</span><span class="text">visiting the nearest branch.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,15,'C')"><span class="letter">C</span><span class="text">completing the forms online.</span></label>
+      </div>
+
+      <div class="section-title" style="margin-top:28px">Questions 16–20</div>
+      <div class="instructions">What is the current feature of traffic management in each of the following cities?<br>Write the correct letter, <strong>A–H</strong>, next to Questions 16–20.</div>
+
+      <div class="options-pool" id="pool20">
+        <div class="hint">Tap an option first, then tap a blank below</div>
+        <div class="opt-chip" data-val="A" onclick="pickChip(this,'A')">A. good signage</div>
+        <div class="opt-chip" data-val="B" onclick="pickChip(this,'B')">B. multiple access roads</div>
+        <div class="opt-chip" data-val="C" onclick="pickChip(this,'C')">C. police control points</div>
+        <div class="opt-chip" data-val="D" onclick="pickChip(this,'D')">D. ring roads</div>
+        <div class="opt-chip" data-val="E" onclick="pickChip(this,'E')">E. one-way streets</div>
+        <div class="opt-chip" data-val="F" onclick="pickChip(this,'F')">F. effective traffic lights</div>
+        <div class="opt-chip" data-val="G" onclick="pickChip(this,'G')">G. additional lanes</div>
+        <div class="opt-chip" data-val="H" onclick="pickChip(this,'H')">H. pedestrianised areas</div>
+      </div>
+
+      <div class="match-area">
+        <div class="match-row"><span class="match-label"><span class="q-box">16</span> London</span><div class="drop-zone" data-q="16" onclick="selectDrop(16)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">17</span> Edinburgh</span><div class="drop-zone" data-q="17" onclick="selectDrop(17)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">18</span> Cardiff</span><div class="drop-zone" data-q="18" onclick="selectDrop(18)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">19</span> Manchester</span><div class="drop-zone" data-q="19" onclick="selectDrop(19)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">20</span> Oxford</span><div class="drop-zone" data-q="20" onclick="selectDrop(20)">Drop answer here</div></div>
+      </div>
+    </div>
+
+    <!-- PART 3 -->
+    <div class="part-panel" id="part3">
+      <div class="section-title">Questions 21–26</div>
+      <div class="section-meta"><span class="practice-badge">Practice this section only</span></div>
+      <div class="instructions">Choose the correct letter, <strong>A, B or C</strong>.</div>
+
+      <div class="mcq-block" data-q="21">
+        <div class="mcq-q"><span class="q-box">21</span> What does Dr Owen advise Joel to include in the title of his project?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,21,'A')"><span class="letter">A</span><span class="text">the location of the farms</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,21,'B')"><span class="letter">B</span><span class="text">the number of farmers</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,21,'C')"><span class="letter">C</span><span class="text">the types of farming</span></label>
+      </div>
+      <div class="mcq-block" data-q="22">
+        <div class="mcq-q"><span class="q-box">22</span> Why has Joel decided to do face-to-face interviews?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,22,'A')"><span class="letter">A</span><span class="text">to see the farmers' workplaces</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,22,'B')"><span class="letter">B</span><span class="text">to limit the time he spends on the project</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,22,'C')"><span class="letter">C</span><span class="text">to get fuller answers</span></label>
+      </div>
+      <div class="mcq-block" data-q="23">
+        <div class="mcq-q"><span class="q-box">23</span> Joel agrees to investigate how farmers get information on new developments</div>
+        <label class="mcq-option" onclick="selectMCQ(this,23,'A')"><span class="letter">A</span><span class="text">by showing them a series of pictures.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,23,'B')"><span class="letter">B</span><span class="text">by asking them open questions.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,23,'C')"><span class="letter">C</span><span class="text">by sending them a checklist in advance.</span></label>
+      </div>
+      <div class="mcq-block" data-q="24">
+        <div class="mcq-q"><span class="q-box">24</span> Concerning government communication with farmers, the speakers agree that</div>
+        <label class="mcq-option" onclick="selectMCQ(this,24,'A')"><span class="letter">A</span><span class="text">much of it is irrelevant.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,24,'B')"><span class="letter">B</span><span class="text">it is often insufficient for farmers' needs.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,24,'C')"><span class="letter">C</span><span class="text">the wording is sometimes unclear.</span></label>
+      </div>
+      <div class="mcq-block" data-q="25">
+        <div class="mcq-q"><span class="q-box">25</span> According to Joel's reading about the cost of making changes, many British farmers</div>
+        <label class="mcq-option" onclick="selectMCQ(this,25,'A')"><span class="letter">A</span><span class="text">leave investment decisions to their accountants.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,25,'B')"><span class="letter">B</span><span class="text">have too little time to calculate the costs of new methods.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,25,'C')"><span class="letter">C</span><span class="text">are reluctant to spend money on improvements.</span></label>
+      </div>
+      <div class="mcq-block" data-q="26">
+        <div class="mcq-q"><span class="q-box">26</span> A survey of Australian sheep farmers found that most of them</div>
+        <label class="mcq-option" onclick="selectMCQ(this,26,'A')"><span class="letter">A</span><span class="text">are usually reluctant to make changes.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,26,'B')"><span class="letter">B</span><span class="text">make changes based on limited research.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,26,'C')"><span class="letter">C</span><span class="text">want plenty of evidence before they make changes.</span></label>
+      </div>
+
+      <div class="section-title" style="margin-top:28px">Questions 27–30</div>
+      <div class="instructions">What opinion is expressed about each of the following books?<br>Choose FOUR answers from the box and write the correct letter, <strong>A–G</strong>, next to Questions 27–30.</div>
+
+      <div class="options-pool" id="pool30">
+        <div class="hint">Tap an option first, then tap a blank below</div>
+        <div class="opt-chip" data-val="A" onclick="pickChip(this,'A')">A. It's badly organised.</div>
+        <div class="opt-chip" data-val="B" onclick="pickChip(this,'B')">B. It's out of date.</div>
+        <div class="opt-chip" data-val="C" onclick="pickChip(this,'C')">C. It's clear.</div>
+        <div class="opt-chip" data-val="D" onclick="pickChip(this,'D')">D. It's essential reading.</div>
+        <div class="opt-chip" data-val="E" onclick="pickChip(this,'E')">E. It's inaccurate.</div>
+        <div class="opt-chip" data-val="F" onclick="pickChip(this,'F')">F. It's well illustrated.</div>
+        <div class="opt-chip" data-val="G" onclick="pickChip(this,'G')">G. It's boring.</div>
+      </div>
+
+      <div class="match-area">
+        <div class="match-row"><span class="match-label"><span class="q-box">27</span> Contemporary Farming Manual</span><div class="drop-zone" data-q="27" onclick="selectDrop(27)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">28</span> Running a Small Farm</span><div class="drop-zone" data-q="28" onclick="selectDrop(28)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">29</span> Agriculture and Economics</span><div class="drop-zone" data-q="29" onclick="selectDrop(29)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">30</span> How to Survive in Farming</span><div class="drop-zone" data-q="30" onclick="selectDrop(30)">Drop answer here</div></div>
+      </div>
+    </div>
+
+    <!-- PART 4 -->
+    <div class="part-panel" id="part4">
+      <div class="section-title">Questions 31–40</div>
+      <div class="section-meta"><span class="practice-badge">Practice this section only</span></div>
+      <div class="instructions">Complete the notes below.<br>Write <strong>ONE WORD ONLY</strong> for each answer.</div>
+      <div class="notes-card">
+        <div class="heading">Transhumance</div>
+        <div class="subheading">Two Types of Transhumance</div>
+        <div class="note-line">fixed: mainly in countries with predictable seasons, e.g. Switzerland</div>
+        <div class="note-line">nomadic: in areas with unpredictable climatic conditions, e.g. Somalia</div>
+        <div class="subheading">Study on the Movement of Pastoralists</div>
+        <div class="note-line"><span class="q-box">31</span> For fixed transhumance, the pattern of movement is described as <input class="blank" data-q="31" type="text" autocomplete="off" spellcheck="false">.</div>
+        <div class="note-line">While for nomadic transhumance, the pattern is more complex and varied.</div>
+        <div class="subheading">Differences in terms of Homes</div>
+        <div class="note-line"><span class="q-box">32</span> Fixed transhumance live in a semi-permanent shelter on high ground such as a <input class="blank" data-q="32" type="text" autocomplete="off" spellcheck="false">.</div>
+        <div class="note-line"><span class="q-box">33</span> Nomadic transhumance always stay in portable shelters, e.g. homes of the Gabra people carried on <input class="blank" data-q="33" type="text" autocomplete="off" spellcheck="false">.</div>
+        <div class="subheading">Number of People Involved</div>
+        <div class="note-line"><span class="q-box">34</span> For fixed transhumance, only <input class="blank" data-q="34" type="text" autocomplete="off" spellcheck="false"> pastoralists make the journey.</div>
+        <div class="note-line">However, all nomadic transhumance migrate with their livestock.</div>
+        <div class="subheading">Diet and Goods</div>
+        <div class="note-line"><span class="q-box">35</span> People who do not leave the valleys may become <input class="blank" data-q="35" type="text" autocomplete="off" spellcheck="false">.</div>
+        <div class="note-line"><span class="q-box">36</span> Exchange animals with other communities for <input class="blank" data-q="36" type="text" autocomplete="off" spellcheck="false">.</div>
+        <div class="note-line"><span class="q-box">37</span> Herds provide all needs—food and <input class="blank" data-q="37" type="text" autocomplete="off" spellcheck="false">.</div>
+        <div class="subheading">Research in Algeria in North Africa</div>
+        <div class="note-line"><span class="q-box">38</span> They traditionally arrive in time to help local residents with the <input class="blank" data-q="38" type="text" autocomplete="off" spellcheck="false">.</div>
+        <div class="note-line"><span class="q-box">39</span> Their homes are <input class="blank" data-q="39" type="text" autocomplete="off" spellcheck="false">, which are temporary shelters.</div>
+        <div class="note-line"><span class="q-box">40</span> A better term to describe this type of transhumance might be <input class="blank" data-q="40" type="text" autocomplete="off" spellcheck="false">.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bottom-bar" id="bottomBar">
+  <div class="bottom-inner">
+    <button class="nav-btn" id="prevBtn" onclick="changePart(-1)">←</button>
+    <button class="nav-btn" id="nextBtn" onclick="changePart(1)">→</button>
+    <div class="q-numbers" id="qNumbers"></div>
+    <button class="submit-btn" id="submitBtn" onclick="submitTest()">Submit ✈</button>
+    <button class="btn-result hidden" id="resultBtn" onclick="backToResults()">Result</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="results-page" id="resultsPage">
+  <div class="report-heading">September 2026 Test 7 – Report</div>
+  <div class="report-summary">
+    <div class="report-score-side"><div class="band-circle"><span id="bandVal">0.0</span><small>Band score</small></div></div>
+    <div class="report-meta">
+      <div class="report-pills"><span class="report-pill">Listening</span><span class="report-pill exam">Exam · Single test</span></div>
+      <div class="results-title">Test complete</div>
+      <div class="results-sub" id="resultsSub">Your listening test result is ready.</div>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="lbl">Correct</div><div class="val" id="statCorrect">0 / 40</div></div>
+    <div class="stat-card"><div class="lbl">Accuracy</div><div class="val" id="statAccuracy">0%</div></div>
+    <div class="stat-card"><div class="lbl">Time</div><div class="val" id="statTime">0 sec</div></div>
+  </div>
+  <div class="results-actions-mid">
+    <button class="btn-details" onclick="showDetailedReport()">📝 Detailed Report</button>
+    <button class="btn-exit" onclick="location.reload()">⌂ Listening Home</button>
+  </div>
+  <div class="answer-review-title">Answer review</div>
+  <div class="review-tabs" id="reviewTabs">
+    <button class="review-tab active" onclick="filterReview('all',this)">All 40</button>
+    <button class="review-tab" onclick="filterReview('correct',this)">Correct <span id="tabCorrect">0</span></button>
+    <button class="review-tab" onclick="filterReview('wrong',this)">Wrong <span id="tabWrong">0</span></button>
+    <button class="review-tab" onclick="filterReview('skip',this)">Skipped <span id="tabSkip">0</span></button>
+  </div>
+  <div id="answerList"></div>
+</div>
+
+<div id="selectionMenu" class="selection-menu hidden" role="toolbar" aria-label="Text highlighting">
+  <button id="menuHighlight" type="button">Highlight</button>
+  <span class="selection-divider" aria-hidden="true"></span>
+  <button id="menuRemove" type="button">Remove</button>
+</div>
+
+<script>
+const ANSWERS = {
+  1:['125'],2:['certificate'],3:['online'],4:['1800'],5:['night'],6:['autumn'],7:['thunderstorm'],8:['helmet'],9:['age'],10:['stand'],
+  11:['C'],12:['A'],13:['B'],14:['A'],15:['C'],
+  16:['A'],17:['F'],18:['G'],19:['D'],20:['B'],
+  21:['A'],22:['C'],23:['B'],24:['A'],25:['B'],26:['B'],
+  27:['G'],28:['E'],29:['D'],30:['B'],
+  31:['vertical'],32:['cabin'],33:['camel'],34:['young'],
+  35:['farmers'],36:['grain'],37:['clothing'],38:['harvest'],39:['tents'],40:['intermediate']
+};
+
+const MATCH_LABELS = {
+  A:'A. good signage', B:'B. multiple access roads', C:'C. police control points',
+  D:'D. ring roads', E:'E. one-way streets', F:'F. effective traffic lights',
+  G:'G. additional lanes', H:'H. pedestrianised areas'
+};
+const BOOK_LABELS = {
+  A:"A. It's badly organised.", B:"B. It's out of date.", C:"C. It's clear.",
+  D:"D. It's essential reading.", E:"E. It's inaccurate.", F:"F. It's well illustrated.", G:"G. It's boring."
+};
+
+const TRANSCRIPTS = {
+1:`PART 1 Part one.
+You will hear a man and a woman discussing booking a hot air balloon trip.
+First, you have some time to look at questions one to five.
+Now listen carefully and answer questions one to five.
+Good morning, Smart Travel.
+Jason speaking.
+Hi, good morning.
+I saw your advert in today's paper about hot air balloon trips.
+It sounds pretty exciting, and I wonder how much it costs.
+Well, the price may vary depending on the location, number of participants, and add-ons.
+A single ride may cost you up to two hundred and eighty pounds per person.
+But if you choose group booking, there is a discount.
+And <span class="answer-evidence">the cheapest flight is one hundred and twenty-five pounds each for a group booking of at least ten people.</span><span class="q-evidence-tag">Q1</span>
+Oh, that's not too bad.
+What do you mean by add-ons?
+They are optional items like taking photos for you during the ride, champagne, and sit-down breakfast after the flight.
+Upon completing the trip, <span class="answer-evidence">we will provide each participant with a certificate,</span><span class="q-evidence-tag">Q2</span> and that is entirely free of charge.
+Can I book a ride over the phone?
+Yes, that's an option.
+Reservations can be made one year ahead of your trip by telephone.
+But <span class="answer-evidence">to pick a specific date, you must book online.</span><span class="q-evidence-tag">Q3</span>
+A confirmation email will be sent to you right afterwards.
+How high can the balloons go?
+A hot air balloon's height is limited by the temperature of the air and how much fuel it can carry.
+And <span class="answer-evidence">the highest altitude ever recorded for a ride is one thousand eight hundred meters,</span><span class="q-evidence-tag">Q4</span> but most rides stay below three hundred meters.
+Oh boy.
+That's impressive.
+How long is a single ride?
+The average hot air balloon ride lasts about an hour.
+The entire ballooning experience, which includes ground preparation, flight, and post-flight packing up and celebration, may take two to three hours.
+And what time are the flights?
+Our flights generally meet about an hour before sunrise on the day.
+You will be notified of the exact meeting time the evening before your flight.
+<span class="answer-evidence">Night flights are avoided due to weather conditions.</span><span class="q-evidence-tag">Q5</span>
+Fair enough.
+Before you hear the rest of the conversation, you have some time to look at questions six to ten.
+Now listen and answer questions six to ten.
+Which month do you recommend for a hot air balloon trip?
+<span class="answer-evidence">Autumn is the best time of year to take the trip.</span><span class="q-evidence-tag">Q6</span>
+Not only can you see the changing hues of the trees from above, but it is a great way to spend time with the whole family before it gets too cold.
+I see.
+But please note that our flight may be canceled, and you will be notified by phone the day before.
+Why is that?
+<span class="answer-evidence">It can be quite dangerous to fly under bad weather conditions like a thunderstorm.</span><span class="q-evidence-tag">Q7</span>
+So our experienced pilots will not go under such conditions.
+What should I wear for the ride?
+We suggest wearing comfortable clothing like a jacket.
+Multiple layers are always better.
+<span class="answer-evidence">Wearing a helmet for safety concerns is also a good idea.</span><span class="q-evidence-tag">Q8</span>
+Sandals are not permitted.
+Can children or older people participate?
+All children must be above the minimum age of nine years old, and they have to be accompanied by at least a parent or guardian.
+<span class="answer-evidence">However, an adult has no age limit as long as they meet the health requirements.</span><span class="q-evidence-tag">Q9</span>
+What exactly are the health requirements?
+Participants must at least be in fair physical condition.
+For example, they shall have no significant knee, hip, or back problems and no recent surgeries or broken bones.
+<span class="answer-evidence">They must also stand unassisted for an hour during the flight.</span><span class="q-evidence-tag">Q10</span>
+It is the required position during the whole flight.
+As the balloon comes to land, all passengers will need to adopt the landing position with knees bent in front of them.
+Are those rides safe?
+Hot air balloon companies are required to have a commercial balloon pilot license, and all our pilots go through rigorous training before they are allowed to fly.
+It is a relatively gentle activity.
+However, the impact of a balloon landing can vary drastically depending on factors like wind speed.
+Sometimes it is similar to the momentum of jumping off a small chair.
+If you cannot jump off a small chair, speaking to your doctor before booking a balloon flight is best.
+Thank you very much.
+I think that's all I need to know.
+Thanks for calling.
+Goodbye.
+That is the end of part one.
+You now have half a minute to check your answers to part one.`,
+2:`PART 2 Part two.
+You will hear a traffic police officer talking to a group of listeners about driving license application and traffic conditions in the UK.
+First, you have some time to look at questions eleven to fifteen.
+Now listen carefully and answer questions eleven to fifteen.
+Hello, I'm Edward, and I'm here to tell you about road conditions in various areas of the UK.
+I'm also going to tell you about driver's licenses in the UK.
+If you have never had a driver's license, or you have one from another country and you want to get a UK license, <span class="answer-evidence">you must be a UK resident.</span><span class="q-evidence-tag">Q11</span>
+You will need to show a medical report when your UK license needs to be renewed.
+If you are trying to translate your original foreign driving license to apply for a UK license, which is a must if you want to be able to drive here, <span class="answer-evidence">you will need to visit an official agency.</span><span class="q-evidence-tag">Q12</span>
+These are scattered throughout the London area and are well-equipped to assist you with any questions you might have, and any services they offer are included in your license fee.
+If you already have a translated license but need some personal information updating, you do not need to pay for the update.
+They'll do it for free.
+When you are getting a new driving license, you may need to have a new photo taken, as some photos are rejected.
+It's actually okay if your photo is too small, since we can get it enlarged with our printer.
+<span class="answer-evidence">The majority of rejected photos are the ones that were taken with a cream backdrop instead of a monotone gray background.</span><span class="q-evidence-tag">Q13</span>
+We've now found that photos with the latter allow us to identify the license holder much more easily.
+If you were wearing glasses on the previous photo, you don't need to worry about it since it is still allowed.
+If you are not sure whether your previous license is still valid, then the license checking service is for you.
+The procedures are quite clear, and you just have to follow them.
+<span class="answer-evidence">Ideally, I would like to see the process going faster since it can take hours to finish.</span><span class="q-evidence-tag">Q14</span>
+From my standpoint, it will help if all the applicants bring the necessary identification with them.
+Then all they have to do is just fill in the forms accordingly, step by step.
+I'm often asked whether I have a personal recommendation about the fastest or cheapest place to get all this done, but I think it really depends on where you are.
+They can all get busy at some point, and when it is quiet at one branch, it may be busy in another.
+So take your pick.
+All I would say is that there is absolutely no difference in price.
+It's a standard fee.
+<span class="answer-evidence">The only advice I would give is that the quickest way to complete an application is to fill out the form on the Internet and then bring a print copy with you to the agency location of your choice.</span><span class="q-evidence-tag">Q15</span>
+Before you hear the rest of the talk, you have some time to look at questions sixteen to twenty.
+Now listen carefully and answer questions sixteen to twenty.
+Next, people frequently ask me what I think of the road conditions in some of our cities.
+London is obviously the biggest and busiest, and there are lots of parking restrictions, one-way systems, and so on.
+<span class="answer-evidence">But on the whole, I find the traffic signs are very clear.</span><span class="q-evidence-tag">Q16</span>
+In Edinburgh, most people use digital maps to get to know local traffic and road conditions, which can be estimated through different traffic flow lines.
+It is a city of lights, traffic lights, <span class="answer-evidence">but they're extremely efficient as they're timed perfectly to get the traffic flowing smoothly.</span><span class="q-evidence-tag">Q17</span>
+That's important because pedestrian areas and crossings are always packed with people on foot, which needs strong regulation.
+The city of Cardiff has tackled traffic flow in a different way.
+It recently completed a road expansion scheme, <span class="answer-evidence">and the extra lanes of the dual carriageway are easing congestion.</span><span class="q-evidence-tag">Q18</span>
+It's a similar story in Manchester.
+<span class="answer-evidence">Instead of going through the town center, most vehicles choose ring roads so as to avoid the downtown congestion.</span><span class="q-evidence-tag">Q19</span>
+It can still happen though, so there's a possibility that the city will introduce checkpoints where the police can intervene to direct traffic at peak periods.
+And finally, they say all roads lead to Rome, and you could say that about Oxford.
+<span class="answer-evidence">I like the many options for getting in and out of the city because drivers can always find alternative routes.</span><span class="q-evidence-tag">Q20</span>
+The other cities in the UK are...
+That is the end of part two.
+You now have thirty seconds to check your answers to part two.`,
+3:`PART 3 Section three.
+You will hear a student called Joel talking to his tutor about his research into farmers' attitudes towards new developments in agriculture.
+First, you have some time to look at questions twenty-one to twenty-six on page five.
+Now listen carefully and answer questions twenty-one to twenty-six.
+Dr. Owen?
+Come in, Joel.
+Right.
+So how's your research going?
+You're looking at how farmers feel about new technology in agriculture, aren't you?
+Well, actually, it's more general than that.
+I'm looking at their attitudes to a variety of new developments in agriculture.
+Okay.
+Have you got a title for the project yet?
+I was thinking of something simple, like Farmers' Attitudes Towards the Adoption of New Farming Practices.
+Hmm.
+That's possibly a bit too general.
+I think the title needs to be a bit more specific.
+What kind of farming will you be looking at?
+Well, that'll vary actually.
+Hmm.
+But I want to speak to each of the ten farmers in my sample, so I've chosen farms which are all in the same region.
+Okay.
+<span class="answer-evidence">Well, I'd specify where they are then.</span><span class="q-evidence-tag">Q21</span>
+Right.
+I'll amend the title to do that.
+Okay.
+Is there any particular reason why you've decided to do face-to-face interviews?
+It'll be quite time-consuming, won't it?
+Yes, and I did consider doing telephone interviews- Mm-hmm.
+-for that reason, especially as it's unnecessary for me to actually see the places where they work.
+<span class="answer-evidence">It's just that in my experience, a lot of farmers don't like talking on the phone, so they'll be more likely to talk freely if I see them in person.</span><span class="q-evidence-tag">Q22</span>
+[chuckles] Yes, you're probably right.
+Good.
+Then the first thing I want to investigate is how the farmers actually find out about new developments in agriculture that they might want to adopt, what sources they use.
+Right.
+So how are you going to do this?
+Well, I could make a checklist of sources of information for them to look at in advance, so they could tick off the ones they actually use.
+Things like farming magazines, farm product advertisements, television and the Internet, and so on.
+It might be more useful to ask them rather than show them a list.
+<span class="answer-evidence">A spontaneous response to one or two open questions might give you a more accurate picture.</span><span class="q-evidence-tag">Q23</span>
+All right.
+I'll do that then.
+Now, talk me through some of the other issues you want to cover.
+Well, there's the way the government communicates with farmers.
+Right.
+Well, one thing is <span class="answer-evidence">farmers complain that the government sends out the same information to all of them, whether they're poultry farmers or dairy farmers or arable farmers.</span><span class="q-evidence-tag">Q24</span>
+So they get all this information, but half of it doesn't actually apply to them.
+Exactly.
+Mm-hmm.
+So you could look at that.
+Right.
+Then I wanted to look at attitudes of British farmers to the cost of making any changes on their farms.
+According to articles I've read, farmers in Britain aren't in principle against investing money in new machinery and new practices, <span class="answer-evidence">but they're actually just too busy to work out what the financial implications are.</span><span class="q-evidence-tag">Q25</span>
+Yes, and a lot of them don't seem to consider getting financial advice from their accountants about it either.
+Right.
+There's also been some research in Australia on sheep rearing practices.
+I can give you the reference if you like.
+Uh, basically, it appears that <span class="answer-evidence">the majority of Australian sheep farmers are willing to risk adopting new practices on the basis of just a few pieces of research.</span><span class="q-evidence-tag">Q26</span>
+They don't usually wait until the evidence in favor of the changes is overwhelming.
+They're quite happy to act before then, so they can get ahead of the game.
+Okay.
+I'll take a look at that.
+Thanks.
+Before you hear the rest of the discussion, you have some time to look at questions twenty-seven to thirty on page six.
+Now listen and answer questions twenty-seven to thirty.
+We said we'd also look at some of the reading material I've been reviewing.
+Yes.
+I had another look at Contemporary Farming Manual, which is clearly bang up to date.
+It covers a lot of things a farmer might want to know, <span class="answer-evidence">but It's so dull.</span><span class="q-evidence-tag">Q27</span>
+Absolutely.
+I found it really hard going, and I can't imagine any farmer wading through it.
+There aren't even any decent pictures.
+Did you have time to look at Running a Small Farm?
+Yes.
+Although I only read bits of it because despite being entertaining, it wasn't very academic.
+I know, and <span class="answer-evidence">a lot of the information is either misleading or simply wrong.</span><span class="q-evidence-tag">Q28</span>
+I'm surprised it got published at all.
+I don't imagine the farming press will rate it very highly.
+Mm.
+You recommend Agriculture and Economics.
+Mm.
+I expected that it would be really difficult.
+The title's a bit off-putting, but I thought it was brilliant, so I've bought it.
+Yes.
+Some people think it relies too heavily on farming practices in specific parts of the world, but the theories that underpin these are universal, <span class="answer-evidence">and that's why it's a required textbook for anyone studying agriculture.</span><span class="q-evidence-tag">Q29</span>
+Right.
+What else did you come across?
+<span class="answer-evidence">I borrowed How to Survive in Farming from the library.</span><span class="q-evidence-tag">Q30</span>
+I thought it'd be interesting background, and I liked the informal style, but it turned out to have been written years ago.
+Yes, and like everything else, farming fashions have changed.
+Mm.
+So it's badly in need of a new edition.
+Can I ask you a question about what we-
+That is the end of section three.
+You now have half a minute to check your answers.`,
+4:`PART 4 Section 4.
+You will hear a lecturer in development studies talking about transhumance.
+That is the way groups of people move from place to place with their animals.
+First, you have some time to look at questions thirty-one to forty.
+Now listen carefully and answer questions thirty-one to forty.
+Good afternoon, everyone.
+Today, I'm going to talk about what may be a new concept to you, the movement of people with their herds of animals from place to place.
+This is known as transhumance.
+These peoples are pastoralists, and their animals include cows, sheep, goats, horses, camels, and reindeer.
+Now, researchers sometimes make a distinction between 2 types of transhumance, fixed and nomadic, and talk about various factors which differentiate between them.
+The 1st and most important distinction they make is to do with the climate.
+Fixed transhumance occurs in countries such as Switzerland, where seasons are predictable in terms of weather and timing.
+Nomadic transhumance, on the other hand, is generally practiced in areas where climatic conditions are difficult to predict.
+An example of such a location is Somalia, as the anticipated rains often just don't appear.
+Secondly, researchers sometimes look at the type of journey that pastoralists make, their movement.
+<span class="answer-evidence">For fixed transhumance, the pattern is sometimes known as vertical</span><span class="q-evidence-tag">Q31</span> because it typically consists of a journey from lower ground in the winter season to higher ground in the summer, and vice versa.
+In the wild, of course, animals frequently follow these kinds of migration patterns themselves.
+Nomadic transhumance generally takes place over a longer distance, and it's far more complex.
+The actual pattern varies from year to year, and it's determined primarily by the animals' needs for grass and also for water.
+Another distinction is sometimes made in terms of homes.
+In the case of fixed transhumance, the group will typically have permanent homes in the valley and a shelter which is semi-permanent in the mountains, <span class="answer-evidence">such as a cabin,</span><span class="q-evidence-tag">Q32</span> to offer some protection from the weather.
+In nomadic transhumance, however, the pastoralists always live in temporary shelters which are transported by their livestock from place to place and are usually light and portable.
+In northern Kenya, for example, <span class="answer-evidence">the Gabra pastoralist carries the frame of his home on his camel</span><span class="q-evidence-tag">Q33</span> and then covers it with branches when he stops for the night.
+A 4th factor often mentioned is the number of people taking part.
+In the case of fixed transhumance, only the people who actually look after the herds travel.
+<span class="answer-evidence">These are normally the young ones</span><span class="q-evidence-tag">Q34</span> because they can withstand adverse physical conditions more easily.
+By contrast, in nomadic transhumance, the whole group moves with their livestock.
+The last points of comparison often made by researchers are diet and goods.
+In fixed transhumance, <span class="answer-evidence">those who do not move from the valleys often start working as farmers,</span><span class="q-evidence-tag">Q35</span> cultivating the land.
+They build up contacts with other communities, and in some cases, <span class="answer-evidence">they may also trade animals for grain.</span><span class="q-evidence-tag">Q36</span>
+In nomadic transhumance, there are fewer contacts.
+The group are generally regarded as providers of all their own needs, <span class="answer-evidence">and they obtain food such as cheese and meat and also their clothing from their herds.</span><span class="q-evidence-tag">Q37</span>
+Another example is found in Algeria in North Africa to see how far this model applies to transhumance there.
+Fixed transhumance from valley to mountain pastures is common in the area, but some recent pastoralists also take their herds on longer journeys at the end of spring, from the Sahara in the south to the plains in the north, where there is more abundant rainfall.
+<span class="answer-evidence">They have traditionally assisted local farmers with the harvest,</span><span class="q-evidence-tag">Q38</span> which takes place while they are temporarily a resident there.
+We have to decide whether their move would fall within the category of fixed or nomadic transhumance.
+<span class="answer-evidence">It is true they live in tents,</span><span class="q-evidence-tag">Q39</span> and these are movable and temporary right through the year, whether they are in the Sahara or in the north of Algeria.
+So, in considering their homes, they appear nomadic.
+On the other hand, in relation to their patterns of movement, they do not.
+They drive their livestock through the same passes and mountains each year, which suggests fixed transhumance.
+Here, in fact, we have a case showing some features of both types of transhumance, <span class="answer-evidence">which we might more precisely refer to as intermediate.</span><span class="q-evidence-tag">Q40</span>
+This all goes to show that you should treat every theory with great care and not force your case history into a model if it doesn't fit.
+That is the end of Section 4.
+You now have half a minute to check your answers.`
+};
+
+function getBand(s){if(s>=39)return 9.0;if(s>=37)return 8.5;if(s>=35)return 8.0;if(s>=32)return 7.5;if(s>=30)return 7.0;if(s>=26)return 6.5;if(s>=23)return 6.0;if(s>=18)return 5.5;if(s>=16)return 5.0;if(s>=13)return 4.5;if(s>=10)return 4.0;if(s>=8)return 3.5;if(s>=6)return 3.0;if(s>=4)return 2.5;return 0.0}
+
+let currentPart=1,timeLeft=30*60,timerInt=null,startTime=Date.now();
+let isReview=false,userAns={},results=null;
+let pickedChip=null,speeds=[1,1.25,1.5,0.75],speedIdx=0,audioReady=false;
+let transcriptLines=[];
+
+/* ===== LEARNER HIGHLIGHT ===== */
+const listeningMarkStoreKey='ielts_listening_marks_sep2026_test7_v1';
+const listeningMarkMetaKey='ielts_listening_mark_meta_sep2026_test7_v1';
+let listeningSavedRange=null,listeningRanges=[],listeningHighlightMeta=[];
+const listeningHighlight=('highlights' in CSS && typeof Highlight!=='undefined');
+function listeningRootFor(node){
+  const el=node?.nodeType===3?node.parentElement:node;
+  return el?.closest('#testMain')||null;
+}
+function listeningRangeAllowed(r){
+  const a=listeningRootFor(r.startContainer),b=listeningRootFor(r.endContainer);
+  if(!a||a!==b||r.collapsed)return false;
+  const forbidden=a.querySelectorAll('input,textarea,select,button,#selectionMenu,.options-pool,.opt-chip');
+  for(const el of forbidden){try{if(r.intersectsNode(el))return false;}catch(e){}}
+  return true;
+}
+function listeningCaptureRange(){
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.rangeCount)return null;
+  const r=sel.getRangeAt(0);
+  return listeningRangeAllowed(r)?r.cloneRange():null;
+}
+function listeningTextOffset(root,container,offset){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let total=0,n;
+  while((n=walker.nextNode())){if(n===container)return total+offset;total+=n.nodeValue.length;}
+  return null;
+}
+function listeningRangeOffsets(r){
+  const root=document.getElementById('testMain');
+  if(!root||!r)return null;
+  const start=listeningTextOffset(root,r.startContainer,r.startOffset);
+  const end=listeningTextOffset(root,r.endContainer,r.endOffset);
+  return start===null||end===null?null:{start:Math.min(start,end),end:Math.max(start,end)};
+}
+function listeningOverlaps(a,b){
+  const x=listeningRangeOffsets(a),y=listeningRangeOffsets(b);
+  return !!(x&&y&&x.start<y.end&&y.start<x.end);
+}
+function listeningHideMenu(){document.getElementById('selectionMenu')?.classList.add('hidden');}
+function listeningShowMenu(){
+  const r=listeningCaptureRange();if(!r){listeningHideMenu();return;}
+  listeningSavedRange=r;
+  const menu=document.getElementById('selectionMenu'),rect=r.getBoundingClientRect();
+  const marked=listeningRanges.some(x=>listeningOverlaps(x,r));
+  document.getElementById('menuHighlight').disabled=marked;
+  document.getElementById('menuRemove').disabled=!marked;
+  menu.classList.remove('hidden');
+  menu.style.left=Math.max(8,Math.min(rect.left,window.innerWidth-menu.offsetWidth-8))+'px';
+  menu.style.top=Math.min(window.innerHeight-menu.offsetHeight-8,rect.bottom+8)+'px';
+}
+function listeningNodeAtOffset(root,wanted){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let total=0,n;
+  while((n=walker.nextNode())){const end=total+n.nodeValue.length;if(wanted<=end)return{node:n,offset:Math.max(0,wanted-total)};total=end;}
+  return null;
+}
+function listeningSerializeMarks(){
+  const root=document.getElementById('testMain');if(!root)return;
+  const data=listeningRanges.map(r=>{
+    const a=listeningTextOffset(root,r.startContainer,r.startOffset),b=listeningTextOffset(root,r.endContainer,r.endOffset);
+    return a===null||b===null?null:[a,b];
+  }).filter(Boolean);
+  try{localStorage.setItem(listeningMarkStoreKey,JSON.stringify(data));localStorage.setItem(listeningMarkMetaKey,JSON.stringify(listeningHighlightMeta));}catch(e){}
+}
+function listeningMetaForRange(r){
+  const el=r.startContainer.nodeType===3?r.startContainer.parentElement:r.startContainer;
+  const panel=el?.closest('.part-panel');
+  const part=panel?.id?.match(/part(\d+)/)?.[1]||'Unknown';
+  return {part, text:r.toString().replace(/\s+/g,' ').trim()};
+}
+function listeningPaintMarks(){
+  if(!listeningHighlight)return;
+  CSS.highlights.delete('learner-yellow');
+  if(listeningRanges.length)CSS.highlights.set('learner-yellow',new Highlight(...listeningRanges));
+}
+function listeningRestoreMarks(){
+  const root=document.getElementById('testMain');if(!root)return;
+  try{
+    const data=JSON.parse(localStorage.getItem(listeningMarkStoreKey)||'[]');
+    listeningRanges=data.map(pair=>{
+      const a=listeningNodeAtOffset(root,pair[0]),b=listeningNodeAtOffset(root,pair[1]);
+      if(!a||!b)return null;
+      const r=document.createRange();r.setStart(a.node,a.offset);r.setEnd(b.node,b.offset);return r;
+    }).filter(Boolean);
+    try{listeningHighlightMeta=JSON.parse(localStorage.getItem(listeningMarkMetaKey)||'[]');}catch(e){listeningHighlightMeta=[];}
+    if(!listeningHighlightMeta.length)listeningHighlightMeta=listeningRanges.map(listeningMetaForRange);
+    listeningPaintMarks();
+  }catch(e){listeningRanges=[];listeningPaintMarks();}
+}
+function listeningApplyHighlight(){
+  const r=listeningSavedRange||listeningCaptureRange();if(!r||!listeningRangeAllowed(r))return;
+  if(listeningRanges.some(x=>listeningOverlaps(x,r))){listeningHideMenu();return;}
+  const saved=r.cloneRange();listeningRanges.push(saved);listeningHighlightMeta.push(listeningMetaForRange(saved));listeningPaintMarks();
+  window.getSelection()?.removeAllRanges();listeningSavedRange=null;listeningHideMenu();listeningSerializeMarks();
+}
+function listeningRemoveHighlight(){
+  const r=listeningSavedRange||listeningCaptureRange();
+  if(!r||!listeningRangeAllowed(r))return;
+  const before=listeningRanges.length;
+  const keep=[];
+  listeningRanges.forEach((markedRange,index)=>{if(!listeningOverlaps(markedRange,r))keep.push({range:markedRange,meta:listeningHighlightMeta[index]||listeningMetaForRange(markedRange)});});
+  listeningRanges=keep.map(x=>x.range);listeningHighlightMeta=keep.map(x=>x.meta);
+  if(before===listeningRanges.length){listeningHideMenu();return;}
+  listeningPaintMarks();
+  window.getSelection()?.removeAllRanges();
+  listeningSavedRange=null;
+  listeningHideMenu();
+  listeningSerializeMarks();
+}
+document.addEventListener('selectionchange',()=>{clearTimeout(window._listeningSelectionTimer);window._listeningSelectionTimer=setTimeout(listeningShowMenu,130);});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#selectionMenu')&&!window.getSelection()?.toString())listeningHideMenu();});
+
+/* ===== INIT ===== */
+function init(){
+  buildQNumbers();
+  document.querySelectorAll('.blank').forEach(inp=>inp.addEventListener('input',updateAnswered));
+  const a=document.getElementById('audio');
+  a.addEventListener('timeupdate',updateProgress);
+  a.addEventListener('loadedmetadata',onAudioReady);
+  a.addEventListener('canplay',onAudioReady);
+  a.addEventListener('error',()=>{document.getElementById('audioStatus').textContent='No audio file — use “Load Audio File” button.';});
+  a.addEventListener('timeupdate',updateTranscriptHighlight);
+  a.addEventListener('seeked',updateTranscriptHighlight);
+  document.getElementById('menuHighlight')?.addEventListener('mousedown',e=>e.preventDefault());
+  document.getElementById('menuRemove')?.addEventListener('mousedown',e=>e.preventDefault());
+  document.getElementById('menuHighlight')?.addEventListener('click',listeningApplyHighlight);
+  document.getElementById('menuRemove')?.addEventListener('click',listeningRemoveHighlight);
+  listeningRestoreMarks();
+  startTimer();
+  goPart(1);
+}
+function onAudioReady(){
+  const a=document.getElementById('audio');
+  if(a.duration&&!isNaN(a.duration)){
+    audioReady=true;
+    document.getElementById('audioStatus').textContent='Audio ready ✓';
+    document.getElementById('timeDisplay').textContent=`0:00 / ${fmt(a.duration)}`;
+  }
+}
+function loadAudioFile(input){
+  const file=input.files[0];if(!file)return;
+  const a=document.getElementById('audio');
+  a.src=URL.createObjectURL(file);a.load();
+  document.getElementById('audioStatus').textContent='Loading: '+file.name;
+  a.oncanplay=()=>{audioReady=true;document.getElementById('audioStatus').textContent='Audio ready ✓ ('+file.name+')';document.getElementById('timeDisplay').textContent=`0:00 / ${fmt(a.duration)}`;};
+}
+function buildQNumbers(){
+  const wrap=document.getElementById('qNumbers');wrap.innerHTML='';
+  const ranges={1:[1,10],2:[11,20],3:[21,30],4:[31,40]};
+  const [from,to]=ranges[currentPart];
+  for(let i=from;i<=to;i++){
+    const b=document.createElement('button');
+    b.className='q-num-btn';b.textContent=i;b.dataset.q=i;
+    b.onclick=()=>jumpQ(i);wrap.appendChild(b);
+  }
+  updateAnswered();
+}
+function startTimer(){
+  timerInt=setInterval(()=>{
+    timeLeft--;
+    const m=Math.floor(timeLeft/60),s=timeLeft%60;
+    document.getElementById('timerText').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(timeLeft<=0){clearInterval(timerInt);submitTest();}
+  },1000);
+}
+function togglePlay(){
+  const a=document.getElementById('audio');
+  if(!audioReady){alert('Please load the audio file first using “Load Audio File” button.');return;}
+  const btn=document.getElementById('playBtn');
+  if(a.paused){a.play();btn.textContent='❚❚';}else{a.pause();btn.textContent='▶';}
+}
+function updateProgress(){
+  const a=document.getElementById('audio');if(!a.duration)return;
+  document.getElementById('progressFill').style.width=(a.currentTime/a.duration*100)+'%';
+  document.getElementById('timeDisplay').textContent=`${fmt(a.currentTime)} / ${fmt(a.duration)}`;
+}
+function seekAudio(e){
+  const a=document.getElementById('audio');if(!a.duration)return;
+  const rect=e.currentTarget.getBoundingClientRect();
+  a.currentTime=((e.clientX-rect.left)/rect.width)*a.duration;
+}
+function cycleSpeed(){
+  speedIdx=(speedIdx+1)%speeds.length;
+  document.getElementById('audio').playbackRate=speeds[speedIdx];
+  document.getElementById('speedBtn').textContent=speeds[speedIdx]+'x';
+}
+function fmt(s){if(!s||isNaN(s))return '0:00';return `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;}
+
+function goPart(n){
+  currentPart=n;
+  document.querySelectorAll('.part-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('part'+n).classList.add('active');
+  document.getElementById('audioPartLabel').textContent='Part '+n+':';
+  document.getElementById('prevBtn').disabled=n===1;
+  document.getElementById('nextBtn').disabled=n===4;
+  buildQNumbers();
+  const top=document.getElementById('splitTranscript');
+  if(top){top.innerHTML=formatTranscript(TRANSCRIPTS[n]||'',n);collectTranscriptLines();}
+  if(typeof listeningPaintMarks==='function')requestAnimationFrame(()=>listeningPaintMarks());
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function changePart(d){const n=currentPart+d;if(n>=1&&n<=4)goPart(n);}
+function jumpQ(q){
+  let p=1;if(q>=11&&q<=20)p=2;else if(q>=21&&q<=30)p=3;else if(q>=31)p=4;
+  goPart(p);
+  document.querySelectorAll('.q-num-btn').forEach(b=>b.classList.remove('current'));
+  const btn=document.querySelector(`.q-num-btn[data-q="${q}"]`);
+  if(btn)btn.classList.add('current');
+  const el=document.querySelector(`[data-q="${q}"]`);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function selectMCQ(el,q,val){
+  if(isReview)return;
+  el.closest('.mcq-block').querySelectorAll('.mcq-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');userAns[q]=val;updateAnswered();
+}
+function pickChip(chip,val){
+  if(isReview)return;
+  document.querySelectorAll('.opt-chip').forEach(c=>c.classList.remove('picked'));
+  chip.classList.add('picked');pickedChip=val;
+}
+function selectDrop(q){
+  if(isReview)return;
+  const zone=document.querySelector(`.drop-zone[data-q="${q}"]`);
+  const poolId = q<=20 ? 'pool20' : (q>=27&&q<=30 ? 'pool30' : null);
+  const pool = poolId ? document.getElementById(poolId) : null;
+
+  if(!pickedChip){
+    if(zone.classList.contains('has-value')){
+      const old=zone.dataset.val;
+      zone.textContent='Drop answer here';zone.classList.remove('has-value');delete zone.dataset.val;delete userAns[q];
+      if(pool) pool.querySelectorAll('.opt-chip').forEach(c=>{if(c.dataset.val===old)c.classList.remove('used');});
+      updateAnswered();
+    }
+    return;
+  }
+  const labels=q<=20?MATCH_LABELS:BOOK_LABELS;
+  if(zone.dataset.val && pool){
+    pool.querySelectorAll('.opt-chip').forEach(c=>{if(c.dataset.val===zone.dataset.val)c.classList.remove('used');});
+  }
+  zone.textContent=labels[pickedChip]||pickedChip;
+  zone.classList.add('has-value');zone.dataset.val=pickedChip;userAns[q]=pickedChip;
+  if(pool){
+    pool.querySelectorAll('.opt-chip').forEach(c=>{
+      c.classList.remove('picked');
+      if(c.dataset.val===pickedChip)c.classList.add('used');
+    });
+  }
+  pickedChip=null;updateAnswered();
+}
+function updateAnswered(){
+  document.querySelectorAll('.blank').forEach(inp=>{
+    if(inp.value.trim())userAns[inp.dataset.q]=inp.value.trim();else delete userAns[inp.dataset.q];
+  });
+  document.querySelectorAll('.q-num-btn').forEach(btn=>{
+    const q=parseInt(btn.dataset.q);const answered=!!userAns[q];
+    btn.classList.toggle('answered',answered&&!isReview);
+  });
+}
+function normalize(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'').trim();}
+function isCorrect(q,val){const key=ANSWERS[q];if(!key)return false;return key.some(k=>normalize(k)===normalize(val||''));}
+
+function submitTest(){
+  listeningSerializeMarks();
+  updateAnswered();
+  clearInterval(timerInt);
+  document.getElementById('audio').pause();
+  document.getElementById('playBtn').textContent='▶';
+
+  let total=0,wrong=0,skip=0;
+  const byPart={1:0,2:0,3:0,4:0};
+  const detail={};
+
+  for(let q=1;q<=40;q++){
+    const u=userAns[q];const ok=isCorrect(q,u||'');
+    const skipped=!u||(typeof u==='string'&&!u.trim());
+    detail[q]={user:u||'',correct:ok,key:ANSWERS[q],skip:skipped};
+    if(skipped)skip++;
+    else if(ok){total++;if(q<=10)byPart[1]++;else if(q<=20)byPart[2]++;else if(q<=30)byPart[3]++;else byPart[4]++;}
+    else wrong++;
+  }
+
+  results={total,wrong,skip,byPart,detail};
+  const elapsedSeconds=Math.max(0,Math.floor((Date.now()-startTime)/1000));
+  const elapsed=elapsedSeconds<60?`${elapsedSeconds} sec`:`${Math.floor(elapsedSeconds/60)} min ${String(elapsedSeconds%60).padStart(2,'0')} sec`;
+
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('bottomBar').classList.add('hidden');
+  document.getElementById('audioBar').classList.add('hidden');
+  document.getElementById('topbar').style.display='none';
+
+  document.getElementById('bandVal').textContent=getBand(total).toFixed(1);
+  document.getElementById('resultsSub').textContent=total===40?'Excellent work! You answered every question correctly.':'Review your answers below to see where marks were gained or lost.';
+  document.getElementById('statCorrect').textContent=total+' / 40';
+  document.getElementById('statAccuracy').textContent=Math.round(total/40*100)+'%';
+  document.getElementById('statTime').textContent=elapsed;
+  document.getElementById('tabCorrect').textContent=total;
+  document.getElementById('tabWrong').textContent=wrong;
+  document.getElementById('tabSkip').textContent=skip;
+
+  renderAnswerList('all');
+  document.getElementById('resultsPage').classList.add('show');
+  window.scrollTo({top:0});
+}
+function filterReview(mode,btn){
+  document.querySelectorAll('.review-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');renderAnswerList(mode);
+}
+function renderAnswerList(mode){
+  const list=document.getElementById('answerList');let html='';
+  for(let q=1;q<=40;q++){
+    const d=results.detail[q];if(!d)continue;
+    if(mode==='correct'&&!d.correct)continue;
+    if(mode==='wrong'&&(d.correct||d.skip))continue;
+    if(mode==='skip'&&!d.skip)continue;
+    let badge=d.skip?'<span class="badge-skip">Skipped</span>':d.correct?'<span class="badge-correct">✓ Correct</span>':'<span class="badge-wrong">✕ Wrong</span>';
+    let cls=d.skip?'skip-item':d.correct?'':'wrong-item';
+    const keyStr=Array.isArray(d.key)?d.key.join(' / '):d.key;
+    const userStr=d.user||'—';
+    html+=`<div class="answer-item ${cls}">
+      <div class="q-header"><span class="num">Question ${q}</span>${badge}</div>
+      <div class="ans-row">
+        <div class="ans-box ${d.correct?'correct-ans':(d.skip?'':'wrong-ans')}"><div class="lbl">Your answer</div><div class="val">${userStr}</div></div>
+        <div class="ans-box correct-ans"><div class="lbl">Correct answer</div><div class="val">${keyStr}</div></div>
+      </div>
+    </div>`;
+  }
+  list.innerHTML=html||'<p style="color:#64748b;text-align:center;padding:20px">No items</p>';
+}
+
+function formatTranscript(t,partNum){
+  const partStarts={1:0,2:420,3:780,4:1200};
+  const partEnds={1:420,2:780,3:1200,4:1800};
+  const p=partNum||currentPart||1;
+  const lines=String(t).split('\n').map(l=>l.trim()).filter(Boolean);
+  const start=partStarts[p]||0;const end=partEnds[p]||(start+300);
+  const span=Math.max(1,end-start);
+  return lines.map((line,i)=>{
+    const t0=Math.floor(start+(i/Math.max(1,lines.length))*span*0.95);
+    const has=line.includes('answer-evidence')||line.includes('q-evidence-tag');
+    return `<div class="transcript-line markable${has?' has-answer':''}" data-start="${t0}" onclick="playFromLine(this)">${line}</div>`;
+  }).join('');
+}
+function collectTranscriptLines(){
+  transcriptLines=Array.from(document.querySelectorAll('#splitTranscript .transcript-line'));
+}
+function playFromLine(el){
+  const a=document.getElementById('audio');if(!a)return;
+  if(!audioReady){alert('Please load the audio file first using “Load Audio File” button.');return;}
+  const t=parseFloat(el.dataset.start)||0;
+  try{a.currentTime=t;a.play();const btn=document.getElementById('playBtn');if(btn)btn.textContent='❚❚';}catch(e){}
+  transcriptLines.forEach(l=>l.classList.remove('active-line'));
+  el.classList.add('active-line');
+  el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function updateTranscriptHighlight(){
+  if(!isReview||!transcriptLines.length)return;
+  const a=document.getElementById('audio');if(!a)return;
+  const t=a.currentTime||0;
+  let current=null;
+  for(let i=0;i<transcriptLines.length;i++){
+    const line=transcriptLines[i];
+    const start=parseFloat(line.dataset.start)||0;
+    const next=transcriptLines[i+1]?parseFloat(transcriptLines[i+1].dataset.start):Infinity;
+    if(t>=start&&t<next){current=line;break;}
+  }
+  if(current&&!current.classList.contains('active-line')){
+    transcriptLines.forEach(l=>l.classList.remove('active-line'));
+    current.classList.add('active-line');
+    current.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+}
+function clearAttempt(){
+  if(!confirm('Clear all answers and highlights and start this test again?'))return;
+  try{localStorage.removeItem(listeningMarkStoreKey);localStorage.removeItem(listeningMarkMetaKey);}catch(e){}
+  location.reload();
+}
+function backToResults(){
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('bottomBar').classList.add('hidden');
+  document.getElementById('audioBar').classList.add('hidden');
+  document.getElementById('topbar').style.display='none';
+  document.getElementById('reviewBanner').classList.remove('show');
+  const rb=document.getElementById('resultBtn');if(rb)rb.classList.add('hidden');
+  document.getElementById('resultsPage').classList.add('show');
+  window.scrollTo({top:0});
+}
+function showDetailedReport(){
+  isReview=true;
+  document.getElementById('resultsPage').classList.remove('show');
+  document.getElementById('testArea').classList.remove('hidden');
+  document.getElementById('bottomBar').classList.remove('hidden');
+  document.getElementById('audioBar').classList.remove('hidden');
+  document.getElementById('topbar').style.display='flex';
+  document.getElementById('reviewBanner').classList.add('show');
+  document.getElementById('submitBtn').classList.add('hidden');
+  const rb=document.getElementById('resultBtn');if(rb)rb.classList.remove('hidden');
+  document.getElementById('audioLoadRow').classList.add('hidden');
+
+  const main=document.getElementById('testMain');
+  const wrap=document.createElement('div');
+  wrap.className='split-wrap';wrap.id='splitWrap';
+  wrap.innerHTML=`
+    <div class="split-top" id="splitTranscript">${formatTranscript(TRANSCRIPTS[1],1)}</div>
+    <div class="split-handle" id="splitHandle"></div>
+    <div class="split-bottom" id="splitBottom"></div>`;
+  const bottom=wrap.querySelector('#splitBottom');
+  while(main.firstChild)bottom.appendChild(main.firstChild);
+  main.appendChild(wrap);
+  main.style.padding='0';main.style.maxWidth='100%';
+  collectTranscriptLines();
+
+  if(typeof listeningPaintMarks==='function'){
+    requestAnimationFrame(()=>{listeningPaintMarks();requestAnimationFrame(()=>listeningPaintMarks());});
+  }
+
+  const handle=document.getElementById('splitHandle');
+  const topEl=document.getElementById('splitTranscript');
+  let dragging=false;
+  handle.addEventListener('mousedown',()=>dragging=true);
+  handle.addEventListener('touchstart',()=>dragging=true,{passive:true});
+  window.addEventListener('mousemove',e=>{
+    if(!dragging)return;
+    const rect=wrap.getBoundingClientRect();let h=e.clientY-rect.top;
+    h=Math.max(60,Math.min(h,rect.height-120));
+    topEl.style.maxHeight=h+'px';topEl.style.height=h+'px';
+  });
+  window.addEventListener('touchmove',e=>{
+    if(!dragging)return;
+    const rect=wrap.getBoundingClientRect();let h=e.touches[0].clientY-rect.top;
+    h=Math.max(60,Math.min(h,rect.height-120));
+    topEl.style.maxHeight=h+'px';topEl.style.height=h+'px';
+  },{passive:true});
+  window.addEventListener('mouseup',()=>dragging=false);
+  window.addEventListener('touchend',()=>dragging=false);
+
+  document.querySelectorAll('.blank').forEach(i=>i.disabled=true);
+  document.querySelectorAll('.opt-chip').forEach(c=>{c.style.pointerEvents='none';c.classList.remove('used');});
+
+  document.querySelectorAll('.blank').forEach(inp=>{
+    const q=inp.dataset.q;const d=results.detail[q];if(!d)return;
+    inp.value=d.user||'';
+    if(d.correct)inp.classList.add('correct');
+    else if(!d.skip){inp.classList.add('incorrect');const tag=document.createElement('span');tag.className='correct-tag';tag.textContent='✓ '+d.key[0];inp.parentNode.insertBefore(tag,inp.nextSibling);}
+    else{const tag=document.createElement('span');tag.className='correct-tag';tag.textContent='✓ '+d.key[0];inp.parentNode.insertBefore(tag,inp.nextSibling);}
+  });
+
+  [11,12,13,14,15,21,22,23,24,25,26].forEach(q=>{
+    const d=results.detail[q];if(!d)return;
+    const block=document.querySelector(`.mcq-block[data-q="${q}"]`);if(!block)return;
+    block.querySelectorAll('.mcq-option').forEach(opt=>{
+      const letter=opt.querySelector('.letter').textContent;
+      if(letter===d.key[0])opt.classList.add('correct-opt');
+      if(d.user&&letter===d.user){opt.classList.add('selected');if(!d.correct)opt.classList.add('wrong-opt');}
+    });
+  });
+
+  [16,17,18,19,20,27,28,29,30].forEach(q=>{
+    const d=results.detail[q];if(!d)return;
+    const zone=document.querySelector(`.drop-zone[data-q="${q}"]`);
+    if(d.user){
+      const labels=q<=20?MATCH_LABELS:BOOK_LABELS;
+      zone.textContent=labels[d.user]||d.user;zone.classList.add('has-value');
+    }
+    if(d.correct)zone.classList.add('correct');
+    else{zone.classList.add('incorrect');const tag=document.createElement('span');tag.className='correct-tag';tag.textContent='✓ '+d.key[0];zone.parentNode.appendChild(tag);}
+  });
+
+  document.querySelectorAll('.q-num-btn').forEach(btn=>{
+    const q=parseInt(btn.dataset.q);btn.classList.remove('answered');
+    const d=results.detail[q];
+    if(d){if(d.correct)btn.classList.add('correct');else if(!d.skip)btn.classList.add('wrong');}
+  });
+
+  goPart(1);
+  updateTranscriptHighlight();
+}
+init();
+</script>
+</body>
+</html>

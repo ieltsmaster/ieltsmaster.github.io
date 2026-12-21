@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>IELTS Listening – August 2026 Test 2</title>
+<style>
+/* একই CSS — সংক্ষেপে আগের মতোই */
+:root{--primary:#2563eb;--success:#16a34a;--success-bg:#dcfce7;--danger:#dc2626;--danger-bg:#fee2e2;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-300:#cbd5e1;--gray-500:#64748b;--gray-700:#334155;--gray-900:#0f172a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#fff;color:var(--gray-900);line-height:1.45;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;padding:8px 12px;height:48px}
+.exit-btn{background:var(--gray-100);border:none;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--gray-700);cursor:pointer}
+.clear-top-btn{background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;color:#be123c;cursor:pointer;margin-left:6px}
+.timer{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+.timer .dot{width:8px;height:8px;background:#22c55e;border-radius:50%}
+.audio-bar{background:#f0f7ff;border-bottom:1px solid #dbeafe;padding:8px 12px;position:sticky;top:48px;z-index:90}
+.audio-row{display:flex;align-items:center;gap:8px}
+.part-label{font-weight:600;font-size:14px;white-space:nowrap}
+.play-btn{width:34px;height:34px;border-radius:50%;border:none;background:var(--primary);color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.time-display{font-size:12px;color:var(--gray-500);min-width:72px;white-space:nowrap}
+.progress-wrap{flex:1;height:5px;background:#bfdbfe;border-radius:3px;position:relative;cursor:pointer;min-width:40px}
+.progress-fill{height:100%;background:var(--primary);border-radius:3px;width:0%}
+.speed-btn{background:var(--gray-100);border:none;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600;cursor:pointer}
+.audio-load-row{margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.audio-load-row label{font-size:12px;color:var(--primary);font-weight:600;cursor:pointer;background:#eff6ff;padding:4px 10px;border-radius:6px;border:1px solid #bfdbfe}
+.audio-status{font-size:11px;color:var(--gray-500)}
+.split-wrap{display:flex;flex-direction:column;height:calc(100vh - 160px)}
+.split-top{overflow-y:auto;background:#fafafa;border-bottom:2px solid var(--gray-200);padding:12px 16px;font-size:13px;line-height:1.55;color:var(--gray-700);max-height:38vh;min-height:80px}
+.split-handle{height:14px;background:var(--gray-100);cursor:ns-resize;display:flex;align-items:center;justify-content:center;border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);user-select:none;flex-shrink:0}
+.split-handle::before{content:'';width:40px;height:4px;background:var(--gray-300);border-radius:2px}
+.split-bottom{flex:1;overflow-y:auto;padding:12px 16px 120px}
+.transcript-line{margin-bottom:5px;cursor:pointer;border-radius:4px;padding:4px 6px;transition:background .15s}
+.transcript-line:hover{background:#f1f5f9}
+.transcript-line.active-line{background:#dbeafe;outline:1px solid #93c5fd}
+.transcript-line.has-answer{background:#f0fdf4;border-left:3px solid #16a34a;padding:6px 8px;margin:6px 0}
+.transcript-line.active-line.has-answer{background:#bbf7d0;outline:1px solid #16a34a}
+.answer-evidence{background:#bbf7d0;color:#14532d;border-radius:3px;padding:1px 2px;font-weight:600;text-decoration:underline;text-decoration-color:#16a34a;text-underline-offset:3px}
+.q-evidence-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:10px;background:#16a34a;color:#fff;font-size:11px;font-weight:700;vertical-align:middle}
+.main{max-width:680px;margin:0 auto;padding:16px 16px 130px}
+.section-title{font-size:16px;font-weight:700;margin-bottom:4px}
+.section-meta{font-size:13px;color:var(--gray-500);margin-bottom:10px}
+.practice-badge{background:#eff6ff;color:var(--primary);font-size:11px;font-weight:600;padding:2px 8px;border-radius:12px}
+.instructions{font-size:14px;color:var(--gray-700);margin-bottom:14px;line-height:1.5}
+.instructions strong{color:var(--gray-900)}
+.notes-card{background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.notes-card .heading{font-weight:700;font-size:15px;margin-bottom:12px}
+.notes-card .subheading{font-weight:600;font-size:14px;margin:14px 0 8px;color:var(--gray-700)}
+.note-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:10px 0;font-size:14.5px;line-height:1.6}
+.q-box{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 5px;background:var(--gray-900);color:#fff;font-size:12px;font-weight:700;border-radius:4px;margin:0 3px}
+.blank{display:inline-block;border:1.5px solid var(--gray-300);border-radius:6px;padding:5px 10px;min-width:110px;max-width:170px;font-size:14px;outline:none;background:#fff}
+.blank:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.blank.correct{border-color:var(--success);background:var(--success-bg);color:#166534;font-weight:600}
+.blank.incorrect{border-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.correct-tag{display:inline-block;font-size:12px;color:var(--success);font-weight:600;margin-left:6px}
+.mcq-block{margin-bottom:22px}
+.mcq-q{font-size:14.5px;font-weight:500;margin-bottom:10px;display:flex;gap:8px;align-items:flex-start}
+.mcq-option{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:4px 0;border-radius:10px;cursor:pointer;border:1.5px solid transparent}
+.mcq-option:hover{background:var(--gray-50)}
+.mcq-option .letter{width:28px;height:28px;border-radius:50%;border:2px solid var(--gray-300);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--gray-500);flex-shrink:0}
+.mcq-option.selected .letter{background:var(--primary);border-color:var(--primary);color:#fff}
+.mcq-option.correct-opt{background:var(--success-bg);border-color:#86efac}
+.mcq-option.correct-opt .letter{background:var(--success);border-color:var(--success);color:#fff}
+.mcq-option.wrong-opt{background:var(--danger-bg);border-color:#fca5a5}
+.mcq-option.wrong-opt .letter{background:var(--danger);border-color:var(--danger);color:#fff}
+.mcq-option .text{font-size:14px}
+.match-row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+.match-label{font-size:14px;min-width:100px}
+.drop-zone{border:1.5px dashed var(--gray-300);border-radius:8px;padding:8px 12px;min-width:150px;min-height:38px;font-size:13.5px;color:var(--gray-500);display:flex;align-items:center;gap:6px;cursor:pointer;background:#fafafa}
+.drop-zone.has-value{border-style:solid;border-color:var(--primary);background:#eff6ff;color:var(--gray-900);font-weight:500}
+.drop-zone.correct{border-color:var(--success);background:var(--success-bg);color:#166534}
+.drop-zone.incorrect{border-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.options-pool{margin-top:14px;background:var(--gray-50);border-radius:12px;padding:12px;border:1px solid var(--gray-200);margin-bottom:16px}
+.options-pool .hint{font-size:12px;color:var(--gray-500);margin-bottom:8px}
+.opt-chip{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--gray-200);border-radius:8px;padding:10px 14px;margin:5px 0;font-size:14px;cursor:pointer}
+.opt-chip:hover{border-color:var(--primary);background:#eff6ff}
+.opt-chip.picked{background:#dbeafe;border-color:var(--primary)}
+.opt-chip.used{opacity:.35;pointer-events:none}
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fff;border-top:1px solid var(--gray-200);padding:8px 10px 10px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.bottom-inner{display:flex;align-items:center;gap:6px;max-width:720px;margin:0 auto}
+.nav-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--gray-200);background:#fff;font-size:15px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.nav-btn:disabled{opacity:.3}
+.q-numbers{display:flex;flex-wrap:nowrap;gap:3px;flex:1;overflow-x:auto;padding:2px 0;-webkit-overflow-scrolling:touch}
+.q-num-btn{width:26px;height:26px;border-radius:6px;flex-shrink:0;border:1px solid var(--gray-200);background:#fff;font-size:10px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-700)}
+.q-num-btn.answered{background:var(--gray-700);color:#fff;border-color:var(--gray-700)}
+.q-num-btn.correct{background:var(--success);color:#fff;border-color:var(--success)}
+.q-num-btn.wrong{background:var(--danger);color:#fff;border-color:var(--danger)}
+.q-num-btn.current{outline:2px solid var(--primary);outline-offset:1px}
+.submit-btn{background:#16a34a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.results-page{display:none;max-width:680px;margin:0 auto;padding:22px 16px 40px;color:#111827}
+.results-page.show{display:block}
+.report-heading{font-size:20px;font-weight:750;padding:0 2px 16px;border-bottom:1px solid #e5e7eb;margin-bottom:18px}
+.report-summary{display:grid;grid-template-columns:174px 1fr;gap:18px;align-items:center;margin-bottom:22px}
+.band-circle{width:150px;height:150px;border-radius:50%;border:8px solid #e2e8f0;border-right-color:#2563eb;border-top-color:#2563eb;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#111827;margin:0}
+.band-circle small{font-size:13px;font-weight:500;color:#64748b}
+.report-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.report-pill{background:#eff6ff;color:#1d4ed8;border-radius:18px;padding:7px 13px;font-size:13px;font-weight:650}
+.report-pill.exam{background:#f1f5f9;color:#475569}
+.results-title{text-align:left;font-size:25px;font-weight:800;margin-bottom:7px}
+.results-sub{text-align:left;font-size:15px;color:#64748b;line-height:1.45;margin:0}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 22px;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;background:#fff}
+.stat-card{background:#fff;border-right:1px solid #e5e7eb;padding:17px 18px;text-align:left}
+.stat-card:last-child{border-right:0}
+.stat-card .val{font-size:25px;font-weight:800;color:#111827}
+.stat-card .lbl{font-size:14px;color:#64748b;margin-top:2px}
+.answer-review-title{font-size:22px;font-weight:800;margin:26px 0 12px}
+.results-actions-mid{display:flex;gap:10px;margin:0 0 16px}
+.results-actions-mid button{flex:1;padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:none}
+.btn-details{background:var(--primary);color:#fff}
+.btn-exit{background:var(--gray-100);color:var(--gray-700)}
+.btn-result{background:#0f172a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.review-tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding:6px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:17px}
+.review-tab{flex:1;white-space:nowrap;padding:12px 14px;border-radius:12px;border:0;font-size:14px;font-weight:700;background:transparent;color:#475569;cursor:pointer}
+.review-tab.active{background:#111827;color:#fff}
+.answer-item{background:#fff;border:1px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:8px}
+.answer-item.wrong-item{border-color:#fecaca;background:#fff5f5}
+.answer-item.skip-item{border-color:#fde68a;background:#fffbeb}
+.answer-item .q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.answer-item .num{font-weight:700;font-size:14px}
+.badge-correct{background:var(--success-bg);color:#166534;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.badge-wrong{background:var(--danger-bg);color:#991b1b;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.badge-skip{background:#fef3c7;color:#92400e;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.ans-row{display:flex;gap:8px;flex-wrap:wrap}
+.ans-box{flex:1;min-width:120px;background:var(--gray-50);border-radius:8px;padding:8px 10px}
+.ans-box .lbl{font-size:10px;color:var(--gray-500);text-transform:uppercase;font-weight:600;margin-bottom:2px}
+.ans-box .val{font-size:14px;font-weight:500}
+.ans-box.correct-ans{background:var(--success-bg)}
+.ans-box.wrong-ans{background:var(--danger-bg)}
+.review-banner{display:none;background:#fef3c7;color:#92400e;text-align:center;padding:8px;font-size:13px;font-weight:600;position:sticky;top:0;z-index:95}
+.review-banner.show{display:block}
+.hidden{display:none!important}
+.part-panel{display:none}
+.part-panel.active{display:block}
+::highlight(learner-yellow){background-color:#fde047;color:inherit}
+.selection-menu{position:fixed;z-index:9999;display:flex;align-items:stretch;gap:0;padding:5px;background:#050505;border:1px solid #111;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.selection-menu.hidden{display:none!important}
+.selection-menu button{border:0;border-radius:5px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer;background:#050505;color:#fff}
+.selection-menu button:disabled{opacity:.38;cursor:default}
+.selection-divider{width:1px;background:#737373;margin:3px 4px}
+.transcript-line{cursor:text;border-radius:4px;padding:2px 3px}
+.markable{user-select:text;-webkit-user-select:text}
+</style>
+</head>
+<body>
+<div class="review-banner" id="reviewBanner">Detailed Report · Green sentences = answers · Click line to play audio</div>
+<div class="topbar" id="topbar">
+  <div style="display:flex;align-items:center">
+    <button class="exit-btn" onclick="if(confirm('Exit test?')) location.reload()">← Exit</button>
+    <button class="clear-top-btn" onclick="clearAttempt()">Clear</button>
+  </div>
+  <div class="timer"><span class="dot"></span> <span id="timerText">30:00</span></div>
+  <div style="width:60px"></div>
+</div>
+<div class="audio-bar" id="audioBar">
+  <div class="audio-row">
+    <span class="part-label" id="audioPartLabel">Part 1:</span>
+    <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+    <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+    <div class="progress-wrap" id="progressWrap" onclick="seekAudio(event)"><div class="progress-fill" id="progressFill"></div></div>
+    <button class="speed-btn" id="speedBtn" onclick="cycleSpeed()">1x</button>
+  </div>
+  <div class="audio-load-row" id="audioLoadRow">
+    <label>📁 Load Audio File<input type="file" accept="audio/*,.mp3" id="audioFileInput" style="display:none" onchange="loadAudioFile(this)"></label>
+    <span class="audio-status" id="audioStatus">Audio not loaded — click to select the MP3 file</span>
+  </div>
+  <audio id="audio" preload="metadata"></audio>
+</div>
+
+<div id="testArea">
+  <div class="main" id="testMain">
+    <!-- PART 1 -->
+    <div class="part-panel active" id="part1">
+      <div class="section-title">Questions 1–10</div>
+      <div class="section-meta"><span class="practice-badge">Practice this section only</span></div>
+      <div class="instructions">Complete the notes below.<br>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</div>
+      <div class="notes-card">
+        <div class="heading">Car Club Scheme</div>
+        <div class="note-line">How the scheme works: Every member has access to a fleet of cars</div>
+        <div class="note-line">Nearest location:</div>
+        <div class="note-line"><span class="q-box">1</span> <input class="blank" data-q="1" type="text" autocomplete="off" spellcheck="false"> Street, near the <span class="q-box">2</span><input class="blank" data-q="2" type="text" autocomplete="off" spellcheck="false"></div>
+        <div class="note-line">Using the car:</div>
+        <div class="note-line">Use membership card to unlock the car</div>
+        <div class="note-line"><span class="q-box">3</span> Enter number on the <input class="blank" data-q="3" type="text" autocomplete="off" spellcheck="false"> in the car</div>
+        <div class="note-line">Booking:</div>
+        <div class="note-line"><span class="q-box">4</span> Small charge for using the <input class="blank" data-q="4" type="text" autocomplete="off" spellcheck="false"> to book</div>
+        <div class="note-line">Cost:</div>
+        <div class="note-line">Maximum cost: 5 €<span class="q-box">5</span><input class="blank" data-q="5" type="text" autocomplete="off" spellcheck="false"> an hour</div>
+        <div class="note-line"><span class="q-box">6</span> Cost of <input class="blank" data-q="6" type="text" autocomplete="off" spellcheck="false"> is included</div>
+        <div class="note-line"><span class="q-box">7</span> There is a <input class="blank" data-q="7" type="text" autocomplete="off" spellcheck="false"> or family members</div>
+        <div class="note-line"><span class="q-box">8</span> £10 months a month supplement to cover the higher price of <input class="blank" data-q="8" type="text" autocomplete="off" spellcheck="false"> younger drivers</div>
+        <div class="note-line">Members can have a 'frequent users card' for an extra 9 € <input class="blank" data-q="9" type="text" autocomplete="off" spellcheck="false"> a month</div>
+        <div class="note-line">Other information:</div>
+        <div class="note-line">Pets are not allowed in the cars</div>
+        <div class="note-line"><span class="q-box">10</span> Scheme is good for the <input class="blank" data-q="10" type="text" autocomplete="off" spellcheck="false"></div>
+      </div>
+    </div>
+
+    <!-- PART 2 -->
+    <div class="part-panel" id="part2">
+      <div class="section-title">Questions 11–16</div>
+      <div class="section-meta"><span class="practice-badge">Practice this section only</span></div>
+      <div class="instructions">Choose the correct letter, <strong>A, B or C</strong>.</div>
+      <div class="mcq-block" data-q="11">
+        <div class="mcq-q"><span class="q-box">11</span> What is the speaker`s profession?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,11,'A')"><span class="letter">A</span><span class="text">a travel agent</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,11,'B')"><span class="letter">B</span><span class="text">an actor</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,11,'C')"><span class="letter">C</span><span class="text">a journalist</span></label>
+      </div>
+      <div class="mcq-block" data-q="12">
+        <div class="mcq-q"><span class="q-box">12</span> Why does he love traveling?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,12,'A')"><span class="letter">A</span><span class="text">He watched documentaries as a child</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,12,'B')"><span class="letter">B</span><span class="text">He is influenced by his parents` passion</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,12,'C')"><span class="letter">C</span><span class="text">His parents are geographers</span></label>
+      </div>
+      <div class="mcq-block" data-q="13">
+        <div class="mcq-q"><span class="q-box">13</span> When was the first British ski resort established?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,13,'A')"><span class="letter">A</span><span class="text">1920s</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,13,'B')"><span class="letter">B</span><span class="text">1930s</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,13,'C')"><span class="letter">C</span><span class="text">1950s</span></label>
+      </div>
+      <div class="mcq-block" data-q="14">
+        <div class="mcq-q"><span class="q-box">14</span> Which activity is offered by a school in the other town?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,14,'A')"><span class="letter">A</span><span class="text">skydiving</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,14,'B')"><span class="letter">B</span><span class="text">playing golf</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,14,'C')"><span class="letter">C</span><span class="text">visiting a brewry</span></label>
+      </div>
+      <div class="mcq-block" data-q="15">
+        <div class="mcq-q"><span class="q-box">15</span> What does the speaker recommend in Edmore region?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,15,'A')"><span class="letter">A</span><span class="text">a hot spring</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,15,'B')"><span class="letter">B</span><span class="text">a museum</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,15,'C')"><span class="letter">C</span><span class="text">a local market</span></label>
+      </div>
+      <div class="mcq-block" data-q="16">
+        <div class="mcq-q"><span class="q-box">16</span> What programs will be available soon?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,16,'A')"><span class="letter">A</span><span class="text">landscape of UK</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,16,'B')"><span class="letter">B</span><span class="text">mountain walking in Europe</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,16,'C')"><span class="letter">C</span><span class="text">wildlife around the world</span></label>
+      </div>
+
+      <div class="section-title" style="margin-top:28px">Questions 17–20</div>
+      <div class="instructions">Which features does each of the following skiing locations have?</div>
+      <div class="options-pool" id="pool20">
+        <div class="hint">Tap an option first, then tap a blank below</div>
+        <div class="opt-chip" data-val="A" onclick="pickChip(this,'A')">A. a well-known ski school</div>
+        <div class="opt-chip" data-val="B" onclick="pickChip(this,'B')">B. suitable for beginners</div>
+        <div class="opt-chip" data-val="C" onclick="pickChip(this,'C')">C. Olympics champion training location</div>
+        <div class="opt-chip" data-val="D" onclick="pickChip(this,'D')">D. would-be Olympics Rink</div>
+        <div class="opt-chip" data-val="E" onclick="pickChip(this,'E')">E. good ski facilities</div>
+        <div class="opt-chip" data-val="F" onclick="pickChip(this,'F')">F. popular for many years</div>
+        <div class="opt-chip" data-val="G" onclick="pickChip(this,'G')">G. children provided</div>
+      </div>
+      <div class="match-area">
+        <div class="match-row"><span class="match-label"><span class="q-box">17</span> Lakeside</span><div class="drop-zone" data-q="17" onclick="selectDrop(17)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">18</span> Petersburg</span><div class="drop-zone" data-q="18" onclick="selectDrop(18)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">19</span> Winterton</span><div class="drop-zone" data-q="19" onclick="selectDrop(19)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">20</span> Al slops</span><div class="drop-zone" data-q="20" onclick="selectDrop(20)">Drop answer here</div></div>
+      </div>
+    </div>
+
+    <!-- PART 3 -->
+    <div class="part-panel" id="part3">
+      <div class="section-title">Questions 21–25</div>
+      <div class="section-meta"><span class="practice-badge">Practice this section only</span></div>
+      <div class="instructions">Choose the correct letter, <strong>A, B or C</strong>.</div>
+      <div class="mcq-block" data-q="21">
+        <div class="mcq-q"><span class="q-box">21</span> Why is Beth unconvinced that allergies are linked to vitamin D deficiency?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,21,'A')"><span class="letter">A</span><span class="text">because people’s diets have improved since the 1950s</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,21,'B')"><span class="letter">B</span><span class="text">because most people get enough vitamin D</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,21,'C')"><span class="letter">C</span><span class="text">because the evidence only applies in Britain</span></label>
+      </div>
+      <div class="mcq-block" data-q="22">
+        <div class="mcq-q"><span class="q-box">22</span> Eliot explains that rising CO2 levels</div>
+        <label class="mcq-option" onclick="selectMCQ(this,22,'A')"><span class="letter">A</span><span class="text">will mean distribution of pollen over a wider area.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,22,'B')"><span class="letter">B</span><span class="text">are having less impact on pollen than milder winters.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,22,'C')"><span class="letter">C</span><span class="text">are responsible for higher quantities of pollen.</span></label>
+      </div>
+      <div class="mcq-block" data-q="23">
+        <div class="mcq-q"><span class="q-box">23</span> What does Beth say about seasonal changes?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,23,'A')"><span class="letter">A</span><span class="text">There is no clear short-term trend for the arrival of spring.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,23,'B')"><span class="letter">B</span><span class="text">In general, spring is likely to continue arriving early.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,23,'C')"><span class="letter">C</span><span class="text">Springs are becoming milder and longer.</span></label>
+      </div>
+      <div class="mcq-block" data-q="24">
+        <div class="mcq-q"><span class="q-box">24</span> What point is made about the plant ragweed?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,24,'A')"><span class="letter">A</span><span class="text">It is spreading to more countries.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,24,'B')"><span class="letter">B</span><span class="text">It is the most widespread cause of allergies globally.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,24,'C')"><span class="letter">C</span><span class="text">It causes the most severe type of allergy.</span></label>
+      </div>
+      <div class="mcq-block" data-q="25">
+        <div class="mcq-q"><span class="q-box">25</span> Why is tree pollen a more serious problem in cities?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,25,'A')"><span class="letter">A</span><span class="text">Trees produce more pollen there.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,25,'B')"><span class="letter">B</span><span class="text">There is less to absorb the tree pollen.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,25,'C')"><span class="letter">C</span><span class="text">There is not enough control over tree-planting.</span></label>
+      </div>
+
+      <div class="section-title" style="margin-top:28px">Questions 26–30</div>
+      <div class="instructions">What comment is made about the seasonal changes in pollen in each of the following European countries? Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–G</strong>, next to questions 26–30.</div>
+      <div class="options-pool" id="pool30">
+        <div class="hint">Tap an option first, then tap a blank below</div>
+        <div class="opt-chip" data-val="A" onclick="pickChip(this,'A')">A. greatest change recorded for oak pollen</div>
+        <div class="opt-chip" data-val="B" onclick="pickChip(this,'B')">B. changes identified for two pollen types only</div>
+        <div class="opt-chip" data-val="C" onclick="pickChip(this,'C')">C. a longer season for grass pollen</div>
+        <div class="opt-chip" data-val="D" onclick="pickChip(this,'D')">D. earlier start dates for all pollen types</div>
+        <div class="opt-chip" data-val="E" onclick="pickChip(this,'E')">E. significant change in start date of birch pollen</div>
+        <div class="opt-chip" data-val="F" onclick="pickChip(this,'F')">F. little difference in start dates</div>
+        <div class="opt-chip" data-val="G" onclick="pickChip(this,'G')">G. information only available for birch pollen</div>
+      </div>
+      <div class="match-area">
+        <div class="match-row"><span class="match-label"><span class="q-box">26</span> Austria</span><div class="drop-zone" data-q="26" onclick="selectDrop(26)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">27</span> France</span><div class="drop-zone" data-q="27" onclick="selectDrop(27)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">28</span> The Netherlands</span><div class="drop-zone" data-q="28" onclick="selectDrop(28)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">29</span> Switzerland</span><div class="drop-zone" data-q="29" onclick="selectDrop(29)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">30</span> UK</span><div class="drop-zone" data-q="30" onclick="selectDrop(30)">Drop answer here</div></div>
+      </div>
+    </div>
+
+    <!-- PART 4 -->
+    <div class="part-panel" id="part4">
+      <div class="section-title">Questions 31–40</div>
+      <div class="section-meta"><span class="practice-badge">Practice this section only</span></div>
+      <div class="instructions">Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer.</div>
+      <div class="notes-card">
+        <div class="heading">Aboriginal Textile Design</div>
+        <div class="subheading">Ernabella Arts Centre</div>
+        <div class="note-line">Artists produce craft and learn new techniques</div>
+        <div class="note-line">Initially, artists produced rugs made from <span class="q-box">31</span><input class="blank" data-q="31" type="text" autocomplete="off" spellcheck="false"></div>
+        <div class="note-line">Later artists made batik and screen-printed fabrics</div>
+        <div class="subheading">Tiwi Designs</div>
+        <div class="note-line">Early designs included <span class="q-box">32</span><input class="blank" data-q="32" type="text" autocomplete="off" spellcheck="false"> images</div>
+        <div class="note-line">Designs are linked to traditional beliefs, e.g. some designs are believed to bring <span class="q-box">33</span><input class="blank" data-q="33" type="text" autocomplete="off" spellcheck="false"></div>
+        <div class="subheading">Jimmy Pike</div>
+        <div class="note-line">Inspired by the Australian landscape, especially the <span class="q-box">34</span><input class="blank" data-q="34" type="text" autocomplete="off" spellcheck="false"></div>
+        <div class="note-line">Started creating art when he was in <span class="q-box">35</span><input class="blank" data-q="35" type="text" autocomplete="off" spellcheck="false"></div>
+        <div class="note-line">His textiles were used to make <span class="q-box">36</span><input class="blank" data-q="36" type="text" autocomplete="off" spellcheck="false"></div>
+        <div class="subheading">Bronwyn Bancroft</div>
+        <div class="note-line">Her work is a modern look at <span class="q-box">37</span><input class="blank" data-q="37" type="text" autocomplete="off" spellcheck="false"> and nature</div>
+        <div class="note-line">1995 - painted a successful Aboriginal athlete's jeans with lizards and a <span class="q-box">38</span><input class="blank" data-q="38" type="text" autocomplete="off" spellcheck="false"></div>
+        <div class="note-line">2001 - designed a 'Journey of a Nation' parade outfit with part of a <span class="q-box">39</span><input class="blank" data-q="39" type="text" autocomplete="off" spellcheck="false"> on it</div>
+        <div class="subheading">Copyright Issues</div>
+        <div class="note-line">Exploiting Aboriginal imagery affects the artists and the cultural group,</div>
+        <div class="note-line">e.g. 'The <span class="q-box">40</span><input class="blank" data-q="40" type="text" autocomplete="off" spellcheck="false"> Case'</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-bar" id="bottomBar">
+  <div class="bottom-inner">
+    <button class="nav-btn" id="prevBtn" onclick="changePart(-1)">←</button>
+    <button class="nav-btn" id="nextBtn" onclick="changePart(1)">→</button>
+    <div class="q-numbers" id="qNumbers"></div>
+    <button class="submit-btn" id="submitBtn" onclick="submitTest()">Submit ✈</button>
+    <button class="btn-result hidden" id="resultBtn" onclick="backToResults()">Result</button>
+  </div>
+</div>
+
+<div class="results-page" id="resultsPage">
+  <div class="report-heading">August 2026 Test 2 – Report</div>
+  <div class="report-summary">
+    <div class="report-score-side"><div class="band-circle"><span id="bandVal">0.0</span><small>Band score</small></div></div>
+    <div class="report-meta">
+      <div class="report-pills"><span class="report-pill">Listening</span><span class="report-pill exam">Exam · Single test</span></div>
+      <div class="results-title">Test complete</div>
+      <div class="results-sub" id="resultsSub">Your listening test result is ready.</div>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="lbl">Correct</div><div class="val" id="statCorrect">0 / 40</div></div>
+    <div class="stat-card"><div class="lbl">Accuracy</div><div class="val" id="statAccuracy">0%</div></div>
+    <div class="stat-card"><div class="lbl">Time</div><div class="val" id="statTime">0 sec</div></div>
+  </div>
+  <div class="results-actions-mid">
+    <button class="btn-details" onclick="showDetailedReport()">📝 Detailed Report</button>
+    <button class="btn-exit" onclick="location.reload()">⌂ Listening Home</button>
+  </div>
+  <div class="answer-review-title">Answer review</div>
+  <div class="review-tabs" id="reviewTabs">
+    <button class="review-tab active" onclick="filterReview('all',this)">All 40</button>
+    <button class="review-tab" onclick="filterReview('correct',this)">Correct <span id="tabCorrect">0</span></button>
+    <button class="review-tab" onclick="filterReview('wrong',this)">Wrong <span id="tabWrong">0</span></button>
+    <button class="review-tab" onclick="filterReview('skip',this)">Skipped <span id="tabSkip">0</span></button>
+  </div>
+  <div id="answerList"></div>
+</div>
+
+<div id="selectionMenu" class="selection-menu hidden" role="toolbar" aria-label="Text highlighting">
+  <button id="menuHighlight" type="button">Highlight</button>
+  <span class="selection-divider" aria-hidden="true"></span>
+  <button id="menuRemove" type="button">Remove</button>
+</div>
+
+<script>
+const ANSWERS = {
+  1:['islip'],2:['school'],3:['computer'],4:['phone'],5:['5.96'],6:['fuel'],7:['discount'],8:['insurance'],9:['12.50'],10:['environment'],
+  11:['B'],12:['B'],13:['C'],14:['A'],15:['B'],16:['A'],
+  17:['D'],18:['C'],19:['F'],20:['E'],
+  21:['C'],22:['C'],23:['A'],24:['A'],25:['B'],
+  26:['G'],27:['B'],28:['A'],29:['D'],30:['C'],
+  31:['wool'],32:['bird'],33:['rain'],34:['desert'],35:['prison'],36:['clothing'],37:['family'],38:['rainbow'],39:['snake'],40:['carpet']
+};
+const MATCH_LABELS = {
+  A:'A. a well-known ski school', B:'B. suitable for beginners', C:'C. Olympics champion training location',
+  D:'D. would-be Olympics Rink', E:'E. good ski facilities', F:'F. popular for many years', G:'G. children provided'
+};
+const POLLEN_LABELS = {
+  A:'A. greatest change recorded for oak pollen', B:'B. changes identified for two pollen types only',
+  C:'C. a longer season for grass pollen', D:'D. earlier start dates for all pollen types',
+  E:'E. significant change in start date of birch pollen', F:'F. little difference in start dates',
+  G:'G. information only available for birch pollen'
+};
+
+const TRANSCRIPTS = {
+1:`Part one.
+You will hear a telephone conversation between a customer who is interested in joining a car club scheme and an agent of the car club.
+First, you have some time to look at questions one to four.
+Now listen carefully and answer questions one to four.
+Good morning, City Wise Car Club, Lorna speaking.
+How can I help you?
+Good morning.
+I was wondering if I could get some more information about joining your car club.
+How does the scheme work exactly?
+Of course.
+Well, the main thing is that each member of the car club has access to our fleet of cars whenever they need one.
+So once you've joined, you just go along and pick one up at a convenient location and drop it off when you're done.
+This means you no longer need to own your own car.
+I've had a look at your website, and it says you have cars in locations all over the UK, but I'd like to know which would be the closest to me.
+Certainly.
+If I can have your postcode, I can tell you that.
+I'm in London.
+So that's NW5 2JX.
+Okay.
+So the closest location would be three streets away on <span class="answer-evidence">Islip</span><span class="q-evidence-tag">Q1</span> Street.
+Sorry.
+Could you spell that, please?
+Certainly.
+That's I-S-L-I-P, Islip Street.
+It's not far from where you live.
+It's less than a mile away.
+Okay.
+I know what you mean.
+<span class="answer-evidence">It's not far from the school where I work.</span><span class="q-evidence-tag">Q2</span>
+And how easy is it to pick up a car?
+Well, once you have your membership card, you just go along to the nearest location and find a car there.
+Then you simply place your membership card over the card reader on the windscreen in order to unlock the car, so then you can just get in.
+Then isn't there a computer inside the car or something?
+Yes.
+<span class="answer-evidence">You enter a number on that,</span><span class="q-evidence-tag">Q3</span> and it releases the immobilization, which means the engine will start.
+Right.
+So how do I book a car?
+The easiest way is online on our website.
+What about by phone?
+<span class="answer-evidence">You can do it that way, but you will need to pay a small surcharge to use this facility.</span><span class="q-evidence-tag">Q4</span>
+Before you hear the rest of the conversation, you have some time to look at questions five to 10.
+Now listen and answer questions five to 10.
+Okay.
+Now what about the cost?
+How much can I expect to pay per hour?
+I've seen various prices advertised, and I'm a little confused.
+Well, it depends on the size of the car among other things, which I'll come to in a minute, but prices start at £3.96 an hour.
+Really?
+As little as that, no matter what vehicle I choose?
+No, sir.
+<span class="answer-evidence">The larger cars cost up to £5.96.</span><span class="q-evidence-tag">Q5</span>
+Right.
+So how does using this scheme mean I save thousands of pounds a year like you say on your website?
+Well, it means you don't need to own your own car.
+So we take into account all the things car owners have to pay.
+But of course, the amount you save depends on the kind of car you drive.
+But I suppose I still have to pay for the fuel, don't I?
+<span class="answer-evidence">Actually, you don't.</span><span class="q-evidence-tag">Q6</span>
+That's all covered in the cost.
+Wow.
+That is good.
+So if I decide to join, do my wife and son also need their own membership cards?
+Yes.
+They will.
+<span class="answer-evidence">However, they will get a discount on the standard rate.</span><span class="q-evidence-tag">Q7</span>
+I should add, though, that there is an additional membership fee of £10 a month for drivers under the age of 20.
+Oh, why's that?
+It seems a bit unfair.
+I know, but I'm afraid we don't have any choice.
+<span class="answer-evidence">It's because for younger drivers we have to pay a lot more for insurance costs.</span><span class="q-evidence-tag">Q8</span>
+Is there any other way of saving money?
+Well, we have a frequent user's card, <span class="answer-evidence">which costs an additional £12.50 per month,</span><span class="q-evidence-tag">Q9</span> but it entitles you to 20% off the hourly rates.
+This means you save more money the more you use the car.
+Okay.
+Now what else do I need to know?
+What about pets?
+Can we take them in the car?
+I'm afraid not.
+There's all sorts of problems with allergies and things.
+Okay.
+That's good to know at least.
+And lastly, we have good green credentials.
+Taking public transport more and only using a car when you really need one <span class="answer-evidence">is better for the environment.</span><span class="q-evidence-tag">Q10</span>
+And that's always a good thing in my wife's size.
+Okay.
+Well, I have all I need.
+Do call back if you have any more questions, and thanks for calling.
+That is the end of part one.
+You now have one minute to check your answers to part one.`,
+2:`Part 2.
+You will hear a man introducing a skiing resort to a group of listeners.
+First, you have some time to look at questions 11 to 16.
+Now listen carefully and answer questions 11 to 16.
+Hello all.
+Welcome to Aspen Ski Resort near Cumbria.
+It is one of my about the resort, and from the first time I visited the place, it was love at first sight.
+Now, when I don't have <span class="answer-evidence">acting jobs</span><span class="q-evidence-tag">Q11</span> to do, I would come here and relax.
+My parents were both geographers, and their profession afforded my siblings and I the opportunity to travel with them all over the world when we were growing up, visiting some of the places I had seen in the television documentaries I had watched.
+<span class="answer-evidence">Their passion kept affecting me,</span><span class="q-evidence-tag">Q12</span> and eventually, I realized that traveling has been something I love for a long time.
+A bit of background on the Aspen Ski Resort.
+The area of Cumbria was first known as a vacation spot in the nineteen twenties.
+However, that was only as a summer vacation spot.
+The area became home to a summer resort in the nineteen thirties.
+<span class="answer-evidence">In the nineteen sixties, with the increasing popularity of downhill skiing, the first British ski resort appeared.</span><span class="q-evidence-tag">Q13</span>
+The Aspen Ski Resort was established soon after in 1968, and the Cumbria area became a popular destination for winter skiing vacations.
+Although snow skiing is the most popular winter activity at the resort, there are also some other popular activities.
+In the spring, summer, and fall seasons, playing golf is easily the favorite activity of most of the resort's guests.
+There are five top ranked courses within a short driving distance of the resort, and the resort offers many packages for visitors during the warmer months.
+Also, throughout the year, many of the resort's guests like to visit the Great Waters Brewing Company, but it is under reconstruction at the moment.
+<span class="answer-evidence">Also, many of our visitors take advantage of skydiving activities offered by a skydiving school, but the school is located in another town,</span><span class="q-evidence-tag">Q14</span> which is about two hour drive from here.
+Some people ask what activities are recommended in the nearby Edinburgh region.
+Many visitors to that popular destination often also visit either the hot springs near the city of Marlborough or the local market in the city of Jameston.
+The hot springs are geothermally heated groundwaters that rise from the crust of the Earth and are enjoyed by folks of all ages.
+However, the price of having a hot spa there is quite high this season.
+<span class="answer-evidence">The Edimor Nature Museum is a great alternative.</span><span class="q-evidence-tag">Q15</span>
+You will see details of the animals which are native to the area.
+Most visitors in the past gave really positive feedback about the museum.
+The market in Jamestown region has a nice selection of fruits and vegetables, which are grown on farms in the area, and also a selection of fresh seafood.
+The market is not open this week.
+Please note that the Aspen Resort sponsors monthly education and entertainment programs, which are open to the public.
+Previous programs have featured mountain walking in Europe and wildlife around the world.
+<span class="answer-evidence">The upcoming entertainment program, which will take place at 7PM, May 18, in the resort's conference center, will be about the landscape of The United Kingdom.</span><span class="q-evidence-tag">Q16</span>
+These events are free to those attending, but seats are available on a first come, first served basis.
+Before you hear the rest of the talk, you have some time to look at questions 17 to 20.
+Now listen and answer questions 17 to 20.
+Finally, let me outline what some of the Cumbria area's other skiing locations are popular for.
+<span class="answer-evidence">Lakeside is the oldest of the area resorts.</span><span class="q-evidence-tag">Q17</span>
+Its popularity barely decreases over the years, and it was recently renovated.
+A newly built ski school there has attracted some attention, and it will be open to the public within a couple of months.
+<span class="answer-evidence">Petersburg is well known as a training site for skiing teams. It's the home training base for Olympic champion Billy Randolph.</span><span class="q-evidence-tag">Q18</span>
+<span class="answer-evidence">Winterton is a resort that is well known as a place for inexperienced skiers.</span><span class="q-evidence-tag">Q19</span>
+It has many different Bunny Hills for new learners, and it doesn't require any good equipment.
+<span class="answer-evidence">El Slops is a resort that will provide you with some special service. They have a certified staff that will care for your kids while you are on the slopes.</span><span class="q-evidence-tag">Q20</span>
+For people who want to enjoy the beauty of nature as well as having some exciting activities, these places are...
+That's the end of section two.
+You now have half a minute to check your answers.`,
+3:`Part 3.
+You will hear two health science students called Elliot and Beth discussing research on climate change and allergies.
+First, you have some time to look at questions 21 to 25.
+Now listen carefully and answer questions 21 to 25.
+Have you had a chance to look at the information for our project yet, Beth?
+I've had a look at most of the stuff on the relationship between climate change and allergies, and at the role played by pollen from flowering plants and trees.
+Yeah.
+Me too.
+The main message is that seasonal allergies seem to be getting worse.
+In just the last twenty years, the amount of pollen that's produced by the flowers on birch trees has tripled, and one in four people suffers from either hay fever or asthma, which is triggered by pollen.
+<span class="answer-evidence">I read something about allergy sufferers being more likely to have a vitamin D deficiency because we no longer take cod liver oil as a vitamin supplement, like many people used to do in the nineteen fifties in Britain. And since then, allergies have quadrupled in most European countries. But it was only in Britain that cod liver oil was so popular, so that argument doesn't really make sense.</span><span class="q-evidence-tag">Q21</span>
+No.
+It doesn't seem that relevant.
+What seems to be happening now is that an increasing number of people are getting their first attack in their forties and fifties.
+That must be because of the link with climate change causing rising temperatures.
+But CO2 levels are seriously affecting pollen counts too.
+As much as milder winters?
+Definitely.
+<span class="answer-evidence">CO2 helps stimulate plant growth. And several recent studies have shown that when plants are exposed to more CO2, they produce more pollen.</span><span class="q-evidence-tag">Q22</span>
+Really?
+So people might experience more severe allergic symptoms in future?
+That's right.
+And another factor is that the pollen season is changing.
+Yes.
+Scientists are predicting spring will come five weeks earlier by 2130.
+<span class="answer-evidence">That's in the long term, but that doesn't mean that spring will come earlier every year. Look at last winter. That was really cold until March and the pollen season was delayed.</span><span class="q-evidence-tag">Q23</span>
+Whereas this year spring came earlier and lasted longer.
+Right.
+And another thing we should mention is ragweed.
+As an example of a plant species moving into new areas as a result of climate change?
+Yes.
+In the US, it's already the major allergen affecting millions of people in August and September. <span class="answer-evidence">But we're starting to see it grow in Europe for the first time,</span><span class="q-evidence-tag">Q24</span> which is really worrying because it's so allergenic.
+The problem with tree pollen is also worse in cities <span class="answer-evidence">because there are so many hard surfaces around and the pollen doesn't get absorbed so much, just stays in the air.</span><span class="q-evidence-tag">Q25</span>
+Yeah.
+Wasn't the pollen shown to be three times higher in one city?
+I think so.
+So because of this, many cities have started to ban the planting of certain types of trees.
+Before you hear the rest of the discussion, you have some time to look at questions 26 to 30.
+Now listen and answer questions 26 to 30.
+So shall we look at the different data tables for seasonal changes for pollen in Europe?
+Okay.
+But I think we should just focus on the trees and plants which we have the most data for.
+So that's oak trees and birch trees and grass.
+Yes, that makes it more manageable.
+Shall we go through the data for each country in detail and pick out anything interesting?
+Alright.
+So, <span class="answer-evidence">starting with Austria. Well, here we've only got data for birch pollen.</span><span class="q-evidence-tag">Q26</span>
+I wonder why there's no data for oak or grass.
+It would be interesting to compare with neighbouring countries.
+True.
+<span class="answer-evidence">The picture in France is unusual.</span><span class="q-evidence-tag">Q27</span>
+Yes.
+The pollen season starts earlier for both oak and birch, but it doesn't start any earlier for grass.
+I wonder why that is.
+In the Netherlands, we've got complete data for all three plants.
+So what does it show?
+<span class="answer-evidence">Grass and birch pollen are only starting a few days earlier, but oak pollen is starting much earlier, eighteen days in fact.</span><span class="q-evidence-tag">Q28</span>
+That's unusual.
+There's not such a big difference in other countries.
+No.
+<span class="answer-evidence">Switzerland's an interesting case. The pollen season starts here earlier than in the past for oak, birch and grass.</span><span class="q-evidence-tag">Q29</span>
+Yeah.
+From twenty one days to fourteen days earlier.
+Yeah.
+The UK shows a different picture again.
+Yeah.
+<span class="answer-evidence">Here the problem is that wet summers have extended the grass pollen season from five weeks to eight weeks,</span><span class="q-evidence-tag">Q30</span> which is bad news for allergy sufferers.
+Right.
+Well, I think we should have another
+That is the end of part three.
+You now have thirty seconds to check your answers to part three.`,
+4:`Part 4.
+You will hear part of a lecture given by an art and design lecturer on the topic of Aboriginal textile design in Australia.
+First, you have some time to look at questions 31 to 40 on page seven.
+Now listen carefully and answer questions 31 to 40.
+The indigenous people of Australia or Aboriginals have a long history of using animal and plant fibers to make a variety of fabric.
+Over the years, their traditional designs and stories have been incorporated into various textiles.
+The Erna Bella Arts Centre is a place where local Aboriginals can produce their traditional craft and also learn new techniques to decorate fabric.
+<span class="answer-evidence">For the first thirty years, the artist crafted rugs working with wool.</span><span class="q-evidence-tag">Q31</span>
+These rugs incorporated their own unique designs.
+However, as they became less economical to produce, the artists were introduced to batik which is an Indonesian method of dyeing textiles.
+Batik is quicker than weaving so many of the Erna Bella artists started to produce it themselves.
+Screen printing was later introduced to the center and Erna Bella's artists were commissioned to produce fabric for furniture that was to be used at popular tourist destinations such as the National Park offices at Uluru.
+Screen printing has also been used successfully by the Tiwi people who live on islands north of Darwin.
+Their company, Tiwi Designs, produces fabric that is inspired by their surroundings.
+<span class="answer-evidence">For example, they incorporated bird motifs into their early designs.</span><span class="q-evidence-tag">Q32</span>
+Tiwi art culture and language are very different from those of mainland Aboriginal groups.
+The patterns on their fabric are related to the beliefs and legends in their culture.
+<span class="answer-evidence">For example, some textile designs are chosen because they are thought to cause rain.</span><span class="q-evidence-tag">Q33</span>
+Another successful Aboriginal Design Company was founded by Jimmy Pike.
+His dynamic prints, paintings and fabrics are greatly influenced by the Australian landscape, <span class="answer-evidence">in particular that of the desert</span><span class="q-evidence-tag">Q34</span> which is often featured in this work.
+Pike worked with acrylic paint, oil pastels and screen printing.
+<span class="answer-evidence">Surprisingly, Jimmy Pike's life as an artist began in prison</span><span class="q-evidence-tag">Q35</span> where he was serving a sentence for murder.
+The art teachers there recognized his talent and gave him the technical skills he needed to become a successful artist.
+After Pike's release, he started his own company aiming to create a product that would sell well commercially but still retain its Aboriginal cultural identity.
+<span class="answer-evidence">Eventually, he decided to bring his artwork onto textiles which were used to produce clothing.</span><span class="q-evidence-tag">Q36</span>
+The designs he selected were transferred onto cotton and had both a strong linear character and a good colour range.
+Bronwyn Bancroft is one of the most successful Aboriginal artists and designers to date.
+She has produced a great deal of artwork and textiles and many of her paintings are held by Australian art galleries.
+<span class="answer-evidence">Her work reflects her Aboriginal roots but always with a contemporary fresh view of family and the natural environment.</span><span class="q-evidence-tag">Q37</span>
+In 1995, she was chosen by a charity organization to paint a pair of jeans owned by Kathy Freeman, a famous Aboriginal Australian athlete.
+<span class="answer-evidence">She used imagery of lizards moving quickly over the Australian terrain and she added a rainbow</span><span class="q-evidence-tag">Q38</span> which represents the optimism that Kathy symbolizes for all Aboriginal people.
+In 2001, she was chosen to design costumes for the opening of the biggest street parade ever held in Australia, the Journey of a Nation parade.
+The people in Bancroft's section of the parade all wore an outfit she designed.
+<span class="answer-evidence">It featured the image of a snake that had no head or tail</span><span class="q-evidence-tag">Q39</span> to represent an ongoing culture.
+Exploitation of creative work can be a problem for any artist and copyright laws exist to protect individual artists from the unauthorized use of his or her work.
+This issue is often more complex for Aboriginal artists as the symbols and motifs used in their designs also hold cultural significance for them.
+An example of this was when a businessman had rugs made overseas incorporating images stolen from Aboriginal paintings.
+<span class="answer-evidence">The carpet case, as it became known,</span><span class="q-evidence-tag">Q40</span> was taken to court where luckily the artists won.
+That is the end of section four.
+You now have half a minute to check your answers.
+That is the end of the listening test.`
+};
+
+function getBand(s){if(s>=39)return 9.0;if(s>=37)return 8.5;if(s>=35)return 8.0;if(s>=32)return 7.5;if(s>=30)return 7.0;if(s>=26)return 6.5;if(s>=23)return 6.0;if(s>=18)return 5.5;if(s>=16)return 5.0;if(s>=13)return 4.5;if(s>=10)return 4.0;if(s>=8)return 3.5;if(s>=6)return 3.0;if(s>=4)return 2.5;return 0.0}
+
+let currentPart=1,timeLeft=30*60,timerInt=null,startTime=Date.now();
+let isReview=false,userAns={},results=null;
+let pickedChip=null,speeds=[1,1.25,1.5,0.75],speedIdx=0,audioReady=false;
+let transcriptLines=[];
+
+/* LEARNER HIGHLIGHT (same as Test 1) */
+const listeningMarkStoreKey='ielts_listening_marks_aug2026_test2_v1';
+const listeningMarkMetaKey='ielts_listening_mark_meta_aug2026_test2_v1';
+let listeningSavedRange=null,listeningRanges=[],listeningHighlightMeta=[];
+const listeningHighlight=('highlights' in CSS && typeof Highlight!=='undefined');
+function listeningRootFor(node){const el=node?.nodeType===3?node.parentElement:node;return el?.closest('#testMain')||null;}
+function listeningRangeAllowed(r){const a=listeningRootFor(r.startContainer),b=listeningRootFor(r.endContainer);if(!a||a!==b||r.collapsed)return false;const forbidden=a.querySelectorAll('input,textarea,select,button,#selectionMenu,.options-pool,.opt-chip');for(const el of forbidden){try{if(r.intersectsNode(el))return false;}catch(e){}}return true;}
+function listeningCaptureRange(){const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return null;const r=sel.getRangeAt(0);return listeningRangeAllowed(r)?r.cloneRange():null;}
+function listeningTextOffset(root,container,offset){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let total=0,n;while((n=walker.nextNode())){if(n===container)return total+offset;total+=n.nodeValue.length;}return null;}
+function listeningRangeOffsets(r){const root=document.getElementById('testMain');if(!root||!r)return null;const start=listeningTextOffset(root,r.startContainer,r.startOffset);const end=listeningTextOffset(root,r.endContainer,r.endOffset);return start===null||end===null?null:{start:Math.min(start,end),end:Math.max(start,end)};}
+function listeningOverlaps(a,b){const x=listeningRangeOffsets(a),y=listeningRangeOffsets(b);return !!(x&&y&&x.start<y.end&&y.start<x.end);}
+function listeningHideMenu(){document.getElementById('selectionMenu')?.classList.add('hidden');}
+function listeningShowMenu(){const r=listeningCaptureRange();if(!r){listeningHideMenu();return;}listeningSavedRange=r;const menu=document.getElementById('selectionMenu'),rect=r.getBoundingClientRect();const marked=listeningRanges.some(x=>listeningOverlaps(x,r));document.getElementById('menuHighlight').disabled=marked;document.getElementById('menuRemove').disabled=!marked;menu.classList.remove('hidden');menu.style.left=Math.max(8,Math.min(rect.left,window.innerWidth-menu.offsetWidth-8))+'px';menu.style.top=Math.min(window.innerHeight-menu.offsetHeight-8,rect.bottom+8)+'px';}
+function listeningNodeAtOffset(root,wanted){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let total=0,n;while((n=walker.nextNode())){const end=total+n.nodeValue.length;if(wanted<=end)return{node:n,offset:Math.max(0,wanted-total)};total=end;}return null;}
+function listeningSerializeMarks(){const root=document.getElementById('testMain');if(!root)return;const data=listeningRanges.map(r=>{const a=listeningTextOffset(root,r.startContainer,r.startOffset),b=listeningTextOffset(root,r.endContainer,r.endOffset);return a===null||b===null?null:[a,b];}).filter(Boolean);try{localStorage.setItem(listeningMarkStoreKey,JSON.stringify(data));localStorage.setItem(listeningMarkMetaKey,JSON.stringify(listeningHighlightMeta));}catch(e){}}
+function listeningMetaForRange(r){const el=r.startContainer.nodeType===3?r.startContainer.parentElement:r.startContainer;const panel=el?.closest('.part-panel');const part=panel?.id?.match(/part(\d+)/)?.[1]||'Unknown';return {part, text:r.toString().replace(/\s+/g,' ').trim()};}
+function listeningPaintMarks(){if(!listeningHighlight)return;CSS.highlights.delete('learner-yellow');if(listeningRanges.length)CSS.highlights.set('learner-yellow',new Highlight(...listeningRanges));}
+function listeningRestoreMarks(){const root=document.getElementById('testMain');if(!root)return;try{const data=JSON.parse(localStorage.getItem(listeningMarkStoreKey)||'[]');listeningRanges=data.map(pair=>{const a=listeningNodeAtOffset(root,pair[0]),b=listeningNodeAtOffset(root,pair[1]);if(!a||!b)return null;const r=document.createRange();r.setStart(a.node,a.offset);r.setEnd(b.node,b.offset);return r;}).filter(Boolean);try{listeningHighlightMeta=JSON.parse(localStorage.getItem(listeningMarkMetaKey)||'[]');}catch(e){listeningHighlightMeta=[];}if(!listeningHighlightMeta.length)listeningHighlightMeta=listeningRanges.map(listeningMetaForRange);listeningPaintMarks();}catch(e){listeningRanges=[];listeningPaintMarks();}}
+function listeningApplyHighlight(){const r=listeningSavedRange||listeningCaptureRange();if(!r||!listeningRangeAllowed(r))return;if(listeningRanges.some(x=>listeningOverlaps(x,r))){listeningHideMenu();return;}const saved=r.cloneRange();listeningRanges.push(saved);listeningHighlightMeta.push(listeningMetaForRange(saved));listeningPaintMarks();window.getSelection()?.removeAllRanges();listeningSavedRange=null;listeningHideMenu();listeningSerializeMarks();}
+function listeningRemoveHighlight(){const r=listeningSavedRange||listeningCaptureRange();if(!r||!listeningRangeAllowed(r))return;const before=listeningRanges.length;const keep=[];listeningRanges.forEach((markedRange,index)=>{if(!listeningOverlaps(markedRange,r))keep.push({range:markedRange,meta:listeningHighlightMeta[index]||listeningMetaForRange(markedRange)});});listeningRanges=keep.map(x=>x.range);listeningHighlightMeta=keep.map(x=>x.meta);if(before===listeningRanges.length){listeningHideMenu();return;}listeningPaintMarks();window.getSelection()?.removeAllRanges();listeningSavedRange=null;listeningHideMenu();listeningSerializeMarks();}
+document.addEventListener('selectionchange',()=>{clearTimeout(window._listeningSelectionTimer);window._listeningSelectionTimer=setTimeout(listeningShowMenu,130);});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#selectionMenu')&&!window.getSelection()?.toString())listeningHideMenu();});
+
+function init(){
+  buildQNumbers();
+  document.querySelectorAll('.blank').forEach(inp=>inp.addEventListener('input',updateAnswered));
+  const a=document.getElementById('audio');
+  a.addEventListener('timeupdate',updateProgress);
+  a.addEventListener('loadedmetadata',onAudioReady);
+  a.addEventListener('canplay',onAudioReady);
+  a.addEventListener('error',()=>{document.getElementById('audioStatus').textContent='No audio file — use “Load Audio File” button.';});
+  a.addEventListener('timeupdate',updateTranscriptHighlight);
+  a.addEventListener('seeked',updateTranscriptHighlight);
+  document.getElementById('menuHighlight')?.addEventListener('mousedown',e=>e.preventDefault());
+  document.getElementById('menuRemove')?.addEventListener('mousedown',e=>e.preventDefault());
+  document.getElementById('menuHighlight')?.addEventListener('click',listeningApplyHighlight);
+  document.getElementById('menuRemove')?.addEventListener('click',listeningRemoveHighlight);
+  listeningRestoreMarks();
+  startTimer();
+  goPart(1);
+}
+function onAudioReady(){const a=document.getElementById('audio');if(a.duration&&!isNaN(a.duration)){audioReady=true;document.getElementById('audioStatus').textContent='Audio ready ✓';document.getElementById('timeDisplay').textContent=`0:00 / ${fmt(a.duration)}`;}}
+function loadAudioFile(input){const file=input.files[0];if(!file)return;const a=document.getElementById('audio');a.src=URL.createObjectURL(file);a.load();document.getElementById('audioStatus').textContent='Loading: '+file.name;a.oncanplay=()=>{audioReady=true;document.getElementById('audioStatus').textContent='Audio ready ✓ ('+file.name+')';document.getElementById('timeDisplay').textContent=`0:00 / ${fmt(a.duration)}`;};}
+function buildQNumbers(){const wrap=document.getElementById('qNumbers');wrap.innerHTML='';const ranges={1:[1,10],2:[11,20],3:[21,30],4:[31,40]};const [from,to]=ranges[currentPart];for(let i=from;i<=to;i++){const b=document.createElement('button');b.className='q-num-btn';b.textContent=i;b.dataset.q=i;b.onclick=()=>jumpQ(i);wrap.appendChild(b);}updateAnswered();}
+function startTimer(){timerInt=setInterval(()=>{timeLeft--;const m=Math.floor(timeLeft/60),s=timeLeft%60;document.getElementById('timerText').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;if(timeLeft<=0){clearInterval(timerInt);submitTest();}},1000);}
+function togglePlay(){const a=document.getElementById('audio');if(!audioReady){alert('Please load the audio file first using “Load Audio File” button.');return;}const btn=document.getElementById('playBtn');if(a.paused){a.play();btn.textContent='❚❚';}else{a.pause();btn.textContent='▶';}}
+function updateProgress(){const a=document.getElementById('audio');if(!a.duration)return;document.getElementById('progressFill').style.width=(a.currentTime/a.duration*100)+'%';document.getElementById('timeDisplay').textContent=`${fmt(a.currentTime)} / ${fmt(a.duration)}`;}
+function seekAudio(e){const a=document.getElementById('audio');if(!a.duration)return;const rect=e.currentTarget.getBoundingClientRect();a.currentTime=((e.clientX-rect.left)/rect.width)*a.duration;}
+function cycleSpeed(){speedIdx=(speedIdx+1)%speeds.length;document.getElementById('audio').playbackRate=speeds[speedIdx];document.getElementById('speedBtn').textContent=speeds[speedIdx]+'x';}
+function fmt(s){if(!s||isNaN(s))return '0:00';return `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;}
+
+function goPart(n){
+  currentPart=n;
+  document.querySelectorAll('.part-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('part'+n).classList.add('active');
+  document.getElementById('audioPartLabel').textContent='Part '+n+':';
+  document.getElementById('prevBtn').disabled=n===1;
+  document.getElementById('nextBtn').disabled=n===4;
+  buildQNumbers();
+  const top=document.getElementById('splitTranscript');
+  if(top){top.innerHTML=formatTranscript(TRANSCRIPTS[n]||'',n);collectTranscriptLines();}
+  if(typeof listeningPaintMarks==='function')requestAnimationFrame(()=>listeningPaintMarks());
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function changePart(d){const n=currentPart+d;if(n>=1&&n<=4)goPart(n);}
+function jumpQ(q){let p=1;if(q>=11&&q<=20)p=2;else if(q>=21&&q<=30)p=3;else if(q>=31)p=4;goPart(p);document.querySelectorAll('.q-num-btn').forEach(b=>b.classList.remove('current'));const btn=document.querySelector(`.q-num-btn[data-q="${q}"]`);if(btn)btn.classList.add('current');const el=document.querySelector(`[data-q="${q}"]`);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
+function selectMCQ(el,q,val){if(isReview)return;el.closest('.mcq-block').querySelectorAll('.mcq-option').forEach(o=>o.classList.remove('selected'));el.classList.add('selected');userAns[q]=val;updateAnswered();}
+function pickChip(chip,val){if(isReview)return;document.querySelectorAll('.opt-chip').forEach(c=>c.classList.remove('picked'));chip.classList.add('picked');pickedChip=val;}
+function selectDrop(q){
+  if(isReview)return;
+  const zone=document.querySelector(`.drop-zone[data-q="${q}"]`);
+  const poolId = q<=20 ? 'pool20' : (q>=26&&q<=30 ? 'pool30' : null);
+  const pool = poolId ? document.getElementById(poolId) : null;
+  if(!pickedChip){
+    if(zone.classList.contains('has-value')){
+      const old=zone.dataset.val;
+      zone.textContent='Drop answer here';zone.classList.remove('has-value');delete zone.dataset.val;delete userAns[q];
+      if(pool) pool.querySelectorAll('.opt-chip').forEach(c=>{if(c.dataset.val===old)c.classList.remove('used');});
+      updateAnswered();
+    }
+    return;
+  }
+  const labels=q<=20?MATCH_LABELS:POLLEN_LABELS;
+  if(zone.dataset.val && pool){
+    pool.querySelectorAll('.opt-chip').forEach(c=>{if(c.dataset.val===zone.dataset.val)c.classList.remove('used');});
+  }
+  zone.textContent=labels[pickedChip]||pickedChip;
+  zone.classList.add('has-value');zone.dataset.val=pickedChip;userAns[q]=pickedChip;
+  if(pool){
+    pool.querySelectorAll('.opt-chip').forEach(c=>{
+      c.classList.remove('picked');
+      if(c.dataset.val===pickedChip)c.classList.add('used');
+    });
+  }
+  pickedChip=null;updateAnswered();
+}
+function updateAnswered(){document.querySelectorAll('.blank').forEach(inp=>{if(inp.value.trim())userAns[inp.dataset.q]=inp.value.trim();else delete userAns[inp.dataset.q];});document.querySelectorAll('.q-num-btn').forEach(btn=>{const q=parseInt(btn.dataset.q);const answered=!!userAns[q];btn.classList.toggle('answered',answered&&!isReview);});}
+function normalize(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'').trim();}
+function isCorrect(q,val){const key=ANSWERS[q];if(!key)return false;return key.some(k=>normalize(k)===normalize(val||''));}
+
+function submitTest(){
+  listeningSerializeMarks();
+  updateAnswered();
+  clearInterval(timerInt);
+  document.getElementById('audio').pause();
+  document.getElementById('playBtn').textContent='▶';
+  let total=0,wrong=0,skip=0;
+  const byPart={1:0,2:0,3:0,4:0};
+  const detail={};
+  for(let q=1;q<=40;q++){
+    const u=userAns[q];const ok=isCorrect(q,u||'');
+    const skipped=!u||(typeof u==='string'&&!u.trim());
+    detail[q]={user:u||'',correct:ok,key:ANSWERS[q],skip:skipped};
+    if(skipped)skip++;
+    else if(ok){total++;if(q<=10)byPart[1]++;else if(q<=20)byPart[2]++;else if(q<=30)byPart[3]++;else byPart[4]++;}
+    else wrong++;
+  }
+  results={total,wrong,skip,byPart,detail};
+  const elapsedSeconds=Math.max(0,Math.floor((Date.now()-startTime)/1000));
+  const elapsed=elapsedSeconds<60?`${elapsedSeconds} sec`:`${Math.floor(elapsedSeconds/60)} min ${String(elapsedSeconds%60).padStart(2,'0')} sec`;
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('bottomBar').classList.add('hidden');
+  document.getElementById('audioBar').classList.add('hidden');
+  document.getElementById('topbar').style.display='none';
+  document.getElementById('bandVal').textContent=getBand(total).toFixed(1);
+  document.getElementById('resultsSub').textContent=total===40?'Excellent work! You answered every question correctly.':'Review your answers below to see where marks were gained or lost.';
+  document.getElementById('statCorrect').textContent=total+' / 40';
+  document.getElementById('statAccuracy').textContent=Math.round(total/40*100)+'%';
+  document.getElementById('statTime').textContent=elapsed;
+  document.getElementById('tabCorrect').textContent=total;
+  document.getElementById('tabWrong').textContent=wrong;
+  document.getElementById('tabSkip').textContent=skip;
+  renderAnswerList('all');
+  document.getElementById('resultsPage').classList.add('show');
+  window.scrollTo({top:0});
+}
+function filterReview(mode,btn){document.querySelectorAll('.review-tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');renderAnswerList(mode);}
+function renderAnswerList(mode){
+  const list=document.getElementById('answerList');let html='';
+  for(let q=1;q<=40;q++){
+    const d=results.detail[q];if(!d)continue;
+    if(mode==='correct'&&!d.correct)continue;
+    if(mode==='wrong'&&(d.correct||d.skip))continue;
+    if(mode==='skip'&&!d.skip)continue;
+    let badge=d.skip?'<span class="badge-skip">Skipped</span>':d.correct?'<span class="badge-correct">✓ Correct</span>':'<span class="badge-wrong">✕ Wrong</span>';
+    let cls=d.skip?'skip-item':d.correct?'':'wrong-item';
+    const keyStr=Array.isArray(d.key)?d.key.join(' / '):d.key;
+    const userStr=d.user||'—';
+    html+=`<div class="answer-item ${cls}">
+      <div class="q-header"><span class="num">Question ${q}</span>${badge}</div>
+      <div class="ans-row">
+        <div class="ans-box ${d.correct?'correct-ans':(d.skip?'':'wrong-ans')}"><div class="lbl">Your answer</div><div class="val">${userStr}</div></div>
+        <div class="ans-box correct-ans"><div class="lbl">Correct answer</div><div class="val">${keyStr}</div></div>
+      </div>
+    </div>`;
+  }
+  list.innerHTML=html||'<p style="color:#64748b;text-align:center;padding:20px">No items</p>';
+}
+
+function formatTranscript(t,partNum){
+  const partStarts={1:0,2:420,3:780,4:1200};
+  const partEnds={1:420,2:780,3:1200,4:1800};
+  const p=partNum||currentPart||1;
+  const lines=String(t).split('\n').map(l=>l.trim()).filter(Boolean);
+  const start=partStarts[p]||0;const end=partEnds[p]||(start+300);
+  const span=Math.max(1,end-start);
+  return lines.map((line,i)=>{
+    const t0=Math.floor(start+(i/Math.max(1,lines.length))*span*0.95);
+    const has=line.includes('answer-evidence')||line.includes('q-evidence-tag');
+    return `<div class="transcript-line markable${has?' has-answer':''}" data-start="${t0}" onclick="playFromLine(this)">${line}</div>`;
+  }).join('');
+}
+function collectTranscriptLines(){transcriptLines=Array.from(document.querySelectorAll('#splitTranscript .transcript-line'));}
+function playFromLine(el){const a=document.getElementById('audio');if(!a)return;if(!audioReady){alert('Please load the audio file first using “Load Audio File” button.');return;}const t=parseFloat(el.dataset.start)||0;try{a.currentTime=t;a.play();const btn=document.getElementById('playBtn');if(btn)btn.textContent='❚❚';}catch(e){}transcriptLines.forEach(l=>l.classList.remove('active-line'));el.classList.add('active-line');el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function updateTranscriptHighlight(){if(!isReview||!transcriptLines.length)return;const a=document.getElementById('audio');if(!a)return;const t=a.currentTime||0;let current=null;for(let i=0;i<transcriptLines.length;i++){const line=transcriptLines[i];const start=parseFloat(line.dataset.start)||0;const next=transcriptLines[i+1]?parseFloat(transcriptLines[i+1].dataset.start):Infinity;if(t>=start&&t<next){current=line;break;}}if(current&&!current.classList.contains('active-line')){transcriptLines.forEach(l=>l.classList.remove('active-line'));current.classList.add('active-line');current.scrollIntoView({behavior:'smooth',block:'nearest'});}}
+function clearAttempt(){if(!confirm('Clear all answers and highlights and start this test again?'))return;try{localStorage.removeItem(listeningMarkStoreKey);localStorage.removeItem(listeningMarkMetaKey);}catch(e){}location.reload();}
+function backToResults(){document.getElementById('testArea').classList.add('hidden');document.getElementById('bottomBar').classList.add('hidden');document.getElementById('audioBar').classList.add('hidden');document.getElementById('topbar').style.display='none';document.getElementById('reviewBanner').classList.remove('show');const rb=document.getElementById('resultBtn');if(rb)rb.classList.add('hidden');document.getElementById('resultsPage').classList.add('show');window.scrollTo({top:0});}
+function showDetailedReport(){
+  isReview=true;
+  document.getElementById('resultsPage').classList.remove('show');
+  document.getElementById('testArea').classList.remove('hidden');
+  document.getElementById('bottomBar').classList.remove('hidden');
+  document.getElementById('audioBar').classList.remove('hidden');
+  document.getElementById('topbar').style.display='flex';
+  document.getElementById('reviewBanner').classList.add('show');
+  document.getElementById('submitBtn').classList.add('hidden');
+  const rb=document.getElementById('resultBtn');if(rb)rb.classList.remove('hidden');
+  document.getElementById('audioLoadRow').classList.add('hidden');
+  const main=document.getElementById('testMain');
+  const wrap=document.createElement('div');
+  wrap.className='split-wrap';wrap.id='splitWrap';
+  wrap.innerHTML=`
+    <div class="split-top" id="splitTranscript">${formatTranscript(TRANSCRIPTS[1],1)}</div>
+    <div class="split-handle" id="splitHandle"></div>
+    <div class="split-bottom" id="splitBottom"></div>`;
+  const bottom=wrap.querySelector('#splitBottom');
+  while(main.firstChild)bottom.appendChild(main.firstChild);
+  main.appendChild(wrap);
+  main.style.padding='0';main.style.maxWidth='100%';
+  collectTranscriptLines();
+  if(typeof listeningPaintMarks==='function'){requestAnimationFrame(()=>{listeningPaintMarks();requestAnimationFrame(()=>listeningPaintMarks());});}
+  const handle=document.getElementById('splitHandle');
+  const topEl=document.getElementById('splitTranscript');
+  let dragging=false;
+  handle.addEventListener('mousedown',()=>dragging=true);
+  handle.addEventListener('touchstart',()=>dragging=true,{passive:true});
+  window.addEventListener('mousemove',e=>{if(!dragging)return;const rect=wrap.getBoundingClientRect();let h=e.clientY-rect.top;h=Math.max(60,Math.min(h,rect.height-120));topEl.style.maxHeight=h+'px';topEl.style.height=h+'px';});
+  window.addEventListener('touchmove',e=>{if(!dragging)return;const rect=wrap.getBoundingClientRect();let h=e.touches[0].clientY-rect.top;h=Math.max(60,Math.min(h,rect.height-120));topEl.style.maxHeight=h+'px';topEl.style.height=h+'px';},{passive:true});
+  window.addEventListener('mouseup',()=>dragging=false);
+  window.addEventListener('touchend',()=>dragging=false);
+  document.querySelectorAll('.blank').forEach(i=>i.disabled=true);
+  document.querySelectorAll('.opt-chip').forEach(c=>{c.style.pointerEvents='none';c.classList.remove('used');});
+  document.querySelectorAll('.blank').forEach(inp=>{const q=inp.dataset.q;const d=results.detail[q];if(!d)return;inp.value=d.user||'';if(d.correct)inp.classList.add('correct');else if(!d.skip){inp.classList.add('incorrect');const tag=document.createElement('span');tag.className='correct-tag';tag.textContent='✓ '+d.key[0];inp.parentNode.insertBefore(tag,inp.nextSibling);}else{const tag=document.createElement('span');tag.className='correct-tag';tag.textContent='✓ '+d.key[0];inp.parentNode.insertBefore(tag,inp.nextSibling);}});
+  [11,12,13,14,15,16,21,22,23,24,25].forEach(q=>{const d=results.detail[q];if(!d)return;const block=document.querySelector(`.mcq-block[data-q="${q}"]`);if(!block)return;block.querySelectorAll('.mcq-option').forEach(opt=>{const letter=opt.querySelector('.letter').textContent;if(letter===d.key[0])opt.classList.add('correct-opt');if(d.user&&letter===d.user){opt.classList.add('selected');if(!d.correct)opt.classList.add('wrong-opt');}});});
+  [17,18,19,20,26,27,28,29,30].forEach(q=>{const d=results.detail[q];if(!d)return;const zone=document.querySelector(`.drop-zone[data-q="${q}"]`);if(d.user){const labels=q<=20?MATCH_LABELS:POLLEN_LABELS;zone.textContent=labels[d.user]||d.user;zone.classList.add('has-value');}if(d.correct)zone.classList.add('correct');else{zone.classList.add('incorrect');const tag=document.createElement('span');tag.className='correct-tag';tag.textContent='✓ '+d.key[0];zone.parentNode.appendChild(tag);}});
+  document.querySelectorAll('.q-num-btn').forEach(btn=>{const q=parseInt(btn.dataset.q);btn.classList.remove('answered');const d=results.detail[q];if(d){if(d.correct)btn.classList.add('correct');else if(!d.skip)btn.classList.add('wrong');}});
+  goPart(1);
+  updateTranscriptHighlight();
+}
+init();
+</script>
+</body>
+</html>

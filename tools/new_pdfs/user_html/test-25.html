@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>IELTS Listening – August 2026 Test 3</title>
+<style>
+/* একই CSS */
+:root{--primary:#2563eb;--success:#16a34a;--success-bg:#dcfce7;--danger:#dc2626;--danger-bg:#fee2e2;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-300:#cbd5e1;--gray-500:#64748b;--gray-700:#334155;--gray-900:#0f172a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#fff;color:var(--gray-900);line-height:1.45;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;padding:8px 12px;height:48px}
+.exit-btn{background:var(--gray-100);border:none;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--gray-700);cursor:pointer}
+.clear-top-btn{background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;color:#be123c;cursor:pointer;margin-left:6px}
+.timer{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+.timer .dot{width:8px;height:8px;background:#22c55e;border-radius:50%}
+.audio-bar{background:#f0f7ff;border-bottom:1px solid #dbeafe;padding:8px 12px;position:sticky;top:48px;z-index:90}
+.audio-row{display:flex;align-items:center;gap:8px}
+.part-label{font-weight:600;font-size:14px;white-space:nowrap}
+.play-btn{width:34px;height:34px;border-radius:50%;border:none;background:var(--primary);color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.time-display{font-size:12px;color:var(--gray-500);min-width:72px;white-space:nowrap}
+.progress-wrap{flex:1;height:5px;background:#bfdbfe;border-radius:3px;position:relative;cursor:pointer;min-width:40px}
+.progress-fill{height:100%;background:var(--primary);border-radius:3px;width:0%}
+.speed-btn{background:var(--gray-100);border:none;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600;cursor:pointer}
+.audio-load-row{margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.audio-load-row label{font-size:12px;color:var(--primary);font-weight:600;cursor:pointer;background:#eff6ff;padding:4px 10px;border-radius:6px;border:1px solid #bfdbfe}
+.audio-status{font-size:11px;color:var(--gray-500)}
+.split-wrap{display:flex;flex-direction:column;height:calc(100vh - 160px)}
+.split-top{overflow-y:auto;background:#fafafa;border-bottom:2px solid var(--gray-200);padding:12px 16px;font-size:13px;line-height:1.55;color:var(--gray-700);max-height:38vh;min-height:80px}
+.split-handle{height:14px;background:var(--gray-100);cursor:ns-resize;display:flex;align-items:center;justify-content:center;border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);user-select:none;flex-shrink:0}
+.split-handle::before{content:'';width:40px;height:4px;background:var(--gray-300);border-radius:2px}
+.split-bottom{flex:1;overflow-y:auto;padding:12px 16px 120px}
+.transcript-line{margin-bottom:5px;cursor:pointer;border-radius:4px;padding:4px 6px;transition:background .15s}
+.transcript-line:hover{background:#f1f5f9}
+.transcript-line.active-line{background:#dbeafe;outline:1px solid #93c5fd}
+.transcript-line.has-answer{background:#f0fdf4;border-left:3px solid #16a34a;padding:6px 8px;margin:6px 0}
+.transcript-line.active-line.has-answer{background:#bbf7d0;outline:1px solid #16a34a}
+.answer-evidence{background:#bbf7d0;color:#14532d;border-radius:3px;padding:1px 2px;font-weight:600;text-decoration:underline;text-decoration-color:#16a34a;text-underline-offset:3px}
+.q-evidence-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:10px;background:#16a34a;color:#fff;font-size:11px;font-weight:700;vertical-align:middle}
+.main{max-width:680px;margin:0 auto;padding:16px 16px 130px}
+.section-title{font-size:16px;font-weight:700;margin-bottom:4px}
+.section-meta{font-size:13px;color:var(--gray-500);margin-bottom:10px}
+.practice-badge{background:#eff6ff;color:var(--primary);font-size:11px;font-weight:600;padding:2px 8px;border-radius:12px}
+.instructions{font-size:14px;color:var(--gray-700);margin-bottom:14px;line-height:1.5}
+.instructions strong{color:var(--gray-900)}
+.notes-card{background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.notes-card .heading{font-weight:700;font-size:15px;margin-bottom:12px}
+.notes-card .subheading{font-weight:600;font-size:14px;margin:14px 0 8px;color:var(--gray-700)}
+.note-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:10px 0;font-size:14.5px;line-height:1.6}
+.q-box{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 5px;background:var(--gray-900);color:#fff;font-size:12px;font-weight:700;border-radius:4px;margin:0 3px}
+.blank{display:inline-block;border:1.5px solid var(--gray-300);border-radius:6px;padding:5px 10px;min-width:110px;max-width:170px;font-size:14px;outline:none;background:#fff}
+.blank:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.blank.correct{border-color:var(--success);background:var(--success-bg);color:#166534;font-weight:600}
+.blank.incorrect{border-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.correct-tag{display:inline-block;font-size:12px;color:var(--success);font-weight:600;margin-left:6px}
+.mcq-block{margin-bottom:22px}
+.mcq-q{font-size:14.5px;font-weight:500;margin-bottom:10px;display:flex;gap:8px;align-items:flex-start}
+.mcq-option{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:4px 0;border-radius:10px;cursor:pointer;border:1.5px solid transparent}
+.mcq-option:hover{background:var(--gray-50)}
+.mcq-option .letter{width:28px;height:28px;border-radius:50%;border:2px solid var(--gray-300);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--gray-500);flex-shrink:0}
+.mcq-option.selected .letter{background:var(--primary);border-color:var(--primary);color:#fff}
+.mcq-option.correct-opt{background:var(--success-bg);border-color:#86efac}
+.mcq-option.correct-opt .letter{background:var(--success);border-color:var(--success);color:#fff}
+.mcq-option.wrong-opt{background:var(--danger-bg);border-color:#fca5a5}
+.mcq-option.wrong-opt .letter{background:var(--danger);border-color:var(--danger);color:#fff}
+.mcq-option .text{font-size:14px}
+.match-row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+.match-label{font-size:14px;min-width:100px}
+.drop-zone{border:1.5px dashed var(--gray-300);border-radius:8px;padding:8px 12px;min-width:150px;min-height:38px;font-size:13.5px;color:var(--gray-500);display:flex;align-items:center;gap:6px;cursor:pointer;background:#fafafa}
+.drop-zone.has-value{border-style:solid;border-color:var(--primary);background:#eff6ff;color:var(--gray-900);font-weight:500}
+.drop-zone.correct{border-color:var(--success);background:var(--success-bg);color:#166534}
+.drop-zone.incorrect{border-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.options-pool{margin-top:14px;background:var(--gray-50);border-radius:12px;padding:12px;border:1px solid var(--gray-200);margin-bottom:16px}
+.options-pool .hint{font-size:12px;color:var(--gray-500);margin-bottom:8px}
+.opt-chip{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--gray-200);border-radius:8px;padding:10px 14px;margin:5px 0;font-size:14px;cursor:pointer}
+.opt-chip:hover{border-color:var(--primary);background:#eff6ff}
+.opt-chip.picked{background:#dbeafe;border-color:var(--primary)}
+.opt-chip.used{opacity:.35;pointer-events:none}
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fff;border-top:1px solid var(--gray-200);padding:8px 10px 10px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.bottom-inner{display:flex;align-items:center;gap:6px;max-width:720px;margin:0 auto}
+.nav-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--gray-200);background:#fff;font-size:15px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.nav-btn:disabled{opacity:.3}
+.q-numbers{display:flex;flex-wrap:nowrap;gap:3px;flex:1;overflow-x:auto;padding:2px 0;-webkit-overflow-scrolling:touch}
+.q-num-btn{width:26px;height:26px;border-radius:6px;flex-shrink:0;border:1px solid var(--gray-200);background:#fff;font-size:10px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-700)}
+.q-num-btn.answered{background:var(--gray-700);color:#fff;border-color:var(--gray-700)}
+.q-num-btn.correct{background:var(--success);color:#fff;border-color:var(--success)}
+.q-num-btn.wrong{background:var(--danger);color:#fff;border-color:var(--danger)}
+.q-num-btn.current{outline:2px solid var(--primary);outline-offset:1px}
+.submit-btn{background:#16a34a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.results-page{display:none;max-width:680px;margin:0 auto;padding:22px 16px 40px;color:#111827}
+.results-page.show{display:block}
+.report-heading{font-size:20px;font-weight:750;padding:0 2px 16px;border-bottom:1px solid #e5e7eb;margin-bottom:18px}
+.report-summary{display:grid;grid-template-columns:174px 1fr;gap:18px;align-items:center;margin-bottom:22px}
+.band-circle{width:150px;height:150px;border-radius:50%;border:8px solid #e2e8f0;border-right-color:#2563eb;border-top-color:#2563eb;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#111827;margin:0}
+.band-circle small{font-size:13px;font-weight:500;color:#64748b}
+.report-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.report-pill{background:#eff6ff;color:#1d4ed8;border-radius:18px;padding:7px 13px;font-size:13px;font-weight:650}
+.report-pill.exam{background:#f1f5f9;color:#475569}
+.results-title{text-align:left;font-size:25px;font-weight:800;margin-bottom:7px}
+.results-sub{text-align:left;font-size:15px;color:#64748b;line-height:1.45;margin:0}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 22px;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;background:#fff}
+.stat-card{background:#fff;border-right:1px solid #e5e7eb;padding:17px 18px;text-align:left}
+.stat-card:last-child{border-right:0}
+.stat-card .val{font-size:25px;font-weight:800;color:#111827}
+.stat-card .lbl{font-size:14px;color:#64748b;margin-top:2px}
+.answer-review-title{font-size:22px;font-weight:800;margin:26px 0 12px}
+.results-actions-mid{display:flex;gap:10px;margin:0 0 16px}
+.results-actions-mid button{flex:1;padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:none}
+.btn-details{background:var(--primary);color:#fff}
+.btn-exit{background:var(--gray-100);color:var(--gray-700)}
+.btn-result{background:#0f172a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.review-tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding:6px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:17px}
+.review-tab{flex:1;white-space:nowrap;padding:12px 14px;border-radius:12px;border:0;font-size:14px;font-weight:700;background:transparent;color:#475569;cursor:pointer}
+.review-tab.active{background:#111827;color:#fff}
+.answer-item{background:#fff;border:1px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:8px}
+.answer-item.wrong-item{border-color:#fecaca;background:#fff5f5}
+.answer-item.skip-item{border-color:#fde68a;background:#fffbeb}
+.answer-item .q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.answer-item .num{font-weight:700;font-size:14px}
+.badge-correct{background:var(--success-bg);color:#166534;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.badge-wrong{background:var(--danger-bg);color:#991b1b;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.badge-skip{background:#fef3c7;color:#92400e;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.ans-row{display:flex;gap:8px;flex-wrap:wrap}
+.ans-box{flex:1;min-width:120px;background:var(--gray-50);border-radius:8px;padding:8px 10px}
+.ans-box .lbl{font-size:10px;color:var(--gray-500);text-transform:uppercase;font-weight:600;margin-bottom:2px}
+.ans-box .val{font-size:14px;font-weight:500}
+.ans-box.correct-ans{background:var(--success-bg)}
+.ans-box.wrong-ans{background:var(--danger-bg)}
+.review-banner{display:none;background:#fef3c7;color:#92400e;text-align:center;padding:8px;font-size:13px;font-weight:600;position:sticky;top:0;z-index:95}
+.review-banner.show{display:block}
+.hidden{display:none!important}
+.part-panel{display:none}
+.part-panel.active{display:block}
+::highlight(learner-yellow){background-color:#fde047;color:inherit}
+.selection-menu{position:fixed;z-index:9999;display:flex;align-items:stretch;gap:0;padding:5px;background:#050505;border:1px solid #111;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.selection-menu.hidden{display:none!important}
+.selection-menu button{border:0;border-radius:5px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer;background:#050505;color:#fff}
+.selection-menu button:disabled{opacity:.38;cursor:default}
+.selection-divider{width:1px;background:#737373;margin:3px 4px}
+.transcript-line{cursor:text;border-radius:4px;padding:2px 3px}
+.markable{user-select:text;-webkit-user-select:text}
+</style>
+</head>
+<body>
+<div class="review-banner" id="reviewBanner">Detailed Report · Green sentences = answers · Click line to play audio</div>
+<div class="topbar" id="topbar">
+  <div style="display:flex;align-items:center">
+    <button class="exit-btn" onclick="if(confirm('Exit test?')) location.reload()">← Exit</button>
+    <button class="clear-top-btn" onclick="clearAttempt()">Clear</button>
+  </div>
+  <div class="timer"><span class="dot"></span> <span id="timerText">30:00</span></div>
+  <div style="width:60px"></div>
+</div>
+<div class="audio-bar" id="audioBar">
+  <div class="audio-row">
+    <span class="part-label" id="audioPartLabel">Part 1:</span>
+    <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+    <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+    <div class="progress-wrap" id="progressWrap" onclick="seekAudio(event)"><div class="progress-fill" id="progressFill"></div></div>
+    <button class="speed-btn" id="speedBtn" onclick="cycleSpeed()">1x</button>
+  </div>
+  <div class="audio-load-row" id="audioLoadRow">
+    <label>📁 Load Audio File<input type="file" accept="audio/*,.mp3" id="audioFileInput" style="display:none" onchange="loadAudioFile(this)"></label>
+    <span class="audio-status" id="audioStatus">Audio not loaded — click to select the MP3 file</span>
+  </div>
+  <audio id="audio" preload="metadata"></audio>
+</div>
+
+<div id="testArea">
+  <div class="main" id="testMain">
+    <!-- PART 1 -->
+    <div class="part-panel active" id="part1">
+      <div class="section-title">Questions 1–10</div>
+      <div class="section-meta"><span class="practice-badge">Practice this section only</span></div>
+      <div class="instructions">Complete the form below. Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</div>
+      <div class="notes-card">
+        <div class="heading">Tom’s Computer Maintenance</div>
+        <div class="subheading">CUSTOMER INFORMATION FORM</div>
+        <div class="note-line">Date: Sunday, 12th May</div>
+        <div class="note-line">Example: Reason for call: computer problem</div>
+        <div class="note-line"><span class="q-box">1</span> What happened: The screen <input class="blank" data-q="1" type="text" autocomplete="off" spellcheck="false"></div>
+        <div class="subheading">Troubleshooting checklist:</div>
+        <div class="note-line">Restarted computer</div>
+        <div class="note-line"><span class="q-box">2</span> The computer is <input class="blank" data-q="2" type="text" autocomplete="off" spellcheck="false"> not running on battery</div>
+        <div class="note-line"><span class="q-box">3</span> Activity when the problem occurred: <input class="blank" data-q="3" type="text" autocomplete="off" spellcheck="false"></div>
+        <div class="note-line">Possible diagnosis: a virus</div>
+        <div class="note-line"><span class="q-box">4</span> Name of <input class="blank" data-q="4" type="text" autocomplete="off" spellcheck="false"> programme in use: no answer.</div>
+        <div class="subheading">Appointment</div>
+        <div class="note-line"><span class="q-box">5</span> Location: <input class="blank" data-q="5" type="text" autocomplete="off" spellcheck="false"></div>
+        <div class="note-line"><span class="q-box">6</span> Time scheduled for visit: <input class="blank" data-q="6" type="text" autocomplete="off" spellcheck="false"></div>
+        <div class="note-line"><span class="q-box">7</span> Street address: 14 <input class="blank" data-q="7" type="text" autocomplete="off" spellcheck="false"> Crescent, 2F3</div>
+        <div class="note-line"><span class="q-box">8</span> Customer name: Sandra <input class="blank" data-q="8" type="text" autocomplete="off" spellcheck="false"></div>
+        <div class="note-line">Name on buzzer: the same as above</div>
+        <div class="note-line"><span class="q-box">9</span> Fee: £<input class="blank" data-q="9" type="text" autocomplete="off" spellcheck="false"> for the first hour’s work, then £ 40 per hour</div>
+        <div class="note-line"><span class="q-box">10</span> Estimated time for job: less than <input class="blank" data-q="10" type="text" autocomplete="off" spellcheck="false"></div>
+      </div>
+    </div>
+
+    <!-- PART 2 -->
+    <div class="part-panel" id="part2">
+      <div class="section-title">Questions 11–15</div>
+      <div class="section-meta"><span class="practice-badge">Practice this section only</span></div>
+      <div class="instructions">Choose the correct letter, <strong>A, B or C</strong>.</div>
+      <div class="mcq-block" data-q="11">
+        <div class="mcq-q"><span class="q-box">11</span> Why does the speaker recommend the Sky Hotel?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,11,'A')"><span class="letter">A</span><span class="text">Because it is quite comfortable.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,11,'B')"><span class="letter">B</span><span class="text">Because it provides ski and snowboard equipment rentals.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,11,'C')"><span class="letter">C</span><span class="text">Because it has health and sports club.</span></label>
+      </div>
+      <div class="mcq-block" data-q="12">
+        <div class="mcq-q"><span class="q-box">12</span> What is new in this year's exhibition?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,12,'A')"><span class="letter">A</span><span class="text">photos of top ski resorts worldwide</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,12,'B')"><span class="letter">B</span><span class="text">ski equipment</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,12,'C')"><span class="letter">C</span><span class="text">computer simulation</span></label>
+      </div>
+      <div class="mcq-block" data-q="13">
+        <div class="mcq-q"><span class="q-box">13</span> How do people enter the skiing and snowboarding competition?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,13,'A')"><span class="letter">A</span><span class="text">They can send emails to the committee.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,13,'B')"><span class="letter">B</span><span class="text">They can fill out the back of the entrance ticket.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,13,'C')"><span class="letter">C</span><span class="text">They can check out the exhibition newsletter.</span></label>
+      </div>
+      <div class="mcq-block" data-q="14">
+        <div class="mcq-q"><span class="q-box">14</span> What did the media focus on this year?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,14,'A')"><span class="letter">A</span><span class="text">not enough snow</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,14,'B')"><span class="letter">B</span><span class="text">reduction in fee</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,14,'C')"><span class="letter">C</span><span class="text">the decline of participants</span></label>
+      </div>
+      <div class="mcq-block" data-q="15">
+        <div class="mcq-q"><span class="q-box">15</span> Why does the speaker recommend the ski program?</div>
+        <label class="mcq-option" onclick="selectMCQ(this,15,'A')"><span class="letter">A</span><span class="text">The instructors are quite friendly and patient.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,15,'B')"><span class="letter">B</span><span class="text">It includes lessons and sessions that suit only beginners.</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,15,'C')"><span class="letter">C</span><span class="text">It provides special offers at the moment.</span></label>
+      </div>
+
+      <div class="section-title" style="margin-top:28px">Questions 16–20</div>
+      <div class="instructions">What is the focus of each presentation? Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–F</strong>, next to Questions 16–20.</div>
+      <div class="options-pool" id="pool20">
+        <div class="hint">Tap an option first, then tap a blank below</div>
+        <div class="opt-chip" data-val="A" onclick="pickChip(this,'A')">A. exploring new destinations</div>
+        <div class="opt-chip" data-val="B" onclick="pickChip(this,'B')">B. how to make the skiing boots comfortable</div>
+        <div class="opt-chip" data-val="C" onclick="pickChip(this,'C')">C. how to become a ski instructor</div>
+        <div class="opt-chip" data-val="D" onclick="pickChip(this,'D')">D. how to combine other activities with skiing</div>
+        <div class="opt-chip" data-val="E" onclick="pickChip(this,'E')">E. how to improve the skills of skiing</div>
+        <div class="opt-chip" data-val="F" onclick="pickChip(this,'F')">F. information about skiing safety</div>
+      </div>
+      <div class="match-area">
+        <div class="match-row"><span class="match-label"><span class="q-box">16</span> Simon's talk</span><div class="drop-zone" data-q="16" onclick="selectDrop(16)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">17</span> Solution</span><div class="drop-zone" data-q="17" onclick="selectDrop(17)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">18</span> Film</span><div class="drop-zone" data-q="18" onclick="selectDrop(18)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">19</span> Tricks</span><div class="drop-zone" data-q="19" onclick="selectDrop(19)">Drop answer here</div></div>
+        <div class="match-row"><span class="match-label"><span class="q-box">20</span> Johnson's talk</span><div class="drop-zone" data-q="20" onclick="selectDrop(20)">Drop answer here</div></div>
+      </div>
+    </div>
+
+    <!-- PART 3 -->
+    <div class="part-panel" id="part3">
+      <div class="section-title">Questions 21–26</div>
+      <div class="section-meta"><span class="practice-badge">Practice this section only</span></div>
+      <div class="instructions">Write the correct letters, <strong>A, B or C</strong> next to Questions 21-26.</div>
+      <div class="mcq-block" data-q="21">
+        <div class="mcq-q"><span class="q-box">21</span> cultural aspects of naming people: ...............</div>
+        <label class="mcq-option" onclick="selectMCQ(this,21,'A')"><span class="letter">A</span><span class="text">Joe will definitely include this topic</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,21,'B')"><span class="letter">B</span><span class="text">Joe will not include this topic</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,21,'C')"><span class="letter">C</span><span class="text">Joe might include this topic</span></label>
+      </div>
+      <div class="mcq-block" data-q="22">
+        <div class="mcq-q"><span class="q-box">22</span> similarities across languages in naming practices: ...............</div>
+        <label class="mcq-option" onclick="selectMCQ(this,22,'A')"><span class="letter">A</span><span class="text">Joe will definitely include this topic</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,22,'B')"><span class="letter">B</span><span class="text">Joe will not include this topic</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,22,'C')"><span class="letter">C</span><span class="text">Joe might include this topic</span></label>
+      </div>
+      <div class="mcq-block" data-q="23">
+        <div class="mcq-q"><span class="q-box">23</span> meanings of first names: ...............</div>
+        <label class="mcq-option" onclick="selectMCQ(this,23,'A')"><span class="letter">A</span><span class="text">Joe will definitely include this topic</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,23,'B')"><span class="letter">B</span><span class="text">Joe will not include this topic</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,23,'C')"><span class="letter">C</span><span class="text">Joe might include this topic</span></label>
+      </div>
+      <div class="mcq-block" data-q="24">
+        <div class="mcq-q"><span class="q-box">24</span> place names describing geographic features: ...............</div>
+        <label class="mcq-option" onclick="selectMCQ(this,24,'A')"><span class="letter">A</span><span class="text">Joe will definitely include this topic</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,24,'B')"><span class="letter">B</span><span class="text">Joe will not include this topic</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,24,'C')"><span class="letter">C</span><span class="text">Joe might include this topic</span></label>
+      </div>
+      <div class="mcq-block" data-q="25">
+        <div class="mcq-q"><span class="q-box">25</span> influence of immigration on place names: ...............</div>
+        <label class="mcq-option" onclick="selectMCQ(this,25,'A')"><span class="letter">A</span><span class="text">Joe will definitely include this topic</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,25,'B')"><span class="letter">B</span><span class="text">Joe will not include this topic</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,25,'C')"><span class="letter">C</span><span class="text">Joe might include this topic</span></label>
+      </div>
+      <div class="mcq-block" data-q="26">
+        <div class="mcq-q"><span class="q-box">26</span> origins of names of countries: ..............</div>
+        <label class="mcq-option" onclick="selectMCQ(this,26,'A')"><span class="letter">A</span><span class="text">Joe will definitely include this topic</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,26,'B')"><span class="letter">B</span><span class="text">Joe will not include this topic</span></label>
+        <label class="mcq-option" onclick="selectMCQ(this,26,'C')"><span class="letter">C</span><span class="text">Joe might include this topic</span></label>
+      </div>
+
+      <div class="section-title" style="margin-top:28px">Questions 27–30</div>
+      <div class="instructions">Complete the summary below. Write <strong>ONE WORD ONLY</strong> in each gap.</div>
+      <div class="notes-card">
+        <div class="note-line">Researchers showed a group of students many common nouns, brand names and <span class="q-box">27</span><input class="blank" data-q="27" type="text" autocomplete="off" spellcheck="false"> words.</div>
+        <div class="note-line">Students found it easier to identify brand names when they were shown in <span class="q-box">28</span><input class="blank" data-q="28" type="text" autocomplete="off" spellcheck="false"> letters.</div>
+        <div class="note-line">Researchers think that <span class="q-box">29</span><input class="blank" data-q="29" type="text" autocomplete="off" spellcheck="false"> is important in making brand names special within the brain.</div>
+        <div class="note-line">Brand names create a number of <span class="q-box">30</span><input class="blank" data-q="30" type="text" autocomplete="off" spellcheck="false"> within the brain.</div>
+      </div>
+    </div>
+
+    <!-- PART 4 -->
+    <div class="part-panel" id="part4">
+      <div class="section-title">Questions 31–40</div>
+      <div class="section-meta"><span class="practice-badge">Practice this section only</span></div>
+      <div class="instructions">Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer.</div>
+      <div class="notes-card">
+        <div class="heading">The Evolution of School Building Design</div>
+        <div class="subheading">Indian Mountain School</div>
+        <div class="note-line">The architects rejected the 19th-century idea that a school should function like a <span class="q-box">31</span><input class="blank" data-q="31" type="text" autocomplete="off" spellcheck="false">.</div>
+        <div class="note-line">The exterior of the building was constructed using locally sourced <span class="q-box">32</span><input class="blank" data-q="32" type="text" autocomplete="off" spellcheck="false">.</div>
+        <div class="note-line">The design ensures that every classroom has an unobstructed <span class="q-box">33</span><input class="blank" data-q="33" type="text" autocomplete="off" spellcheck="false"> of the surrounding landscape.</div>
+        <div class="subheading">Northland School</div>
+        <div class="note-line">The fundamental attitude of the construction team was to make the space highly <span class="q-box">34</span><input class="blank" data-q="34" type="text" autocomplete="off" spellcheck="false">.</div>
+        <div class="note-line">Observations of students during breaks led to a strong emphasis on their <span class="q-box">35</span><input class="blank" data-q="35" type="text" autocomplete="off" spellcheck="false"> needs.</div>
+        <div class="subheading">Hellerup School in Denmark</div>
+        <div class="note-line">The open-plan space is divided into 'homebases', each containing a <span class="q-box">36</span><input class="blank" data-q="36" type="text" autocomplete="off" spellcheck="false"> and study areas.</div>
+        <div class="note-line">The overall atmosphere of the school is often compared to a small <span class="q-box">37</span><input class="blank" data-q="37" type="text" autocomplete="off" spellcheck="false">.</div>
+        <div class="subheading">Eco-School in England</div>
+        <div class="note-line">Reflective surfaces are used to maximize the amount of <span class="q-box">38</span><input class="blank" data-q="38" type="text" autocomplete="off" spellcheck="false"> entering the building.</div>
+        <div class="note-line">The building generates power through specialized <span class="q-box">39</span><input class="blank" data-q="39" type="text" autocomplete="off" spellcheck="false"> incorporated into the roof.</div>
+        <div class="note-line">The sustainable system also collects <span class="q-box">40</span><input class="blank" data-q="40" type="text" autocomplete="off" spellcheck="false"> for non-potable uses like flushing toilets.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-bar" id="bottomBar">
+  <div class="bottom-inner">
+    <button class="nav-btn" id="prevBtn" onclick="changePart(-1)">←</button>
+    <button class="nav-btn" id="nextBtn" onclick="changePart(1)">→</button>
+    <div class="q-numbers" id="qNumbers"></div>
+    <button class="submit-btn" id="submitBtn" onclick="submitTest()">Submit ✈</button>
+    <button class="btn-result hidden" id="resultBtn" onclick="backToResults()">Result</button>
+  </div>
+</div>
+
+<div class="results-page" id="resultsPage">
+  <div class="report-heading">August 2026 Test 3 – Report</div>
+  <div class="report-summary">
+    <div class="report-score-side"><div class="band-circle"><span id="bandVal">0.0</span><small>Band score</small></div></div>
+    <div class="report-meta">
+      <div class="report-pills"><span class="report-pill">Listening</span><span class="report-pill exam">Exam · Single test</span></div>
+      <div class="results-title">Test complete</div>
+      <div class="results-sub" id="resultsSub">Your listening test result is ready.</div>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="lbl">Correct</div><div class="val" id="statCorrect">0 / 40</div></div>
+    <div class="stat-card"><div class="lbl">Accuracy</div><div class="val" id="statAccuracy">0%</div></div>
+    <div class="stat-card"><div class="lbl">Time</div><div class="val" id="statTime">0 sec</div></div>
+  </div>
+  <div class="results-actions-mid">
+    <button class="btn-details" onclick="showDetailedReport()">📝 Detailed Report</button>
+    <button class="btn-exit" onclick="location.reload()">⌂ Listening Home</button>
+  </div>
+  <div class="answer-review-title">Answer review</div>
+  <div class="review-tabs" id="reviewTabs">
+    <button class="review-tab active" onclick="filterReview('all',this)">All 40</button>
+    <button class="review-tab" onclick="filterReview('correct',this)">Correct <span id="tabCorrect">0</span></button>
+    <button class="review-tab" onclick="filterReview('wrong',this)">Wrong <span id="tabWrong">0</span></button>
+    <button class="review-tab" onclick="filterReview('skip',this)">Skipped <span id="tabSkip">0</span></button>
+  </div>
+  <div id="answerList"></div>
+</div>
+
+<div id="selectionMenu" class="selection-menu hidden" role="toolbar" aria-label="Text highlighting">
+  <button id="menuHighlight" type="button">Highlight</button>
+  <span class="selection-divider" aria-hidden="true"></span>
+  <button id="menuRemove" type="button">Remove</button>
+</div>
+
+<script>
+const ANSWERS = {
+  1:['went blank'],2:['plugged in'],3:['using the internet'],4:['antivirus'],5:['morningside'],6:['7:45'],7:['branston'],8:['sarrencen','sarrencen'],9:['60'],10:['half an hour'],
+  11:['A'],12:['C'],13:['C'],14:['B'],15:['C'],
+  16:['F'],17:['B'],18:['A'],19:['E'],20:['D'],
+  21:['A'],22:['B'],23:['A'],24:['C'],25:['B'],26:['A'],
+  27:['meaningless'],28:['capital'],29:['color','colour'],30:['associations'],
+  31:['factory'],32:['stone'],33:['view'],34:['flexible'],35:['social'],36:['kitchen'],37:['village'],38:['light'],39:['glass'],40:['water']
+};
+const MATCH_LABELS = {
+  A:'A. exploring new destinations', B:'B. how to make the skiing boots comfortable',
+  C:'C. how to become a ski instructor', D:'D. how to combine other activities with skiing',
+  E:'E. how to improve the skills of skiing', F:'F. information about skiing safety'
+};
+
+const TRANSCRIPTS = {
+1:`Section 1.
+You will hear a conversation between a computer technician and a woman whose computer has crashed.
+First you have some time to look at questions 1 to 4.
+You will see that there is an example that has been done for you.
+On this occasion only, the conversation relating to this will be played first.
+Hello.
+Tom's Computer Maintenance.
+How may I help you?
+Hello.
+I seem to have a problem with my computer.
+It's really inconvenient too because I have a deadline tomorrow I'm rushing to meet and suddenly the screen went blank.
+Blue.
+A blank blue screen.
+I don't know if you can do something about it.
+The answer is computer problem.
+So the reason for the phone call has been filled in for you.
+Now we shall begin.
+You should answer the questions as you listen because you will not hear the recording a second time.
+Listen carefully and answer questions 1 to 4.
+Hello.
+Tom's computer maintenance.
+How may I help you?
+Hello.
+I seem to have a problem with my computer.
+It's really inconvenient too because I have a deadline tomorrow I'm rushing to meet and suddenly the screen went blank.
+Blue.
+A blank blue screen.
+I don't know if you can do something about it.
+Ah, the dreaded blue screen.
+I think I can do something about it.
+It's my job after all.
+There are a few different scenarios, though, that could be going on with your computer.
+You've tried restarting it, right?
+Oh, yes.
+Nothing.
+And it's <span class="answer-evidence">plugged in</span>,<span class="q-evidence-tag">Q2</span> not running on battery?
+Yes.
+Are you sure?
+Can you check again?
+OK.
+Yes, it's plugged in.
+OK.
+Can you give me a bit more information about what happened?
+The screen <span class="answer-evidence">went blank.</span><span class="q-evidence-tag">Q1</span>
+No, I mean, what activity were you doing when the problem occurred?
+Your computer was on, I presume.
+You were working, right?
+What did you do immediately before the blank screen appeared?
+Were you <span class="answer-evidence">using the internet</span>?<span class="q-evidence-tag">Q3</span>
+Yes, I was.
+Is it a virus?
+That seems likely.
+What <span class="answer-evidence">antivirus</span> software are you using?<span class="q-evidence-tag">Q4</span>
+Er, I'm not sure.
+How embarrassing.
+Never mind.
+I'll have to come and have a look at your computer.
+OK, that's great.
+Before you hear the rest of the conversation, you have some time to look at questions 5 to 10.
+Thank you.
+All right, let's see.
+What about tomorrow morning about ten?
+Oh, no, that won't do, I'm afraid.
+I've got a very important project on the computer that absolutely must be finished and handed in by 9am tomorrow.
+By ten it's too late, I'm afraid.
+Can't you come now?
+Well, I'm at a job at the moment and my wife and kids are expecting me home by eight for dinner.
+Can you at least suggest someone else who can work?
+I know it's Sunday evening, but surely there's somebody.
+I mean, people have emergencies.
+I've been calling numbers in the phone book, and you're the only one out of about 12 that even answered.
+Just a moment.
+Don't panic.
+Where are you located?
+<span class="answer-evidence">I'm in the Morningside area.</span><span class="q-evidence-tag">Q5</span>
+Well, you're in luck.
+I have to pass your area on my way home anyway.
+Now, I should be finished here by half past seven, So what about around <span class="answer-evidence">7.45</span>?<span class="q-evidence-tag">Q6</span>
+Is that OK?
+Oh, that's great.
+Thank you.
+What's your address?
+14 <span class="answer-evidence">Branston</span> Crescent, 2F3.<span class="q-evidence-tag">Q7</span>
+That's B-R-A-N-I-S-T.
+Nope, sorry.
+B-R-A-N-S-T-O-N Crescent.
+Oh, all right.
+And your name?
+Sandra <span class="answer-evidence">Saranson.</span><span class="q-evidence-tag">Q8</span>
+That's S-A-R-R-E-N-C-E-N.
+And the name on the buzzer?
+The same.
+All right, I'll be there shortly.
+Thanks.
+Can I ask you how much it's going to cost?
+Certainly.
+<span class="answer-evidence">My call-out fee is £60</span><span class="q-evidence-tag">Q9</span> and that covers the first hour's work.
+And after that, the fee is £40 an hour.
+Oh, gosh.
+That's rather expensive.
+How long do you think it will take?
+If we're lucky, it will be fairly quick.
+Honestly, though, <span class="answer-evidence">if it takes much more than half an hour,</span><span class="q-evidence-tag">Q10</span> I'll have to finish it tomorrow morning, but I doubt that will happen.
+I hope not.
+Will you take a cheque, or do you prefer cash?
+A cheque is fine.
+OK, so I'll be waiting.
+OK bye.
+That is the end of Section 1.
+You now have half a minute to check your answers.
+Ski and Snowboard Exhibition about some practical information for the whole event.
+First, you have some time to look at questions 11 to 15.
+Now, listen carefully and answer questions 11 to 15.
+Good morning, everyone, and welcome to the annual Ski and Snowboard Exhibition, held from April 8th to 17th.
+I am Mary Granger, coordinator of the event this year.
+The 10-day event features many highlights.
+As a snow sports lover, I know you are looking forward to a great time here.
+Now, I'd like to offer you some practical information about the whole event and what to expect from it.
+This might be the first time coming here for some of you.
+So, for those who are still wondering about the right accommodation, I recommend Sky Hotel.
+It has its own health and sports clubs, just like most of the hotels here.
+<span class="answer-evidence">but I love it because of its incredibly cosy beds, which guarantees good rest after an exhausting day of exploration.</span><span class="q-evidence-tag">Q11</span>
+If you haven't brought your own equipment like poles, boots and skis, they are available for purchase or rent at Ski Set or Snow Rental.
+The exhibition this year provides a colourful look into the history of skiing and an inspiring peek into the future prospects of the sport.
+Apart from the fascinating photo exhibitions and the most up-to-date skiing gear like always, <span class="answer-evidence">this year we have added four computers which can imitate the process of skiing,</span><span class="q-evidence-tag">Q12</span> ensuring the same physical activity and sensations that appear during the skiing process on downhill slopes.
+But I have to warn you that it might be quite time-consuming to line up for the free trial experience.
+Many have posed the question as to how to enter the skiing and snowboarding competition.
+Well, rather than filling out the back of the entrance ticket or bombarding the committee with emails, <span class="answer-evidence">the most effective method is by checking out the exhibition newsletter delivered every month for availability.</span><span class="q-evidence-tag">Q13</span>
+At the most beloved local event, the exhibition has also drawn attention from the press.
+Last year, massive media coverage was on the worrisome amount of snowfalls.
+In order to avoid the same predicament, several artificial skiing slopes have been built.
+With more participants this year, <span class="answer-evidence">we have lowered the entrance fee, which has been widely reported to local newspapers.</span><span class="q-evidence-tag">Q14</span>
+A bonus for our participants is the Ski Programme.
+It offers a wide variety of lessons and sessions with qualified instructors, ensuring that all ages and abilities are catered to from the first-timers to seasoned amateurs.
+<span class="answer-evidence">I strongly advise you to sign up for the programme as it is offering an unprecedented 30% discount.</span><span class="q-evidence-tag">Q15</span>
+That's mainly because we are cooperating with the programme organiser who promises affordable prices only for the participants of the festival this year.
+Before you hear the rest of the talk, you have some time to look at questions 16 to 20.
+Now listen and answer questions 16 to 20.
+Now, I would like to introduce you to the list of presentations during the following week so that you can better plan your schedule.
+<span class="answer-evidence">The first presenter, Simon, is one of our best ski instructors. As an experienced instructor, he will inform you about the dangers that face skiers and snowboarders.</span><span class="q-evidence-tag">Q16</span>
+Accidents happen mostly to those who are careless or ignorant.
+Good risk management involves considering both the probability and consequences of an accident.
+<span class="answer-evidence">The next speech, titled Solution, is given by Jamie Kurt. A list of problems may occur to novice skiers and snowboarders, so he is going to offer useful information for first-timers on choosing the appropriate gears, the right dress code and ways of protecting your skin.</span><span class="q-evidence-tag">Q17</span>
+For instance, some of you may have rented the skiing equipment, but rental footwear is notoriously uncomfortable.
+Then Jamie will provide instructions to help make your footwear fit better.
+<span class="answer-evidence">The third speech is about a documentary introducing skiing and snowboarding and the difference between the two sports. It also depicts a group of snow lovers exploring new slopes with breathtaking views.</span><span class="q-evidence-tag">Q18</span>
+The director Andy Fisher will be there addressing the whole shooting experience.
+<span class="answer-evidence">The fourth talk is about the tricks of skiing presented by Harry Tyson. It is most useful for those who have already tried skiing yet still need more practice to master the sport. Harry will teach you how to turn more skillfully.</span><span class="q-evidence-tag">Q19</span>
+A lot of people can keep their skis roughly parallel but there's no point if you make it hard to work with and slide around out of control.
+Useful exercises will also be suggested to improve your parallel skiing technique so that you can tackle steeper slopes and enjoy yourself more.
+<span class="answer-evidence">Jason Smith will be the last presenter mainly addressing towards advanced skiers He manages to apply snow climbing into skiing</span><span class="q-evidence-tag">Q20</span>
+Climbing in soft snow you are floundering around Walking becomes harder so a good trick during climbing is to maintain a wider gait approximately shoulder width, so that you are more stable while walking.
+This works for skiing as well.
+That is the end of section 2.
+You now have half a minute to check your answers.
+Now turn to Section 3.
+Part 3.
+You will hear three linguistics students, Joe, Martin and Angela, discussing the presentation that Joe is giving soon as part of his course.
+First, you have some time to look at questions 21 to 26.
+Now listen to the first part of the conversation and answer questions 21 to 26.
+Hi, Martin.
+Hi, Angela.
+Hi, Joe.
+Yeah, hi, Joe.
+So you're really worried about your presentation, the one about names?
+I am.
+Well, you know your stuff on names pretty well, so it's just a question of selecting what you want to use.
+That's right.
+But there's so much.
+You don't have to include everything.
+Let's start somewhere.
+Well, for example, <span class="answer-evidence">there's a lot to discuss about people's names in terms of culture. It would be a good way to start, bringing in issues of religion, society.</span><span class="q-evidence-tag">Q21</span>
+I thought so.
+As long as you can keep it concise, since it's potentially a large area.
+I'll pick out some key points.
+Good.
+Now, that will tend to be about differences.
+What about something on ways in which naming practices are often similar across different languages?
+Hmm, that sounds good.
+I'm not sure how much I could say that's really about just names and not really general language.
+Maybe you need to give that some more thought.
+Yes, <span class="answer-evidence">I'm not ruling it out.</span><span class="q-evidence-tag">Q22</span>
+Well, what about what first names mean?
+That's got to be specific to languages or language groups.
+<span class="answer-evidence">Yes, there are all sorts of different principles at work. It's a rich area for discussion. And you can present lots of examples.</span><span class="q-evidence-tag">Q23</span>
+It would mean a good slide or two.
+I'll enjoy making those up.
+Don't forget to put our names in.
+No, OK.
+Right, where have we got up to?
+Yes, now, there's the question of place names.
+Ones where the name of the place is the word for the situation, like something to do with sea or mountain, etc.?
+Yes, people often don't realise the origin.
+It sounds like it's just a translation issue to me.
+<span class="answer-evidence">Don't you think you might give that a miss?</span><span class="q-evidence-tag">Q24</span>
+Given the time limit, perhaps you're right.
+You need something on place names.
+Could you get history in?
+<span class="answer-evidence">Actually, the way migrants often used to name places after somewhere in their country of origin is interesting. Sounds a bit narrow to me.</span><span class="q-evidence-tag">Q25</span>
+Well, I'd hope to build it up a bit.
+Perhaps you should make a final decision on that later.
+OK, I'll see how the rest of it goes first.
+Is that the lot?
+<span class="answer-evidence">No, there's still country names, the origins of those. I think that's an interesting area.</span><span class="q-evidence-tag">Q26</span>
+Yeah, because it's something we often don't think about.
+It'd be a way to bring in various aspects.
+History, certainly.
+I could project a map of the world and have people match the original meanings to the countries.
+Well, that seems to be a foregone conclusion.
+Fine.
+Yes, I'm feeling clearer already.
+Now you have some time to look at questions 27 to 30.
+Now listen to the rest of the conversation and answer questions 27 to 30.
+You know, there's another aspect that I think I'll cover.
+Yes?
+Brand names.
+Isn't that more to do with business studies?
+Well, international companies are finding it increasingly important to have brand names that can be used in many different countries.
+Oh, so they can advertise the same product everywhere?
+Yes, and it seems that brand names are very special in our brains.
+How so?
+Well, there was a research study recently, carried out on a group of about 50 students.
+They showed them 108 words, and the students had to say whether they recognised them as real words or not.
+The list included all mixed up, ordinary nouns, brand names and <span class="answer-evidence">meaningless</span> words,<span class="q-evidence-tag">Q27</span> and they were shown all the words quickly.
+And the brand names seemed to be recognised strongly and in the emotional right-hand side of the brain.
+It was interesting that the brand names were recognised more readily if they were displayed in <span class="answer-evidence">capital</span> letters<span class="q-evidence-tag">Q28</span> rather than lowercase, something which doesn't apply to normal words.
+How strange!
+What else did the researchers find out?
+Of course, it's a relatively small study, but they suspect that other visual features are at play.
+And so that, for example, <span class="answer-evidence">colour has a major effect in helping us to store brand names in a special way in our brains.</span><span class="q-evidence-tag">Q29</span>
+I suppose that's logical.
+But what do you, well, they mean by a special way?
+I'm not saying I understood everything about this study.
+Of course not.
+But they seem to be saying that the power of brand names is that <span class="answer-evidence">they conjure up a range of associations inside our brains,</span><span class="q-evidence-tag">Q30</span> more so than ordinary words or names do.
+I guess this is great news for international companies.
+Potentially, certainly, though exactly what they do...
+That is the end of part three.
+You now have 30 seconds to check your answers to part 3.
+Now listen carefully and answer questions 31 to 40.
+Good morning, everyone.
+In today's lecture, we're going to explore the fascinating evolution of school building design.
+For a long time, the physical environment where children learned was largely ignored by educational theorists, but recently architects have started adopting entirely new philosophies.
+Let's begin by looking at a fascinating project in Asia, the Indian Mountain School.
+The architects here fundamentally challenged the 19th century industrial model of education.
+You see, historically, schools were designed to operate much like a <span class="answer-evidence">factory</span><span class="q-evidence-tag">Q31</span> where students were processed on an assembly line in uniform, identical boxes.
+However, the new approach here was to build the school as a true student-centred learning environment.
+When considering construction materials, the designers wanted to blend local heritage with contemporary needs.
+They could have easily used brick or concrete, which are standard worldwide, <span class="answer-evidence">but instead the main structure is built from natural stone found in the nearby region.</span><span class="q-evidence-tag">Q32</span>
+This gives the building a very traditional exterior appearance, while the interior layout remains entirely modern.
+Another priority for this school was integrating the building with its natural surroundings.
+We all know that students need adequate ventilation, but the architects went a step further.
+A special feature of this design is ensuring every classroom provides a clear <span class="answer-evidence">view</span><span class="q-evidence-tag">Q33</span> of the scenery outside.
+Research actually shows that being able to look out at nature can improve students' concentration levels significantly.
+Moving on, let's look at another innovative example, Northland School.
+Here, the educational philosophy recognises that teaching methods are constantly evolving, so the building itself must be able to adapt.
+<span class="answer-evidence">Therefore, the core belief of the builders was that the environment needed to be extremely flexible.</span><span class="q-evidence-tag">Q34</span>
+They achieved this by using movable partitions and modular furniture.
+The architects at Northland School also realised that education isn't exclusively about academic achievement.
+They spent months watching how children behave when they are not in class.
+<span class="answer-evidence">As a result, the overall design places a huge priority on the social requirements of the students,</span><span class="q-evidence-tag">Q35</span> creating comfortable breakout areas and collaborative spaces where informal interaction can take place.
+Now, let's travel to Europe and examine a school in Denmark, specifically in Hellerup.
+This school completely abandoned the traditional concept of long corridors with rows of closed classrooms.
+Instead, they organised the open plan space into smaller units called home bases.
+<span class="answer-evidence">What's particularly interesting is that every one of these units is equipped with a small kitchen alongside dedicated places for studying.</span><span class="q-evidence-tag">Q36</span>
+Because of this unique layout, the atmosphere of the Denmark school is quite different from what you might expect.
+<span class="answer-evidence">In fact, rather than an institution, the feeling you get there is often likened to a small village.</span><span class="q-evidence-tag">Q37</span>
+Students belong to their small home-based community, but they can also access shared central facilities, much like residents interacting in a small town square.
+Finally, I'd like to discuss a recently completed eco-school in England.
+This project had a strong focus on sustainability and utilising natural resources.
+In terms of the interior environment, the design aims to let in the greatest possible amount of <span class="answer-evidence">light</span><span class="q-evidence-tag">Q38</span> to the classrooms.
+They achieved this by carefully positioning the building and using reflective surfaces to bounce the sun's rays deep into the rooms.
+To further reduce the school's carbon footprint, the building generates its own power.
+You might expect to see traditional solar panels bolted onto the top of the building, <span class="answer-evidence">but here the top structure actually features specialised glass to help collect solar energy more efficiently.</span><span class="q-evidence-tag">Q39</span>
+This innovative material allows them to heat the building during the winter months.
+But energy isn't the only resource they are conserving.
+The designers also wanted to address water usage.
+<span class="answer-evidence">So an integral part of the sustainable system is that the facility gathers water when it rains.</span><span class="q-evidence-tag">Q40</span>
+This is then filtered and used for non-potable purposes, like flushing toilets and watering the school gardens.
+So as we can see from these diverse examples, modern school design is...
+That is the end of part four.
+You now have 30 seconds to check your answers to part four.`
+};
+
+function getBand(s){if(s>=39)return 9.0;if(s>=37)return 8.5;if(s>=35)return 8.0;if(s>=32)return 7.5;if(s>=30)return 7.0;if(s>=26)return 6.5;if(s>=23)return 6.0;if(s>=18)return 5.5;if(s>=16)return 5.0;if(s>=13)return 4.5;if(s>=10)return 4.0;if(s>=8)return 3.5;if(s>=6)return 3.0;if(s>=4)return 2.5;return 0.0}
+
+let currentPart=1,timeLeft=30*60,timerInt=null,startTime=Date.now();
+let isReview=false,userAns={},results=null;
+let pickedChip=null,speeds=[1,1.25,1.5,0.75],speedIdx=0,audioReady=false;
+let transcriptLines=[];
+
+/* LEARNER HIGHLIGHT */
+const listeningMarkStoreKey='ielts_listening_marks_aug2026_test3_v1';
+const listeningMarkMetaKey='ielts_listening_mark_meta_aug2026_test3_v1';
+let listeningSavedRange=null,listeningRanges=[],listeningHighlightMeta=[];
+const listeningHighlight=('highlights' in CSS && typeof Highlight!=='undefined');
+function listeningRootFor(node){const el=node?.nodeType===3?node.parentElement:node;return el?.closest('#testMain')||null;}
+function listeningRangeAllowed(r){const a=listeningRootFor(r.startContainer),b=listeningRootFor(r.endContainer);if(!a||a!==b||r.collapsed)return false;const forbidden=a.querySelectorAll('input,textarea,select,button,#selectionMenu,.options-pool,.opt-chip');for(const el of forbidden){try{if(r.intersectsNode(el))return false;}catch(e){}}return true;}
+function listeningCaptureRange(){const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return null;const r=sel.getRangeAt(0);return listeningRangeAllowed(r)?r.cloneRange():null;}
+function listeningTextOffset(root,container,offset){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let total=0,n;while((n=walker.nextNode())){if(n===container)return total+offset;total+=n.nodeValue.length;}return null;}
+function listeningRangeOffsets(r){const root=document.getElementById('testMain');if(!root||!r)return null;const start=listeningTextOffset(root,r.startContainer,r.startOffset);const end=listeningTextOffset(root,r.endContainer,r.endOffset);return start===null||end===null?null:{start:Math.min(start,end),end:Math.max(start,end)};}
+function listeningOverlaps(a,b){const x=listeningRangeOffsets(a),y=listeningRangeOffsets(b);return !!(x&&y&&x.start<y.end&&y.start<x.end);}
+function listeningHideMenu(){document.getElementById('selectionMenu')?.classList.add('hidden');}
+function listeningShowMenu(){const r=listeningCaptureRange();if(!r){listeningHideMenu();return;}listeningSavedRange=r;const menu=document.getElementById('selectionMenu'),rect=r.getBoundingClientRect();const marked=listeningRanges.some(x=>listeningOverlaps(x,r));document.getElementById('menuHighlight').disabled=marked;document.getElementById('menuRemove').disabled=!marked;menu.classList.remove('hidden');menu.style.left=Math.max(8,Math.min(rect.left,window.innerWidth-menu.offsetWidth-8))+'px';menu.style.top=Math.min(window.innerHeight-menu.offsetHeight-8,rect.bottom+8)+'px';}
+function listeningNodeAtOffset(root,wanted){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let total=0,n;while((n=walker.nextNode())){const end=total+n.nodeValue.length;if(wanted<=end)return{node:n,offset:Math.max(0,wanted-total)};total=end;}return null;}
+function listeningSerializeMarks(){const root=document.getElementById('testMain');if(!root)return;const data=listeningRanges.map(r=>{const a=listeningTextOffset(root,r.startContainer,r.startOffset),b=listeningTextOffset(root,r.endContainer,r.endOffset);return a===null||b===null?null:[a,b];}).filter(Boolean);try{localStorage.setItem(listeningMarkStoreKey,JSON.stringify(data));localStorage.setItem(listeningMarkMetaKey,JSON.stringify(listeningHighlightMeta));}catch(e){}}
+function listeningMetaForRange(r){const el=r.startContainer.nodeType===3?r.startContainer.parentElement:r.startContainer;const panel=el?.closest('.part-panel');const part=panel?.id?.match(/part(\d+)/)?.[1]||'Unknown';return {part, text:r.toString().replace(/\s+/g,' ').trim()};}
+function listeningPaintMarks(){if(!listeningHighlight)return;CSS.highlights.delete('learner-yellow');if(listeningRanges.length)CSS.highlights.set('learner-yellow',new Highlight(...listeningRanges));}
+function listeningRestoreMarks(){const root=document.getElementById('testMain');if(!root)return;try{const data=JSON.parse(localStorage.getItem(listeningMarkStoreKey)||'[]');listeningRanges=data.map(pair=>{const a=listeningNodeAtOffset(root,pair[0]),b=listeningNodeAtOffset(root,pair[1]);if(!a||!b)return null;const r=document.createRange();r.setStart(a.node,a.offset);r.setEnd(b.node,b.offset);return r;}).filter(Boolean);try{listeningHighlightMeta=JSON.parse(localStorage.getItem(listeningMarkMetaKey)||'[]');}catch(e){listeningHighlightMeta=[];}if(!listeningHighlightMeta.length)listeningHighlightMeta=listeningRanges.map(listeningMetaForRange);listeningPaintMarks();}catch(e){listeningRanges=[];listeningPaintMarks();}}
+function listeningApplyHighlight(){const r=listeningSavedRange||listeningCaptureRange();if(!r||!listeningRangeAllowed(r))return;if(listeningRanges.some(x=>listeningOverlaps(x,r))){listeningHideMenu();return;}const saved=r.cloneRange();listeningRanges.push(saved);listeningHighlightMeta.push(listeningMetaForRange(saved));listeningPaintMarks();window.getSelection()?.removeAllRanges();listeningSavedRange=null;listeningHideMenu();listeningSerializeMarks();}
+function listeningRemoveHighlight(){const r=listeningSavedRange||listeningCaptureRange();if(!r||!listeningRangeAllowed(r))return;const before=listeningRanges.length;const keep=[];listeningRanges.forEach((markedRange,index)=>{if(!listeningOverlaps(markedRange,r))keep.push({range:markedRange,meta:listeningHighlightMeta[index]||listeningMetaForRange(markedRange)});});listeningRanges=keep.map(x=>x.range);listeningHighlightMeta=keep.map(x=>x.meta);if(before===listeningRanges.length){listeningHideMenu();return;}listeningPaintMarks();window.getSelection()?.removeAllRanges();listeningSavedRange=null;listeningHideMenu();listeningSerializeMarks();}
+document.addEventListener('selectionchange',()=>{clearTimeout(window._listeningSelectionTimer);window._listeningSelectionTimer=setTimeout(listeningShowMenu,130);});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#selectionMenu')&&!window.getSelection()?.toString())listeningHideMenu();});
+
+function init(){
+  buildQNumbers();
+  document.querySelectorAll('.blank').forEach(inp=>inp.addEventListener('input',updateAnswered));
+  const a=document.getElementById('audio');
+  a.addEventListener('timeupdate',updateProgress);
+  a.addEventListener('loadedmetadata',onAudioReady);
+  a.addEventListener('canplay',onAudioReady);
+  a.addEventListener('error',()=>{document.getElementById('audioStatus').textContent='No audio file — use “Load Audio File” button.';});
+  a.addEventListener('timeupdate',updateTranscriptHighlight);
+  a.addEventListener('seeked',updateTranscriptHighlight);
+  document.getElementById('menuHighlight')?.addEventListener('mousedown',e=>e.preventDefault());
+  document.getElementById('menuRemove')?.addEventListener('mousedown',e=>e.preventDefault());
+  document.getElementById('menuHighlight')?.addEventListener('click',listeningApplyHighlight);
+  document.getElementById('menuRemove')?.addEventListener('click',listeningRemoveHighlight);
+  listeningRestoreMarks();
+  startTimer();
+  goPart(1);
+}
+function onAudioReady(){const a=document.getElementById('audio');if(a.duration&&!isNaN(a.duration)){audioReady=true;document.getElementById('audioStatus').textContent='Audio ready ✓';document.getElementById('timeDisplay').textContent=`0:00 / ${fmt(a.duration)}`;}}
+function loadAudioFile(input){const file=input.files[0];if(!file)return;const a=document.getElementById('audio');a.src=URL.createObjectURL(file);a.load();document.getElementById('audioStatus').textContent='Loading: '+file.name;a.oncanplay=()=>{audioReady=true;document.getElementById('audioStatus').textContent='Audio ready ✓ ('+file.name+')';document.getElementById('timeDisplay').textContent=`0:00 / ${fmt(a.duration)}`;};}
+function buildQNumbers(){const wrap=document.getElementById('qNumbers');wrap.innerHTML='';const ranges={1:[1,10],2:[11,20],3:[21,30],4:[31,40]};const [from,to]=ranges[currentPart];for(let i=from;i<=to;i++){const b=document.createElement('button');b.className='q-num-btn';b.textContent=i;b.dataset.q=i;b.onclick=()=>jumpQ(i);wrap.appendChild(b);}updateAnswered();}
+function startTimer(){timerInt=setInterval(()=>{timeLeft--;const m=Math.floor(timeLeft/60),s=timeLeft%60;document.getElementById('timerText').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;if(timeLeft<=0){clearInterval(timerInt);submitTest();}},1000);}
+function togglePlay(){const a=document.getElementById('audio');if(!audioReady){alert('Please load the audio file first using “Load Audio File” button.');return;}const btn=document.getElementById('playBtn');if(a.paused){a.play();btn.textContent='❚❚';}else{a.pause();btn.textContent='▶';}}
+function updateProgress(){const a=document.getElementById('audio');if(!a.duration)return;document.getElementById('progressFill').style.width=(a.currentTime/a.duration*100)+'%';document.getElementById('timeDisplay').textContent=`${fmt(a.currentTime)} / ${fmt(a.duration)}`;}
+function seekAudio(e){const a=document.getElementById('audio');if(!a.duration)return;const rect=e.currentTarget.getBoundingClientRect();a.currentTime=((e.clientX-rect.left)/rect.width)*a.duration;}
+function cycleSpeed(){speedIdx=(speedIdx+1)%speeds.length;document.getElementById('audio').playbackRate=speeds[speedIdx];document.getElementById('speedBtn').textContent=speeds[speedIdx]+'x';}
+function fmt(s){if(!s||isNaN(s))return '0:00';return `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;}
+
+function goPart(n){
+  currentPart=n;
+  document.querySelectorAll('.part-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('part'+n).classList.add('active');
+  document.getElementById('audioPartLabel').textContent='Part '+n+':';
+  document.getElementById('prevBtn').disabled=n===1;
+  document.getElementById('nextBtn').disabled=n===4;
+  buildQNumbers();
+  const top=document.getElementById('splitTranscript');
+  if(top){top.innerHTML=formatTranscript(TRANSCRIPTS[n]||'',n);collectTranscriptLines();}
+  if(typeof listeningPaintMarks==='function')requestAnimationFrame(()=>listeningPaintMarks());
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function changePart(d){const n=currentPart+d;if(n>=1&&n<=4)goPart(n);}
+function jumpQ(q){let p=1;if(q>=11&&q<=20)p=2;else if(q>=21&&q<=30)p=3;else if(q>=31)p=4;goPart(p);document.querySelectorAll('.q-num-btn').forEach(b=>b.classList.remove('current'));const btn=document.querySelector(`.q-num-btn[data-q="${q}"]`);if(btn)btn.classList.add('current');const el=document.querySelector(`[data-q="${q}"]`);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
+function selectMCQ(el,q,val){if(isReview)return;el.closest('.mcq-block').querySelectorAll('.mcq-option').forEach(o=>o.classList.remove('selected'));el.classList.add('selected');userAns[q]=val;updateAnswered();}
+function pickChip(chip,val){if(isReview)return;document.querySelectorAll('.opt-chip').forEach(c=>c.classList.remove('picked'));chip.classList.add('picked');pickedChip=val;}
+function selectDrop(q){
+  if(isReview)return;
+  const zone=document.querySelector(`.drop-zone[data-q="${q}"]`);
+  const poolId = (q>=16&&q<=20) ? 'pool20' : null;
+  const pool = poolId ? document.getElementById(poolId) : null;
+  if(!pickedChip){
+    if(zone.classList.contains('has-value')){
+      const old=zone.dataset.val;
+      zone.textContent='Drop answer here';zone.classList.remove('has-value');delete zone.dataset.val;delete userAns[q];
+      if(pool) pool.querySelectorAll('.opt-chip').forEach(c=>{if(c.dataset.val===old)c.classList.remove('used');});
+      updateAnswered();
+    }
+    return;
+  }
+  const labels=MATCH_LABELS;
+  if(zone.dataset.val && pool){
+    pool.querySelectorAll('.opt-chip').forEach(c=>{if(c.dataset.val===zone.dataset.val)c.classList.remove('used');});
+  }
+  zone.textContent=labels[pickedChip]||pickedChip;
+  zone.classList.add('has-value');zone.dataset.val=pickedChip;userAns[q]=pickedChip;
+  if(pool){
+    pool.querySelectorAll('.opt-chip').forEach(c=>{
+      c.classList.remove('picked');
+      if(c.dataset.val===pickedChip)c.classList.add('used');
+    });
+  }
+  pickedChip=null;updateAnswered();
+}
+function updateAnswered(){document.querySelectorAll('.blank').forEach(inp=>{if(inp.value.trim())userAns[inp.dataset.q]=inp.value.trim();else delete userAns[inp.dataset.q];});document.querySelectorAll('.q-num-btn').forEach(btn=>{const q=parseInt(btn.dataset.q);const answered=!!userAns[q];btn.classList.toggle('answered',answered&&!isReview);});}
+function normalize(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'').trim();}
+function isCorrect(q,val){const key=ANSWERS[q];if(!key)return false;return key.some(k=>normalize(k)===normalize(val||''));}
+
+function submitTest(){
+  listeningSerializeMarks();
+  updateAnswered();
+  clearInterval(timerInt);
+  document.getElementById('audio').pause();
+  document.getElementById('playBtn').textContent='▶';
+  let total=0,wrong=0,skip=0;
+  const byPart={1:0,2:0,3:0,4:0};
+  const detail={};
+  for(let q=1;q<=40;q++){
+    const u=userAns[q];const ok=isCorrect(q,u||'');
+    const skipped=!u||(typeof u==='string'&&!u.trim());
+    detail[q]={user:u||'',correct:ok,key:ANSWERS[q],skip:skipped};
+    if(skipped)skip++;
+    else if(ok){total++;if(q<=10)byPart[1]++;else if(q<=20)byPart[2]++;else if(q<=30)byPart[3]++;else byPart[4]++;}
+    else wrong++;
+  }
+  results={total,wrong,skip,byPart,detail};
+  const elapsedSeconds=Math.max(0,Math.floor((Date.now()-startTime)/1000));
+  const elapsed=elapsedSeconds<60?`${elapsedSeconds} sec`:`${Math.floor(elapsedSeconds/60)} min ${String(elapsedSeconds%60).padStart(2,'0')} sec`;
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('bottomBar').classList.add('hidden');
+  document.getElementById('audioBar').classList.add('hidden');
+  document.getElementById('topbar').style.display='none';
+  document.getElementById('bandVal').textContent=getBand(total).toFixed(1);
+  document.getElementById('resultsSub').textContent=total===40?'Excellent work! You answered every question correctly.':'Review your answers below to see where marks were gained or lost.';
+  document.getElementById('statCorrect').textContent=total+' / 40';
+  document.getElementById('statAccuracy').textContent=Math.round(total/40*100)+'%';
+  document.getElementById('statTime').textContent=elapsed;
+  document.getElementById('tabCorrect').textContent=total;
+  document.getElementById('tabWrong').textContent=wrong;
+  document.getElementById('tabSkip').textContent=skip;
+  renderAnswerList('all');
+  document.getElementById('resultsPage').classList.add('show');
+  window.scrollTo({top:0});
+}
+function filterReview(mode,btn){document.querySelectorAll('.review-tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');renderAnswerList(mode);}
+function renderAnswerList(mode){
+  const list=document.getElementById('answerList');let html='';
+  for(let q=1;q<=40;q++){
+    const d=results.detail[q];if(!d)continue;
+    if(mode==='correct'&&!d.correct)continue;
+    if(mode==='wrong'&&(d.correct||d.skip))continue;
+    if(mode==='skip'&&!d.skip)continue;
+    let badge=d.skip?'<span class="badge-skip">Skipped</span>':d.correct?'<span class="badge-correct">✓ Correct</span>':'<span class="badge-wrong">✕ Wrong</span>';
+    let cls=d.skip?'skip-item':d.correct?'':'wrong-item';
+    const keyStr=Array.isArray(d.key)?d.key.join(' / '):d.key;
+    const userStr=d.user||'—';
+    html+=`<div class="answer-item ${cls}">
+      <div class="q-header"><span class="num">Question ${q}</span>${badge}</div>
+      <div class="ans-row">
+        <div class="ans-box ${d.correct?'correct-ans':(d.skip?'':'wrong-ans')}"><div class="lbl">Your answer</div><div class="val">${userStr}</div></div>
+        <div class="ans-box correct-ans"><div class="lbl">Correct answer</div><div class="val">${keyStr}</div></div>
+      </div>
+    </div>`;
+  }
+  list.innerHTML=html||'<p style="color:#64748b;text-align:center;padding:20px">No items</p>';
+}
+
+function formatTranscript(t,partNum){
+  const partStarts={1:0,2:420,3:780,4:1200};
+  const partEnds={1:420,2:780,3:1200,4:1800};
+  const p=partNum||currentPart||1;
+  const lines=String(t).split('\n').map(l=>l.trim()).filter(Boolean);
+  const start=partStarts[p]||0;const end=partEnds[p]||(start+300);
+  const span=Math.max(1,end-start);
+  return lines.map((line,i)=>{
+    const t0=Math.floor(start+(i/Math.max(1,lines.length))*span*0.95);
+    const has=line.includes('answer-evidence')||line.includes('q-evidence-tag');
+    return `<div class="transcript-line markable${has?' has-answer':''}" data-start="${t0}" onclick="playFromLine(this)">${line}</div>`;
+  }).join('');
+}
+function collectTranscriptLines(){transcriptLines=Array.from(document.querySelectorAll('#splitTranscript .transcript-line'));}
+function playFromLine(el){const a=document.getElementById('audio');if(!a)return;if(!audioReady){alert('Please load the audio file first using “Load Audio File” button.');return;}const t=parseFloat(el.dataset.start)||0;try{a.currentTime=t;a.play();const btn=document.getElementById('playBtn');if(btn)btn.textContent='❚❚';}catch(e){}transcriptLines.forEach(l=>l.classList.remove('active-line'));el.classList.add('active-line');el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function updateTranscriptHighlight(){if(!isReview||!transcriptLines.length)return;const a=document.getElementById('audio');if(!a)return;const t=a.currentTime||0;let current=null;for(let i=0;i<transcriptLines.length;i++){const line=transcriptLines[i];const start=parseFloat(line.dataset.start)||0;const next=transcriptLines[i+1]?parseFloat(transcriptLines[i+1].dataset.start):Infinity;if(t>=start&&t<next){current=line;break;}}if(current&&!current.classList.contains('active-line')){transcriptLines.forEach(l=>l.classList.remove('active-line'));current.classList.add('active-line');current.scrollIntoView({behavior:'smooth',block:'nearest'});}}
+function clearAttempt(){if(!confirm('Clear all answers and highlights and start this test again?'))return;try{localStorage.removeItem(listeningMarkStoreKey);localStorage.removeItem(listeningMarkMetaKey);}catch(e){}location.reload();}
+function backToResults(){document.getElementById('testArea').classList.add('hidden');document.getElementById('bottomBar').classList.add('hidden');document.getElementById('audioBar').classList.add('hidden');document.getElementById('topbar').style.display='none';document.getElementById('reviewBanner').classList.remove('show');const rb=document.getElementById('resultBtn');if(rb)rb.classList.add('hidden');document.getElementById('resultsPage').classList.add('show');window.scrollTo({top:0});}
+function showDetailedReport(){
+  isReview=true;
+  document.getElementById('resultsPage').classList.remove('show');
+  document.getElementById('testArea').classList.remove('hidden');
+  document.getElementById('bottomBar').classList.remove('hidden');
+  document.getElementById('audioBar').classList.remove('hidden');
+  document.getElementById('topbar').style.display='flex';
+  document.getElementById('reviewBanner').classList.add('show');
+  document.getElementById('submitBtn').classList.add('hidden');
+  const rb=document.getElementById('resultBtn');if(rb)rb.classList.remove('hidden');
+  document.getElementById('audioLoadRow').classList.add('hidden');
+  const main=document.getElementById('testMain');
+  const wrap=document.createElement('div');
+  wrap.className='split-wrap';wrap.id='splitWrap';
+  wrap.innerHTML=`
+    <div class="split-top" id="splitTranscript">${formatTranscript(TRANSCRIPTS[1],1)}</div>
+    <div class="split-handle" id="splitHandle"></div>
+    <div class="split-bottom" id="splitBottom"></div>`;
+  const bottom=wrap.querySelector('#splitBottom');
+  while(main.firstChild)bottom.appendChild(main.firstChild);
+  main.appendChild(wrap);
+  main.style.padding='0';main.style.maxWidth='100%';
+  collectTranscriptLines();
+  if(typeof listeningPaintMarks==='function'){requestAnimationFrame(()=>{listeningPaintMarks();requestAnimationFrame(()=>listeningPaintMarks());});}
+  const handle=document.getElementById('splitHandle');
+  const topEl=document.getElementById('splitTranscript');
+  let dragging=false;
+  handle.addEventListener('mousedown',()=>dragging=true);
+  handle.addEventListener('touchstart',()=>dragging=true,{passive:true});
+  window.addEventListener('mousemove',e=>{if(!dragging)return;const rect=wrap.getBoundingClientRect();let h=e.clientY-rect.top;h=Math.max(60,Math.min(h,rect.height-120));topEl.style.maxHeight=h+'px';topEl.style.height=h+'px';});
+  window.addEventListener('touchmove',e=>{if(!dragging)return;const rect=wrap.getBoundingClientRect();let h=e.touches[0].clientY-rect.top;h=Math.max(60,Math.min(h,rect.height-120));topEl.style.maxHeight=h+'px';topEl.style.height=h+'px';},{passive:true});
+  window.addEventListener('mouseup',()=>dragging=false);
+  window.addEventListener('touchend',()=>dragging=false);
+  document.querySelectorAll('.blank').forEach(i=>i.disabled=true);
+  document.querySelectorAll('.opt-chip').forEach(c=>{c.style.pointerEvents='none';c.classList.remove('used');});
+  document.querySelectorAll('.blank').forEach(inp=>{const q=inp.dataset.q;const d=results.detail[q];if(!d)return;inp.value=d.user||'';if(d.correct)inp.classList.add('correct');else if(!d.skip){inp.classList.add('incorrect');const tag=document.createElement('span');tag.className='correct-tag';tag.textContent='✓ '+d.key[0];inp.parentNode.insertBefore(tag,inp.nextSibling);}else{const tag=document.createElement('span');tag.className='correct-tag';tag.textContent='✓ '+d.key[0];inp.parentNode.insertBefore(tag,inp.nextSibling);}});
+  [11,12,13,14,15,21,22,23,24,25,26].forEach(q=>{const d=results.detail[q];if(!d)return;const block=document.querySelector(`.mcq-block[data-q="${q}"]`);if(!block)return;block.querySelectorAll('.mcq-option').forEach(opt=>{const letter=opt.querySelector('.letter').textContent;if(letter===d.key[0])opt.classList.add('correct-opt');if(d.user&&letter===d.user){opt.classList.add('selected');if(!d.correct)opt.classList.add('wrong-opt');}});});
+  [16,17,18,19,20].forEach(q=>{const d=results.detail[q];if(!d)return;const zone=document.querySelector(`.drop-zone[data-q="${q}"]`);if(d.user){zone.textContent=MATCH_LABELS[d.user]||d.user;zone.classList.add('has-value');}if(d.correct)zone.classList.add('correct');else{zone.classList.add('incorrect');const tag=document.createElement('span');tag.className='correct-tag';tag.textContent='✓ '+d.key[0];zone.parentNode.appendChild(tag);}});
+  document.querySelectorAll('.q-num-btn').forEach(btn=>{const q=parseInt(btn.dataset.q);btn.classList.remove('answered');const d=results.detail[q];if(d){if(d.correct)btn.classList.add('correct');else if(!d.skip)btn.classList.add('wrong');}});
+  goPart(1);
+  updateTranscriptHighlight();
+}
+init();
+</script>
+</body>
+</html>
