@@ -1,0 +1,489 @@
+{
+ "title": "September 2026 Test 7",
+ "transcript": "test-22-transcript.txt",
+ "parts": [
+  [
+   {
+    "type": "title",
+    "text": "Questions 1–10"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the form below.<br/>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     "The lowest price: £{{1}} per person",
+     "Each participant will be given a free {{2}} at the end of the flight.",
+     "The exact date can only be booked {{3}}.",
+     "The balloon can fly a maximum height of {{4}} metres.",
+     "There are no flights at {{5}}.",
+     "The best time of year to go is in {{6}}.",
+     "Flights may be cancelled because of bad weather, e.g., {{7}}.",
+     "It is advised to wear a jacket and a {{8}}.",
+     "There is no {{9}} restriction for adults.",
+     "Participants must be able to {{10}} throughout the flight."
+    ],
+    "heading": "Hot Air Balloon Trip Booking"
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 11–15"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B or C</strong>."
+   },
+   {
+    "type": "mcq",
+    "q": 11,
+    "text": "What is the basic requirement for applying for a UK driving licence?",
+    "options": {
+     "A": "a medical report.",
+     "B": "a valid licence from another country.",
+     "C": "current residency in the UK."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 12,
+    "text": "What is true about the translation of original licences?",
+    "options": {
+     "A": "applicants need to go to a recognised organisation.",
+     "B": "it is not always necessary for foreigners when applying for a UK licence.",
+     "C": "applicants need to pay an extra fee for translation services."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 13,
+    "text": "When applying for a UK licence, which type of photos will NOT be approved?",
+    "options": {
+     "A": "photos in which the applicant is wearing glasses.",
+     "B": "photos with a cream background.",
+     "C": "photos that are undersized."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 14,
+    "text": "What does the speaker think of the license checking service?",
+    "options": {
+     "A": "the process is too slow.",
+     "B": "the application form is confusing.",
+     "C": "some of the steps are unnecessary."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 15,
+    "text": "What does the speaker recommend about making an application?",
+    "options": {
+     "A": "choosing a quiet location.",
+     "B": "visiting the nearest branch.",
+     "C": "completing the forms online."
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 16–20"
+   },
+   {
+    "type": "instructions",
+    "html": "What is the current feature of traffic management in each of the following cities?<br/>Write the correct letter, <strong>A–H</strong>, next to Questions 16–20."
+   },
+   {
+    "type": "matching",
+    "id": "m1",
+    "rows": [
+     [
+      16,
+      "London"
+     ],
+     [
+      17,
+      "Edinburgh"
+     ],
+     [
+      18,
+      "Cardiff"
+     ],
+     [
+      19,
+      "Manchester"
+     ],
+     [
+      20,
+      "Oxford"
+     ]
+    ],
+    "options": {
+     "A": "good signage",
+     "B": "multiple access roads",
+     "C": "police control points",
+     "D": "ring roads",
+     "E": "one-way streets",
+     "F": "effective traffic lights",
+     "G": "additional lanes",
+     "H": "pedestrianised areas"
+    }
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 21–26"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B or C</strong>."
+   },
+   {
+    "type": "mcq",
+    "q": 21,
+    "text": "What does Dr Owen advise Joel to include in the title of his project?",
+    "options": {
+     "A": "the location of the farms",
+     "B": "the number of farmers",
+     "C": "the types of farming"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 22,
+    "text": "Why has Joel decided to do face-to-face interviews?",
+    "options": {
+     "A": "to see the farmers' workplaces",
+     "B": "to limit the time he spends on the project",
+     "C": "to get fuller answers"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 23,
+    "text": "Joel agrees to investigate how farmers get information on new developments",
+    "options": {
+     "A": "by showing them a series of pictures.",
+     "B": "by asking them open questions.",
+     "C": "by sending them a checklist in advance."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 24,
+    "text": "Concerning government communication with farmers, the speakers agree that",
+    "options": {
+     "A": "much of it is irrelevant.",
+     "B": "it is often insufficient for farmers' needs.",
+     "C": "the wording is sometimes unclear."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 25,
+    "text": "According to Joel's reading about the cost of making changes, many British farmers",
+    "options": {
+     "A": "leave investment decisions to their accountants.",
+     "B": "have too little time to calculate the costs of new methods.",
+     "C": "are reluctant to spend money on improvements."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 26,
+    "text": "A survey of Australian sheep farmers found that most of them",
+    "options": {
+     "A": "are usually reluctant to make changes.",
+     "B": "make changes based on limited research.",
+     "C": "want plenty of evidence before they make changes."
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 27–30"
+   },
+   {
+    "type": "instructions",
+    "html": "What opinion is expressed about each of the following books?<br/>Choose FOUR answers from the box and write the correct letter, <strong>A–G</strong>, next to Questions 27–30."
+   },
+   {
+    "type": "matching",
+    "id": "m2",
+    "rows": [
+     [
+      27,
+      "Contemporary Farming Manual"
+     ],
+     [
+      28,
+      "Running a Small Farm"
+     ],
+     [
+      29,
+      "Agriculture and Economics"
+     ],
+     [
+      30,
+      "How to Survive in Farming"
+     ]
+    ],
+    "options": {
+     "A": "It's badly organised.",
+     "B": "It's out of date.",
+     "C": "It's clear.",
+     "D": "It's essential reading.",
+     "E": "It's inaccurate.",
+     "F": "It's well illustrated.",
+     "G": "It's boring."
+    }
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 31–40"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below.<br/>Write <strong>ONE WORD ONLY</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     {
+      "sub": "Two Types of Transhumance"
+     },
+     "fixed: mainly in countries with predictable seasons, e.g. Switzerland",
+     "nomadic: in areas with unpredictable climatic conditions, e.g. Somalia",
+     {
+      "sub": "Study on the Movement of Pastoralists"
+     },
+     "For fixed transhumance, the pattern of movement is described as {{31}}.",
+     "While for nomadic transhumance, the pattern is more complex and varied.",
+     {
+      "sub": "Differences in terms of Homes"
+     },
+     "Fixed transhumance live in a semi-permanent shelter on high ground such as a {{32}}.",
+     "Nomadic transhumance always stay in portable shelters, e.g. homes of the Gabra people carried on {{33}}.",
+     {
+      "sub": "Number of People Involved"
+     },
+     "For fixed transhumance, only {{34}} pastoralists make the journey.",
+     "However, all nomadic transhumance migrate with their livestock.",
+     {
+      "sub": "Diet and Goods"
+     },
+     "People who do not leave the valleys may become {{35}}.",
+     "Exchange animals with other communities for {{36}}.",
+     "Herds provide all needs—food and {{37}}.",
+     {
+      "sub": "Research in Algeria in North Africa"
+     },
+     "They traditionally arrive in time to help local residents with the {{38}}.",
+     "Their homes are {{39}}, which are temporary shelters.",
+     "A better term to describe this type of transhumance might be {{40}}."
+    ],
+    "heading": "Transhumance"
+   }
+  ]
+ ],
+ "answers": {
+  "1": [
+   "125"
+  ],
+  "2": [
+   "certificate"
+  ],
+  "3": [
+   "online"
+  ],
+  "4": [
+   "1800"
+  ],
+  "5": [
+   "night"
+  ],
+  "6": [
+   "autumn"
+  ],
+  "7": [
+   "thunderstorm"
+  ],
+  "8": [
+   "helmet"
+  ],
+  "9": [
+   "age"
+  ],
+  "10": [
+   "stand"
+  ],
+  "11": [
+   "C"
+  ],
+  "12": [
+   "A"
+  ],
+  "13": [
+   "B"
+  ],
+  "14": [
+   "A"
+  ],
+  "15": [
+   "C"
+  ],
+  "16": [
+   "A"
+  ],
+  "17": [
+   "F"
+  ],
+  "18": [
+   "G"
+  ],
+  "19": [
+   "D"
+  ],
+  "20": [
+   "B"
+  ],
+  "21": [
+   "A"
+  ],
+  "22": [
+   "C"
+  ],
+  "23": [
+   "B"
+  ],
+  "24": [
+   "A"
+  ],
+  "25": [
+   "B"
+  ],
+  "26": [
+   "B"
+  ],
+  "27": [
+   "G"
+  ],
+  "28": [
+   "E"
+  ],
+  "29": [
+   "D"
+  ],
+  "30": [
+   "B"
+  ],
+  "31": [
+   "vertical"
+  ],
+  "32": [
+   "cabin"
+  ],
+  "33": [
+   "camel"
+  ],
+  "34": [
+   "young"
+  ],
+  "35": [
+   "farmers"
+  ],
+  "36": [
+   "grain"
+  ],
+  "37": [
+   "clothing"
+  ],
+  "38": [
+   "harvest"
+  ],
+  "39": [
+   "tents"
+  ],
+  "40": [
+   "intermediate"
+  ]
+ },
+ "evidence": {
+  "2": [
+   "\\bcertificate\\b",
+   "certificate"
+  ],
+  "3": [
+   "\\bonline\\b",
+   "online"
+  ],
+  "5": [
+   "\\bnight\\b",
+   "night"
+  ],
+  "6": [
+   "\\bautumn\\b",
+   "autumn"
+  ],
+  "7": [
+   "\\bthunderstorm\\b",
+   "thunderstorm"
+  ],
+  "8": [
+   "\\bhelmet\\b",
+   "helmet"
+  ],
+  "9": [
+   "\\bage\\b",
+   "age"
+  ],
+  "10": [
+   "\\bstand\\b",
+   "stand"
+  ],
+  "31": [
+   "\\bvertical\\b",
+   "vertical"
+  ],
+  "32": [
+   "\\bcabin\\b",
+   "cabin"
+  ],
+  "33": [
+   "\\bcamel\\b",
+   "camel"
+  ],
+  "34": [
+   "\\byoung\\b",
+   "young"
+  ],
+  "35": [
+   "\\bfarmers\\b",
+   "farmers"
+  ],
+  "36": [
+   "\\bgrain\\b",
+   "grain"
+  ],
+  "37": [
+   "\\bclothing\\b",
+   "clothing"
+  ],
+  "38": [
+   "\\bharvest\\b",
+   "harvest"
+  ],
+  "39": [
+   "\\btents\\b",
+   "tents"
+  ],
+  "40": [
+   "\\bintermediate\\b",
+   "intermediate"
+  ]
+ }
+}

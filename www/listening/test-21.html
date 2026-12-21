@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>IELTS Listening – September 2026 Test 6</title>
+<style>
+:root{--primary:#2563eb;--success:#16a34a;--success-bg:#dcfce7;--danger:#dc2626;--danger-bg:#fee2e2;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-300:#cbd5e1;--gray-500:#64748b;--gray-700:#334155;--gray-900:#0f172a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#fff;color:var(--gray-900);line-height:1.45;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;padding:8px 12px;height:48px}
+.exit-btn{background:var(--gray-100);border:none;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--gray-700);cursor:pointer}
+.clear-top-btn{background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;color:#be123c;cursor:pointer;margin-left:6px}
+.timer{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+.timer .dot{width:8px;height:8px;background:#22c55e;border-radius:50%}
+.audio-bar{background:#f0f7ff;border-bottom:1px solid #dbeafe;padding:8px 12px;position:sticky;top:48px;z-index:90}
+.audio-row{display:flex;align-items:center;gap:8px}
+.part-label{font-weight:600;font-size:14px;white-space:nowrap}
+.play-btn{width:34px;height:34px;border-radius:50%;border:none;background:var(--primary);color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.time-display{font-size:12px;color:var(--gray-500);min-width:72px;white-space:nowrap}
+.progress-wrap{flex:1;height:5px;background:#bfdbfe;border-radius:3px;position:relative;cursor:pointer;min-width:40px}
+.progress-fill{height:100%;background:var(--primary);border-radius:3px;width:0%}
+.speed-btn{background:var(--gray-100);border:none;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600;cursor:pointer}
+.audio-load-row{margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.audio-load-row label{font-size:12px;color:var(--primary);font-weight:600;cursor:pointer;background:#eff6ff;padding:4px 10px;border-radius:6px;border:1px solid #bfdbfe}
+.audio-status{font-size:11px;color:var(--gray-500)}
+.split-wrap{display:flex;flex-direction:column;height:calc(100vh - 160px)}
+.split-top{overflow-y:auto;background:#fafafa;border-bottom:2px solid var(--gray-200);padding:12px 16px;font-size:13px;line-height:1.55;color:var(--gray-700);max-height:38vh;min-height:80px}
+.split-handle{height:14px;background:var(--gray-100);cursor:ns-resize;display:flex;align-items:center;justify-content:center;border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);user-select:none;flex-shrink:0}
+.split-handle::before{content:'';width:40px;height:4px;background:var(--gray-300);border-radius:2px}
+.split-bottom{flex:1;overflow-y:auto;padding:12px 16px 120px}
+.transcript-line{margin-bottom:5px;cursor:pointer;border-radius:4px;padding:4px 6px}
+.transcript-line:hover{background:#f1f5f9}
+.transcript-line.active-line{background:#dbeafe;outline:1px solid #93c5fd}
+.transcript-line.has-answer{background:#f0fdf4;border-left:3px solid #16a34a;padding:6px 8px;margin:6px 0}
+.answer-evidence{background:#bbf7d0;color:#14532d;border-radius:3px;padding:1px 2px}
+.answer-evidence strong{font-weight:800;text-decoration:underline}
+.q-evidence-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:10px;background:#16a34a;color:#fff;font-size:11px;font-weight:700;vertical-align:middle}
+.main{max-width:680px;margin:0 auto;padding:16px 16px 130px}
+.section-title{font-size:16px;font-weight:700;margin-bottom:4px}
+.section-meta{font-size:13px;color:var(--gray-500);margin-bottom:10px}
+.practice-badge{background:#eff6ff;color:var(--primary);font-size:11px;font-weight:600;padding:2px 8px;border-radius:12px}
+.instructions{font-size:14px;color:var(--gray-700);margin-bottom:14px;line-height:1.5}
+.instructions strong{color:var(--gray-900)}
+.notes-card{background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.notes-card .heading{font-weight:700;font-size:15px;margin-bottom:12px}
+.notes-card .subheading{font-weight:600;font-size:14px;margin:14px 0 8px;color:var(--gray-700)}
+.note-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:10px 0;font-size:14.5px;line-height:1.6}
+.q-box{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 5px;background:var(--gray-900);color:#fff;font-size:12px;font-weight:700;border-radius:4px;margin:0 3px}
+.blank{display:inline-block;border:1.5px solid var(--gray-300);border-radius:6px;padding:5px 10px;min-width:110px;max-width:170px;font-size:14px;outline:none;background:#fff}
+.blank:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.blank.correct{border-color:var(--success);background:var(--success-bg);color:#166534;font-weight:600}
+.blank.incorrect{border-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.correct-tag{display:inline-block;font-size:12px;color:var(--success);font-weight:600;margin-left:6px}
+.map-wrap{margin:12px 0;text-align:center}
+.map-wrap img{max-width:100%;height:auto;border:1px solid var(--gray-200);border-radius:8px}
+.map-q-row{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+.map-q-row .label{font-size:14px;min-width:90px}
+.letter-opts{display:flex;gap:6px;flex-wrap:wrap}
+.letter-btn{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--gray-300);background:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.letter-btn.selected{background:var(--primary);color:#fff;border-color:var(--primary)}
+.letter-btn.correct{background:var(--success);color:#fff;border-color:var(--success)}
+.letter-btn.wrong{background:var(--danger);color:#fff;border-color:var(--danger)}
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fff;border-top:1px solid var(--gray-200);padding:8px 10px 10px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.bottom-inner{display:flex;align-items:center;gap:6px;max-width:720px;margin:0 auto}
+.nav-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--gray-200);background:#fff;font-size:15px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.nav-btn:disabled{opacity:.3}
+.q-numbers{display:flex;flex-wrap:nowrap;gap:3px;flex:1;overflow-x:auto;padding:2px 0;-webkit-overflow-scrolling:touch}
+.q-num-btn{width:26px;height:26px;border-radius:6px;flex-shrink:0;border:1px solid var(--gray-200);background:#fff;font-size:10px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-700)}
+.q-num-btn.answered{background:var(--gray-700);color:#fff;border-color:var(--gray-700)}
+.q-num-btn.correct{background:var(--success);color:#fff;border-color:var(--success)}
+.q-num-btn.wrong{background:var(--danger);color:#fff;border-color:var(--danger)}
+.q-num-btn.current{outline:2px solid var(--primary);outline-offset:1px}
+.submit-btn{background:#16a34a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.results-page{display:none;max-width:680px;margin:0 auto;padding:22px 16px 40px;color:#111827}
+.results-page.show{display:block}
+.report-heading{font-size:20px;font-weight:750;padding:0 2px 16px;border-bottom:1px solid #e5e7eb;margin-bottom:18px}
+.report-summary{display:grid;grid-template-columns:174px 1fr;gap:18px;align-items:center;margin-bottom:22px}
+.band-circle{width:150px;height:150px;border-radius:50%;border:8px solid #e2e8f0;border-right-color:#2563eb;border-top-color:#2563eb;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#111827;margin:0}
+.band-circle small{font-size:13px;font-weight:500;color:#64748b}
+.report-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.report-pill{background:#eff6ff;color:#1d4ed8;border-radius:18px;padding:7px 13px;font-size:13px;font-weight:650}
+.report-pill.exam{background:#f1f5f9;color:#475569}
+.results-title{text-align:left;font-size:25px;font-weight:800;margin-bottom:7px}
+.results-sub{text-align:left;font-size:15px;color:#64748b;line-height:1.45;margin:0}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 22px;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;background:#fff}
+.stat-card{background:#fff;border-right:1px solid #e5e7eb;padding:17px 18px;text-align:left}
+.stat-card:last-child{border-right:0}
+.stat-card .val{font-size:25px;font-weight:800;color:#111827}
+.stat-card .lbl{font-size:14px;color:#64748b;margin-top:2px}
+.answer-review-title{font-size:22px;font-weight:800;margin:26px 0 12px}
+.results-actions-mid{display:flex;gap:10px;margin:0 0 16px}
+.results-actions-mid button{flex:1;padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:none}
+.btn-details{background:var(--primary);color:#fff}
+.btn-exit{background:var(--gray-100);color:var(--gray-700)}
+.btn-result{background:#0f172a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.review-tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding:6px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:17px}
+.review-tab{flex:1;white-space:nowrap;padding:12px 14px;border-radius:12px;border:0;font-size:14px;font-weight:700;background:transparent;color:#475569;cursor:pointer}
+.review-tab.active{background:#111827;color:#fff}
+.answer-item{background:#fff;border:1px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:8px}
+.answer-item.wrong-item{border-color:#fecaca;background:#fff5f5}
+.answer-item.skip-item{border-color:#fde68a;background:#fffbeb}
+.answer-item .q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.answer-item .num{font-weight:700;font-size:14px}
+.badge-correct{background:var(--success-bg);color:#166534;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.badge-wrong{background:var(--danger-bg);color:#991b1b;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.badge-skip{background:#fef3c7;color:#92400e;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.ans-row{display:flex;gap:8px;flex-wrap:wrap}
+.ans-box{flex:1;min-width:120px;background:var(--gray-50);border-radius:8px;padding:8px 10px}
+.ans-box .lbl{font-size:10px;color:var(--gray-500);text-transform:uppercase;font-weight:600;margin-bottom:2px}
+.ans-box .val{font-size:14px;font-weight:500}
+.ans-box.correct-ans{background:var(--success-bg)}
+.ans-box.wrong-ans{background:var(--danger-bg)}
+.review-banner{display:none;background:#fef3c7;color:#92400e;text-align:center;padding:8px;font-size:13px;font-weight:600;position:sticky;top:0;z-index:95}
+.review-banner.show{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.hidden{display:none!important}
+.part-panel{display:none}
+.part-panel.active{display:block}
+::highlight(learner-yellow){background-color:#fde047;color:inherit}
+.selection-menu{position:fixed;z-index:9999;display:flex;align-items:stretch;gap:0;padding:5px;background:#050505;border:1px solid #111;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.selection-menu.hidden{display:none!important}
+.selection-menu button{border:0;border-radius:5px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer;background:#050505;color:#fff}
+.selection-divider{width:1px;background:#737373;margin:3px 4px}
+.markable{user-select:text;-webkit-user-select:text}
+.no-hl{user-select:none;-webkit-user-select:none}
+@media(max-width:520px){.report-summary{grid-template-columns:118px 1fr;gap:12px}.band-circle{width:112px;height:112px;border-width:7px;font-size:29px}.results-title{font-size:21px}}
+.match-row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}.match-label{font-size:14px;min-width:100px}
+.drop-zone{border:1.5px dashed var(--gray-300);border-radius:8px;padding:8px 12px;min-width:150px;min-height:38px;font-size:13.5px;color:var(--gray-500);display:flex;align-items:center;gap:6px;cursor:pointer;background:#fafafa}
+.drop-zone.active-target{outline:2px solid var(--primary);background:#eff6ff}.drop-zone.has-value{border-style:solid;border-color:var(--primary);background:#eff6ff;color:var(--gray-900);font-weight:500}
+.drop-zone.correct{border-color:var(--success);background:var(--success-bg);color:#166534}.drop-zone.incorrect{border-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.options-pool{margin-top:14px;background:var(--gray-50);border-radius:12px;padding:12px;border:1px solid var(--gray-200)}.options-pool .hint{font-size:12px;color:var(--gray-500);margin-bottom:8px}
+.opt-chip{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--gray-200);border-radius:8px;padding:10px 14px;margin:5px 0;font-size:14px;cursor:grab;user-select:none;-webkit-user-select:none}
+.opt-chip:hover{border-color:var(--primary);background:#eff6ff}.opt-chip.picked{background:#dbeafe;border-color:var(--primary)}.opt-chip.used{opacity:.35;pointer-events:none}
+.ftable{width:100%;border-collapse:collapse;font-size:14px}.ftable th,.ftable td{border:1px solid #e2e8f0;padding:7px 8px;text-align:left;vertical-align:top}.ftable th{background:#f1f5f9;font-size:13px}.ftable .blank{min-width:64px!important;width:84px;font-size:14px;padding:5px 7px}.ftable .q-box{margin:0 3px}/* MCQ */
+.mcq-block { margin-bottom: 22px; }
+.mcq-q { font-size: 14.5px; font-weight: 500; margin-bottom: 10px; display: flex; gap: 8px; align-items: flex-start; }
+.mcq-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; margin: 4px 0; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.mcq-option:hover { background: var(--gray-50); }
+.mcq-option .letter {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--gray-300);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: var(--gray-500); flex-shrink: 0;
+}
+.mcq-option.selected .letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+.mcq-option.correct-opt { background: var(--success-bg); border-color: #86efac; }
+.mcq-option.correct-opt .letter { background: var(--success); border-color: var(--success); color: #fff; }
+.mcq-option.wrong-opt { background: var(--danger-bg); border-color: #fca5a5; }
+.mcq-option.wrong-opt .letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+.mcq-option .text { font-size: 14px; }
+.multi-block { margin-bottom: 24px; }
+.multi-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; margin: 4px 0; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.multi-option:hover { background: var(--gray-50); }
+.multi-option .check {
+  width: 22px; height: 22px; border-radius: 5px; border: 2px solid var(--gray-300);
+  display: flex; align-items: center; justify-content: center; font-size: 12px;
+  flex-shrink: 0; color: transparent;
+}
+.multi-option.selected .check { background: var(--primary); border-color: var(--primary); color: #fff; }
+.multi-option.correct-opt { background: var(--success-bg); border-color: #86efac; }
+.multi-option.correct-opt .check { background: var(--success); border-color: var(--success); color: #fff; }
+.multi-option.wrong-opt { background: var(--danger-bg); border-color: #fca5a5; }
+.multi-option.wrong-opt .check { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+.audio-load-row label{display:none!important}#audioStatus{font-weight:700}
+#mkStartAudio{display:none;margin:6px auto;background:#2563EB;color:#fff;border:0;border-radius:12px;padding:10px 20px;font-size:15px;font-weight:700}
+body.exam .audio-row{display:none!important}body.exam .audio-load-row{justify-content:center}
+#stOv{position:fixed;inset:0;z-index:2000;background:#F4F7FB;overflow:auto;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#0F172A}
+#stOv .w{max-width:560px;margin:0 auto;padding:22px 16px 40px}
+#stOv .top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+#stOv .top button{border:0;background:#fff;border-radius:12px;padding:9px 13px;font-weight:700;box-shadow:0 1px 4px rgba(15,23,42,.1);cursor:pointer}
+#stOv h1{font-size:23px;margin:4px 0 2px}#stOv .sub{color:#64748B;font-size:14px;margin-bottom:16px}
+#stOv .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 6px rgba(15,23,42,.08);margin-bottom:14px}
+#stOv label.l{display:block;font-size:13px;font-weight:700;color:#475569;margin-bottom:6px}
+#stOv input.nm{width:100%;box-sizing:border-box;border:1.5px solid #CBD5E1;border-radius:12px;padding:12px 14px;font-size:16px}
+#stOv input.nm:focus{outline:none;border-color:#2563EB}
+#stOv .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#stOv .mode{border:2px solid #E2E8F0;border-radius:14px;padding:12px;cursor:pointer;background:#fff;text-align:left}
+#stOv .mode b{display:block;font-size:15px;margin-bottom:3px}#stOv .mode span{font-size:12.5px;color:#64748B;line-height:1.4;display:block}
+#stOv .mode.on{border-color:#2563EB;background:#EFF6FF}
+#stOv .qt{display:flex;gap:10px;padding:9px 0;border-top:1px solid #EEF2F7;font-size:14px}#stOv .qt:first-of-type{border-top:0}
+#stOv .qt i{font-style:normal;font-weight:800;color:#2563EB;min-width:84px}
+#stOv .go{width:100%;border:0;border-radius:14px;background:#2563EB;color:#fff;font-size:17px;font-weight:800;padding:15px;cursor:pointer}
+#stOv .note{font-size:12.5px;color:#64748B;margin:8px 2px 0;text-align:center}
+@media(min-width:900px){#stOv .w{zoom:1.25}}
+
+/*BLANKFIX*/.note-line{display:block!important;line-height:2}.note-line .q-box{display:inline-flex;vertical-align:middle;margin:0 3px 0 0}.blank,.ftable .blank,.note-line .blank{width:76px!important;min-width:76px!important;max-width:76px!important;box-sizing:border-box;vertical-align:middle;padding:5px 7px;margin:0 2px}</style>
+</head>
+<body>
+<div id="stOv"><div class="w">
+ <div class="top"><button type="button" onclick="exitToApp()">← Back</button></div>
+ <h1>IELTS Listening · Test 21</h1><div class="sub">40 questions · 4 parts · about 30 minutes of audio</div>
+ <div class="card"><label class="l" for="stName">Your name</label><input class="nm" id="stName" type="text" placeholder="Enter your name" autocomplete="name"></div>
+ <div class="card"><label class="l">Choose a mode</label><div class="modes">
+  <button type="button" class="mode on" id="mdP" onclick="pickMode('practice')"><b>🎧 Practice mode</b><span>No time limit. Audio player on top: play, pause, speed and click the bar to jump.</span></button>
+  <button type="button" class="mode" id="mdE" onclick="pickMode('exam')"><b>📝 Exam mode</b><span>32 minutes. Audio plays once, no pause or seek. Submits automatically when time ends.</span></button></div></div>
+ <div class="card"><label class="l">Question types in this test</label><div id="stTypes"></div></div>
+ <button type="button" class="go" onclick="beginTest()">Start</button>
+ <div class="note">Use headphones in a quiet place. Your answers are saved in My Results after you submit.</div>
+</div></div>
+<div class="review-banner" id="reviewBanner">Detailed Report · Green sentences = answers · Click line to play audio</div>
+<div class="topbar" id="topbar">
+  <div style="display:flex;align-items:center">
+    <button class="exit-btn" onclick="if(confirm('Exit test? Your answers will be lost.'))exitToApp()">← Exit</button>
+    <button class="clear-top-btn" id="clearBtn" onclick="clearAttempt()">Clear</button>
+  </div>
+  <div class="timer"><span class="dot"></span> <span id="timerText">60:00</span></div>
+  <div style="width:60px"></div>
+</div>
+<div class="audio-bar" id="audioBar">
+  <div class="audio-row">
+    <span class="part-label" id="audioPartLabel">Part 1:</span>
+    <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+    <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+    <div class="progress-wrap" id="progressWrap" onclick="seekAudio(event)"><div class="progress-fill" id="progressFill"></div></div>
+    <button class="speed-btn" id="speedBtn" onclick="cycleSpeed()">1x</button>
+  </div>
+  <div class="audio-load-row" id="audioLoadRow">
+    <label>📁 Load Audio File<input type="file" accept="audio/*,.mp3" id="audioFileInput" style="display:none" onchange="loadAudioFile(this)"></label>
+    <span class="audio-status" id="audioStatus">Loading audio…</span>
+  </div>
+  <button id="mkStartAudio" type="button">▶ Start audio</button><audio id="audio" preload="auto"></audio>
+</div>
+
+<div id="testArea">
+<div class="main" id="testMain">
+
+<div class="part-panel active" id="part1">
+<div class="section-title">Questions 1–10</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Complete the notes below.<br/>Write <strong>ONE WORD ONLY</strong> for each answer.</div><div class="notes-card markable"><div class="heading">Holiday on Jackson Island</div><div class="subheading">Camford</div><div class="note-line">Anna's accommodation: with cousin (example)</div><div class="note-line">Things Anna did: went shopping in the market</div><div class="note-line">Anna's recommendation: need to take <span class="q-box">1</span><input class="blank" data-q="1" type="text" autocomplete="off" spellcheck="false"></div><div class="subheading">Newtown</div><div class="note-line">Anna's accommodation: —</div><div class="note-line">Things Anna did: bus tour</div><div class="note-line">Anna's recommendation: visit the <span class="q-box">2</span><input class="blank" data-q="2" type="text" autocomplete="off" spellcheck="false"></div><div class="subheading">Golden Beach</div><div class="note-line">Anna's accommodation: in a <span class="q-box">3</span><input class="blank" data-q="3" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">Things Anna did: <span class="q-box">4</span><input class="blank" data-q="4" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">Anna's recommendation: stay for at least <span class="q-box">5</span><input class="blank" data-q="5" type="text" autocomplete="off" spellcheck="false"></div><div class="subheading">Place: <span class="q-box">6</span><input class="blank" data-q="6" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">Anna's accommodation: in a motel</div><div class="note-line">Things Anna did: went <span class="q-box">7</span><input class="blank" data-q="7" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">Anna's recommendation: book some lessons in advance</div><div class="subheading">More Advice</div><div class="note-line">Try the <span class="q-box">8</span><input class="blank" data-q="8" type="text" autocomplete="off" spellcheck="false"> at the cafe on the mountain.</div><div class="note-line">Hire a <span class="q-box">9</span><input class="blank" data-q="9" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">Buy a <span class="q-box">10</span><input class="blank" data-q="10" type="text" autocomplete="off" spellcheck="false"> before the holiday</div></div>
+</div>
+
+<div class="part-panel" id="part2">
+<div class="section-title">Questions 11–16</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">What is each of the following sites famous for?<br/>Choose SIX answers from the box and write the correct letter, <strong>A–H</strong>, next to Questions 11–16.</div><div class="match-block" data-block="m1"><div class="match-area"><div class="match-row markable"><span class="match-label"><span class="q-box">11</span> Jackson Town</span><div class="drop-zone" data-q="11" onclick="selectDrop(11)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">12</span> Belleville</span><div class="drop-zone" data-q="12" onclick="selectDrop(12)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">13</span> Albany</span><div class="drop-zone" data-q="13" onclick="selectDrop(13)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">14</span> Fort Scott</span><div class="drop-zone" data-q="14" onclick="selectDrop(14)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">15</span> Rawlins</span><div class="drop-zone" data-q="15" onclick="selectDrop(15)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">16</span> Greensville</span><div class="drop-zone" data-q="16" onclick="selectDrop(16)">Drop answer here</div></div></div><div class="options-pool"><div class="hint">Tap an option first, then tap a blank above — or drag an option into a blank</div><div class="opt-chip" data-val="A" draggable="true" onclick="pickChip(this,'A')">A. trip on the railway</div><div class="opt-chip" data-val="B" draggable="true" onclick="pickChip(this,'B')">B. horse-drawn ride</div><div class="opt-chip" data-val="C" draggable="true" onclick="pickChip(this,'C')">C. exciting trip in the air</div><div class="opt-chip" data-val="D" draggable="true" onclick="pickChip(this,'D')">D. travel by helicopter</div><div class="opt-chip" data-val="E" draggable="true" onclick="pickChip(this,'E')">E. factories making food with natural ingredients</div><div class="opt-chip" data-val="F" draggable="true" onclick="pickChip(this,'F')">F. animal-shaped baked food</div><div class="opt-chip" data-val="G" draggable="true" onclick="pickChip(this,'G')">G. indigenous culture in the U.S</div><div class="opt-chip" data-val="H" draggable="true" onclick="pickChip(this,'H')">H. modern art museum</div></div></div><div class="section-title" style="margin-top:24px">Questions 17–20</div><div class="instructions markable">Label the map below.<br/>Write the correct letter, <strong>A–I</strong>, next to Questions 17–20.</div><div class="notes-card"><div class="map-wrap"><img src="data:image/jpeg;base64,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" alt="Greensville Map"></div><div class="map-q-row markable"><span class="label"><span class="q-box">17</span> Kindergarten</span><div class="letter-opts no-hl" data-q="17"><button type="button" class="letter-btn no-hl" data-val="A" onclick="selectLetter(17,'A',this)">A</button><button type="button" class="letter-btn no-hl" data-val="B" onclick="selectLetter(17,'B',this)">B</button><button type="button" class="letter-btn no-hl" data-val="C" onclick="selectLetter(17,'C',this)">C</button><button type="button" class="letter-btn no-hl" data-val="D" onclick="selectLetter(17,'D',this)">D</button><button type="button" class="letter-btn no-hl" data-val="E" onclick="selectLetter(17,'E',this)">E</button><button type="button" class="letter-btn no-hl" data-val="F" onclick="selectLetter(17,'F',this)">F</button><button type="button" class="letter-btn no-hl" data-val="G" onclick="selectLetter(17,'G',this)">G</button><button type="button" class="letter-btn no-hl" data-val="H" onclick="selectLetter(17,'H',this)">H</button><button type="button" class="letter-btn no-hl" data-val="I" onclick="selectLetter(17,'I',this)">I</button></div></div><div class="map-q-row markable"><span class="label"><span class="q-box">18</span> Craft shop</span><div class="letter-opts no-hl" data-q="18"><button type="button" class="letter-btn no-hl" data-val="A" onclick="selectLetter(18,'A',this)">A</button><button type="button" class="letter-btn no-hl" data-val="B" onclick="selectLetter(18,'B',this)">B</button><button type="button" class="letter-btn no-hl" data-val="C" onclick="selectLetter(18,'C',this)">C</button><button type="button" class="letter-btn no-hl" data-val="D" onclick="selectLetter(18,'D',this)">D</button><button type="button" class="letter-btn no-hl" data-val="E" onclick="selectLetter(18,'E',this)">E</button><button type="button" class="letter-btn no-hl" data-val="F" onclick="selectLetter(18,'F',this)">F</button><button type="button" class="letter-btn no-hl" data-val="G" onclick="selectLetter(18,'G',this)">G</button><button type="button" class="letter-btn no-hl" data-val="H" onclick="selectLetter(18,'H',this)">H</button><button type="button" class="letter-btn no-hl" data-val="I" onclick="selectLetter(18,'I',this)">I</button></div></div><div class="map-q-row markable"><span class="label"><span class="q-box">19</span> Wickson's School</span><div class="letter-opts no-hl" data-q="19"><button type="button" class="letter-btn no-hl" data-val="A" onclick="selectLetter(19,'A',this)">A</button><button type="button" class="letter-btn no-hl" data-val="B" onclick="selectLetter(19,'B',this)">B</button><button type="button" class="letter-btn no-hl" data-val="C" onclick="selectLetter(19,'C',this)">C</button><button type="button" class="letter-btn no-hl" data-val="D" onclick="selectLetter(19,'D',this)">D</button><button type="button" class="letter-btn no-hl" data-val="E" onclick="selectLetter(19,'E',this)">E</button><button type="button" class="letter-btn no-hl" data-val="F" onclick="selectLetter(19,'F',this)">F</button><button type="button" class="letter-btn no-hl" data-val="G" onclick="selectLetter(19,'G',this)">G</button><button type="button" class="letter-btn no-hl" data-val="H" onclick="selectLetter(19,'H',this)">H</button><button type="button" class="letter-btn no-hl" data-val="I" onclick="selectLetter(19,'I',this)">I</button></div></div><div class="map-q-row markable"><span class="label"><span class="q-box">20</span> Cake factory</span><div class="letter-opts no-hl" data-q="20"><button type="button" class="letter-btn no-hl" data-val="A" onclick="selectLetter(20,'A',this)">A</button><button type="button" class="letter-btn no-hl" data-val="B" onclick="selectLetter(20,'B',this)">B</button><button type="button" class="letter-btn no-hl" data-val="C" onclick="selectLetter(20,'C',this)">C</button><button type="button" class="letter-btn no-hl" data-val="D" onclick="selectLetter(20,'D',this)">D</button><button type="button" class="letter-btn no-hl" data-val="E" onclick="selectLetter(20,'E',this)">E</button><button type="button" class="letter-btn no-hl" data-val="F" onclick="selectLetter(20,'F',this)">F</button><button type="button" class="letter-btn no-hl" data-val="G" onclick="selectLetter(20,'G',this)">G</button><button type="button" class="letter-btn no-hl" data-val="H" onclick="selectLetter(20,'H',this)">H</button><button type="button" class="letter-btn no-hl" data-val="I" onclick="selectLetter(20,'I',this)">I</button></div></div></div>
+</div>
+
+<div class="part-panel" id="part3">
+<div class="section-title">Questions 21–26</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Choose the correct letter, <strong>A, B or C</strong>.</div><div class="mcq-block" data-q="21"><div class="mcq-q"><span class="q-box">21</span> Eleanor thinks eyewitnesses are believed when</div><label class="mcq-option" onclick="selectMCQ(this,21,'A')"><span class="letter">A</span><span class="text">they are respected members of the community.</span></label><label class="mcq-option" onclick="selectMCQ(this,21,'B')"><span class="letter">B</span><span class="text">they make their statements with confidence.</span></label><label class="mcq-option" onclick="selectMCQ(this,21,'C')"><span class="letter">C</span><span class="text">they use sophisticated language in their accounts.</span></label></div><div class="mcq-block" data-q="22"><div class="mcq-q"><span class="q-box">22</span> What concerns Eleanor and Jamie about the texts they have read so far?</div><label class="mcq-option" onclick="selectMCQ(this,22,'A')"><span class="letter">A</span><span class="text">No clear conclusions are reached.</span></label><label class="mcq-option" onclick="selectMCQ(this,22,'B')"><span class="letter">B</span><span class="text">The studies involved comparatively few people.</span></label><label class="mcq-option" onclick="selectMCQ(this,22,'C')"><span class="letter">C</span><span class="text">Some of the data were gathered some time ago.</span></label></div><div class="mcq-block" data-q="23"><div class="mcq-q"><span class="q-box">23</span> They agree that the most significant factor affecting eyewitness reliability is</div><label class="mcq-option" onclick="selectMCQ(this,23,'A')"><span class="letter">A</span><span class="text">how good the lighting is.</span></label><label class="mcq-option" onclick="selectMCQ(this,23,'B')"><span class="letter">B</span><span class="text">how long the event lasts.</span></label><label class="mcq-option" onclick="selectMCQ(this,23,'C')"><span class="letter">C</span><span class="text">how far away the witness is.</span></label></div><div class="mcq-block" data-q="24"><div class="mcq-q"><span class="q-box">24</span> Jamie criticizes photo-identifications, saying witnesses</div><label class="mcq-option" onclick="selectMCQ(this,24,'A')"><span class="letter">A</span><span class="text">fail to compare the photos with their memory of the event.</span></label><label class="mcq-option" onclick="selectMCQ(this,24,'B')"><span class="letter">B</span><span class="text">are not properly briefed about the procedure.</span></label><label class="mcq-option" onclick="selectMCQ(this,24,'C')"><span class="letter">C</span><span class="text">become easily influenced by a figure of authority.</span></label></div><div class="mcq-block" data-q="25"><div class="mcq-q"><span class="q-box">25</span> They agree that the term "naive observer" means a person who</div><label class="mcq-option" onclick="selectMCQ(this,25,'A')"><span class="letter">A</span><span class="text">has no experience of a police investigation.</span></label><label class="mcq-option" onclick="selectMCQ(this,25,'B')"><span class="letter">B</span><span class="text">did not realize they were witnessing a crime.</span></label><label class="mcq-option" onclick="selectMCQ(this,25,'C')"><span class="letter">C</span><span class="text">was not present at the incident.</span></label></div><div class="mcq-block" data-q="26"><div class="mcq-q"><span class="q-box">26</span> They have learned that witnesses are reluctant to change their opinions because</div><label class="mcq-option" onclick="selectMCQ(this,26,'A')"><span class="letter">A</span><span class="text">they do not want to appear foolish.</span></label><label class="mcq-option" onclick="selectMCQ(this,26,'B')"><span class="letter">B</span><span class="text">they fear the legal consequences.</span></label><label class="mcq-option" onclick="selectMCQ(this,26,'C')"><span class="letter">C</span><span class="text">they are keen for the case to be concluded.</span></label></div><div class="section-title" style="margin-top:24px">Questions 27–30</div><div class="instructions markable">What problem may there be with child witnesses at each of the following stages of an interview?<br/>Choose FOUR answers from the box and write the correct letter, <strong>A–F</strong>, next to Questions 27–30.</div><div class="match-block" data-block="m2"><div class="match-area"><div class="match-row markable"><span class="match-label"><span class="q-box">27</span> Rapport</span><div class="drop-zone" data-q="27" onclick="selectDrop(27)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">28</span> Open-ended questions</span><div class="drop-zone" data-q="28" onclick="selectDrop(28)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">29</span> Closed questions</span><div class="drop-zone" data-q="29" onclick="selectDrop(29)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">30</span> Closure</span><div class="drop-zone" data-q="30" onclick="selectDrop(30)">Drop answer here</div></div></div><div class="options-pool"><div class="hint">Tap an option first, then tap a blank above — or drag an option into a blank</div><div class="opt-chip" data-val="A" draggable="true" onclick="pickChip(this,'A')">A. Frightened by the unfamiliar environment</div><div class="opt-chip" data-val="B" draggable="true" onclick="pickChip(this,'B')">B. Influenced by the interviewer</div><div class="opt-chip" data-val="C" draggable="true" onclick="pickChip(this,'C')">C. Not understanding the difference between truth and lies</div><div class="opt-chip" data-val="D" draggable="true" onclick="pickChip(this,'D')">D. Unwillingness to say they don't know</div><div class="opt-chip" data-val="E" draggable="true" onclick="pickChip(this,'E')">E. Confused by the terminology</div><div class="opt-chip" data-val="F" draggable="true" onclick="pickChip(this,'F')">F. Distrust of the interviewer</div></div></div>
+</div>
+
+<div class="part-panel" id="part4">
+<div class="section-title">Questions 31–40</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Complete the notes below.<br/>Write <strong>ONE WORD ONLY</strong> for each answer.</div><div class="notes-card markable"><div class="heading">Oxytocin and Trust</div><div class="note-line">Trust relies on the stranger's <span class="q-box">31</span><input class="blank" data-q="31" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">The understanding of trust can reduce <span class="q-box">32</span><input class="blank" data-q="32" type="text" autocomplete="off" spellcheck="false"></div><div class="subheading">How to measure trust</div><div class="note-line">People's ability of recognizing a person's <span class="q-box">33</span><input class="blank" data-q="33" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">Oxytocin will be released when <span class="q-box">34</span><input class="blank" data-q="34" type="text" autocomplete="off" spellcheck="false"> occurs</div><div class="subheading">Experiments: two participants</div><div class="note-line">The first participant decides whether to lend the money or not.</div><div class="note-line">The second participant has no <span class="q-box">35</span><input class="blank" data-q="35" type="text" autocomplete="off" spellcheck="false"> to return the money.</div><div class="note-line">Trust involves a <span class="q-box">36</span><input class="blank" data-q="36" type="text" autocomplete="off" spellcheck="false"> so it is conditional.</div><div class="note-line">If animals have <span class="q-box">37</span><input class="blank" data-q="37" type="text" autocomplete="off" spellcheck="false">, they will be seen to have oxytocin.</div><div class="subheading">Nash equilibrium:</div><div class="note-line">Participants have no <span class="q-box">38</span><input class="blank" data-q="38" type="text" autocomplete="off" spellcheck="false"> that the other person would change his or her decision.</div><div class="note-line">People under stress have <span class="q-box">39</span><input class="blank" data-q="39" type="text" autocomplete="off" spellcheck="false"> levels of oxytocin.</div><div class="note-line">Oxytocin is a social <span class="q-box">40</span><input class="blank" data-q="40" type="text" autocomplete="off" spellcheck="false"></div></div>
+</div>
+
+</div></div>
+
+<div class="bottom-bar" id="bottomBar">
+  <div class="bottom-inner">
+    <button class="nav-btn" id="prevBtn" onclick="changePart(-1)">←</button>
+    <button class="nav-btn" id="nextBtn" onclick="changePart(1)">→</button>
+    <div class="q-numbers" id="qNumbers"></div>
+    <button class="submit-btn" id="submitBtn" onclick="submitTest()">Submit ✈</button>
+    <button class="btn-result hidden" id="resultBtn" onclick="backToResults()">Result</button>
+  </div>
+</div>
+
+<div class="results-page" id="resultsPage">
+  <div class="report-heading">September 2026 Test 6 · Listening Report</div>
+  <div class="report-summary">
+    <div><div class="band-circle"><span id="bandVal">0.0</span><small>Band score</small></div></div>
+    <div>
+      <div class="report-pills"><span class="report-pill">Listening</span><span class="report-pill exam">Full test</span></div>
+      <div class="results-title">Test complete</div>
+      <div class="results-sub" id="resultsSub">Review your answers below.</div>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="val" id="statCorrect">0 / 40</div><div class="lbl">Correct</div></div>
+    <div class="stat-card"><div class="val" id="statAccuracy">0%</div><div class="lbl">Accuracy</div></div>
+    <div class="stat-card"><div class="val" id="statTime">0 min</div><div class="lbl">Time</div></div>
+  </div>
+  <div class="answer-review-title">Answer review</div>
+  <div class="results-actions-mid">
+    <button class="btn-details" onclick="showDetailedReport()">Detailed Report</button>
+    <button class="btn-exit" onclick="exitToApp()">⌂ Listening Home</button>
+  </div>
+  <div class="review-tabs">
+    <button class="review-tab active" onclick="filterReview('all',this)">All 40</button>
+    <button class="review-tab" onclick="filterReview('correct',this)">Correct <span id="tabCorrect">0</span></button>
+    <button class="review-tab" onclick="filterReview('wrong',this)">Wrong <span id="tabWrong">0</span></button>
+    <button class="review-tab" onclick="filterReview('skip',this)">Skipped <span id="tabSkip">0</span></button>
+  </div>
+  <div id="answerList"></div>
+</div>
+
+<div id="selectionMenu" class="selection-menu hidden">
+  <button id="hlBtn" type="button">Highlight</button>
+  <div class="selection-divider"></div>
+  <button id="rmBtn" type="button">Remove</button>
+</div>
+
+<script>
+const ANSWERS={
+  1:["cash"],
+  2:["museum"],
+  3:["caravan"],
+  4:["sailing"],
+  5:["four days", "4 days", "fourdays", "4days"],
+  6:["white mountain", "whitemountain"],
+  7:["snowboarding"],
+  8:["cakes"],
+  9:["car"],
+  10:["map"],
+  11:["B"],
+  12:["A"],
+  13:["C"],
+  14:["F"],
+  15:["E"],
+  16:["G"],
+  17:["H"],
+  18:["A"],
+  19:["C"],
+  20:["F"],
+  21:["B"],
+  22:["C"],
+  23:["B"],
+  24:["A"],
+  25:["C"],
+  26:["A"],
+  27:["A"],
+  28:["E"],
+  29:["C"],
+  30:["F"],
+  31:["kindness"],
+  32:["poverty"],
+  33:["face"],
+  34:["interaction"],
+  35:["obligation"],
+  36:["process"],
+  37:["cooperation"],
+  38:["expectations"],
+  39:["higher", "high"],
+  40:["glue"]
+};
+const TRANSCRIPTS = {"1": [{"t": 3, "html": "Part 1 – Section 1"}, {"t": 4, "html": "Section one."}, {"t": 6, "html": "You will hear two friends called John and Anna talking about a holiday Anna has just had on Jackson Island."}, {"t": 13, "html": "First, you have some time to look at questions one to seven on page two."}, {"t": 44, "html": "You will see that there is an example that has been done for you."}, {"t": 49, "html": "On this occasion only, the conversation relating to this will be played first."}, {"t": 54, "html": "Hi, Anna."}, {"t": 56, "html": "How was your holiday to Jackson Island?"}, {"t": 58, "html": "It was good."}, {"t": 60, "html": "There's quite a lot to see."}, {"t": 62, "html": "It's quite a big island, really."}, {"t": 64, "html": "Yeah."}, {"t": 65, "html": "I was thinking of going in the summer."}, {"t": 68, "html": "So where would you recommend going on the island?"}, {"t": 72, "html": "Well, the capital, of course, Camford."}, {"t": 74, "html": "I stayed there with my cousin."}, {"t": 77, "html": "Anna stayed with her cousin, so cousin has been written in the space."}, {"t": 82, "html": "Now we shall begin."}, {"t": 83, "html": "You should answer the questions as you listen because you will not hear the recording a second time."}, {"t": 90, "html": "Listen carefully and answer questions one to seven."}, {"t": 93, "html": "Hi, Anna."}, {"t": 94, "html": "How was your holiday to Jackson Island?"}, {"t": 97, "html": "It was good."}, {"t": 98, "html": "There's quite a lot to see."}, {"t": 100, "html": "It's quite a big island, really."}, {"t": 103, "html": "Yeah."}, {"t": 104, "html": "I was thinking of going in the summer."}, {"t": 107, "html": "So where would you recommend going on the island?"}, {"t": 111, "html": "Well, the capital, of course, Camford."}, {"t": 113, "html": "I stayed there with my cousin."}, {"t": 115, "html": "What did you do there?"}, {"t": 117, "html": "Well, actually, I spent most of my time there shopping."}, {"t": 121, "html": "So has it got good shopping centers?"}, {"t": 124, "html": "Yes, but they're the same as at home, really."}, {"t": 127, "html": "So I did all my shopping in the market, which is great."}, {"t": 132, "html": "Hmm."}, {"t": 133, "html": "What kinds of things are good to buy there?"}, {"t": 136, "html": "Everything, but bags and shoes, especially."}, {"t": 139, "html": "<span class='answer-evidence'>[chuckles] Just make sure you've got &lt;span class=\"answer-evidence\"&gt;<strong>cash</strong>&lt;/span&gt; with you, as most of the stalls don't take credit cards.&lt;span class=\"q-evidence-tag\"&gt;Q1&lt;/span&gt; Okay, that's good to know.</span> <span class='q-evidence-tag'>Q1</span>"}, {"t": 148, "html": "Where else did you go?"}, {"t": 150, "html": "Well, my cousin and I went to Newtown."}, {"t": 153, "html": "Mm."}, {"t": 154, "html": "She said it was famous for its modern architecture."}, {"t": 158, "html": "We only had half a day there, so we took a bus tour around the town."}, {"t": 164, "html": "But if I were you, I'd give the bus tour a miss."}, {"t": 169, "html": "Hmm."}, {"t": 170, "html": "Unless you know a lot about architecture, the buildings all look the same."}, {"t": 175, "html": "<span class='answer-evidence'>There's a &lt;span class=\"answer-evidence\"&gt;<strong>museum</strong>&lt;/span&gt;, though.&lt;span class=\"q-evidence-tag\"&gt;Q2&lt;/span&gt; That's supposed to be good.</span> <span class='q-evidence-tag'>Q2</span>"}, {"t": 179, "html": "You might like that."}, {"t": 181, "html": "Okay, I'll give it a go."}, {"t": 183, "html": "Then after that, we headed for Golden Beach because we were going to meet up with an old friend that I hadn't seen for years."}, {"t": 193, "html": "<span class='answer-evidence'>But we had to stay in a &lt;span class=\"answer-evidence\"&gt;<strong>caravan</strong>&lt;/span&gt; as the hotels were all booked up.&lt;span class=\"q-evidence-tag\"&gt;Q3&lt;/span&gt; [chuckles] Is it as pretty as it looks in the brochures?</span> <span class='q-evidence-tag'>Q3</span>"}, {"t": 203, "html": "Yes, it's very picturesque."}, {"t": 205, "html": "<span class='answer-evidence'>We did some &lt;span class=\"answer-evidence\"&gt;<strong>sailing</strong>&lt;/span&gt; on the most beautiful blue sea.&lt;span class=\"q-evidence-tag\"&gt;Q4&lt;/span&gt; It was so clear that you could see the bottom, even quite far out to sea.</span> <span class='q-evidence-tag'>Q4</span>"}, {"t": 216, "html": "That part of the trip was great, and I'd have liked to have stayed even longer."}, {"t": 222, "html": "<span class='answer-evidence'>I'd suggest staying there for a minimum of &lt;span class=\"answer-evidence\"&gt;<strong>four days</strong>&lt;/span&gt; if I were you.&lt;span class=\"q-evidence-tag\"&gt;Q5&lt;/span&gt; Mm-hmm.</span> <span class='q-evidence-tag'>Q5</span>"}, {"t": 228, "html": "We had two days there, and it wasn't nearly enough."}, {"t": 232, "html": "Sounds great."}, {"t": 233, "html": "I'll put that on my must-do list."}, {"t": 236, "html": "Mm."}, {"t": 237, "html": "Was that the end of your trip?"}, {"t": 240, "html": "No."}, {"t": 241, "html": "<span class='answer-evidence'>After Golden Beach, we drove into the center of the island to &lt;span class=\"answer-evidence\"&gt;<strong>White Mountain</strong>&lt;/span&gt;.&lt;span class=\"q-evidence-tag\"&gt;Q6&lt;/span&gt; White as in the color?</span> <span class='q-evidence-tag'>Q6</span>"}, {"t": 249, "html": "Yes."}, {"t": 250, "html": "The island's great because you can go from the beaches up to the snowy mountain in a couple of hours."}, {"t": 258, "html": "Hmm."}, {"t": 259, "html": "We took a tent because we were going to camp, but the weather was so cold."}, {"t": 265, "html": "In fact, it was snowing when I was there, that we stopped in a motel instead."}, {"t": 272, "html": "Did you go skiing then?"}, {"t": 274, "html": "<span class='answer-evidence'>No, but we tried &lt;span class=\"answer-evidence\"&gt;<strong>snowboarding</strong>&lt;/span&gt;,&lt;span class=\"q-evidence-tag\"&gt;Q7&lt;/span&gt; [chuckles] and it was harder than it looked.</span> <span class='q-evidence-tag'>Q7</span>"}, {"t": 279, "html": "Hmm."}, {"t": 281, "html": "It looks so easy when you see other people doing it, but it took me ages to get the hang of it."}, {"t": 289, "html": "I wish I'd had some lessons, but you had to make your bookings in advance."}, {"t": 295, "html": "Okay, I'll look into that."}, {"t": 297, "html": "Thanks."}, {"t": 298, "html": "Before you hear the rest of the conversation, you have some time to look at questions eight to ten on page two."}, {"t": 331, "html": "Now listen and answer questions eight to ten."}, {"t": 334, "html": "So are there any other tips or advice you could give me?"}, {"t": 339, "html": "I don't know."}, {"t": 340, "html": "Let me think."}, {"t": 341, "html": "Oh, one place you should try to visit is this very quaint cafe, which is at the foot of the mountain."}, {"t": 350, "html": "<span class='answer-evidence'>It has the best &lt;span class=\"answer-evidence\"&gt;<strong>cakes</strong>&lt;/span&gt; ever.&lt;span class=\"q-evidence-tag\"&gt;Q8&lt;/span&gt; It's worth going there just for them.</span> <span class='q-evidence-tag'>Q8</span>"}, {"t": 355, "html": "[chuckles] Mm."}, {"t": 356, "html": "I'll have to try those."}, {"t": 358, "html": "[chuckles] So what other advice would you give?"}, {"t": 361, "html": "Ooh, let me think."}, {"t": 363, "html": "Uh, we didn't really have any problems."}, {"t": 366, "html": "Well, how did you get around when you were there?"}, {"t": 370, "html": "We wanted to get a motorbike at first."}, {"t": 373, "html": "They're very cheap to hire and great fun to ride as the roads are very good."}, {"t": 379, "html": "But it turned out not to be a good idea because the weather is so changeable."}, {"t": 385, "html": "Hmm."}, {"t": 386, "html": "<span class='answer-evidence'>You'd be much better off in a &lt;span class=\"answer-evidence\"&gt;<strong>car</strong>&lt;/span&gt;.&lt;span class=\"q-evidence-tag\"&gt;Q9&lt;/span&gt; There are plenty of places where you can hire them, and the roads are well signposted, so you won't get lost.</span> <span class='q-evidence-tag'>Q9</span>"}, {"t": 398, "html": "<span class='answer-evidence'>And presumably, I can get a <strong>map</strong> when I get there.</span> <span class='q-evidence-tag'>Q10</span>"}, {"t": 402, "html": "Well, you can, but they are expensive."}, {"t": 405, "html": "It'd be better to get one here before you go."}, {"t": 409, "html": "Great.&lt;span class=\"q-evidence-tag\"&gt;Q10&lt;/span&gt; That's been really useful."}, {"t": 411, "html": "Thank you."}, {"t": 412, "html": "That is the end of part one."}, {"t": 415, "html": "You now have one minute to check your answers to part one."}, {"t": 460, "html": "Part 2 – Section 2"}, {"t": 462, "html": "Part two."}, {"t": 463, "html": "You will hear a woman introducing different sites to a group of tourists."}, {"t": 468, "html": "First, you have some time to look at questions eleven to sixteen."}, {"t": 497, "html": "Now listen carefully and answer questions eleven to sixteen."}, {"t": 501, "html": "Good morning, tourists."}, {"t": 502, "html": "I am Jane, and welcome to Hampshire."}, {"t": 505, "html": "I am very happy to see you all here, and I can promise you a very nice time here."}, {"t": 512, "html": "We would be visiting six different places which are renowned for different activities of their own."}, {"t": 518, "html": "We would begin from Jackson Town, which is known for its buggy ride."}, {"t": 523, "html": "Rather than sit in a train, you will sit in a small lightweight carriage pulled by a single horse.&lt;span class=\"q-evidence-tag\"&gt;Q11&lt;/span&gt; It was named after Thania Jackson, who was famous for her generosity in the region."}, {"t": 537, "html": "The locals even built a museum for her."}, {"t": 540, "html": "Belleville would be our next stop."}, {"t": 542, "html": "We'll get there by helicopter."}, {"t": 544, "html": "Oh."}, {"t": 545, "html": "Oh, I almost forgot that this mode of transportation has been suspended because of the variable weather."}, {"t": 552, "html": "We will get there by taking a jolly train ride, which is a highlight in this area.&lt;span class=\"q-evidence-tag\"&gt;Q12&lt;/span&gt; The people here are very friendly and would always try to make you feel as comfortable as possible."}, {"t": 566, "html": "They entertain their guests with local delicacies like cakes and pastries, which are quite famous in this area."}, {"t": 572, "html": "Albany is a very lively and playful place, so get ready for some good and hearty laughs."}, {"t": 579, "html": "It is usually fun to watch some people screaming during a balloon trip, which is quite popular there.&lt;span class=\"q-evidence-tag\"&gt;Q13&lt;/span&gt; Albany also features cool relaxation spots where you can just take time to cool off and enjoy yourself."}, {"t": 593, "html": "Fort Scott is where we have Jackson's Biscuits, which is famous for its teddy bear shapes.&lt;span class=\"q-evidence-tag\"&gt;Q14&lt;/span&gt; There you can get to see how they're pieced together."}, {"t": 604, "html": "The location also has a small refreshment section where you can grab a bite."}, {"t": 609, "html": "The chiffon cakes there are just palatable."}, {"t": 612, "html": "Rawlins has many factories there."}, {"t": 614, "html": "Among these factories, the ones that make cakes are gaining more fame than others."}, {"t": 619, "html": "Their cakes are made from pure cream, cheese, eggs and sugar."}, {"t": 623, "html": "No food additive.&lt;span class=\"q-evidence-tag\"&gt;Q15&lt;/span&gt; I always advise our tourists to get some for themselves and their families, as their products will never disappoint you."}, {"t": 632, "html": "Rawlins Council has decided to combine their products with the native culture in the future, which will be a strong selling point."}, {"t": 641, "html": "Greensville boasts about its Native American culture, which is widely known.&lt;span class=\"q-evidence-tag\"&gt;Q16&lt;/span&gt; A lot of artifacts have been collected around here and now kept in the local art museum for studies and tourists' sake."}, {"t": 654, "html": "A lot of people who had been looking for their roots have been able to make a sort of connection by coming to this place."}, {"t": 664, "html": "The museum has been around for decades, and it was recently renovated."}, {"t": 668, "html": "However, the story has not changed."}, {"t": 671, "html": "Before you hear the rest of the talk, you have some time to look at questions seventeen to twenty."}, {"t": 703, "html": "Now listen and answer questions seventeen to twenty."}, {"t": 706, "html": "Now, let me briefly talk about other buildings and sites in Greensville."}, {"t": 711, "html": "Please take a look at the map, which I gave you earlier."}, {"t": 715, "html": "Greensville has a good kindergarten for younger children, and it is situated just to the north of Monument Street.&lt;span class=\"q-evidence-tag\"&gt;Q17&lt;/span&gt; It has well-trained teachers and a conducive environment for learning."}, {"t": 727, "html": "As it's receiving an increasing number of children, the city council has decided to move it to a larger site on Oak Road this November."}, {"t": 736, "html": "The new spot is uncertain, though."}, {"t": 739, "html": "We also have a craft shop which is at the end of Ash Road.&lt;span class=\"q-evidence-tag\"&gt;Q18&lt;/span&gt; The craft shop is for displaying all types of art and drawings, paintings and the likes."}, {"t": 751, "html": "It is a key feature of Greensville due to its art exhibitions, which run three times a year."}, {"t": 757, "html": "Wixon's School used to be situated at the intersection of Oak Road and George Avenue, but the site wasn't big enough as the number of students kept growing."}, {"t": 768, "html": "So the larger piece of land right beside the old location has become the new site for the school since last year.&lt;span class=\"q-evidence-tag\"&gt;Q19&lt;/span&gt; It is important to note that the school has been around for a while, so there are well experienced teachers to help students develop at their own pace."}, {"t": 788, "html": "The cake factory that we spoke about is actually between Monument Street and Maple Street, just by the roadside.&lt;span class=\"q-evidence-tag\"&gt;Q20&lt;/span&gt; The people of Greensville are very hospitable."}, {"t": 798, "html": "That is the end of part two."}, {"t": 801, "html": "You now have forty-five seconds to check your answers to part two."}, {"t": 846, "html": "Part 3 – Section 3"}, {"t": 847, "html": "Section three."}, {"t": 849, "html": "You will hear two law students called Eleanor and Jamie discussing their work on whether the evidence given by people who witness crimes is reliable."}, {"t": 858, "html": "First, you have some time to look at questions twenty-one to twenty-six on page five."}, {"t": 889, "html": "Now listen carefully and answer questions twenty-one to twenty-six."}, {"t": 893, "html": "Hi, Jamie."}, {"t": 894, "html": "I've just been reading this book about eyewitness testimonies."}, {"t": 897, "html": "It really goes into how much we can actually rely on what the people who witness crimes actually say and what things influence eyewitness reliability."}, {"t": 907, "html": "Oh, I've read a couple of case studies on that too."}, {"t": 911, "html": "Can we compare notes?"}, {"t": 913, "html": "Good idea."}, {"t": 914, "html": "It's fascinating to learn that eyewitness identification is such compelling evidence in both civil and criminal trials."}, {"t": 920, "html": "You mean if a witness says something, generally they're believed?"}, {"t": 924, "html": "And reading between the lines, I'd say that when a witness gives evidence in a very self-assured way, everyone takes them at their word,&lt;span class=\"q-evidence-tag\"&gt;Q21&lt;/span&gt; whether they're a doctor who speaks with an assumed authority or the average person in the street."}, {"t": 940, "html": "It doesn't seem to matter as much as their manner."}, {"t": 944, "html": "Right."}, {"t": 945, "html": "So is that textbook worth reading?"}, {"t": 948, "html": "Yes, it's a good book, divided into user-friendly sections."}, {"t": 951, "html": "It refers to case studies, and the conclusions are clearly underlined."}, {"t": 955, "html": "But actually, some of the cases are more than ten years old now.&lt;span class=\"q-evidence-tag\"&gt;Q22&lt;/span&gt; Well, it's the same problem with the survey reports our tutor gave us."}, {"t": 966, "html": "But at least they draw on a representative sample."}, {"t": 969, "html": "That's good."}, {"t": 970, "html": "All the books point out that eyewitness statements are very often unreliable."}, {"t": 975, "html": "But there can be good reasons for that, like an incident may happen at night in the dark."}, {"t": 982, "html": "Or it happens some way away."}, {"t": 984, "html": "But it's the fact that it can happen in just a split second that makes the witness's account so unreliable.&lt;span class=\"q-evidence-tag\"&gt;Q23&lt;/span&gt; That point's made very strongly in what I've read, too."}, {"t": 996, "html": "Yeah."}, {"t": 997, "html": "Have you read anything about photo identifications?"}, {"t": 1000, "html": "Yes, about the procedure and the reliability of witnesses looking at photos of different people and picking out the suspect."}, {"t": 1008, "html": "The case studies all clearly show how easy it is to sway a witness's choice of photo, even just by the flicker of an eye."}, {"t": 1017, "html": "But steps have been taken now to avoid this happening."}, {"t": 1021, "html": "And are the witnesses told exactly what they have to do?"}, {"t": 1025, "html": "Mostly."}, {"t": 1027, "html": "But the trouble is, most people focus on the photos and choose the most likely suspect from the bunch and forget about the actual incident and who they saw at the time.&lt;span class=\"q-evidence-tag\"&gt;Q24&lt;/span&gt; And I read something about a naive observer."}, {"t": 1042, "html": "Do you know what that is?"}, {"t": 1045, "html": "Is it a witness who's never been in a court before?"}, {"t": 1049, "html": "Oh, I understood it to mean someone who's had nothing to do with the event, and they're asked to look at the photos and pick out the potential suspect.&lt;span class=\"q-evidence-tag\"&gt;Q25&lt;/span&gt; That figures."}, {"t": 1061, "html": "Then they can see if the photos are a good set and make sure one person doesn't stand out."}, {"t": 1069, "html": "Another thing I read was that witnesses don't like to change their minds once they've made a particular statement."}, {"t": 1076, "html": "I thought people might worry about the fact that they told a lie in court and think they might be punished in some way."}, {"t": 1085, "html": "But it's simply that they're afraid of seeming unintelligent or lightweight.&lt;span class=\"q-evidence-tag\"&gt;Q26&lt;/span&gt; Yeah."}, {"t": 1090, "html": "People are reluctant to lose face."}, {"t": 1092, "html": "Imagine if a case had been going on for weeks and you suddenly realized you'd got something wrong right at the beginning."}, {"t": 1101, "html": "Before you hear the rest of the discussion, you have some time to look at questions twenty-seven to thirty on page six."}, {"t": 1134, "html": "Now listen and answer questions twenty-seven to thirty."}, {"t": 1137, "html": "Changing the topic slightly, can I just check with you what you've understood about the problems of interviewing child witnesses when they've witnessed, for example, a robbery?"}, {"t": 1148, "html": "Yes."}, {"t": 1149, "html": "Did you get the handout about the stages that should be followed when children are interviewed?"}, {"t": 1155, "html": "Yes."}, {"t": 1156, "html": "The rapport stage, when a relationship between the child and the interviewer is built up, seems to be crucial."}, {"t": 1164, "html": "But many children fail to say anything that provides any real information."}, {"t": 1168, "html": "It must be hard for them not to feel a bit scared about being in a formal setting like a court building.&lt;span class=\"q-evidence-tag\"&gt;Q27&lt;/span&gt; Still, it's a good lead-in to open-ended questions where the interviewer carefully sticks to their prepared questions in order to remain neutral."}, {"t": 1186, "html": "I can see the point of that, but the handout discusses the issue of children simply not understanding the specialist language used, so the whole interview just gets more puzzling for them.&lt;span class=\"q-evidence-tag\"&gt;Q28&lt;/span&gt; I think the stage called closed questions is easier for children to handle."}, {"t": 1203, "html": "They just have to answer yes or no."}, {"t": 1206, "html": "But everything's not so clear cut in a child's world, and abstract concepts such as honesty haven't been fully grasped by young children.&lt;span class=\"q-evidence-tag\"&gt;Q29&lt;/span&gt; You mean they make things up?"}, {"t": 1218, "html": "Apparently."}, {"t": 1219, "html": "And in the final stage, closure, where the interviewer has to check anything that hasn't been made clear to them by repeating previous questions, children often become suspicious of the questioner.&lt;span class=\"q-evidence-tag\"&gt;Q30&lt;/span&gt; It must require lots of training to be able to interview children successfully."}, {"t": 1236, "html": "Yes, I think..."}, {"t": 1238, "html": "That is the end of section three."}, {"t": 1240, "html": "You now have half a minute to check your answers."}, {"t": 1284, "html": "Part 4 – Section 4"}, {"t": 1286, "html": "Section four."}, {"t": 1287, "html": "You will hear part of a lecture about oxytocin and trust."}, {"t": 1292, "html": "First, you have some time to look at questions thirty-one to forty."}, {"t": 1321, "html": "Now listen carefully and answer questions thirty-one to forty."}, {"t": 1325, "html": "The development of trust is an essential social tool, allowing people to form productive and meaningful relationships, both at a professional and personal level."}, {"t": 1334, "html": "Trust is indispensable in friendship, love, families, and organizations, and plays a key role in economic exchange and politics."}, {"t": 1341, "html": "Much recent evidence indicates that trust contributes to economic, political, and social success."}, {"t": 1346, "html": "<span class='answer-evidence'>When we make contacts with strangers, such as doing business with the clients who we meet for the first time, our trust in them can only rely on their &lt;span class=\"answer-evidence\"&gt;<strong>kindness</strong>&lt;/span&gt;.&lt;span class=\"q-evidence-tag\"&gt;Q31&lt;/span&gt; So from our own judgment or the comments from other people, we can have a rough idea if the stranger is trustworthy.</span> <span class='q-evidence-tag'>Q31</span>"}, {"t": 1367, "html": "Trust is important because it is the basis around which all human relationships evolve."}, {"t": 1372, "html": "Without trust, there can be no relationship."}, {"t": 1375, "html": "Trust can come naturally, or it can be manifested."}, {"t": 1378, "html": "If you find trust of this magnitude in life, then you are lucky."}, {"t": 1383, "html": "Also, you can always count on them to protect through all, if not most, of life's perils."}, {"t": 1390, "html": "Trust is important because if you don't trust someone, then they are not available."}, {"t": 1395, "html": "<span class='answer-evidence'>Believe it or not, reducing the chance of suffering from &lt;span class=\"answer-evidence\"&gt;<strong>poverty</strong>&lt;/span&gt; is to understand trust,&lt;span class=\"q-evidence-tag\"&gt;Q32&lt;/span&gt; because when you trust other people, you can have more support and resources.</span> <span class='q-evidence-tag'>Q32</span>"}, {"t": 1407, "html": "<span class='answer-evidence'>However, our ability to trust others varies from individual to individual, just like different people's ability of recognizing a person's &lt;span class=\"answer-evidence\"&gt;<strong>face</strong>&lt;/span&gt; is not the same.&lt;span class=\"q-evidence-tag\"&gt;Q33&lt;/span&gt; Bonds of trust are also extremely fragile.</span> <span class='q-evidence-tag'>Q33</span>"}, {"t": 1420, "html": "A single act of betrayal, such as a marital affair, can instantly erase years of trustworthy behavior."}, {"t": 1427, "html": "The consequences of such breaches in confidence can be disastrous, and not only for a relationship."}, {"t": 1433, "html": "The study demonstrates how oxytocin can facilitate social interactions after trust has been violated by potentially lowering defense mechanisms associated with social risks and by overcoming negative feedback that is important for adapting behavior in the future."}, {"t": 1447, "html": "Luckily, oxytocin in our body has the ability to inspire trust in and among people."}, {"t": 1453, "html": "<span class='answer-evidence'>This chemical is released whenever &lt;span class=\"answer-evidence\"&gt;<strong>interaction</strong>&lt;/span&gt; happens between people.&lt;span class=\"q-evidence-tag\"&gt;Q34&lt;/span&gt; To study social interactions, economists and more recently neuroscientists take advantage of a simple experiment.</span> <span class='q-evidence-tag'>Q34</span>"}, {"t": 1463, "html": "Two participants play the so-called trust game."}, {"t": 1465, "html": "<span class='answer-evidence'>The first participant is faced with the decision to keep a sum of money or share it with the second participant, who has no &lt;span class=\"answer-evidence\"&gt;<strong>obligation</strong>&lt;/span&gt; to give the money back.&lt;span class=\"q-evidence-tag\"&gt;Q35&lt;/span&gt; He would get more money if the second person returns it.</span> <span class='q-evidence-tag'>Q35</span>"}, {"t": 1482, "html": "In this game, the first person is left with an important social dilemma: to trust or not to trust."}, {"t": 1489, "html": "Although it is more profitable to trust, doing so leaves the investor at risk of betrayal."}, {"t": 1495, "html": "Trust is not something that naturally occurs when two people meet for the first time."}, {"t": 1501, "html": "<span class='answer-evidence'>It involves a &lt;span class=\"answer-evidence\"&gt;<strong>process</strong>&lt;/span&gt;.&lt;span class=\"q-evidence-tag\"&gt;Q36&lt;/span&gt; One person has to show the quality of being trustworthy to the other person.</span> <span class='q-evidence-tag'>Q36</span>"}, {"t": 1509, "html": "This can be achieved by certain behaviors and communication."}, {"t": 1512, "html": "Therefore, trust is conditional."}, {"t": 1514, "html": "People should not take it for granted."}, {"t": 1517, "html": "Oxytocin does not only exist in human beings."}, {"t": 1520, "html": "<span class='answer-evidence'>Animals also have this gift, and it can be seen when they have &lt;span class=\"answer-evidence\"&gt;<strong>cooperation</strong>&lt;/span&gt; with each other.&lt;span class=\"q-evidence-tag\"&gt;Q37&lt;/span&gt; Oxytocin in monkeys, for example, allow them to work together to find food and to fight against enemies.</span> <span class='q-evidence-tag'>Q37</span>"}, {"t": 1534, "html": "<span class='answer-evidence'>The Nash equilibrium's game theory, the first participant will make the best decision he can, with no &lt;span class=\"answer-evidence\"&gt;<strong>expectations</strong>&lt;/span&gt; that the second participant would change his decision.&lt;span class=\"q-evidence-tag\"&gt;Q38&lt;/span&gt; The second participant will do the same.</span> <span class='q-evidence-tag'>Q38</span>"}, {"t": 1547, "html": "So the outcome depends on the decision of the other person."}, {"t": 1552, "html": "This game is similar to the one we just talked about."}, {"t": 1556, "html": "The oxytocin level doesn't stay the same in a person's body."}, {"t": 1560, "html": "<span class='answer-evidence'>Studies have found that people who are under a lot of stress would have &lt;span class=\"answer-evidence\"&gt;<strong>higher</strong>&lt;/span&gt; levels of oxytocin.&lt;span class=\"q-evidence-tag\"&gt;Q39&lt;/span&gt; Oxytocin causes a substantial increase in trust among humans, thereby greatly increasing the benefits from social interactions.</span> <span class='q-evidence-tag'>Q39</span>"}, {"t": 1574, "html": "It's also noted that the effect of oxytocin on trust is not due to a general increase in the readiness to bear risks."}, {"t": 1583, "html": "On the contrary, oxytocin specifically affects an individual's willingness to accept social risks arising through interpersonal interactions."}, {"t": 1590, "html": "<span class='answer-evidence'>To sum up, oxytocin is like a kind of social &lt;span class=\"answer-evidence\"&gt;<strong>glue</strong>&lt;/span&gt; that is helpful in social bonding.&lt;span class=\"q-evidence-tag\"&gt;Q40&lt;/span&gt; Further research is needed to explore oxytocin and trust, and how this hormone can be used to strengthen our trust in others and even treat mental disorders that specifically relate to deficiencies in social behavior.</span> <span class='q-evidence-tag'>Q40</span>"}, {"t": 1610, "html": "Next, we're going to talk about..."}, {"t": 1613, "html": "That is the end of section four."}, {"t": 1615, "html": "You now have half a minute to check your answers."}]};
+
+function getBand(s){if(s>=39)return 9;if(s>=37)return 8.5;if(s>=35)return 8;if(s>=32)return 7.5;if(s>=30)return 7;if(s>=26)return 6.5;if(s>=23)return 6;if(s>=18)return 5.5;if(s>=16)return 5;if(s>=13)return 4.5;if(s>=10)return 4;if(s>=8)return 3.5;if(s>=6)return 3;if(s>=4)return 2.5;return 0}
+
+let currentPart=1, timeLeft=60*60, timerInt=null, startTime=Date.now();
+let isReview=false, userAns={}, results=null;
+let speeds=[1,1.25,1.5,0.75], speedIdx=0, audioReady=false;
+let listeningHighlightRanges=[];
+/* ---- STANDALONE LISTENING ---- */
+const AUDIO_BASE='../audio/Test 21';
+let testMode='practice',candName='';
+function exitToApp(){try{parent.postMessage({imaster:'closeviewer'},'*')}catch(e){}}
+function loadAudio(a){
+  const exts=['.mp3','.m4a','.wav','.ogg'];let i=0;
+  const tryNext=()=>{
+    if(i>=exts.length){document.getElementById('audioStatus').textContent='Audio file not found. Please tell the admin.';return}
+    a.src=encodeURI(AUDIO_BASE+exts[i++]);a.load();
+  };
+  a.onerror=()=>{tryNext()};
+  tryNext();
+}
+function typeOf(t){
+  t=t.replace(/\s+/g,' ');
+  if(/label the (map|plan)/i.test(t))return 'Map labelling';
+  if(/label the diagram/i.test(t))return 'Diagram labelling';
+  if(/choose (two|2)/i.test(t))return 'Multiple choice (choose two)';
+  if(/from the box|which .* does each|match/i.test(t))return 'Matching';
+  if(/A, B or C/i.test(t))return 'Multiple choice';
+  if(/table/i.test(t))return 'Table completion';
+  if(/form/i.test(t))return 'Form completion';
+  if(/flow/i.test(t))return 'Flow-chart completion';
+  if(/sentence/i.test(t))return 'Sentence completion';
+  if(/complete/i.test(t))return 'Note completion';
+  return t.split('.')[0].slice(0,40);
+}
+function buildTypes(){
+  const box=document.getElementById('stTypes');let h='';
+  [1,2,3,4].forEach(p=>{
+    const pn=document.getElementById('part'+p);if(!pn)return;
+    const seen=[];
+    pn.querySelectorAll('.section-title').forEach(t=>{
+      let ins=t.nextElementSibling;while(ins&&!(ins.classList&&ins.classList.contains('instructions')))ins=ins.nextElementSibling;
+      const ty=typeOf(ins?ins.textContent:'');
+      h+='<div class="qt"><i>Part '+p+'</i><span><b>'+t.textContent.replace('Questions','Q').trim()+'</b> — '+ty+'</span></div>';
+    });
+  });
+  box.innerHTML=h;
+}
+function pickMode(m){testMode=m;document.getElementById('mdP').classList.toggle('on',m==='practice');document.getElementById('mdE').classList.toggle('on',m==='exam')}
+function beginTest(){
+  const nm=document.getElementById('stName').value.trim();
+  if(!nm){document.getElementById('stName').focus();alert('Please enter your name');return}
+  candName=nm;try{localStorage.setItem('im_lis_name',nm)}catch(e){}
+  document.getElementById('stOv').style.display='none';
+  startTime=Date.now();
+  const a=document.getElementById('audio');
+  if(testMode==='exam'){
+    document.body.classList.add('exam');
+    timeLeft=32*60;document.getElementById('timerText').textContent='32:00';startTimer();
+    window.__examAudio=true;
+    a.addEventListener('pause',()=>{if(window.__examAudio&&!a.ended&&!window.__subm){a.play().catch(()=>{})}});
+    a.addEventListener('ended',()=>{document.getElementById('audioStatus').textContent='Audio finished'});
+    document.getElementById('audioStatus').textContent='🔊 Audio is playing';
+    a.play().catch(()=>{document.getElementById('audioStatus').textContent='Tap to start the audio';const b=document.getElementById('mkStartAudio');b.style.display='block';b.onclick=()=>{a.play().then(()=>{b.style.display='none';document.getElementById('audioStatus').textContent='🔊 Audio is playing'}).catch(()=>{})}});
+    document.getElementById('playBtn').textContent='❚❚';
+  }else{
+    document.getElementById('timerText').textContent='Practice';
+  }
+}
+window.addEventListener('load',()=>{try{document.getElementById('stName').value=localStorage.getItem('im_lis_name')||''}catch(e){}buildTypes()});
+
+
+function listeningPaintMarks(){
+  if(!CSS.highlights)return;
+  const hl=new Highlight();
+  listeningHighlightRanges.forEach(r=>{try{hl.add(r)}catch(e){}});
+  CSS.highlights.set('learner-yellow',hl);
+}
+
+function initHighlightUI(){
+  const menu=document.getElementById('selectionMenu');
+  function showMenuBelow(){
+    const sel=window.getSelection();
+    if(!sel||sel.isCollapsed||!sel.toString().trim()){menu.classList.add('hidden');return}
+    const node=sel.anchorNode; if(!node)return;
+    const el=node.nodeType===3?node.parentElement:node;
+    if(el.closest('.no-hl')||el.closest('.letter-btn')||el.closest('.blank')){menu.classList.add('hidden');return}
+    if(!el.closest('.markable')&&!el.closest('.transcript-line')){menu.classList.add('hidden');return}
+    const rect=sel.getRangeAt(0).getBoundingClientRect();
+    let top=rect.bottom+8, left=Math.min(window.innerWidth-160,Math.max(8,rect.left+rect.width/2-70));
+    if(top+50>window.innerHeight) top=rect.top-48;
+    menu.style.left=left+'px'; menu.style.top=top+'px'; menu.classList.remove('hidden');
+  }
+  document.addEventListener('mouseup',()=>setTimeout(showMenuBelow,10));
+  document.addEventListener('touchend',()=>setTimeout(showMenuBelow,50));
+  document.getElementById('hlBtn').onclick=()=>{
+    const sel=window.getSelection(); if(!sel||sel.isCollapsed)return;
+    try{listeningHighlightRanges.push(sel.getRangeAt(0).cloneRange()); listeningPaintMarks()}catch(e){}
+    sel.removeAllRanges(); menu.classList.add('hidden');
+  };
+  document.getElementById('rmBtn').onclick=()=>{
+    const sel=window.getSelection(); if(!sel||sel.isCollapsed){menu.classList.add('hidden');return}
+    const selected=sel.toString();
+    listeningHighlightRanges=listeningHighlightRanges.filter(r=>r.toString()!==selected);
+    listeningPaintMarks(); sel.removeAllRanges(); menu.classList.add('hidden');
+  };
+  document.addEventListener('scroll',()=>menu.classList.add('hidden'),true);
+}
+
+function init(){
+  buildQNumbers();
+  document.querySelectorAll('.blank').forEach(inp=>inp.addEventListener('input',updateAnswered));
+  const a=document.getElementById('audio');
+  a.addEventListener('timeupdate',()=>{updateProgress();syncTranscriptHighlight()});
+  a.addEventListener('loadedmetadata',onAudioReady);
+  a.addEventListener('canplay',onAudioReady);
+  loadAudio(a); goPart(1); initHighlightUI();
+}
+function onAudioReady(){
+  const a=document.getElementById('audio');
+  if(a.duration&&!isNaN(a.duration)){
+    audioReady=true;
+    if(!window.__examAudio)document.getElementById('audioStatus').textContent='Audio ready ✓';
+    document.getElementById('timeDisplay').textContent=`0:00 / ${fmt(a.duration)}`;
+  }
+}
+function loadAudioFile(input){
+  const file=input.files[0]; if(!file)return;
+  const a=document.getElementById('audio');
+  a.src=URL.createObjectURL(file); a.load();
+  document.getElementById('audioStatus').textContent='Loading: '+file.name;
+  a.oncanplay=()=>{audioReady=true; document.getElementById('audioStatus').textContent='Audio ready ✓ ('+file.name+')'; document.getElementById('timeDisplay').textContent=`0:00 / ${fmt(a.duration)}`};
+}
+function buildQNumbers(){
+  const wrap=document.getElementById('qNumbers'); wrap.innerHTML='';
+  const ranges={1:[1,10],2:[11,20],3:[21,30],4:[31,40]};
+  const [from,to]=ranges[currentPart];
+  for(let i=from;i<=to;i++){
+    const b=document.createElement('button');
+    b.className='q-num-btn'; b.textContent=i; b.dataset.q=i; b.onclick=()=>jumpQ(i); wrap.appendChild(b);
+  }
+  updateAnswered();
+}
+function startTimer(){
+  timerInt=setInterval(()=>{
+    timeLeft--;
+    const m=Math.floor(timeLeft/60),s=timeLeft%60;
+    document.getElementById('timerText').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(timeLeft<=0){clearInterval(timerInt);submitTest(true)}
+  },1000);
+}
+function togglePlay(){
+  const a=document.getElementById('audio');
+  if(!audioReady){alert('Please load the audio file first.');return}
+  const btn=document.getElementById('playBtn');
+  if(a.paused){a.play();btn.textContent='❚❚'}else{a.pause();btn.textContent='▶'}
+}
+function updateProgress(){
+  const a=document.getElementById('audio'); if(!a.duration)return;
+  document.getElementById('progressFill').style.width=(a.currentTime/a.duration*100)+'%';
+  document.getElementById('timeDisplay').textContent=`${fmt(a.currentTime)} / ${fmt(a.duration)}`;
+}
+function seekAudio(e){
+  const a=document.getElementById('audio'); if(!a.duration)return;
+  const rect=e.currentTarget.getBoundingClientRect();
+  a.currentTime=((e.clientX-rect.left)/rect.width)*a.duration;
+}
+function cycleSpeed(){speedIdx=(speedIdx+1)%speeds.length;document.getElementById('audio').playbackRate=speeds[speedIdx];document.getElementById('speedBtn').textContent=speeds[speedIdx]+'x'}
+function fmt(s){if(!s||isNaN(s))return '0:00';return `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`}
+
+function goPart(n){
+  currentPart=n;
+  document.querySelectorAll('.part-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('part'+n).classList.add('active');
+  document.getElementById('audioPartLabel').textContent='Part '+n+':';
+  document.getElementById('prevBtn').disabled=n===1;
+  document.getElementById('nextBtn').disabled=n===4;
+  buildQNumbers();
+  const top=document.getElementById('splitTranscript');
+  if(top) top.innerHTML=formatTranscript(n);
+  if(typeof listeningPaintMarks==='function') requestAnimationFrame(()=>listeningPaintMarks());
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function changePart(d){const n=currentPart+d;if(n>=1&&n<=4)goPart(n)}
+function jumpQ(q){
+  let p=1;if(q>=11&&q<=20)p=2;else if(q>=21&&q<=30)p=3;else if(q>=31)p=4;
+  goPart(p);
+  document.querySelectorAll('.q-num-btn').forEach(b=>b.classList.remove('current'));
+  const btn=document.querySelector(`.q-num-btn[data-q="${q}"]`); if(btn)btn.classList.add('current');
+  const el=document.querySelector(`[data-q="${q}"]`); if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function selectLetter(q,val,btn){
+  if(isReview)return;
+  document.querySelectorAll(`.letter-opts[data-q="${q}"] .letter-btn`).forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected'); userAns[q]=val; updateAnswered();
+}
+let pickedChip=null,pickedPool=null;
+function pickChip(chip,val){
+  if(isReview)return;
+  document.querySelectorAll('.opt-chip').forEach(c=>c.classList.remove('picked'));
+  chip.classList.add('picked');pickedChip=val;pickedPool=chip.closest('.match-block');
+}
+function selectDrop(q){
+  if(isReview)return;
+  const zone=document.querySelector('.drop-zone[data-q="'+q+'"]');
+  const pool=zone.closest('.match-block');
+  if(!pickedChip||pickedPool!==pool){
+    if(zone.classList.contains('has-value')){
+      const old=zone.dataset.val;
+      zone.textContent='Drop answer here';zone.classList.remove('has-value');delete zone.dataset.val;delete userAns[q];
+      pool.querySelectorAll('.opt-chip').forEach(c=>{if(c.dataset.val===old)c.classList.remove('used')});
+      updateAnswered();
+    }
+    return;
+  }
+  if(zone.dataset.val){pool.querySelectorAll('.opt-chip').forEach(c=>{if(c.dataset.val===zone.dataset.val)c.classList.remove('used')})}
+  const chip=pool.querySelector('.opt-chip[data-val="'+pickedChip+'"]');
+  zone.textContent=chip.textContent;zone.classList.add('has-value');zone.dataset.val=pickedChip;userAns[q]=pickedChip;
+  pool.querySelectorAll('.opt-chip').forEach(c=>{c.classList.remove('picked');if(c.dataset.val===pickedChip)c.classList.add('used')});
+  pickedChip=null;pickedPool=null;updateAnswered();
+}
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.opt-chip');if(!c||isReview||c.classList.contains('used')){if(c)e.preventDefault();return}pickChip(c,c.dataset.val);try{e.dataTransfer.setData('text/plain',c.dataset.val);e.dataTransfer.effectAllowed='move'}catch(x){}});
+document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('.drop-zone');if(z&&!isReview){e.preventDefault();z.classList.add('active-target')}});
+document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('.drop-zone');if(z)z.classList.remove('active-target')});
+document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('.drop-zone');if(!z||isReview)return;e.preventDefault();z.classList.remove('active-target');if(pickedChip)selectDrop(parseInt(z.dataset.q))});
+
+const GMAP={};
+function selectMCQ(el,q,val){
+  if(isReview)return;
+  el.closest('.mcq-block').querySelectorAll('.mcq-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');userAns[q]=val;updateAnswered();
+}
+function toggleMulti(el,group,val){
+  if(isReview)return;
+  const block=el.closest('.multi-block');
+  if(el.classList.contains('selected'))el.classList.remove('selected');
+  else{if(block.querySelectorAll('.multi-option.selected').length>=2)return;el.classList.add('selected')}
+  const vals=Array.from(block.querySelectorAll('.multi-option.selected')).map(o=>o.querySelector('.text').textContent.trim()[0]).sort();
+  userAns[group]=vals;updateAnswered();
+}
+function updateAnswered(){
+  document.querySelectorAll('.blank').forEach(inp=>{
+    if(inp.value.trim())userAns[inp.dataset.q]=inp.value.trim(); else delete userAns[inp.dataset.q];
+  });
+  document.querySelectorAll('.q-num-btn').forEach(btn=>{
+    const q=parseInt(btn.dataset.q);let a;
+    const g=GMAP[q];if(g){a=!!(userAns[g]&&userAns[g].length>0)}else a=!!userAns[q];
+    btn.classList.toggle('answered',a&&!isReview);
+  });
+}
+function normalize(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'').trim()}
+function isCorrect(q,val){const key=ANSWERS[q];if(!key)return false;return key.some(k=>normalize(k)===normalize(val||''))}
+
+function submitTest(auto=false){
+  if(!auto&&!confirm('Submit your answers now?'))return;
+  updateAnswered(); clearInterval(timerInt);
+  document.getElementById('audio').pause(); document.getElementById('playBtn').textContent='▶';
+  let total=0,wrong=0,skip=0; const detail={};
+  for(let q=1;q<=40;q++){
+    if(GMAP[q])continue;
+    const u=userAns[q]; const ok=isCorrect(q,u||'');
+    const skipped=!u||!String(u).trim();
+    detail[q]={user:u||'',correct:ok,key:ANSWERS[q],skip:skipped};
+    if(skipped)skip++; else if(ok)total++; else wrong++;
+  }
+  [].forEach(([g,q1,q2])=>{
+    const u=userAns[g]||[]; const k=ANSWERS[g]; let got=0;
+    k.forEach(c=>{if(u.includes(c))got++});
+    total+=got; const skipped=u.length===0;
+    if(skipped)skip+=2; else wrong+=(2-got);
+    detail[g]={user:u,correct:got===2,key:k,marks:got,skip:skipped};
+    detail[q1]={user:u.join(', ')||'',correct:u.includes(k[0]),key:k,skip:skipped};
+    detail[q2]={user:u.join(', ')||'',correct:u.includes(k[1]),key:k,skip:skipped};
+  });
+  results={total,wrong,skip,detail};
+  window.__subm=true;window.__examAudio=false;document.body.classList.remove('exam');
+  try{const au=document.getElementById('audio');au.pause();document.getElementById('playBtn').textContent='▶'}catch(e){}
+  try{parent.postMessage({imaster:'result',mod:'Listening',title:'Listening Test 21',band:getBand(total),correct:total,total:40,wrong:wrong,skip:skip,file:'listening/test-21.html',mode:testMode,name:candName},'*')}catch(e){}
+  const elapsedSec=Math.max(0,Math.floor((Date.now()-startTime)/1000));
+  const elapsed=elapsedSec<60?`${elapsedSec} sec`:`${Math.floor(elapsedSec/60)} min ${String(elapsedSec%60).padStart(2,'0')} sec`;
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('bottomBar').classList.add('hidden');
+  document.getElementById('audioBar').classList.add('hidden');
+  document.getElementById('topbar').style.display='none';
+  document.getElementById('bandVal').textContent=getBand(total).toFixed(1);
+  document.getElementById('resultsSub').textContent=(candName?candName+' · ':'')+(testMode==='exam'?'Exam mode · ':'Practice mode · ')+(total===40?'Excellent work!':'Review your answers below.');
+  document.getElementById('statCorrect').textContent=total+' / 40';
+  document.getElementById('statAccuracy').textContent=Math.round(total/40*100)+'%';
+  document.getElementById('statTime').textContent=elapsed;
+  document.getElementById('tabCorrect').textContent=total;
+  document.getElementById('tabWrong').textContent=wrong;
+  document.getElementById('tabSkip').textContent=skip;
+  renderAnswerList('all');
+  document.getElementById('resultsPage').classList.add('show');
+  window.scrollTo({top:0});
+}
+function filterReview(mode,btn){
+  document.querySelectorAll('.review-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active'); renderAnswerList(mode);
+}
+function renderAnswerList(mode){
+  const list=document.getElementById('answerList'); let html='';
+  for(let q=1;q<=40;q++){
+    const d=results.detail[q]; if(!d)continue;
+    if(mode==='correct'&&!d.correct)continue;
+    if(mode==='wrong'&&(d.correct||d.skip))continue;
+    if(mode==='skip'&&!d.skip)continue;
+    const badge=d.skip?'<span class="badge-skip">Skipped</span>':d.correct?'<span class="badge-correct">✓ Correct</span>':'<span class="badge-wrong">✕ Wrong</span>';
+    const cls=d.skip?'skip-item':d.correct?'':'wrong-item';
+    const keyStr=Array.isArray(d.key)?d.key.join(' / '):d.key;
+    html+=`<div class="answer-item ${cls}"><div class="q-header"><span class="num">Question ${q}</span>${badge}</div>
+      <div class="ans-row"><div class="ans-box ${d.correct?'correct-ans':(d.skip?'':'wrong-ans')}"><div class="lbl">Your answer</div><div class="val">${d.user||'—'}</div></div>
+      <div class="ans-box correct-ans"><div class="lbl">Correct answer</div><div class="val">${keyStr}</div></div></div></div>`;
+  }
+  list.innerHTML=html||'<p style="text-align:center;color:#64748b;padding:20px">No items</p>';
+}
+function formatTranscript(part){
+  const lines=TRANSCRIPTS[String(part)]||[];
+  return lines.map(L=>{
+    const has=L.html.includes('answer-evidence');
+    return `<div class="transcript-line markable${has?' has-answer':''}" data-start="${L.t}" onclick="playFromLine(this)">${L.html}</div>`;
+  }).join('');
+}
+function playFromLine(el){
+  const a=document.getElementById('audio'); if(!audioReady)return;
+  a.currentTime=parseFloat(el.dataset.start)||0; a.play();
+  document.getElementById('playBtn').textContent='❚❚';
+  document.querySelectorAll('.transcript-line').forEach(l=>l.classList.remove('active-line'));
+  el.classList.add('active-line'); el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function syncTranscriptHighlight(){
+  const a=document.getElementById('audio');
+  const lines=document.querySelectorAll('#splitTranscript .transcript-line');
+  if(!lines.length)return;
+  let active=null;
+  lines.forEach(l=>{if(a.currentTime+0.25>=(parseFloat(l.dataset.start)||0))active=l});
+  lines.forEach(l=>l.classList.remove('active-line'));
+  if(active)active.classList.add('active-line');
+}
+setInterval(()=>{try{const a=document.getElementById('audio');if(a&&!a.paused)syncTranscriptHighlight()}catch(e){}},120);
+function clearAttempt(){
+  if(!confirm('Clear all answers and highlights and restart?'))return;
+  location.reload();
+}
+function backToResults(){
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('bottomBar').classList.add('hidden');
+  document.getElementById('audioBar').classList.add('hidden');
+  document.getElementById('topbar').style.display='none';
+  document.getElementById('reviewBanner').classList.remove('show');
+  document.getElementById('resultBtn').classList.add('hidden');
+  document.getElementById('resultsPage').classList.add('show');
+  window.scrollTo({top:0});
+}
+function showDetailedReport(){
+  isReview=true;
+  document.getElementById('resultsPage').classList.remove('show');
+  document.getElementById('testArea').classList.remove('hidden');
+  document.getElementById('bottomBar').classList.remove('hidden');
+  document.getElementById('audioBar').classList.remove('hidden');
+  document.getElementById('topbar').style.display='flex';
+  document.getElementById('reviewBanner').classList.add('show');
+  document.getElementById('submitBtn').classList.add('hidden');
+  document.getElementById('resultBtn').classList.remove('hidden');
+  document.getElementById('clearBtn').style.display='none';
+  document.getElementById('audioLoadRow').classList.add('hidden');
+
+  const main=document.getElementById('testMain');
+  if(!document.getElementById('splitWrap')){
+    const wrap=document.createElement('div');
+    wrap.className='split-wrap'; wrap.id='splitWrap';
+    wrap.innerHTML=`<div class="split-top" id="splitTranscript">${formatTranscript(1)}</div>
+      <div class="split-handle" id="splitHandle"></div>
+      <div class="split-bottom" id="splitBottom"></div>`;
+    const bottom=wrap.querySelector('#splitBottom');
+    while(main.firstChild) bottom.appendChild(main.firstChild);
+    main.appendChild(wrap);
+    main.style.padding='0'; main.style.maxWidth='100%';
+    const handle=document.getElementById('splitHandle');
+    const topEl=document.getElementById('splitTranscript');
+    let dragging=false;
+    handle.addEventListener('mousedown',()=>dragging=true);
+    handle.addEventListener('touchstart',()=>dragging=true,{passive:true});
+    window.addEventListener('mousemove',e=>{
+      if(!dragging)return;
+      const rect=wrap.getBoundingClientRect();
+      let h=e.clientY-rect.top; h=Math.max(60,Math.min(h,rect.height-120));
+      topEl.style.maxHeight=h+'px'; topEl.style.height=h+'px';
+    });
+    window.addEventListener('touchmove',e=>{
+      if(!dragging)return;
+      const rect=wrap.getBoundingClientRect();
+      let h=e.touches[0].clientY-rect.top; h=Math.max(60,Math.min(h,rect.height-120));
+      topEl.style.maxHeight=h+'px'; topEl.style.height=h+'px';
+    },{passive:true});
+    window.addEventListener('mouseup',()=>dragging=false);
+    window.addEventListener('touchend',()=>dragging=false);
+  } else {
+    document.getElementById('splitTranscript').innerHTML=formatTranscript(1);
+  }
+  listeningPaintMarks();
+  document.querySelectorAll('.blank').forEach(i=>i.disabled=true);
+  document.querySelectorAll('.letter-btn').forEach(b=>b.style.pointerEvents='none');
+  document.querySelectorAll('.blank').forEach(inp=>{
+    const q=inp.dataset.q; const d=results.detail[q]; if(!d)return;
+    inp.value=d.user||'';
+    if(d.correct)inp.classList.add('correct');
+    else{inp.classList.add('incorrect'); const tag=document.createElement('span'); tag.className='correct-tag'; tag.textContent='✓ '+d.key[0]; inp.parentNode.insertBefore(tag,inp.nextSibling)}
+  });
+  [17, 18, 19, 20].forEach(q=>{
+    const d=results.detail[q]; if(!d)return;
+    document.querySelectorAll(`.letter-opts[data-q="${q}"] .letter-btn`).forEach(btn=>{
+      if(btn.dataset.val===d.key[0]) btn.classList.add('correct');
+      if(d.user&&btn.dataset.val===d.user){btn.classList.add('selected'); if(!d.correct)btn.classList.add('wrong')}
+    });
+  });
+  document.querySelectorAll('.drop-zone').forEach(zone=>{
+    const q=zone.dataset.q; const d=results.detail[q]; if(!d)return;
+    const pool=zone.closest('.match-block');
+    if(d.user){const ch=pool.querySelector('.opt-chip[data-val="'+d.user+'"]');zone.textContent=ch?ch.textContent:d.user;zone.classList.add('has-value')}
+    zone.classList.add(d.correct?'correct':'incorrect');
+    if(!d.correct){const kc=pool.querySelector('.opt-chip[data-val="'+d.key[0]+'"]');const tag=document.createElement('span');tag.className='correct-tag';tag.textContent='✓ '+(kc?kc.textContent:d.key[0]);zone.parentNode.appendChild(tag)}
+  });
+  document.querySelectorAll('.opt-chip').forEach(c=>{c.style.pointerEvents='none';c.setAttribute('draggable','false')});
+  document.querySelectorAll('.mcq-block').forEach(blk=>{
+    const q=blk.dataset.q; const d=results.detail[q]; if(!d)return;
+    blk.querySelectorAll('.mcq-option').forEach(o=>{
+      const L=o.querySelector('.letter').textContent.trim();
+      if(L===d.key[0])o.classList.add('correct-opt');
+      if(d.user===L){o.classList.add('selected'); if(!d.correct)o.classList.add('wrong-opt')}
+      o.style.pointerEvents='none';
+    });
+  });
+  document.querySelectorAll('.multi-block').forEach(blk=>{
+    const d=results.detail[blk.dataset.group]; if(!d)return;
+    const us=new Set(d.user||[]), cs=new Set(d.key);
+    blk.querySelectorAll('.multi-option').forEach(o=>{
+      const L=o.querySelector('.text').textContent.trim()[0];
+      if(cs.has(L))o.classList.add('correct-opt');
+      if(us.has(L)){o.classList.add('selected'); if(!cs.has(L))o.classList.add('wrong-opt')}
+      o.style.pointerEvents='none';
+    });
+  });
+  document.querySelectorAll('.q-num-btn').forEach(btn=>{
+    const q=parseInt(btn.dataset.q); btn.classList.remove('answered');
+    const d=results.detail[q];
+    if(d){if(d.correct)btn.classList.add('correct'); else if(!d.skip)btn.classList.add('wrong')}
+  });
+  goPart(1);
+  requestAnimationFrame(()=>listeningPaintMarks());
+}
+init();
+</script>
+</body>
+</html>

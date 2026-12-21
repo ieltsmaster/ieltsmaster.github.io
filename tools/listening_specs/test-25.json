@@ -1,0 +1,483 @@
+{
+ "title": "August 2026 Test 3",
+ "transcript": "test-25-transcript.txt",
+ "parts": [
+  [
+   {
+    "type": "title",
+    "text": "Questions 1–10"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the form below. Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     {
+      "sub": "CUSTOMER INFORMATION FORM"
+     },
+     "Date: Sunday, 12th May",
+     "Example: Reason for call: computer problem",
+     "What happened: The screen {{1}}",
+     {
+      "sub": "Troubleshooting checklist:"
+     },
+     "Restarted computer",
+     "The computer is {{2}} not running on battery",
+     "Activity when the problem occurred: {{3}}",
+     "Possible diagnosis: a virus",
+     "Name of {{4}} programme in use: no answer.",
+     {
+      "sub": "Appointment"
+     },
+     "Location: {{5}}",
+     "Time scheduled for visit: {{6}}",
+     "Street address: 14 {{7}} Crescent, 2F3",
+     "Customer name: Sandra {{8}}",
+     "Name on buzzer: the same as above",
+     "Fee: £{{9}} for the first hour’s work, then £ 40 per hour",
+     "Estimated time for job: less than {{10}}"
+    ],
+    "heading": "Tom’s Computer Maintenance"
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 11–15"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B or C</strong>."
+   },
+   {
+    "type": "mcq",
+    "q": 11,
+    "text": "Why does the speaker recommend the Sky Hotel?",
+    "options": {
+     "A": "Because it is quite comfortable.",
+     "B": "Because it provides ski and snowboard equipment rentals.",
+     "C": "Because it has health and sports club."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 12,
+    "text": "What is new in this year's exhibition?",
+    "options": {
+     "A": "photos of top ski resorts worldwide",
+     "B": "ski equipment",
+     "C": "computer simulation"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 13,
+    "text": "How do people enter the skiing and snowboarding competition?",
+    "options": {
+     "A": "They can send emails to the committee.",
+     "B": "They can fill out the back of the entrance ticket.",
+     "C": "They can check out the exhibition newsletter."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 14,
+    "text": "What did the media focus on this year?",
+    "options": {
+     "A": "not enough snow",
+     "B": "reduction in fee",
+     "C": "the decline of participants"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 15,
+    "text": "Why does the speaker recommend the ski program?",
+    "options": {
+     "A": "The instructors are quite friendly and patient.",
+     "B": "It includes lessons and sessions that suit only beginners.",
+     "C": "It provides special offers at the moment."
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 16–20"
+   },
+   {
+    "type": "instructions",
+    "html": "What is the focus of each presentation? Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–F</strong>, next to Questions 16–20."
+   },
+   {
+    "type": "matching",
+    "id": "m1",
+    "rows": [
+     [
+      16,
+      "Simon's talk"
+     ],
+     [
+      17,
+      "Solution"
+     ],
+     [
+      18,
+      "Film"
+     ],
+     [
+      19,
+      "Tricks"
+     ],
+     [
+      20,
+      "Johnson's talk"
+     ]
+    ],
+    "options": {
+     "A": "exploring new destinations",
+     "B": "how to make the skiing boots comfortable",
+     "C": "how to become a ski instructor",
+     "D": "how to combine other activities with skiing",
+     "E": "how to improve the skills of skiing",
+     "F": "information about skiing safety"
+    }
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 21–26"
+   },
+   {
+    "type": "instructions",
+    "html": "Write the correct letters, <strong>A, B or C</strong> next to Questions 21-26."
+   },
+   {
+    "type": "mcq",
+    "q": 21,
+    "text": "cultural aspects of naming people: ...............",
+    "options": {
+     "A": "Joe will definitely include this topic",
+     "B": "Joe will not include this topic",
+     "C": "Joe might include this topic"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 22,
+    "text": "similarities across languages in naming practices: ...............",
+    "options": {
+     "A": "Joe will definitely include this topic",
+     "B": "Joe will not include this topic",
+     "C": "Joe might include this topic"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 23,
+    "text": "meanings of first names: ...............",
+    "options": {
+     "A": "Joe will definitely include this topic",
+     "B": "Joe will not include this topic",
+     "C": "Joe might include this topic"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 24,
+    "text": "place names describing geographic features: ...............",
+    "options": {
+     "A": "Joe will definitely include this topic",
+     "B": "Joe will not include this topic",
+     "C": "Joe might include this topic"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 25,
+    "text": "influence of immigration on place names: ...............",
+    "options": {
+     "A": "Joe will definitely include this topic",
+     "B": "Joe will not include this topic",
+     "C": "Joe might include this topic"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 26,
+    "text": "origins of names of countries: ..............",
+    "options": {
+     "A": "Joe will definitely include this topic",
+     "B": "Joe will not include this topic",
+     "C": "Joe might include this topic"
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 27–30"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the summary below. Write <strong>ONE WORD ONLY</strong> in each gap."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     "Researchers showed a group of students many common nouns, brand names and {{27}} words.",
+     "Students found it easier to identify brand names when they were shown in {{28}} letters.",
+     "Researchers think that {{29}} is important in making brand names special within the brain.",
+     "Brand names create a number of {{30}} within the brain."
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 31–40"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     {
+      "sub": "Indian Mountain School"
+     },
+     "The architects rejected the 19th-century idea that a school should function like a {{31}}.",
+     "The exterior of the building was constructed using locally sourced {{32}}.",
+     "The design ensures that every classroom has an unobstructed {{33}} of the surrounding landscape.",
+     {
+      "sub": "Northland School"
+     },
+     "The fundamental attitude of the construction team was to make the space highly {{34}}.",
+     "Observations of students during breaks led to a strong emphasis on their {{35}} needs.",
+     {
+      "sub": "Hellerup School in Denmark"
+     },
+     "The open-plan space is divided into 'homebases', each containing a {{36}} and study areas.",
+     "The overall atmosphere of the school is often compared to a small {{37}}.",
+     {
+      "sub": "Eco-School in England"
+     },
+     "Reflective surfaces are used to maximize the amount of {{38}} entering the building.",
+     "The building generates power through specialized {{39}} incorporated into the roof.",
+     "The sustainable system also collects {{40}} for non-potable uses like flushing toilets."
+    ],
+    "heading": "The Evolution of School Building Design"
+   }
+  ]
+ ],
+ "answers": {
+  "1": [
+   "went blank"
+  ],
+  "2": [
+   "plugged in"
+  ],
+  "3": [
+   "using the internet"
+  ],
+  "4": [
+   "antivirus"
+  ],
+  "5": [
+   "morningside"
+  ],
+  "6": [
+   "7:45"
+  ],
+  "7": [
+   "branston"
+  ],
+  "8": [
+   "sarrencen",
+   "sarrencen"
+  ],
+  "9": [
+   "60"
+  ],
+  "10": [
+   "half an hour"
+  ],
+  "11": [
+   "A"
+  ],
+  "12": [
+   "C"
+  ],
+  "13": [
+   "C"
+  ],
+  "14": [
+   "B"
+  ],
+  "15": [
+   "C"
+  ],
+  "16": [
+   "F"
+  ],
+  "17": [
+   "B"
+  ],
+  "18": [
+   "A"
+  ],
+  "19": [
+   "E"
+  ],
+  "20": [
+   "D"
+  ],
+  "21": [
+   "A"
+  ],
+  "22": [
+   "B"
+  ],
+  "23": [
+   "A"
+  ],
+  "24": [
+   "C"
+  ],
+  "25": [
+   "B"
+  ],
+  "26": [
+   "A"
+  ],
+  "27": [
+   "meaningless"
+  ],
+  "28": [
+   "capital"
+  ],
+  "29": [
+   "color",
+   "colour"
+  ],
+  "30": [
+   "associations"
+  ],
+  "31": [
+   "factory"
+  ],
+  "32": [
+   "stone"
+  ],
+  "33": [
+   "view"
+  ],
+  "34": [
+   "flexible"
+  ],
+  "35": [
+   "social"
+  ],
+  "36": [
+   "kitchen"
+  ],
+  "37": [
+   "village"
+  ],
+  "38": [
+   "light"
+  ],
+  "39": [
+   "glass"
+  ],
+  "40": [
+   "water"
+  ]
+ },
+ "evidence": {
+  "1": [
+   "\\bwent\\ blank\\b",
+   "went blank"
+  ],
+  "2": [
+   "\\bplugged\\ in\\b",
+   "plugged in"
+  ],
+  "3": [
+   "\\busing\\ the\\ internet\\b",
+   "using the internet"
+  ],
+  "4": [
+   "\\bantivirus\\b",
+   "antivirus"
+  ],
+  "5": [
+   "\\bmorningside\\b",
+   "morningside"
+  ],
+  "7": [
+   "\\bbranston\\b",
+   "branston"
+  ],
+  "10": [
+   "\\bhalf\\ an\\ hour\\b",
+   "half an hour"
+  ],
+  "27": [
+   "\\bmeaningless\\b",
+   "meaningless"
+  ],
+  "28": [
+   "\\bcapital\\b",
+   "capital"
+  ],
+  "29": [
+   "\\bcolour\\b",
+   "colour"
+  ],
+  "30": [
+   "\\bassociations\\b",
+   "associations"
+  ],
+  "31": [
+   "\\bfactory\\b",
+   "factory"
+  ],
+  "32": [
+   "\\bstone\\b",
+   "stone"
+  ],
+  "33": [
+   "\\bview\\b",
+   "view"
+  ],
+  "34": [
+   "\\bflexible\\b",
+   "flexible"
+  ],
+  "35": [
+   "\\bsocial\\b",
+   "social"
+  ],
+  "36": [
+   "\\bkitchen\\b",
+   "kitchen"
+  ],
+  "37": [
+   "\\bvillage\\b",
+   "village"
+  ],
+  "38": [
+   "\\blight\\b",
+   "light"
+  ],
+  "39": [
+   "\\bglass\\b",
+   "glass"
+  ],
+  "40": [
+   "\\bwater\\b",
+   "water"
+  ]
+ }
+}

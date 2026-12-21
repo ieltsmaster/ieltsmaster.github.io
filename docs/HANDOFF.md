@@ -91,3 +91,10 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Spec-based builder: `tools/build_listening_spec.py spec.json N` → `www/listening/test-NN.html`; specs in `tools/listening_specs/` (+ `_TEMPLATE.json`), checker `tools/check_listening_test.py N` (40/40). Doc: `docs/LISTENING-TEMPLATE.md`.
 - Tests 16–20 built, answer keys verified against PDF keys, PASS. Audio NOT uploaded yet (`www/audio/Test 16..20.mp3` needed). Transcript times are rough until audio exists → run `tools/align_transcripts.py`.
 - app.js Listening list now 1..20; tests 16–20 show "Locked for now" (no mock yet); admin lisAdmin + g_lis lists 1..20 (open/prime/hide).
+
+## Dec 21 pm – user-made Listening tests 21–26 + answer-box fix
+- User's own HTML (other engine) saved in `tools/new_pdfs/user_html/test-21..26.html` → converted with `tools/convert_user_listening.py` (→ spec `tools/listening_specs/test-N.json` + transcript) → `tools/auto_evidence.py N` → `tools/build_listening_spec.py`. Titles: 21=Sep 2026 Test 6, 22=Sep Test 7, 23=Aug Test 1, 24=Aug Test 2, 25=Aug Test 3, 26=Aug Test 5. All PASS 40/40. Locked like 16–20 (app.js list 1..26, admin lists 1..26).
+- Images still PLACEHOLDERS (user will send): 21 greensville-map, 23 aug2026-test1-plan, 26 aug2026-test5-map + courtroom → files `tools/listening_specs/test-N-<name>.png`; replace file then rerun builder.
+- `tools/patch_blank_css.py` (idempotent) made all answer boxes 76px fixed width and text after blank stays on same line (listening/ + mock/listening/).
+- Audio uploaded by user: Test 13–16, 18–20 (Test 17 MISSING; 21–26 none). Transcript time-align for 13–16,18–20 still to run (`tools/align_transcripts.py`).
+- Specs 16–20 title fixed (no "IELTS IELTS" duplication).

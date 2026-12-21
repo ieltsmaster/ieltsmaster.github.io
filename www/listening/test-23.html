@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>IELTS Listening – August 2026 Test 1</title>
+<style>
+:root{--primary:#2563eb;--success:#16a34a;--success-bg:#dcfce7;--danger:#dc2626;--danger-bg:#fee2e2;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-300:#cbd5e1;--gray-500:#64748b;--gray-700:#334155;--gray-900:#0f172a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#fff;color:var(--gray-900);line-height:1.45;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;padding:8px 12px;height:48px}
+.exit-btn{background:var(--gray-100);border:none;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--gray-700);cursor:pointer}
+.clear-top-btn{background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;color:#be123c;cursor:pointer;margin-left:6px}
+.timer{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+.timer .dot{width:8px;height:8px;background:#22c55e;border-radius:50%}
+.audio-bar{background:#f0f7ff;border-bottom:1px solid #dbeafe;padding:8px 12px;position:sticky;top:48px;z-index:90}
+.audio-row{display:flex;align-items:center;gap:8px}
+.part-label{font-weight:600;font-size:14px;white-space:nowrap}
+.play-btn{width:34px;height:34px;border-radius:50%;border:none;background:var(--primary);color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.time-display{font-size:12px;color:var(--gray-500);min-width:72px;white-space:nowrap}
+.progress-wrap{flex:1;height:5px;background:#bfdbfe;border-radius:3px;position:relative;cursor:pointer;min-width:40px}
+.progress-fill{height:100%;background:var(--primary);border-radius:3px;width:0%}
+.speed-btn{background:var(--gray-100);border:none;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600;cursor:pointer}
+.audio-load-row{margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.audio-load-row label{font-size:12px;color:var(--primary);font-weight:600;cursor:pointer;background:#eff6ff;padding:4px 10px;border-radius:6px;border:1px solid #bfdbfe}
+.audio-status{font-size:11px;color:var(--gray-500)}
+.split-wrap{display:flex;flex-direction:column;height:calc(100vh - 160px)}
+.split-top{overflow-y:auto;background:#fafafa;border-bottom:2px solid var(--gray-200);padding:12px 16px;font-size:13px;line-height:1.55;color:var(--gray-700);max-height:38vh;min-height:80px}
+.split-handle{height:14px;background:var(--gray-100);cursor:ns-resize;display:flex;align-items:center;justify-content:center;border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);user-select:none;flex-shrink:0}
+.split-handle::before{content:'';width:40px;height:4px;background:var(--gray-300);border-radius:2px}
+.split-bottom{flex:1;overflow-y:auto;padding:12px 16px 120px}
+.transcript-line{margin-bottom:5px;cursor:pointer;border-radius:4px;padding:4px 6px}
+.transcript-line:hover{background:#f1f5f9}
+.transcript-line.active-line{background:#dbeafe;outline:1px solid #93c5fd}
+.transcript-line.has-answer{background:#f0fdf4;border-left:3px solid #16a34a;padding:6px 8px;margin:6px 0}
+.answer-evidence{background:#bbf7d0;color:#14532d;border-radius:3px;padding:1px 2px}
+.answer-evidence strong{font-weight:800;text-decoration:underline}
+.q-evidence-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:10px;background:#16a34a;color:#fff;font-size:11px;font-weight:700;vertical-align:middle}
+.main{max-width:680px;margin:0 auto;padding:16px 16px 130px}
+.section-title{font-size:16px;font-weight:700;margin-bottom:4px}
+.section-meta{font-size:13px;color:var(--gray-500);margin-bottom:10px}
+.practice-badge{background:#eff6ff;color:var(--primary);font-size:11px;font-weight:600;padding:2px 8px;border-radius:12px}
+.instructions{font-size:14px;color:var(--gray-700);margin-bottom:14px;line-height:1.5}
+.instructions strong{color:var(--gray-900)}
+.notes-card{background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.notes-card .heading{font-weight:700;font-size:15px;margin-bottom:12px}
+.notes-card .subheading{font-weight:600;font-size:14px;margin:14px 0 8px;color:var(--gray-700)}
+.note-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:10px 0;font-size:14.5px;line-height:1.6}
+.q-box{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 5px;background:var(--gray-900);color:#fff;font-size:12px;font-weight:700;border-radius:4px;margin:0 3px}
+.blank{display:inline-block;border:1.5px solid var(--gray-300);border-radius:6px;padding:5px 10px;min-width:110px;max-width:170px;font-size:14px;outline:none;background:#fff}
+.blank:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.blank.correct{border-color:var(--success);background:var(--success-bg);color:#166534;font-weight:600}
+.blank.incorrect{border-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.correct-tag{display:inline-block;font-size:12px;color:var(--success);font-weight:600;margin-left:6px}
+.map-wrap{margin:12px 0;text-align:center}
+.map-wrap img{max-width:100%;height:auto;border:1px solid var(--gray-200);border-radius:8px}
+.map-q-row{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+.map-q-row .label{font-size:14px;min-width:90px}
+.letter-opts{display:flex;gap:6px;flex-wrap:wrap}
+.letter-btn{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--gray-300);background:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.letter-btn.selected{background:var(--primary);color:#fff;border-color:var(--primary)}
+.letter-btn.correct{background:var(--success);color:#fff;border-color:var(--success)}
+.letter-btn.wrong{background:var(--danger);color:#fff;border-color:var(--danger)}
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fff;border-top:1px solid var(--gray-200);padding:8px 10px 10px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.bottom-inner{display:flex;align-items:center;gap:6px;max-width:720px;margin:0 auto}
+.nav-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--gray-200);background:#fff;font-size:15px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.nav-btn:disabled{opacity:.3}
+.q-numbers{display:flex;flex-wrap:nowrap;gap:3px;flex:1;overflow-x:auto;padding:2px 0;-webkit-overflow-scrolling:touch}
+.q-num-btn{width:26px;height:26px;border-radius:6px;flex-shrink:0;border:1px solid var(--gray-200);background:#fff;font-size:10px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-700)}
+.q-num-btn.answered{background:var(--gray-700);color:#fff;border-color:var(--gray-700)}
+.q-num-btn.correct{background:var(--success);color:#fff;border-color:var(--success)}
+.q-num-btn.wrong{background:var(--danger);color:#fff;border-color:var(--danger)}
+.q-num-btn.current{outline:2px solid var(--primary);outline-offset:1px}
+.submit-btn{background:#16a34a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.results-page{display:none;max-width:680px;margin:0 auto;padding:22px 16px 40px;color:#111827}
+.results-page.show{display:block}
+.report-heading{font-size:20px;font-weight:750;padding:0 2px 16px;border-bottom:1px solid #e5e7eb;margin-bottom:18px}
+.report-summary{display:grid;grid-template-columns:174px 1fr;gap:18px;align-items:center;margin-bottom:22px}
+.band-circle{width:150px;height:150px;border-radius:50%;border:8px solid #e2e8f0;border-right-color:#2563eb;border-top-color:#2563eb;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#111827;margin:0}
+.band-circle small{font-size:13px;font-weight:500;color:#64748b}
+.report-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.report-pill{background:#eff6ff;color:#1d4ed8;border-radius:18px;padding:7px 13px;font-size:13px;font-weight:650}
+.report-pill.exam{background:#f1f5f9;color:#475569}
+.results-title{text-align:left;font-size:25px;font-weight:800;margin-bottom:7px}
+.results-sub{text-align:left;font-size:15px;color:#64748b;line-height:1.45;margin:0}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 22px;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;background:#fff}
+.stat-card{background:#fff;border-right:1px solid #e5e7eb;padding:17px 18px;text-align:left}
+.stat-card:last-child{border-right:0}
+.stat-card .val{font-size:25px;font-weight:800;color:#111827}
+.stat-card .lbl{font-size:14px;color:#64748b;margin-top:2px}
+.answer-review-title{font-size:22px;font-weight:800;margin:26px 0 12px}
+.results-actions-mid{display:flex;gap:10px;margin:0 0 16px}
+.results-actions-mid button{flex:1;padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:none}
+.btn-details{background:var(--primary);color:#fff}
+.btn-exit{background:var(--gray-100);color:var(--gray-700)}
+.btn-result{background:#0f172a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.review-tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding:6px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:17px}
+.review-tab{flex:1;white-space:nowrap;padding:12px 14px;border-radius:12px;border:0;font-size:14px;font-weight:700;background:transparent;color:#475569;cursor:pointer}
+.review-tab.active{background:#111827;color:#fff}
+.answer-item{background:#fff;border:1px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:8px}
+.answer-item.wrong-item{border-color:#fecaca;background:#fff5f5}
+.answer-item.skip-item{border-color:#fde68a;background:#fffbeb}
+.answer-item .q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.answer-item .num{font-weight:700;font-size:14px}
+.badge-correct{background:var(--success-bg);color:#166534;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.badge-wrong{background:var(--danger-bg);color:#991b1b;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.badge-skip{background:#fef3c7;color:#92400e;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.ans-row{display:flex;gap:8px;flex-wrap:wrap}
+.ans-box{flex:1;min-width:120px;background:var(--gray-50);border-radius:8px;padding:8px 10px}
+.ans-box .lbl{font-size:10px;color:var(--gray-500);text-transform:uppercase;font-weight:600;margin-bottom:2px}
+.ans-box .val{font-size:14px;font-weight:500}
+.ans-box.correct-ans{background:var(--success-bg)}
+.ans-box.wrong-ans{background:var(--danger-bg)}
+.review-banner{display:none;background:#fef3c7;color:#92400e;text-align:center;padding:8px;font-size:13px;font-weight:600;position:sticky;top:0;z-index:95}
+.review-banner.show{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.hidden{display:none!important}
+.part-panel{display:none}
+.part-panel.active{display:block}
+::highlight(learner-yellow){background-color:#fde047;color:inherit}
+.selection-menu{position:fixed;z-index:9999;display:flex;align-items:stretch;gap:0;padding:5px;background:#050505;border:1px solid #111;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.selection-menu.hidden{display:none!important}
+.selection-menu button{border:0;border-radius:5px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer;background:#050505;color:#fff}
+.selection-divider{width:1px;background:#737373;margin:3px 4px}
+.markable{user-select:text;-webkit-user-select:text}
+.no-hl{user-select:none;-webkit-user-select:none}
+@media(max-width:520px){.report-summary{grid-template-columns:118px 1fr;gap:12px}.band-circle{width:112px;height:112px;border-width:7px;font-size:29px}.results-title{font-size:21px}}
+.match-row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}.match-label{font-size:14px;min-width:100px}
+.drop-zone{border:1.5px dashed var(--gray-300);border-radius:8px;padding:8px 12px;min-width:150px;min-height:38px;font-size:13.5px;color:var(--gray-500);display:flex;align-items:center;gap:6px;cursor:pointer;background:#fafafa}
+.drop-zone.active-target{outline:2px solid var(--primary);background:#eff6ff}.drop-zone.has-value{border-style:solid;border-color:var(--primary);background:#eff6ff;color:var(--gray-900);font-weight:500}
+.drop-zone.correct{border-color:var(--success);background:var(--success-bg);color:#166534}.drop-zone.incorrect{border-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.options-pool{margin-top:14px;background:var(--gray-50);border-radius:12px;padding:12px;border:1px solid var(--gray-200)}.options-pool .hint{font-size:12px;color:var(--gray-500);margin-bottom:8px}
+.opt-chip{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--gray-200);border-radius:8px;padding:10px 14px;margin:5px 0;font-size:14px;cursor:grab;user-select:none;-webkit-user-select:none}
+.opt-chip:hover{border-color:var(--primary);background:#eff6ff}.opt-chip.picked{background:#dbeafe;border-color:var(--primary)}.opt-chip.used{opacity:.35;pointer-events:none}
+.ftable{width:100%;border-collapse:collapse;font-size:14px}.ftable th,.ftable td{border:1px solid #e2e8f0;padding:7px 8px;text-align:left;vertical-align:top}.ftable th{background:#f1f5f9;font-size:13px}.ftable .blank{min-width:64px!important;width:84px;font-size:14px;padding:5px 7px}.ftable .q-box{margin:0 3px}/* MCQ */
+.mcq-block { margin-bottom: 22px; }
+.mcq-q { font-size: 14.5px; font-weight: 500; margin-bottom: 10px; display: flex; gap: 8px; align-items: flex-start; }
+.mcq-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; margin: 4px 0; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.mcq-option:hover { background: var(--gray-50); }
+.mcq-option .letter {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--gray-300);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: var(--gray-500); flex-shrink: 0;
+}
+.mcq-option.selected .letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+.mcq-option.correct-opt { background: var(--success-bg); border-color: #86efac; }
+.mcq-option.correct-opt .letter { background: var(--success); border-color: var(--success); color: #fff; }
+.mcq-option.wrong-opt { background: var(--danger-bg); border-color: #fca5a5; }
+.mcq-option.wrong-opt .letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+.mcq-option .text { font-size: 14px; }
+.multi-block { margin-bottom: 24px; }
+.multi-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; margin: 4px 0; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.multi-option:hover { background: var(--gray-50); }
+.multi-option .check {
+  width: 22px; height: 22px; border-radius: 5px; border: 2px solid var(--gray-300);
+  display: flex; align-items: center; justify-content: center; font-size: 12px;
+  flex-shrink: 0; color: transparent;
+}
+.multi-option.selected .check { background: var(--primary); border-color: var(--primary); color: #fff; }
+.multi-option.correct-opt { background: var(--success-bg); border-color: #86efac; }
+.multi-option.correct-opt .check { background: var(--success); border-color: var(--success); color: #fff; }
+.multi-option.wrong-opt { background: var(--danger-bg); border-color: #fca5a5; }
+.multi-option.wrong-opt .check { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+.audio-load-row label{display:none!important}#audioStatus{font-weight:700}
+#mkStartAudio{display:none;margin:6px auto;background:#2563EB;color:#fff;border:0;border-radius:12px;padding:10px 20px;font-size:15px;font-weight:700}
+body.exam .audio-row{display:none!important}body.exam .audio-load-row{justify-content:center}
+#stOv{position:fixed;inset:0;z-index:2000;background:#F4F7FB;overflow:auto;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#0F172A}
+#stOv .w{max-width:560px;margin:0 auto;padding:22px 16px 40px}
+#stOv .top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+#stOv .top button{border:0;background:#fff;border-radius:12px;padding:9px 13px;font-weight:700;box-shadow:0 1px 4px rgba(15,23,42,.1);cursor:pointer}
+#stOv h1{font-size:23px;margin:4px 0 2px}#stOv .sub{color:#64748B;font-size:14px;margin-bottom:16px}
+#stOv .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 6px rgba(15,23,42,.08);margin-bottom:14px}
+#stOv label.l{display:block;font-size:13px;font-weight:700;color:#475569;margin-bottom:6px}
+#stOv input.nm{width:100%;box-sizing:border-box;border:1.5px solid #CBD5E1;border-radius:12px;padding:12px 14px;font-size:16px}
+#stOv input.nm:focus{outline:none;border-color:#2563EB}
+#stOv .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#stOv .mode{border:2px solid #E2E8F0;border-radius:14px;padding:12px;cursor:pointer;background:#fff;text-align:left}
+#stOv .mode b{display:block;font-size:15px;margin-bottom:3px}#stOv .mode span{font-size:12.5px;color:#64748B;line-height:1.4;display:block}
+#stOv .mode.on{border-color:#2563EB;background:#EFF6FF}
+#stOv .qt{display:flex;gap:10px;padding:9px 0;border-top:1px solid #EEF2F7;font-size:14px}#stOv .qt:first-of-type{border-top:0}
+#stOv .qt i{font-style:normal;font-weight:800;color:#2563EB;min-width:84px}
+#stOv .go{width:100%;border:0;border-radius:14px;background:#2563EB;color:#fff;font-size:17px;font-weight:800;padding:15px;cursor:pointer}
+#stOv .note{font-size:12.5px;color:#64748B;margin:8px 2px 0;text-align:center}
+@media(min-width:900px){#stOv .w{zoom:1.25}}
+
+/*BLANKFIX*/.note-line{display:block!important;line-height:2}.note-line .q-box{display:inline-flex;vertical-align:middle;margin:0 3px 0 0}.blank,.ftable .blank,.note-line .blank{width:76px!important;min-width:76px!important;max-width:76px!important;box-sizing:border-box;vertical-align:middle;padding:5px 7px;margin:0 2px}</style>
+</head>
+<body>
+<div id="stOv"><div class="w">
+ <div class="top"><button type="button" onclick="exitToApp()">← Back</button></div>
+ <h1>IELTS Listening · Test 23</h1><div class="sub">40 questions · 4 parts · about 30 minutes of audio</div>
+ <div class="card"><label class="l" for="stName">Your name</label><input class="nm" id="stName" type="text" placeholder="Enter your name" autocomplete="name"></div>
+ <div class="card"><label class="l">Choose a mode</label><div class="modes">
+  <button type="button" class="mode on" id="mdP" onclick="pickMode('practice')"><b>🎧 Practice mode</b><span>No time limit. Audio player on top: play, pause, speed and click the bar to jump.</span></button>
+  <button type="button" class="mode" id="mdE" onclick="pickMode('exam')"><b>📝 Exam mode</b><span>32 minutes. Audio plays once, no pause or seek. Submits automatically when time ends.</span></button></div></div>
+ <div class="card"><label class="l">Question types in this test</label><div id="stTypes"></div></div>
+ <button type="button" class="go" onclick="beginTest()">Start</button>
+ <div class="note">Use headphones in a quiet place. Your answers are saved in My Results after you submit.</div>
+</div></div>
+<div class="review-banner" id="reviewBanner">Detailed Report · Green sentences = answers · Click line to play audio</div>
+<div class="topbar" id="topbar">
+  <div style="display:flex;align-items:center">
+    <button class="exit-btn" onclick="if(confirm('Exit test? Your answers will be lost.'))exitToApp()">← Exit</button>
+    <button class="clear-top-btn" id="clearBtn" onclick="clearAttempt()">Clear</button>
+  </div>
+  <div class="timer"><span class="dot"></span> <span id="timerText">60:00</span></div>
+  <div style="width:60px"></div>
+</div>
+<div class="audio-bar" id="audioBar">
+  <div class="audio-row">
+    <span class="part-label" id="audioPartLabel">Part 1:</span>
+    <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+    <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+    <div class="progress-wrap" id="progressWrap" onclick="seekAudio(event)"><div class="progress-fill" id="progressFill"></div></div>
+    <button class="speed-btn" id="speedBtn" onclick="cycleSpeed()">1x</button>
+  </div>
+  <div class="audio-load-row" id="audioLoadRow">
+    <label>📁 Load Audio File<input type="file" accept="audio/*,.mp3" id="audioFileInput" style="display:none" onchange="loadAudioFile(this)"></label>
+    <span class="audio-status" id="audioStatus">Loading audio…</span>
+  </div>
+  <button id="mkStartAudio" type="button">▶ Start audio</button><audio id="audio" preload="auto"></audio>
+</div>
+
+<div id="testArea">
+<div class="main" id="testMain">
+
+<div class="part-panel active" id="part1">
+<div class="section-title">Questions 1–10</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Complete the notes below.<br/>Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.</div><div class="notes-card markable"><div class="heading">Arizona – travel advice</div><div class="note-line">Example: the temperature will probably be about 40 degrees centigrade during the day</div><div class="note-line">pack a <span class="q-box">1</span><input class="blank" data-q="1" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">drive from Tucson along the <span class="q-box">2</span><input class="blank" data-q="2" type="text" autocomplete="off" spellcheck="false"> trails</div><div class="note-line">go to the <span class="q-box">3</span><input class="blank" data-q="3" type="text" autocomplete="off" spellcheck="false"> (highly recommended)</div><div class="note-line">there is the possibility of playing <span class="q-box">4</span><input class="blank" data-q="4" type="text" autocomplete="off" spellcheck="false"></div><div class="subheading">Visit Susie's parents</div><div class="note-line">Susie's parents live in a town called Williams</div><div class="note-line">Address: 6073 <span class="q-box">5</span><input class="blank" data-q="5" type="text" autocomplete="off" spellcheck="false"> Drive</div><div class="note-line">Town history: named after a local hunter</div><div class="note-line">destroyed by fire in <span class="q-box">6</span><input class="blank" data-q="6" type="text" autocomplete="off" spellcheck="false"> (rebuilt later)</div><div class="note-line">Susie's parents will be at home after 2nd July</div><div class="note-line">4th July - Independence Day: there will be <span class="q-box">7</span><input class="blank" data-q="7" type="text" autocomplete="off" spellcheck="false"> in the evening</div><div class="note-line">Susie's parents' phone number: <span class="q-box">8</span><input class="blank" data-q="8" type="text" autocomplete="off" spellcheck="false"></div><div class="subheading">Grand Canyon</div><div class="note-line">tour by <span class="q-box">9</span><input class="blank" data-q="9" type="text" autocomplete="off" spellcheck="false"> (1½ hrs; 7 trips a day)</div><div class="note-line">canoe (all day; important to take <span class="q-box">10</span><input class="blank" data-q="10" type="text" autocomplete="off" spellcheck="false">)</div></div>
+</div>
+
+<div class="part-panel" id="part2">
+<div class="section-title">Questions 11–15</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Choose the correct answer, <strong>A, B or C</strong>.</div><div class="mcq-block" data-q="11"><div class="mcq-q"><span class="q-box">11</span> The walk is organised specifically for</div><label class="mcq-option" onclick="selectMCQ(this,11,'A')"><span class="letter">A</span><span class="text">extremely fit people.</span></label><label class="mcq-option" onclick="selectMCQ(this,11,'B')"><span class="letter">B</span><span class="text">parents with their children.</span></label><label class="mcq-option" onclick="selectMCQ(this,11,'C')"><span class="letter">C</span><span class="text">tourists unfamiliar with the local area.</span></label></div><div class="mcq-block" data-q="12"><div class="mcq-q"><span class="q-box">12</span> The maximum number of people on the walk will be</div><label class="mcq-option" onclick="selectMCQ(this,12,'A')"><span class="letter">A</span><span class="text">220.</span></label><label class="mcq-option" onclick="selectMCQ(this,12,'B')"><span class="letter">B</span><span class="text">250.</span></label><label class="mcq-option" onclick="selectMCQ(this,12,'C')"><span class="letter">C</span><span class="text">280.</span></label></div><div class="mcq-block" data-q="13"><div class="mcq-q"><span class="q-box">13</span> The organisers will stop walkers taking part if they</div><label class="mcq-option" onclick="selectMCQ(this,13,'A')"><span class="letter">A</span><span class="text">arrive without a waterproof coat.</span></label><label class="mcq-option" onclick="selectMCQ(this,13,'B')"><span class="letter">B</span><span class="text">are causing a lot of trouble.</span></label><label class="mcq-option" onclick="selectMCQ(this,13,'C')"><span class="letter">C</span><span class="text">are unable to answer basic safety questions.</span></label></div><div class="mcq-block" data-q="14"><div class="mcq-q"><span class="q-box">14</span> The walk was cancelled two years previously because of</div><label class="mcq-option" onclick="selectMCQ(this,14,'A')"><span class="letter">A</span><span class="text">illness in the organising team.</span></label><label class="mcq-option" onclick="selectMCQ(this,14,'B')"><span class="letter">B</span><span class="text">very stormy weather.</span></label><label class="mcq-option" onclick="selectMCQ(this,14,'C')"><span class="letter">C</span><span class="text">problems getting people to help.</span></label></div><div class="mcq-block" data-q="15"><div class="mcq-q"><span class="q-box">15</span> Badges can be obtained</div><label class="mcq-option" onclick="selectMCQ(this,15,'A')"><span class="letter">A</span><span class="text">only when they have been ordered before the walk.</span></label><label class="mcq-option" onclick="selectMCQ(this,15,'B')"><span class="letter">B</span><span class="text">immediately people have completed the whole walk.</span></label><label class="mcq-option" onclick="selectMCQ(this,15,'C')"><span class="letter">C</span><span class="text">one week after the walk has finished.</span></label></div><div class="section-title" style="margin-top:24px">Questions 16–20</div><div class="instructions markable">What advice does Peter give about the following objects? Choose the correct letter, <strong>A, B or C</strong> next to questions 16-20.<br/><em>Note: options A, B, C can be used more than once.</em></div><div class="match-block" data-block="m1"><div class="match-area"><div class="match-row markable"><span class="match-label"><span class="q-box">16</span> a pair of thick trousers</span><div class="drop-zone" data-q="16" onclick="selectDrop(16)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">17</span> A mobile phone</span><div class="drop-zone" data-q="17" onclick="selectDrop(17)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">18</span> A torch</span><div class="drop-zone" data-q="18" onclick="selectDrop(18)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">19</span> Something to drink</span><div class="drop-zone" data-q="19" onclick="selectDrop(19)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">20</span> A rucksack</span><div class="drop-zone" data-q="20" onclick="selectDrop(20)">Drop answer here</div></div></div><div class="options-pool"><div class="hint">Tap an option first, then tap a blank above — or drag an option into a blank</div><div class="opt-chip" data-val="A" draggable="true" onclick="pickChip(this,'A')">A. Walkers are advised to have this</div><div class="opt-chip" data-val="B" draggable="true" onclick="pickChip(this,'B')">B. Walkers can have this, if they wish</div><div class="opt-chip" data-val="C" draggable="true" onclick="pickChip(this,'C')">C. Walkers are advised NOT to have this</div></div></div>
+</div>
+
+<div class="part-panel" id="part3">
+<div class="section-title">Questions 21–27</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Label the plan. Write the correct letter, <strong>A–J</strong>, next to questions 21-27.</div><div class="notes-card"><div class="map-wrap"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAIIA4QDASIAAhEBAxEB/8QAGwABAQADAQEBAAAAAAAAAAAAAAYDBAUHAQj/xAAyEAEAAAMHBAICAgEFAAMBAAAAAQIDBAUGF1ST0hE2dLMHEhMhFCIxFRYjMkE0QlFh/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAIDAQT/xAAhEQEAAgIDAQEBAQEBAAAAAAAAAlEBMhESE6GBISJBYf/aAAwDAQACEQMRAD8A/dAPGsC4FujE+Ha1vt9ottOpJaZqMIUJ5YS9ISyx/wDZY/v+0XpjHGcZznLGUs4zxh7KIHKLDetvXdp8DKLDetvXdp8HesL+OcypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afAyiw3rb13afA6wv4cypfCByiw3rb13afBr/ABnY6V34ixVYKM081Oz2mSjJGePWaMJZqsIden/v6MwxxnOMnbPPGcPRgGaxA/EXZNq86f1018gfiLsm1edP66bSOmfxGdsL4BmsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt="Potential Community Centre Plan"></div><div class="map-q-row markable"><span class="label"><span class="q-box">21</span> Coffee lounge</span><div class="letter-opts no-hl" data-q="21"><button type="button" class="letter-btn no-hl" data-val="A" onclick="selectLetter(21,'A',this)">A</button><button type="button" class="letter-btn no-hl" data-val="B" onclick="selectLetter(21,'B',this)">B</button><button type="button" class="letter-btn no-hl" data-val="C" onclick="selectLetter(21,'C',this)">C</button><button type="button" class="letter-btn no-hl" data-val="D" onclick="selectLetter(21,'D',this)">D</button><button type="button" class="letter-btn no-hl" data-val="E" onclick="selectLetter(21,'E',this)">E</button><button type="button" class="letter-btn no-hl" data-val="F" onclick="selectLetter(21,'F',this)">F</button><button type="button" class="letter-btn no-hl" data-val="G" onclick="selectLetter(21,'G',this)">G</button><button type="button" class="letter-btn no-hl" data-val="H" onclick="selectLetter(21,'H',this)">H</button><button type="button" class="letter-btn no-hl" data-val="I" onclick="selectLetter(21,'I',this)">I</button><button type="button" class="letter-btn no-hl" data-val="J" onclick="selectLetter(21,'J',this)">J</button></div></div><div class="map-q-row markable"><span class="label"><span class="q-box">22</span> Technology room</span><div class="letter-opts no-hl" data-q="22"><button type="button" class="letter-btn no-hl" data-val="A" onclick="selectLetter(22,'A',this)">A</button><button type="button" class="letter-btn no-hl" data-val="B" onclick="selectLetter(22,'B',this)">B</button><button type="button" class="letter-btn no-hl" data-val="C" onclick="selectLetter(22,'C',this)">C</button><button type="button" class="letter-btn no-hl" data-val="D" onclick="selectLetter(22,'D',this)">D</button><button type="button" class="letter-btn no-hl" data-val="E" onclick="selectLetter(22,'E',this)">E</button><button type="button" class="letter-btn no-hl" data-val="F" onclick="selectLetter(22,'F',this)">F</button><button type="button" class="letter-btn no-hl" data-val="G" onclick="selectLetter(22,'G',this)">G</button><button type="button" class="letter-btn no-hl" data-val="H" onclick="selectLetter(22,'H',this)">H</button><button type="button" class="letter-btn no-hl" data-val="I" onclick="selectLetter(22,'I',this)">I</button><button type="button" class="letter-btn no-hl" data-val="J" onclick="selectLetter(22,'J',this)">J</button></div></div><div class="map-q-row markable"><span class="label"><span class="q-box">23</span> Music room</span><div class="letter-opts no-hl" data-q="23"><button type="button" class="letter-btn no-hl" data-val="A" onclick="selectLetter(23,'A',this)">A</button><button type="button" class="letter-btn no-hl" data-val="B" onclick="selectLetter(23,'B',this)">B</button><button type="button" class="letter-btn no-hl" data-val="C" onclick="selectLetter(23,'C',this)">C</button><button type="button" class="letter-btn no-hl" data-val="D" onclick="selectLetter(23,'D',this)">D</button><button type="button" class="letter-btn no-hl" data-val="E" onclick="selectLetter(23,'E',this)">E</button><button type="button" class="letter-btn no-hl" data-val="F" onclick="selectLetter(23,'F',this)">F</button><button type="button" class="letter-btn no-hl" data-val="G" onclick="selectLetter(23,'G',this)">G</button><button type="button" class="letter-btn no-hl" data-val="H" onclick="selectLetter(23,'H',this)">H</button><button type="button" class="letter-btn no-hl" data-val="I" onclick="selectLetter(23,'I',this)">I</button><button type="button" class="letter-btn no-hl" data-val="J" onclick="selectLetter(23,'J',this)">J</button></div></div><div class="map-q-row markable"><span class="label"><span class="q-box">24</span> TV room</span><div class="letter-opts no-hl" data-q="24"><button type="button" class="letter-btn no-hl" data-val="A" onclick="selectLetter(24,'A',this)">A</button><button type="button" class="letter-btn no-hl" data-val="B" onclick="selectLetter(24,'B',this)">B</button><button type="button" class="letter-btn no-hl" data-val="C" onclick="selectLetter(24,'C',this)">C</button><button type="button" class="letter-btn no-hl" data-val="D" onclick="selectLetter(24,'D',this)">D</button><button type="button" class="letter-btn no-hl" data-val="E" onclick="selectLetter(24,'E',this)">E</button><button type="button" class="letter-btn no-hl" data-val="F" onclick="selectLetter(24,'F',this)">F</button><button type="button" class="letter-btn no-hl" data-val="G" onclick="selectLetter(24,'G',this)">G</button><button type="button" class="letter-btn no-hl" data-val="H" onclick="selectLetter(24,'H',this)">H</button><button type="button" class="letter-btn no-hl" data-val="I" onclick="selectLetter(24,'I',this)">I</button><button type="button" class="letter-btn no-hl" data-val="J" onclick="selectLetter(24,'J',this)">J</button></div></div><div class="map-q-row markable"><span class="label"><span class="q-box">25</span> Reading room</span><div class="letter-opts no-hl" data-q="25"><button type="button" class="letter-btn no-hl" data-val="A" onclick="selectLetter(25,'A',this)">A</button><button type="button" class="letter-btn no-hl" data-val="B" onclick="selectLetter(25,'B',this)">B</button><button type="button" class="letter-btn no-hl" data-val="C" onclick="selectLetter(25,'C',this)">C</button><button type="button" class="letter-btn no-hl" data-val="D" onclick="selectLetter(25,'D',this)">D</button><button type="button" class="letter-btn no-hl" data-val="E" onclick="selectLetter(25,'E',this)">E</button><button type="button" class="letter-btn no-hl" data-val="F" onclick="selectLetter(25,'F',this)">F</button><button type="button" class="letter-btn no-hl" data-val="G" onclick="selectLetter(25,'G',this)">G</button><button type="button" class="letter-btn no-hl" data-val="H" onclick="selectLetter(25,'H',this)">H</button><button type="button" class="letter-btn no-hl" data-val="I" onclick="selectLetter(25,'I',this)">I</button><button type="button" class="letter-btn no-hl" data-val="J" onclick="selectLetter(25,'J',this)">J</button></div></div><div class="map-q-row markable"><span class="label"><span class="q-box">26</span> Meeting room</span><div class="letter-opts no-hl" data-q="26"><button type="button" class="letter-btn no-hl" data-val="A" onclick="selectLetter(26,'A',this)">A</button><button type="button" class="letter-btn no-hl" data-val="B" onclick="selectLetter(26,'B',this)">B</button><button type="button" class="letter-btn no-hl" data-val="C" onclick="selectLetter(26,'C',this)">C</button><button type="button" class="letter-btn no-hl" data-val="D" onclick="selectLetter(26,'D',this)">D</button><button type="button" class="letter-btn no-hl" data-val="E" onclick="selectLetter(26,'E',this)">E</button><button type="button" class="letter-btn no-hl" data-val="F" onclick="selectLetter(26,'F',this)">F</button><button type="button" class="letter-btn no-hl" data-val="G" onclick="selectLetter(26,'G',this)">G</button><button type="button" class="letter-btn no-hl" data-val="H" onclick="selectLetter(26,'H',this)">H</button><button type="button" class="letter-btn no-hl" data-val="I" onclick="selectLetter(26,'I',this)">I</button><button type="button" class="letter-btn no-hl" data-val="J" onclick="selectLetter(26,'J',this)">J</button></div></div><div class="map-q-row markable"><span class="label"><span class="q-box">27</span> Office</span><div class="letter-opts no-hl" data-q="27"><button type="button" class="letter-btn no-hl" data-val="A" onclick="selectLetter(27,'A',this)">A</button><button type="button" class="letter-btn no-hl" data-val="B" onclick="selectLetter(27,'B',this)">B</button><button type="button" class="letter-btn no-hl" data-val="C" onclick="selectLetter(27,'C',this)">C</button><button type="button" class="letter-btn no-hl" data-val="D" onclick="selectLetter(27,'D',this)">D</button><button type="button" class="letter-btn no-hl" data-val="E" onclick="selectLetter(27,'E',this)">E</button><button type="button" class="letter-btn no-hl" data-val="F" onclick="selectLetter(27,'F',this)">F</button><button type="button" class="letter-btn no-hl" data-val="G" onclick="selectLetter(27,'G',this)">G</button><button type="button" class="letter-btn no-hl" data-val="H" onclick="selectLetter(27,'H',this)">H</button><button type="button" class="letter-btn no-hl" data-val="I" onclick="selectLetter(27,'I',this)">I</button><button type="button" class="letter-btn no-hl" data-val="J" onclick="selectLetter(27,'J',this)">J</button></div></div></div><div class="section-title" style="margin-top:24px">Questions 28–30</div><div class="instructions markable">Who do Linda and Baz agree should do each job?<br/>Write the correct letter, <strong>A, B or C</strong>, next to questions 28-30.</div><div class="match-block" data-block="m2"><div class="match-area"><div class="match-row markable"><span class="match-label"><span class="q-box">28</span> investigate other community centers</span><div class="drop-zone" data-q="28" onclick="selectDrop(28)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">29</span> find out about planning regulations</span><div class="drop-zone" data-q="29" onclick="selectDrop(29)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">30</span> research the history of the house</span><div class="drop-zone" data-q="30" onclick="selectDrop(30)">Drop answer here</div></div></div><div class="options-pool"><div class="hint">Tap an option first, then tap a blank above — or drag an option into a blank</div><div class="opt-chip" data-val="A" draggable="true" onclick="pickChip(this,'A')">A. Lindy</div><div class="opt-chip" data-val="B" draggable="true" onclick="pickChip(this,'B')">B. Baz</div><div class="opt-chip" data-val="C" draggable="true" onclick="pickChip(this,'C')">C. both Lindy and Baz</div></div></div>
+</div>
+
+<div class="part-panel" id="part4">
+<div class="section-title">Questions 31–33</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Choose the correct letter, <strong>A, B, or C</strong>.</div><div class="mcq-block" data-q="31"><div class="mcq-q"><span class="q-box">31</span> Caves are</div><label class="mcq-option" onclick="selectMCQ(this,31,'A')"><span class="letter">A</span><span class="text">Often ignored.</span></label><label class="mcq-option" onclick="selectMCQ(this,31,'B')"><span class="letter">B</span><span class="text">Mostly in remote areas.</span></label><label class="mcq-option" onclick="selectMCQ(this,31,'C')"><span class="letter">C</span><span class="text">Often difficult to explore.</span></label></div><div class="mcq-block" data-q="32"><div class="mcq-q"><span class="q-box">32</span> People who explore caves</div><label class="mcq-option" onclick="selectMCQ(this,32,'A')"><span class="letter">A</span><span class="text">Mostly need to know about cartography</span></label><label class="mcq-option" onclick="selectMCQ(this,32,'B')"><span class="letter">B</span><span class="text">Enjoy overcoming the difficulties.</span></label><label class="mcq-option" onclick="selectMCQ(this,32,'C')"><span class="letter">C</span><span class="text">Usually know about cave sciences.</span></label></div><div class="mcq-block" data-q="33"><div class="mcq-q"><span class="q-box">33</span> China has</div><label class="mcq-option" onclick="selectMCQ(this,33,'A')"><span class="letter">A</span><span class="text">Probably the most undiscovered caves.</span></label><label class="mcq-option" onclick="selectMCQ(this,33,'B')"><span class="letter">B</span><span class="text">A growing number of cave explorers.</span></label><label class="mcq-option" onclick="selectMCQ(this,33,'C')"><span class="letter">C</span><span class="text">Some of the best documented caves.</span></label></div><div class="section-title" style="margin-top:24px">Questions 34–40</div><div class="instructions markable">Complete the table and notes. Write <strong>NO MORE THAN TWO WORDS</strong> for each answer.</div><div class="notes-card markable"><div class="heading">Three Main Reasons for Cave Formation</div><div class="note-line">Dissolution | Volcanic Lava Tubes | Action of Waves</div><div class="note-line">mainly involves <span class="q-box">34</span><input class="blank" data-q="34" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">topmost surface cools down and <span class="q-box">35</span><input class="blank" data-q="35" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">hotter lava continue to flow beneath</div><div class="note-line">waves pound in to cliffs then erode into <span class="q-box">36</span><input class="blank" data-q="36" type="text" autocomplete="off" spellcheck="false"> or less rigid rocks.</div><div class="note-line">Limestone caves often have formations made of <span class="q-box">37</span><input class="blank" data-q="37" type="text" autocomplete="off" spellcheck="false"> carbonate</div><div class="note-line">e.g. stalactites, stalagmites, an <span class="q-box">38</span><input class="blank" data-q="38" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">e.g. Lechuguilla finally revealed in <span class="q-box">39</span><input class="blank" data-q="39" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">interestingly, formed from the <span class="q-box">40</span><input class="blank" data-q="40" type="text" autocomplete="off" spellcheck="false"></div></div>
+</div>
+
+</div></div>
+
+<div class="bottom-bar" id="bottomBar">
+  <div class="bottom-inner">
+    <button class="nav-btn" id="prevBtn" onclick="changePart(-1)">←</button>
+    <button class="nav-btn" id="nextBtn" onclick="changePart(1)">→</button>
+    <div class="q-numbers" id="qNumbers"></div>
+    <button class="submit-btn" id="submitBtn" onclick="submitTest()">Submit ✈</button>
+    <button class="btn-result hidden" id="resultBtn" onclick="backToResults()">Result</button>
+  </div>
+</div>
+
+<div class="results-page" id="resultsPage">
+  <div class="report-heading">August 2026 Test 1 · Listening Report</div>
+  <div class="report-summary">
+    <div><div class="band-circle"><span id="bandVal">0.0</span><small>Band score</small></div></div>
+    <div>
+      <div class="report-pills"><span class="report-pill">Listening</span><span class="report-pill exam">Full test</span></div>
+      <div class="results-title">Test complete</div>
+      <div class="results-sub" id="resultsSub">Review your answers below.</div>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="val" id="statCorrect">0 / 40</div><div class="lbl">Correct</div></div>
+    <div class="stat-card"><div class="val" id="statAccuracy">0%</div><div class="lbl">Accuracy</div></div>
+    <div class="stat-card"><div class="val" id="statTime">0 min</div><div class="lbl">Time</div></div>
+  </div>
+  <div class="answer-review-title">Answer review</div>
+  <div class="results-actions-mid">
+    <button class="btn-details" onclick="showDetailedReport()">Detailed Report</button>
+    <button class="btn-exit" onclick="exitToApp()">⌂ Listening Home</button>
+  </div>
+  <div class="review-tabs">
+    <button class="review-tab active" onclick="filterReview('all',this)">All 40</button>
+    <button class="review-tab" onclick="filterReview('correct',this)">Correct <span id="tabCorrect">0</span></button>
+    <button class="review-tab" onclick="filterReview('wrong',this)">Wrong <span id="tabWrong">0</span></button>
+    <button class="review-tab" onclick="filterReview('skip',this)">Skipped <span id="tabSkip">0</span></button>
+  </div>
+  <div id="answerList"></div>
+</div>
+
+<div id="selectionMenu" class="selection-menu hidden">
+  <button id="hlBtn" type="button">Highlight</button>
+  <div class="selection-divider"></div>
+  <button id="rmBtn" type="button">Remove</button>
+</div>
+
+<script>
+const ANSWERS={
+  1:["jacket"],
+  2:["desert"],
+  3:["space museum"],
+  4:["golf"],
+  5:["fearnleigh", "fearn leigh"],
+  6:["1901"],
+  7:["fireworks"],
+  8:["9286352271", "928-635-2271"],
+  9:["helicopter"],
+  10:["sun cream", "sunscreen"],
+  11:["B"],
+  12:["C"],
+  13:["B"],
+  14:["C"],
+  15:["A"],
+  16:["C"],
+  17:["B"],
+  18:["C"],
+  19:["B"],
+  20:["A"],
+  21:["F"],
+  22:["I"],
+  23:["J"],
+  24:["D"],
+  25:["A"],
+  26:["E"],
+  27:["G"],
+  28:["B"],
+  29:["A"],
+  30:["C"],
+  31:["C"],
+  32:["C"],
+  33:["A"],
+  34:["limestone"],
+  35:["solidifies"],
+  36:["fault lines"],
+  37:["calcium"],
+  38:["flowstone"],
+  39:["1986"],
+  40:["bottom up"]
+};
+const TRANSCRIPTS = {"1": [{"t": 3, "html": "Part 1 – Section 1"}, {"t": 4, "html": "Section 1."}, {"t": 6, "html": "You will hear an Englishman called Steve phoning a friend called Susie about his trip to Arizona in the United States."}, {"t": 14, "html": "First you have some time to look at questions 1 to 4 on page 2."}, {"t": 44, "html": "You will see that there is an example that has been done for you."}, {"t": 50, "html": "On this occasion only, the conversation relating to this will be played first."}, {"t": 55, "html": "Hello?"}, {"t": 56, "html": "Hi, Susie."}, {"t": 57, "html": "It's Steve."}, {"t": 58, "html": "Steve, hi!"}, {"t": 60, "html": "How are you doing?"}, {"t": 61, "html": "I'm fine, thanks."}, {"t": 62, "html": "Actually, I've got to attend a conference in July in Tucson, Arizona, and I was hoping you could give me a few tips."}, {"t": 71, "html": "You're from around there, aren't you?"}, {"t": 74, "html": "I sure am."}, {"t": 75, "html": "Tucson's not my hometown, though, but it's definitely worth seeing."}, {"t": 79, "html": "What's the weather like around then?"}, {"t": 81, "html": "Is it true it's about 40 degrees centigrade in the daytime?"}, {"t": 85, "html": "That's right, and not less than 25 at night."}, {"t": 89, "html": "A bit different from England in July."}, {"t": 91, "html": "The temperature during the day will be 40 degrees, so 40 has been written in the space."}, {"t": 98, "html": "Now we shall begin."}, {"t": 99, "html": "You should answer the questions as you listen because you will not hear the recording a second time."}, {"t": 106, "html": "Listen carefully and answer questions 1 to 4."}, {"t": 109, "html": "Hello?"}, {"t": 111, "html": "Hi, Susie."}, {"t": 112, "html": "It's Steve."}, {"t": 113, "html": "Steve, hi!"}, {"t": 114, "html": "How are you doing?"}, {"t": 116, "html": "I'm fine, thanks."}, {"t": 117, "html": "Actually, I've got to attend a conference in July in Tucson, Arizona, and I was hoping you could give me a few tips."}, {"t": 126, "html": "You're from around there, aren't you?"}, {"t": 128, "html": "I sure am."}, {"t": 129, "html": "Tucson's not my hometown, though, but it's definitely worth seeing."}, {"t": 133, "html": "What's the weather like around then?"}, {"t": 135, "html": "Is it true it's about 40 degrees centigrade in the daytime?"}, {"t": 140, "html": "That's right, and not less than 25 at night."}, {"t": 143, "html": "A bit different from England in July."}, {"t": 146, "html": "True."}, {"t": 147, "html": "I was wondering what to take with me."}, {"t": 150, "html": "I won't need warm clothes then, will I?"}, {"t": 153, "html": "<span class='answer-evidence'>Well, you'll find that everywhere is air conditioned and it can feel quite cold sometimes, &lt;span class=\"answer-evidence\"&gt;so a <strong>jacket</strong> would be a good idea.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q1&lt;/span&gt; You might need an umbrella as well, as we sometimes have thunderstorms during the day, but you can always pick one up when you get there.</span> <span class='q-evidence-tag'>Q1</span>"}, {"t": 173, "html": "My conference is only for a couple of days, so I was wondering what I could do in Tucson."}, {"t": 180, "html": "Well, it's a beautiful position."}, {"t": 182, "html": "<span class='answer-evidence'>I'd hire a car in Tucson and then follow the trails &lt;span class=\"answer-evidence\"&gt;in the <strong>desert</strong>.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q2&lt;/span&gt; Okay, I'm writing all this down.</span> <span class='q-evidence-tag'>Q2</span>"}, {"t": 190, "html": "Any other tips, museums and stuff?"}, {"t": 193, "html": "<span class='answer-evidence'>Well, there are lots of museums, the usual thing like wildlife and history, &lt;span class=\"answer-evidence\"&gt;but I think the most interesting is the <strong>space museum</strong>, so my advice would be to go there.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q3&lt;/span&gt; Hmm.</span> <span class='q-evidence-tag'>Q3</span>"}, {"t": 206, "html": "What else?"}, {"t": 207, "html": "Well, there are plenty of walks you can do."}, {"t": 210, "html": "The town itself is great, and there are plenty of places you can eat and drink when you get too hot and tired."}, {"t": 219, "html": "<span class='answer-evidence'>Any chance of a game of &lt;span class=\"answer-evidence\"&gt;<strong>golf</strong>&lt;/span&gt;?&lt;span class=\"q-evidence-tag\"&gt;Q4&lt;/span&gt; Oh, absolutely.</span> <span class='q-evidence-tag'>Q4</span>"}, {"t": 224, "html": "There are loads of courses around Tucson."}, {"t": 226, "html": "Before you hear the rest of the conversation, you have some time to look at questions 5 to 10 on page 2."}, {"t": 260, "html": "Now listen and answer questions 5 to 10."}, {"t": 263, "html": "If you've got time, why don't you visit my parents?"}, {"t": 267, "html": "They'd love to see you."}, {"t": 269, "html": "Great."}, {"t": 270, "html": "Can you give me their address?"}, {"t": 272, "html": "Sure."}, {"t": 273, "html": "They live in the town of Williams at 6073 &lt;span class=\"answer-evidence\"&gt;Fearnley&lt;/span&gt; Drive.&lt;span class=\"q-evidence-tag\"&gt;Q5&lt;/span&gt; OK."}, {"t": 279, "html": "How do you spell that?"}, {"t": 281, "html": "F-E-A-R-N-L-E-I-G-H."}, {"t": 282, "html": "6073 Fearnley Drive."}, {"t": 283, "html": "OK, got that."}, {"t": 284, "html": "The town's in northern Arizona, and it's named after a hunter in the area in the early 1800s."}, {"t": 291, "html": "He used to make a living shooting animals around there for their skins."}, {"t": 296, "html": "Sounds interesting."}, {"t": 297, "html": "So is it full of old buildings?"}, {"t": 300, "html": "<span class='answer-evidence'>Well, the post office is the oldest as it was built in 1881, &lt;span class=\"answer-evidence\"&gt;but there was a big fire in <strong>1901</strong>&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q6&lt;/span&gt; and most of the town was burnt down.</span> <span class='q-evidence-tag'>Q6</span>"}, {"t": 312, "html": "But it didn't take them long to rebuild."}, {"t": 315, "html": "Oh, and the famous Route 66 goes through the town."}, {"t": 319, "html": "That was built in 1926."}, {"t": 321, "html": "So when exactly are you going?"}, {"t": 323, "html": "The conference is from the 1st to the 2nd of July."}, {"t": 327, "html": "Will your parents be at home after that?"}, {"t": 330, "html": "Oh yes, they wouldn't miss the 4th of July, Independence Day."}, {"t": 335, "html": "<span class='answer-evidence'>Ah, okay, so lots of &lt;span class=\"answer-evidence\"&gt;<strong>fireworks</strong>.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q7&lt;/span&gt; As soon as the sun goes down.</span> <span class='q-evidence-tag'>Q7</span>"}, {"t": 340, "html": "People come from miles around to see them."}, {"t": 343, "html": "Why don't you give my parents a call?"}, {"t": 347, "html": "<span class='answer-evidence'>&lt;span class=\"answer-evidence\"&gt;They're on <strong>928-635-2271</strong>.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q8&lt;/span&gt; I'm sure they'd love to have you.</span> <span class='q-evidence-tag'>Q8</span>"}, {"t": 351, "html": "OK, I'll do that tonight."}, {"t": 353, "html": "And really, you shouldn't be in Arizona without taking a trip to the Grand Canyon for a few days."}, {"t": 360, "html": "Hold on, I've got a leaflet here."}, {"t": 363, "html": "I took a friend there last summer."}, {"t": 366, "html": "She had a great time."}, {"t": 368, "html": "Okay, it says here that there are a lot of tours you can take when you get there."}, {"t": 375, "html": "<span class='answer-evidence'>Someone told me you could take a <strong>helicopter</strong>.</span> <span class='q-evidence-tag'>Q9</span>"}, {"t": 378, "html": "Can I do that?"}, {"t": 379, "html": "Sure."}, {"t": 380, "html": "&lt;span class=\"answer-evidence\"&gt;That tour takes about one and a half hours and there are seven a day to choose from.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q9&lt;/span&gt; The last is 5."}, {"t": 390, "html": "You get a really good idea of the huge size of the canyon from up there."}, {"t": 396, "html": "Sounds good."}, {"t": 397, "html": "Any chance I can get down to the river?"}, {"t": 400, "html": "I quite good in a canoe."}, {"t": 403, "html": "Yes, you can do that too."}, {"t": 405, "html": "Let's see."}, {"t": 406, "html": "Ah, yes, there's an all-day trip."}, {"t": 409, "html": "<span class='answer-evidence'>They provide you with waterproof clothes, &lt;span class=\"answer-evidence\"&gt;but they recommend you bring <strong>sun cream</strong>.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q10&lt;/span&gt; You'll really need it down on the river.</span> <span class='q-evidence-tag'>Q10</span>"}, {"t": 417, "html": "Well, that should keep me busy for a few days."}, {"t": 421, "html": "Thanks, Susie."}, {"t": 422, "html": "That's terrific."}, {"t": 424, "html": "I'll ring you again just before I go."}, {"t": 427, "html": "That is the end of Section 1."}, {"t": 429, "html": "You now have half a minute to check your answers."}, {"t": 473, "html": "Part 2 – Section 2"}, {"t": 475, "html": "Section 2."}, {"t": 476, "html": "You'll hear a radio talk by Peter Gentle, the organizer of an annual walk called the Tavy Point Walk."}, {"t": 484, "html": "First you have some time to look at questions 11 to 15 on page 3."}, {"t": 515, "html": "Now listen carefully and answer questions 11 to 15."}, {"t": 518, "html": "Today we're pleased to welcome Peter Gentle, who is organising this year's famous Tavie Point Walk."}, {"t": 524, "html": "Can you tell us about the walk, Peter?"}, {"t": 527, "html": "Well, it's an organised group walk which takes place every year on one day in October, across some of the most beautiful scenery in the country."}, {"t": 537, "html": "Just about anyone with normal fitness can do it, but we have lots of volunteer stewards who are posted at regular intervals along the way to offer help if needed."}, {"t": 549, "html": "&lt;span class=\"answer-evidence\"&gt;The walk is mainly aimed at families.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q11&lt;/span&gt; We want to help people to walk with their children."}, {"t": 556, "html": "It's healthy exercise and it helps people get to know their local area better."}, {"t": 561, "html": "Now, for those of your listeners who might be interested in doing the walk, it takes place this year on Sunday the 27th of October."}, {"t": 571, "html": "It's 80 miles in length, so quite long, but we ensure walkers are very well looked after."}, {"t": 578, "html": "We like to involve as many people as possible, and it's getting busier every year."}, {"t": 583, "html": "For most of the walk's history, we set a maximum of 220 walkers, &lt;span class=\"answer-evidence\"&gt;but this year we've been able to expand to 280&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q12&lt;/span&gt; because we've got a total of 50 volunteers to help us."}, {"t": 597, "html": "You provide a lot of support then."}, {"t": 600, "html": "We have to be pretty strict about arrangements, but we do what we can to help people."}, {"t": 606, "html": "If someone arrives without proper clothing, we can help out from our stocks of waterproofs, for example."}, {"t": 613, "html": "We don't just turn them away."}, {"t": 615, "html": "&lt;span class=\"answer-evidence\"&gt;The only time we do that is if people behave badly at the start.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q13&lt;/span&gt; We also spend a lot of time fielding walkers' questions about safety, both before the walk and while it's going on."}, {"t": 630, "html": "Do you ever cancel the walk for very bad weather?"}, {"t": 633, "html": "Yes, but it hasn't happened for several years."}, {"t": 636, "html": "&lt;span class=\"answer-evidence\"&gt;However a couple of years ago the organizers made a decision to cancel because we didn't get as many volunteers as we needed to act as stewards on the walk.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q14&lt;/span&gt; The team felt really awful about it, but these things happen."}, {"t": 653, "html": "If something does go amiss, we try to inform all walkers well in advance."}, {"t": 658, "html": "Now, if any of your listeners are interested in joining the walk, they should go to our website at www.tavywalk.org and give us their details."}, {"t": 668, "html": "It costs £4.50 each to enter, and that covers a bottle of juice and a hot pie."}, {"t": 675, "html": "It also helps towards maintaining the 12 staff checkpoints at different parts on the route."}, {"t": 680, "html": "About 90% of our walkers do complete the whole 18 mile route, but if you're not well or feel you can't go any further, just inform the stewards when you get to the checkpoint and they'll organise transport to get you where you need to go."}, {"t": 698, "html": "If you do complete the course, you are entitled to receive a badge."}, {"t": 703, "html": "Now unfortunately we can't give those to you immediately on finishing."}, {"t": 707, "html": "&lt;span class=\"answer-evidence\"&gt;If you want one, you have to order it one week before the walk and you'll get it by post two weeks after the walk,&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q15&lt;/span&gt; as long as you finish, of course."}, {"t": 720, "html": "It may seem a strange system, but we found it works because only those walkers who really want a badge get one."}, {"t": 729, "html": "Before you hear the rest of the talk, you have some time to look at questions 16 to 20 on page 4."}, {"t": 762, "html": "Thank you."}, {"t": 763, "html": "What do walkers need to take with them?"}, {"t": 766, "html": "Good question."}, {"t": 768, "html": "When you register for the walk, we send you a booklet with all the key information."}, {"t": 774, "html": "But basically, we do say that you should be properly dressed."}, {"t": 778, "html": "&lt;span class=\"answer-evidence\"&gt;Now, it must be emphasised that this doesn't mean that you wear thick trousers like jeans.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q16&lt;/span&gt; Lighter, waterproof apparel is better."}, {"t": 787, "html": "&lt;span class=\"answer-evidence\"&gt;Some people like to bring their mobile phones, but there isn't always a good signal.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q17&lt;/span&gt; And remember the checkpoints are there so you can always rely on those."}, {"t": 798, "html": "Some people asked if they should bring a torch, &lt;span class=\"answer-evidence\"&gt;but frankly they're a waste of space and weight.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q18&lt;/span&gt; It's a relatively gentle, straightforward walk."}, {"t": 808, "html": "Another thing people ask about is refreshments."}, {"t": 811, "html": "&lt;span class=\"answer-evidence\"&gt;Whether you carry things like high energy drinks is up to you.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q19&lt;/span&gt; &lt;span class=\"answer-evidence\"&gt;And finally we say it's a very good idea to bring a rucksack,&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q20&lt;/span&gt; but what size is up to the individual, but as I say there's full information in the walker booklet."}, {"t": 830, "html": "Well, thank you very much, Peter."}, {"t": 832, "html": "That is the end of Section 2."}, {"t": 835, "html": "You now have half a minute to check your answers."}, {"t": 878, "html": "Now turn to section 3."}, {"t": 880, "html": "Part 3 – Section 3"}, {"t": 882, "html": "Section 3."}, {"t": 884, "html": "You will hear two town planning students, called Lindy and Baz, talking about a project they have been given."}, {"t": 891, "html": "First, you have some time to look at questions 21 to 27."}, {"t": 920, "html": "Baz, about this project we've been set..."}, {"t": 923, "html": "Yeah, so let me make sure I fully understand it, Lindy."}, {"t": 927, "html": "An industrialist who lived in the town has just died and he's left his large house to the city council."}, {"t": 935, "html": "The council intends to convert the ground floor into a community centre."}, {"t": 940, "html": "That's all true, isn't it?"}, {"t": 942, "html": "Right."}, {"t": 943, "html": "It's the big house at the end of Blackthorn Avenue."}, {"t": 947, "html": "OK."}, {"t": 948, "html": "And for our project, we have to imagine we're responsible for turning it into a community centre and write a detailed report."}, {"t": 956, "html": "Is that right?"}, {"t": 957, "html": "That's right."}, {"t": 959, "html": "First, we have to decide what facilities we want and where they should go."}, {"t": 964, "html": "Here's a floor plan of the house."}, {"t": 967, "html": "Ah, right."}, {"t": 968, "html": "Now, I think it's really important to have a coffee lounge."}, {"t": 972, "html": "Do you agree?"}, {"t": 973, "html": "Definitely."}, {"t": 975, "html": "What about having it in the corner room beside the existing kitchen?"}, {"t": 979, "html": "It's the obvious place."}, {"t": 981, "html": "&lt;span class=\"answer-evidence\"&gt;But the front door opens into quite a big space and it would be nice and welcoming if people are there drinking coffee and chatting&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q21&lt;/span&gt; rather than walking into a large empty space."}, {"t": 994, "html": "I see what you mean."}, {"t": 996, "html": "OK, I agree."}, {"t": 997, "html": "I think it needs a technology room where people can access laptops or tablets and maybe get training too."}, {"t": 1005, "html": "Good idea."}, {"t": 1006, "html": "How about the room next to the kitchen in the east wing?"}, {"t": 1010, "html": "I'm not sure."}, {"t": 1012, "html": "It might be noisy or even have steam from the kitchen, which wouldn't be good."}, {"t": 1017, "html": "&lt;span class=\"answer-evidence\"&gt;Let's put it in the west wing, the room you go into just after the bend in the corridor.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q22&lt;/span&gt; OK."}, {"t": 1026, "html": "What do you think about having a music room where people can download music and listen through headphones?"}, {"t": 1033, "html": "Yes, it'd be nice to be able to sit and listen and look out onto the courtyard and garden."}, {"t": 1040, "html": "&lt;span class=\"answer-evidence\"&gt;How about putting it at the far end of the west wing?&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q23&lt;/span&gt; There are quite large windows there and a door into the garden."}, {"t": 1050, "html": "Right."}, {"t": 1051, "html": "And maybe a TV room too?"}, {"t": 1054, "html": "&lt;span class=\"answer-evidence\"&gt;Maybe the first room to the right when you go in through the front door.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q24&lt;/span&gt; Shouldn't it be one of the larger rooms?"}, {"t": 1063, "html": "I don't really think so."}, {"t": 1065, "html": "It could be quite cosy and people who want to watch different channels could use a computer or a tablet."}, {"t": 1073, "html": "OK, near the entrance then."}, {"t": 1075, "html": "What do you think about having a reading room with newspapers and magazines?"}, {"t": 1080, "html": "Uh-huh."}, {"t": 1081, "html": "Let's put that in the east wing next to the existing kitchen."}, {"t": 1086, "html": "People can look across the corridor into the courtyard."}, {"t": 1089, "html": "But if the kitchen's going to be renovated, that room could become a canteen."}, {"t": 1094, "html": "It's quite big."}, {"t": 1096, "html": "&lt;span class=\"answer-evidence\"&gt;No, let's have the reading room at the far end of the east wing with a view of the garden.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q25&lt;/span&gt; Right."}, {"t": 1104, "html": "What do you think about having a meeting room?"}, {"t": 1108, "html": "Essential, I'd say."}, {"t": 1109, "html": "&lt;span class=\"answer-evidence\"&gt;I think that room that sticks out into the courtyard opposite the front door would be rather nice for meetings.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q26&lt;/span&gt; Yes, it's got a door out into the courtyard and light coming in on three sides."}, {"t": 1124, "html": "Then the community centre will need a manager who'll need an office."}, {"t": 1128, "html": "Where shall we put that?"}, {"t": 1130, "html": "Maybe the large room in the corner to the left?"}, {"t": 1134, "html": "Hmm, I think it'd be better to have it nearer the front door so the manager can keep an eye on people going in and out."}, {"t": 1144, "html": "I see what you mean."}, {"t": 1146, "html": "&lt;span class=\"answer-evidence\"&gt;Okay, so the room on the left of the entrance area as you go in.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q27&lt;/span&gt; Yes, that'd be best."}, {"t": 1154, "html": "Anything else?"}, {"t": 1155, "html": "I can't think of anything for the moment, but we can always come back to this later."}, {"t": 1162, "html": "Before you hear the rest of the discussion, you have some time to look at questions 28 to 30."}, {"t": 1194, "html": "Now listen and answer questions 28 to 30."}, {"t": 1197, "html": "Let's sort out what we need to do before we start writing our report, shall we, Baz?"}, {"t": 1204, "html": "We should probably write a section in it about community centres in general, what sort of facilities they provide, how they're funded and so on."}, {"t": 1213, "html": "&lt;span class=\"answer-evidence\"&gt;I wouldn't mind doing that, if that's OK with you, Lindy.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q28&lt;/span&gt; All right."}, {"t": 1219, "html": "And we need to look into the planning regulations to see how to get permission for changing the way the building's used."}, {"t": 1228, "html": "From residential to a community centre, you mean?"}, {"t": 1231, "html": "Yes."}, {"t": 1232, "html": "&lt;span class=\"answer-evidence\"&gt;I quite fancy doing that.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q29&lt;/span&gt; Fine."}, {"t": 1235, "html": "I've thought a bit about how to research the history of the house, starting when it was built in the 18th century."}, {"t": 1243, "html": "It would be good if we could talk to some people who used to live there, or neighbours who knew it."}, {"t": 1252, "html": "Good idea."}, {"t": 1253, "html": "&lt;span class=\"answer-evidence\"&gt;We can work on that together as it will be quite a big job&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q30&lt;/span&gt; to track people down, interview them, look at documents in the library's local history collection and so on."}, {"t": 1266, "html": "That's fine by me."}, {"t": 1267, "html": "That is the end of section three."}, {"t": 1270, "html": "You now have half a minute to check your answers."}, {"t": 1314, "html": "Now turn to section 4."}, {"t": 1316, "html": "Part 4 – Section 4"}, {"t": 1318, "html": "Section 4."}, {"t": 1319, "html": "You will hear a lecturer talking about caves."}, {"t": 1322, "html": "First, you have some time to look at questions 31 to 33."}, {"t": 1352, "html": "Now listen carefully and answer questions 31 to 33."}, {"t": 1355, "html": "If there is one natural feature which has long fascinated man, it is caves, those natural underground spaces into which people can enter."}, {"t": 1364, "html": "No known cave in the world can exist without it being extensively explored."}, {"t": 1369, "html": "Whether it be in remote areas, such as the Clearwater Cave in Borneo, or immensely long and difficult, such as Mammoth Cave in America, or perhaps the most challenging, those caves below the water table, full with water, in which case the exploration is known as cave diving."}, {"t": 1387, "html": "&lt;span class=\"answer-evidence\"&gt;Whatever the case, if the caves are known, as complex and difficult as they usually are, they will be explored.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q31&lt;/span&gt; The formal name for the study of caves is speleology, and involves many disciplines such as chemistry, geology, biology and cartography or the science of making accurate maps, since the largest caves can be hundreds of kilometres long and highly complicated."}, {"t": 1412, "html": "If the exploration is just for fun, the activity is known as caving."}, {"t": 1417, "html": "&lt;span class=\"answer-evidence\"&gt;But with the difficulties and dangers involved, the average caver is often involved with one of these speleological sciences.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q32&lt;/span&gt; As for the number of caves in the world, research suggests that only a fraction have been found and documented, mostly in the areas in which caving has long been a popular activity, such as in America, France or Australia."}, {"t": 1440, "html": "<span class='answer-evidence'>&lt;span class=\"answer-evidence\"&gt;China, for example, has huge areas of <strong>limestone</strong> bedrock, prime material for cave formation, and logically must contain among the largest number of caves in the world, yet only few are documented due to the lack of interest in caving there.&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q33&lt;/span&gt; Thus, as exploration continues, new caves will be discovered and it is likely that the numbers could radically change in the future.</span> <span class='q-evidence-tag'>Q34</span>"}, {"t": 1465, "html": "Before you hear the rest of the lecture, you have some time to look at questions 34 to 40."}, {"t": 1497, "html": "Now listen and answer questions 34 to 40."}, {"t": 1500, "html": "With caves being such mysterious and intriguing places, the obvious question concerns how they form."}, {"t": 1506, "html": "The most common cause is the effect of slightly acidic water in a process called dissolution."}, {"t": 1512, "html": "Here, water seeps into the ground and down through rock masses."}, {"t": 1517, "html": "If this rock is soluble, the water dissolves some of it, and over time, the passage expands to become a cave or cave system."}, {"t": 1526, "html": "&lt;span class=\"answer-evidence\"&gt;The largest and most common of these involves limestone,&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q34&lt;/span&gt; although other materials are possible, including gypsum, marble and even salt."}, {"t": 1534, "html": "Now, if the cave is formed at the same time as the rock, it is called a primary cave, and the most common of these are lava tubes."}, {"t": 1545, "html": "<span class='answer-evidence'>When lava from volcanoes flows downhill, &lt;span class=\"answer-evidence\"&gt;the topmost surface cools and <strong>solidifies</strong> first,&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q35&lt;/span&gt; leaving the hotter lava to continue to flow beneath.</span> <span class='q-evidence-tag'>Q35</span>"}, {"t": 1554, "html": "If most of this eventually flows out, a hollow tube is left."}, {"t": 1559, "html": "The country, Iceland, has some excellent caves of this type, and even far-flung Australia has a few."}, {"t": 1565, "html": "<span class='answer-evidence'>Finally, there are sea caves, &lt;span class=\"answer-evidence\"&gt;formed from waves pounding into coastal cliffs and eroding into <strong>fault lines</strong>&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q36&lt;/span&gt; or softer rock.</span> <span class='q-evidence-tag'>Q36</span>"}, {"t": 1574, "html": "These caves are usually the shortest, about 50 metres at most, since the erosive action of the waves can only reach a certain distance."}, {"t": 1583, "html": "However, it is limestone caves which will always be the most interesting."}, {"t": 1588, "html": "This is due to the presence of limestone formations."}, {"t": 1591, "html": "<span class='answer-evidence'>As the groundwater seeps downward through the ceiling of the caves, it encounters a different pressure and temperature, causing it to deposit a small amount of its dissolved &lt;span class=\"answer-evidence\"&gt;<strong>calcium</strong>&lt;/span&gt; carbonate.&lt;span class=\"q-evidence-tag\"&gt;Q37&lt;/span&gt; Over time, through the action of millions of drops, this deposition process results in ever-growing masses, known as stalactites, if hanging from the ceiling, or stalagmites, if growing from the floor.</span> <span class='q-evidence-tag'>Q37</span>"}, {"t": 1615, "html": "<span class='answer-evidence'>Alternatively, &lt;span class=\"answer-evidence\"&gt;the water may flow over a large surface of rock, forming <strong>flowstone</strong>,&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q38&lt;/span&gt; and with other sorts of processes, can result in beautiful milky white formations of astonishing complexity.</span> <span class='q-evidence-tag'>Q38</span>"}, {"t": 1627, "html": "One of the best examples of this, as well as of what surprising discoveries may yet await, is the Lechuguilla Cave in New Mexico."}, {"t": 1637, "html": "In the 1950s, some cavers heard the sound of wind underneath some large boulders on the cave floor, a clear sign of a deeper passageway."}, {"t": 1646, "html": "<span class='answer-evidence'>It took until 1984 for a group of cavers to gain permission to start digging, &lt;span class=\"answer-evidence\"&gt;and two years later, in <strong>1986</strong>, they broke through into a walkable passageway,&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q39&lt;/span&gt; unlocking one of the longest cave systems in the world, the deepest in America, and some of the most beautiful formations ever found.</span> <span class='q-evidence-tag'>Q39</span>"}, {"t": 1667, "html": "Unusually, many of these were yellow with sulfur, suggesting that the caves were a result of hydrogen sulphide from nearby oil deposits."}, {"t": 1675, "html": "<span class='answer-evidence'>This was forced through fracture lines, combining with existing groundwater to form sulphuric acid, &lt;span class=\"answer-evidence\"&gt;dissolving the limestone from the <strong>bottom up</strong>&lt;/span&gt;&lt;span class=\"q-evidence-tag\"&gt;Q40&lt;/span&gt; instead of the normal top-down seepage which characterises most limestone cave formations.</span> <span class='q-evidence-tag'>Q40</span>"}, {"t": 1689, "html": "That is the end of section 4."}, {"t": 1691, "html": "You now have half a minute to check your answers."}, {"t": 1735, "html": "That is the end of the listening test."}]};
+
+function getBand(s){if(s>=39)return 9;if(s>=37)return 8.5;if(s>=35)return 8;if(s>=32)return 7.5;if(s>=30)return 7;if(s>=26)return 6.5;if(s>=23)return 6;if(s>=18)return 5.5;if(s>=16)return 5;if(s>=13)return 4.5;if(s>=10)return 4;if(s>=8)return 3.5;if(s>=6)return 3;if(s>=4)return 2.5;return 0}
+
+let currentPart=1, timeLeft=60*60, timerInt=null, startTime=Date.now();
+let isReview=false, userAns={}, results=null;
+let speeds=[1,1.25,1.5,0.75], speedIdx=0, audioReady=false;
+let listeningHighlightRanges=[];
+/* ---- STANDALONE LISTENING ---- */
+const AUDIO_BASE='../audio/Test 23';
+let testMode='practice',candName='';
+function exitToApp(){try{parent.postMessage({imaster:'closeviewer'},'*')}catch(e){}}
+function loadAudio(a){
+  const exts=['.mp3','.m4a','.wav','.ogg'];let i=0;
+  const tryNext=()=>{
+    if(i>=exts.length){document.getElementById('audioStatus').textContent='Audio file not found. Please tell the admin.';return}
+    a.src=encodeURI(AUDIO_BASE+exts[i++]);a.load();
+  };
+  a.onerror=()=>{tryNext()};
+  tryNext();
+}
+function typeOf(t){
+  t=t.replace(/\s+/g,' ');
+  if(/label the (map|plan)/i.test(t))return 'Map labelling';
+  if(/label the diagram/i.test(t))return 'Diagram labelling';
+  if(/choose (two|2)/i.test(t))return 'Multiple choice (choose two)';
+  if(/from the box|which .* does each|match/i.test(t))return 'Matching';
+  if(/A, B or C/i.test(t))return 'Multiple choice';
+  if(/table/i.test(t))return 'Table completion';
+  if(/form/i.test(t))return 'Form completion';
+  if(/flow/i.test(t))return 'Flow-chart completion';
+  if(/sentence/i.test(t))return 'Sentence completion';
+  if(/complete/i.test(t))return 'Note completion';
+  return t.split('.')[0].slice(0,40);
+}
+function buildTypes(){
+  const box=document.getElementById('stTypes');let h='';
+  [1,2,3,4].forEach(p=>{
+    const pn=document.getElementById('part'+p);if(!pn)return;
+    const seen=[];
+    pn.querySelectorAll('.section-title').forEach(t=>{
+      let ins=t.nextElementSibling;while(ins&&!(ins.classList&&ins.classList.contains('instructions')))ins=ins.nextElementSibling;
+      const ty=typeOf(ins?ins.textContent:'');
+      h+='<div class="qt"><i>Part '+p+'</i><span><b>'+t.textContent.replace('Questions','Q').trim()+'</b> — '+ty+'</span></div>';
+    });
+  });
+  box.innerHTML=h;
+}
+function pickMode(m){testMode=m;document.getElementById('mdP').classList.toggle('on',m==='practice');document.getElementById('mdE').classList.toggle('on',m==='exam')}
+function beginTest(){
+  const nm=document.getElementById('stName').value.trim();
+  if(!nm){document.getElementById('stName').focus();alert('Please enter your name');return}
+  candName=nm;try{localStorage.setItem('im_lis_name',nm)}catch(e){}
+  document.getElementById('stOv').style.display='none';
+  startTime=Date.now();
+  const a=document.getElementById('audio');
+  if(testMode==='exam'){
+    document.body.classList.add('exam');
+    timeLeft=32*60;document.getElementById('timerText').textContent='32:00';startTimer();
+    window.__examAudio=true;
+    a.addEventListener('pause',()=>{if(window.__examAudio&&!a.ended&&!window.__subm){a.play().catch(()=>{})}});
+    a.addEventListener('ended',()=>{document.getElementById('audioStatus').textContent='Audio finished'});
+    document.getElementById('audioStatus').textContent='🔊 Audio is playing';
+    a.play().catch(()=>{document.getElementById('audioStatus').textContent='Tap to start the audio';const b=document.getElementById('mkStartAudio');b.style.display='block';b.onclick=()=>{a.play().then(()=>{b.style.display='none';document.getElementById('audioStatus').textContent='🔊 Audio is playing'}).catch(()=>{})}});
+    document.getElementById('playBtn').textContent='❚❚';
+  }else{
+    document.getElementById('timerText').textContent='Practice';
+  }
+}
+window.addEventListener('load',()=>{try{document.getElementById('stName').value=localStorage.getItem('im_lis_name')||''}catch(e){}buildTypes()});
+
+
+function listeningPaintMarks(){
+  if(!CSS.highlights)return;
+  const hl=new Highlight();
+  listeningHighlightRanges.forEach(r=>{try{hl.add(r)}catch(e){}});
+  CSS.highlights.set('learner-yellow',hl);
+}
+
+function initHighlightUI(){
+  const menu=document.getElementById('selectionMenu');
+  function showMenuBelow(){
+    const sel=window.getSelection();
+    if(!sel||sel.isCollapsed||!sel.toString().trim()){menu.classList.add('hidden');return}
+    const node=sel.anchorNode; if(!node)return;
+    const el=node.nodeType===3?node.parentElement:node;
+    if(el.closest('.no-hl')||el.closest('.letter-btn')||el.closest('.blank')){menu.classList.add('hidden');return}
+    if(!el.closest('.markable')&&!el.closest('.transcript-line')){menu.classList.add('hidden');return}
+    const rect=sel.getRangeAt(0).getBoundingClientRect();
+    let top=rect.bottom+8, left=Math.min(window.innerWidth-160,Math.max(8,rect.left+rect.width/2-70));
+    if(top+50>window.innerHeight) top=rect.top-48;
+    menu.style.left=left+'px'; menu.style.top=top+'px'; menu.classList.remove('hidden');
+  }
+  document.addEventListener('mouseup',()=>setTimeout(showMenuBelow,10));
+  document.addEventListener('touchend',()=>setTimeout(showMenuBelow,50));
+  document.getElementById('hlBtn').onclick=()=>{
+    const sel=window.getSelection(); if(!sel||sel.isCollapsed)return;
+    try{listeningHighlightRanges.push(sel.getRangeAt(0).cloneRange()); listeningPaintMarks()}catch(e){}
+    sel.removeAllRanges(); menu.classList.add('hidden');
+  };
+  document.getElementById('rmBtn').onclick=()=>{
+    const sel=window.getSelection(); if(!sel||sel.isCollapsed){menu.classList.add('hidden');return}
+    const selected=sel.toString();
+    listeningHighlightRanges=listeningHighlightRanges.filter(r=>r.toString()!==selected);
+    listeningPaintMarks(); sel.removeAllRanges(); menu.classList.add('hidden');
+  };
+  document.addEventListener('scroll',()=>menu.classList.add('hidden'),true);
+}
+
+function init(){
+  buildQNumbers();
+  document.querySelectorAll('.blank').forEach(inp=>inp.addEventListener('input',updateAnswered));
+  const a=document.getElementById('audio');
+  a.addEventListener('timeupdate',()=>{updateProgress();syncTranscriptHighlight()});
+  a.addEventListener('loadedmetadata',onAudioReady);
+  a.addEventListener('canplay',onAudioReady);
+  loadAudio(a); goPart(1); initHighlightUI();
+}
+function onAudioReady(){
+  const a=document.getElementById('audio');
+  if(a.duration&&!isNaN(a.duration)){
+    audioReady=true;
+    if(!window.__examAudio)document.getElementById('audioStatus').textContent='Audio ready ✓';
+    document.getElementById('timeDisplay').textContent=`0:00 / ${fmt(a.duration)}`;
+  }
+}
+function loadAudioFile(input){
+  const file=input.files[0]; if(!file)return;
+  const a=document.getElementById('audio');
+  a.src=URL.createObjectURL(file); a.load();
+  document.getElementById('audioStatus').textContent='Loading: '+file.name;
+  a.oncanplay=()=>{audioReady=true; document.getElementById('audioStatus').textContent='Audio ready ✓ ('+file.name+')'; document.getElementById('timeDisplay').textContent=`0:00 / ${fmt(a.duration)}`};
+}
+function buildQNumbers(){
+  const wrap=document.getElementById('qNumbers'); wrap.innerHTML='';
+  const ranges={1:[1,10],2:[11,20],3:[21,30],4:[31,40]};
+  const [from,to]=ranges[currentPart];
+  for(let i=from;i<=to;i++){
+    const b=document.createElement('button');
+    b.className='q-num-btn'; b.textContent=i; b.dataset.q=i; b.onclick=()=>jumpQ(i); wrap.appendChild(b);
+  }
+  updateAnswered();
+}
+function startTimer(){
+  timerInt=setInterval(()=>{
+    timeLeft--;
+    const m=Math.floor(timeLeft/60),s=timeLeft%60;
+    document.getElementById('timerText').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(timeLeft<=0){clearInterval(timerInt);submitTest(true)}
+  },1000);
+}
+function togglePlay(){
+  const a=document.getElementById('audio');
+  if(!audioReady){alert('Please load the audio file first.');return}
+  const btn=document.getElementById('playBtn');
+  if(a.paused){a.play();btn.textContent='❚❚'}else{a.pause();btn.textContent='▶'}
+}
+function updateProgress(){
+  const a=document.getElementById('audio'); if(!a.duration)return;
+  document.getElementById('progressFill').style.width=(a.currentTime/a.duration*100)+'%';
+  document.getElementById('timeDisplay').textContent=`${fmt(a.currentTime)} / ${fmt(a.duration)}`;
+}
+function seekAudio(e){
+  const a=document.getElementById('audio'); if(!a.duration)return;
+  const rect=e.currentTarget.getBoundingClientRect();
+  a.currentTime=((e.clientX-rect.left)/rect.width)*a.duration;
+}
+function cycleSpeed(){speedIdx=(speedIdx+1)%speeds.length;document.getElementById('audio').playbackRate=speeds[speedIdx];document.getElementById('speedBtn').textContent=speeds[speedIdx]+'x'}
+function fmt(s){if(!s||isNaN(s))return '0:00';return `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`}
+
+function goPart(n){
+  currentPart=n;
+  document.querySelectorAll('.part-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('part'+n).classList.add('active');
+  document.getElementById('audioPartLabel').textContent='Part '+n+':';
+  document.getElementById('prevBtn').disabled=n===1;
+  document.getElementById('nextBtn').disabled=n===4;
+  buildQNumbers();
+  const top=document.getElementById('splitTranscript');
+  if(top) top.innerHTML=formatTranscript(n);
+  if(typeof listeningPaintMarks==='function') requestAnimationFrame(()=>listeningPaintMarks());
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function changePart(d){const n=currentPart+d;if(n>=1&&n<=4)goPart(n)}
+function jumpQ(q){
+  let p=1;if(q>=11&&q<=20)p=2;else if(q>=21&&q<=30)p=3;else if(q>=31)p=4;
+  goPart(p);
+  document.querySelectorAll('.q-num-btn').forEach(b=>b.classList.remove('current'));
+  const btn=document.querySelector(`.q-num-btn[data-q="${q}"]`); if(btn)btn.classList.add('current');
+  const el=document.querySelector(`[data-q="${q}"]`); if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function selectLetter(q,val,btn){
+  if(isReview)return;
+  document.querySelectorAll(`.letter-opts[data-q="${q}"] .letter-btn`).forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected'); userAns[q]=val; updateAnswered();
+}
+let pickedChip=null,pickedPool=null;
+function pickChip(chip,val){
+  if(isReview)return;
+  document.querySelectorAll('.opt-chip').forEach(c=>c.classList.remove('picked'));
+  chip.classList.add('picked');pickedChip=val;pickedPool=chip.closest('.match-block');
+}
+function selectDrop(q){
+  if(isReview)return;
+  const zone=document.querySelector('.drop-zone[data-q="'+q+'"]');
+  const pool=zone.closest('.match-block');
+  if(!pickedChip||pickedPool!==pool){
+    if(zone.classList.contains('has-value')){
+      const old=zone.dataset.val;
+      zone.textContent='Drop answer here';zone.classList.remove('has-value');delete zone.dataset.val;delete userAns[q];
+      pool.querySelectorAll('.opt-chip').forEach(c=>{if(c.dataset.val===old)c.classList.remove('used')});
+      updateAnswered();
+    }
+    return;
+  }
+  if(zone.dataset.val){pool.querySelectorAll('.opt-chip').forEach(c=>{if(c.dataset.val===zone.dataset.val)c.classList.remove('used')})}
+  const chip=pool.querySelector('.opt-chip[data-val="'+pickedChip+'"]');
+  zone.textContent=chip.textContent;zone.classList.add('has-value');zone.dataset.val=pickedChip;userAns[q]=pickedChip;
+  pool.querySelectorAll('.opt-chip').forEach(c=>{c.classList.remove('picked');if(c.dataset.val===pickedChip)c.classList.add('used')});
+  pickedChip=null;pickedPool=null;updateAnswered();
+}
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.opt-chip');if(!c||isReview||c.classList.contains('used')){if(c)e.preventDefault();return}pickChip(c,c.dataset.val);try{e.dataTransfer.setData('text/plain',c.dataset.val);e.dataTransfer.effectAllowed='move'}catch(x){}});
+document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('.drop-zone');if(z&&!isReview){e.preventDefault();z.classList.add('active-target')}});
+document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('.drop-zone');if(z)z.classList.remove('active-target')});
+document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('.drop-zone');if(!z||isReview)return;e.preventDefault();z.classList.remove('active-target');if(pickedChip)selectDrop(parseInt(z.dataset.q))});
+
+const GMAP={};
+function selectMCQ(el,q,val){
+  if(isReview)return;
+  el.closest('.mcq-block').querySelectorAll('.mcq-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');userAns[q]=val;updateAnswered();
+}
+function toggleMulti(el,group,val){
+  if(isReview)return;
+  const block=el.closest('.multi-block');
+  if(el.classList.contains('selected'))el.classList.remove('selected');
+  else{if(block.querySelectorAll('.multi-option.selected').length>=2)return;el.classList.add('selected')}
+  const vals=Array.from(block.querySelectorAll('.multi-option.selected')).map(o=>o.querySelector('.text').textContent.trim()[0]).sort();
+  userAns[group]=vals;updateAnswered();
+}
+function updateAnswered(){
+  document.querySelectorAll('.blank').forEach(inp=>{
+    if(inp.value.trim())userAns[inp.dataset.q]=inp.value.trim(); else delete userAns[inp.dataset.q];
+  });
+  document.querySelectorAll('.q-num-btn').forEach(btn=>{
+    const q=parseInt(btn.dataset.q);let a;
+    const g=GMAP[q];if(g){a=!!(userAns[g]&&userAns[g].length>0)}else a=!!userAns[q];
+    btn.classList.toggle('answered',a&&!isReview);
+  });
+}
+function normalize(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'').trim()}
+function isCorrect(q,val){const key=ANSWERS[q];if(!key)return false;return key.some(k=>normalize(k)===normalize(val||''))}
+
+function submitTest(auto=false){
+  if(!auto&&!confirm('Submit your answers now?'))return;
+  updateAnswered(); clearInterval(timerInt);
+  document.getElementById('audio').pause(); document.getElementById('playBtn').textContent='▶';
+  let total=0,wrong=0,skip=0; const detail={};
+  for(let q=1;q<=40;q++){
+    if(GMAP[q])continue;
+    const u=userAns[q]; const ok=isCorrect(q,u||'');
+    const skipped=!u||!String(u).trim();
+    detail[q]={user:u||'',correct:ok,key:ANSWERS[q],skip:skipped};
+    if(skipped)skip++; else if(ok)total++; else wrong++;
+  }
+  [].forEach(([g,q1,q2])=>{
+    const u=userAns[g]||[]; const k=ANSWERS[g]; let got=0;
+    k.forEach(c=>{if(u.includes(c))got++});
+    total+=got; const skipped=u.length===0;
+    if(skipped)skip+=2; else wrong+=(2-got);
+    detail[g]={user:u,correct:got===2,key:k,marks:got,skip:skipped};
+    detail[q1]={user:u.join(', ')||'',correct:u.includes(k[0]),key:k,skip:skipped};
+    detail[q2]={user:u.join(', ')||'',correct:u.includes(k[1]),key:k,skip:skipped};
+  });
+  results={total,wrong,skip,detail};
+  window.__subm=true;window.__examAudio=false;document.body.classList.remove('exam');
+  try{const au=document.getElementById('audio');au.pause();document.getElementById('playBtn').textContent='▶'}catch(e){}
+  try{parent.postMessage({imaster:'result',mod:'Listening',title:'Listening Test 23',band:getBand(total),correct:total,total:40,wrong:wrong,skip:skip,file:'listening/test-23.html',mode:testMode,name:candName},'*')}catch(e){}
+  const elapsedSec=Math.max(0,Math.floor((Date.now()-startTime)/1000));
+  const elapsed=elapsedSec<60?`${elapsedSec} sec`:`${Math.floor(elapsedSec/60)} min ${String(elapsedSec%60).padStart(2,'0')} sec`;
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('bottomBar').classList.add('hidden');
+  document.getElementById('audioBar').classList.add('hidden');
+  document.getElementById('topbar').style.display='none';
+  document.getElementById('bandVal').textContent=getBand(total).toFixed(1);
+  document.getElementById('resultsSub').textContent=(candName?candName+' · ':'')+(testMode==='exam'?'Exam mode · ':'Practice mode · ')+(total===40?'Excellent work!':'Review your answers below.');
+  document.getElementById('statCorrect').textContent=total+' / 40';
+  document.getElementById('statAccuracy').textContent=Math.round(total/40*100)+'%';
+  document.getElementById('statTime').textContent=elapsed;
+  document.getElementById('tabCorrect').textContent=total;
+  document.getElementById('tabWrong').textContent=wrong;
+  document.getElementById('tabSkip').textContent=skip;
+  renderAnswerList('all');
+  document.getElementById('resultsPage').classList.add('show');
+  window.scrollTo({top:0});
+}
+function filterReview(mode,btn){
+  document.querySelectorAll('.review-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active'); renderAnswerList(mode);
+}
+function renderAnswerList(mode){
+  const list=document.getElementById('answerList'); let html='';
+  for(let q=1;q<=40;q++){
+    const d=results.detail[q]; if(!d)continue;
+    if(mode==='correct'&&!d.correct)continue;
+    if(mode==='wrong'&&(d.correct||d.skip))continue;
+    if(mode==='skip'&&!d.skip)continue;
+    const badge=d.skip?'<span class="badge-skip">Skipped</span>':d.correct?'<span class="badge-correct">✓ Correct</span>':'<span class="badge-wrong">✕ Wrong</span>';
+    const cls=d.skip?'skip-item':d.correct?'':'wrong-item';
+    const keyStr=Array.isArray(d.key)?d.key.join(' / '):d.key;
+    html+=`<div class="answer-item ${cls}"><div class="q-header"><span class="num">Question ${q}</span>${badge}</div>
+      <div class="ans-row"><div class="ans-box ${d.correct?'correct-ans':(d.skip?'':'wrong-ans')}"><div class="lbl">Your answer</div><div class="val">${d.user||'—'}</div></div>
+      <div class="ans-box correct-ans"><div class="lbl">Correct answer</div><div class="val">${keyStr}</div></div></div></div>`;
+  }
+  list.innerHTML=html||'<p style="text-align:center;color:#64748b;padding:20px">No items</p>';
+}
+function formatTranscript(part){
+  const lines=TRANSCRIPTS[String(part)]||[];
+  return lines.map(L=>{
+    const has=L.html.includes('answer-evidence');
+    return `<div class="transcript-line markable${has?' has-answer':''}" data-start="${L.t}" onclick="playFromLine(this)">${L.html}</div>`;
+  }).join('');
+}
+function playFromLine(el){
+  const a=document.getElementById('audio'); if(!audioReady)return;
+  a.currentTime=parseFloat(el.dataset.start)||0; a.play();
+  document.getElementById('playBtn').textContent='❚❚';
+  document.querySelectorAll('.transcript-line').forEach(l=>l.classList.remove('active-line'));
+  el.classList.add('active-line'); el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function syncTranscriptHighlight(){
+  const a=document.getElementById('audio');
+  const lines=document.querySelectorAll('#splitTranscript .transcript-line');
+  if(!lines.length)return;
+  let active=null;
+  lines.forEach(l=>{if(a.currentTime+0.25>=(parseFloat(l.dataset.start)||0))active=l});
+  lines.forEach(l=>l.classList.remove('active-line'));
+  if(active)active.classList.add('active-line');
+}
+setInterval(()=>{try{const a=document.getElementById('audio');if(a&&!a.paused)syncTranscriptHighlight()}catch(e){}},120);
+function clearAttempt(){
+  if(!confirm('Clear all answers and highlights and restart?'))return;
+  location.reload();
+}
+function backToResults(){
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('bottomBar').classList.add('hidden');
+  document.getElementById('audioBar').classList.add('hidden');
+  document.getElementById('topbar').style.display='none';
+  document.getElementById('reviewBanner').classList.remove('show');
+  document.getElementById('resultBtn').classList.add('hidden');
+  document.getElementById('resultsPage').classList.add('show');
+  window.scrollTo({top:0});
+}
+function showDetailedReport(){
+  isReview=true;
+  document.getElementById('resultsPage').classList.remove('show');
+  document.getElementById('testArea').classList.remove('hidden');
+  document.getElementById('bottomBar').classList.remove('hidden');
+  document.getElementById('audioBar').classList.remove('hidden');
+  document.getElementById('topbar').style.display='flex';
+  document.getElementById('reviewBanner').classList.add('show');
+  document.getElementById('submitBtn').classList.add('hidden');
+  document.getElementById('resultBtn').classList.remove('hidden');
+  document.getElementById('clearBtn').style.display='none';
+  document.getElementById('audioLoadRow').classList.add('hidden');
+
+  const main=document.getElementById('testMain');
+  if(!document.getElementById('splitWrap')){
+    const wrap=document.createElement('div');
+    wrap.className='split-wrap'; wrap.id='splitWrap';
+    wrap.innerHTML=`<div class="split-top" id="splitTranscript">${formatTranscript(1)}</div>
+      <div class="split-handle" id="splitHandle"></div>
+      <div class="split-bottom" id="splitBottom"></div>`;
+    const bottom=wrap.querySelector('#splitBottom');
+    while(main.firstChild) bottom.appendChild(main.firstChild);
+    main.appendChild(wrap);
+    main.style.padding='0'; main.style.maxWidth='100%';
+    const handle=document.getElementById('splitHandle');
+    const topEl=document.getElementById('splitTranscript');
+    let dragging=false;
+    handle.addEventListener('mousedown',()=>dragging=true);
+    handle.addEventListener('touchstart',()=>dragging=true,{passive:true});
+    window.addEventListener('mousemove',e=>{
+      if(!dragging)return;
+      const rect=wrap.getBoundingClientRect();
+      let h=e.clientY-rect.top; h=Math.max(60,Math.min(h,rect.height-120));
+      topEl.style.maxHeight=h+'px'; topEl.style.height=h+'px';
+    });
+    window.addEventListener('touchmove',e=>{
+      if(!dragging)return;
+      const rect=wrap.getBoundingClientRect();
+      let h=e.touches[0].clientY-rect.top; h=Math.max(60,Math.min(h,rect.height-120));
+      topEl.style.maxHeight=h+'px'; topEl.style.height=h+'px';
+    },{passive:true});
+    window.addEventListener('mouseup',()=>dragging=false);
+    window.addEventListener('touchend',()=>dragging=false);
+  } else {
+    document.getElementById('splitTranscript').innerHTML=formatTranscript(1);
+  }
+  listeningPaintMarks();
+  document.querySelectorAll('.blank').forEach(i=>i.disabled=true);
+  document.querySelectorAll('.letter-btn').forEach(b=>b.style.pointerEvents='none');
+  document.querySelectorAll('.blank').forEach(inp=>{
+    const q=inp.dataset.q; const d=results.detail[q]; if(!d)return;
+    inp.value=d.user||'';
+    if(d.correct)inp.classList.add('correct');
+    else{inp.classList.add('incorrect'); const tag=document.createElement('span'); tag.className='correct-tag'; tag.textContent='✓ '+d.key[0]; inp.parentNode.insertBefore(tag,inp.nextSibling)}
+  });
+  [21, 22, 23, 24, 25, 26, 27].forEach(q=>{
+    const d=results.detail[q]; if(!d)return;
+    document.querySelectorAll(`.letter-opts[data-q="${q}"] .letter-btn`).forEach(btn=>{
+      if(btn.dataset.val===d.key[0]) btn.classList.add('correct');
+      if(d.user&&btn.dataset.val===d.user){btn.classList.add('selected'); if(!d.correct)btn.classList.add('wrong')}
+    });
+  });
+  document.querySelectorAll('.drop-zone').forEach(zone=>{
+    const q=zone.dataset.q; const d=results.detail[q]; if(!d)return;
+    const pool=zone.closest('.match-block');
+    if(d.user){const ch=pool.querySelector('.opt-chip[data-val="'+d.user+'"]');zone.textContent=ch?ch.textContent:d.user;zone.classList.add('has-value')}
+    zone.classList.add(d.correct?'correct':'incorrect');
+    if(!d.correct){const kc=pool.querySelector('.opt-chip[data-val="'+d.key[0]+'"]');const tag=document.createElement('span');tag.className='correct-tag';tag.textContent='✓ '+(kc?kc.textContent:d.key[0]);zone.parentNode.appendChild(tag)}
+  });
+  document.querySelectorAll('.opt-chip').forEach(c=>{c.style.pointerEvents='none';c.setAttribute('draggable','false')});
+  document.querySelectorAll('.mcq-block').forEach(blk=>{
+    const q=blk.dataset.q; const d=results.detail[q]; if(!d)return;
+    blk.querySelectorAll('.mcq-option').forEach(o=>{
+      const L=o.querySelector('.letter').textContent.trim();
+      if(L===d.key[0])o.classList.add('correct-opt');
+      if(d.user===L){o.classList.add('selected'); if(!d.correct)o.classList.add('wrong-opt')}
+      o.style.pointerEvents='none';
+    });
+  });
+  document.querySelectorAll('.multi-block').forEach(blk=>{
+    const d=results.detail[blk.dataset.group]; if(!d)return;
+    const us=new Set(d.user||[]), cs=new Set(d.key);
+    blk.querySelectorAll('.multi-option').forEach(o=>{
+      const L=o.querySelector('.text').textContent.trim()[0];
+      if(cs.has(L))o.classList.add('correct-opt');
+      if(us.has(L)){o.classList.add('selected'); if(!cs.has(L))o.classList.add('wrong-opt')}
+      o.style.pointerEvents='none';
+    });
+  });
+  document.querySelectorAll('.q-num-btn').forEach(btn=>{
+    const q=parseInt(btn.dataset.q); btn.classList.remove('answered');
+    const d=results.detail[q];
+    if(d){if(d.correct)btn.classList.add('correct'); else if(!d.skip)btn.classList.add('wrong')}
+  });
+  goPart(1);
+  requestAnimationFrame(()=>listeningPaintMarks());
+}
+init();
+</script>
+</body>
+</html>

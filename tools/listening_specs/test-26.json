@@ -1,0 +1,481 @@
+{
+ "title": "August 2026 Test 5",
+ "transcript": "test-26-transcript.txt",
+ "parts": [
+  [
+   {
+    "type": "title",
+    "text": "Questions 1–10"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the form below. Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer (Questions 1–5). Write <strong>ONE WORD ONLY</strong> for each answer (Questions 6–10)."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     "Name of adviser: Karen",
+     {
+      "sub": "General information about volunteering"
+     },
+     "The minimum number of hours required is {{1}} a month",
+     "Volunteers are most needed during the {{2}}",
+     "Need to continue for a minimum of {{3}}",
+     "Useful to have a {{4}}",
+     "Application form available on website",
+     "Need to provide two {{5}}",
+     {
+      "sub": "Type of work"
+     },
+     "Domestic help: D.I.Y. and {{6}} sick people would suit someone who is {{7}}",
+     "Charity shop: doing the window {{8}} elderly people volunteers receive training",
+     "Environmental: collecting {{9}} accommodation in a {{10}}"
+    ],
+    "heading": "How to become a volunteer"
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 11–14"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B or C</strong>."
+   },
+   {
+    "type": "mcq",
+    "q": 11,
+    "text": "The school is looking for new team coaches and managers because",
+    "options": {
+     "A": "the overall interest in sport has grown.",
+     "B": "certain parents have given up these roles.",
+     "C": "new types of sport are being introduced."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 12,
+    "text": "What does the speaker say is the most important thing a coach needs?",
+    "options": {
+     "A": "confidence about the rules of a particular sport",
+     "B": "the ability to make children enthusiastic about a sport",
+     "C": "commitment to training the team for a full season"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 13,
+    "text": "For parents who would like to coach rugby, one requirement is that they",
+    "options": {
+     "A": "attend an upcoming registration event.",
+     "B": "can commit to two coaching sessions per week.",
+     "C": "have their own child in the team."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 14,
+    "text": "In order to get a netball uniform, parents will need to",
+    "options": {
+     "A": "pay a deposit at school.",
+     "B": "ask the team manager for one.",
+     "C": "visit the recommended local sports store."
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 15–20"
+   },
+   {
+    "type": "instructions",
+    "html": "Label the map below. Write the correct letter, <strong>A–H</strong>, next to Questions 15–20."
+   },
+   {
+    "type": "map",
+    "image": "test-26-aug2026-test5-map.png",
+    "alt": "Sports map",
+    "letters": "ABCDEFGH",
+    "rows": [
+     [
+      15,
+      "Drinks station"
+     ],
+     [
+      16,
+      "Crossing point"
+     ],
+     [
+      17,
+      "Halfway point"
+     ],
+     [
+      18,
+      "First aid"
+     ],
+     [
+      19,
+      "Rest area"
+     ],
+     [
+      20,
+      "Filming"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 21–26"
+   },
+   {
+    "type": "instructions",
+    "html": "Write the correct letters, <strong>A, B or C</strong> next to Questions 21-26."
+   },
+   {
+    "type": "mcq",
+    "q": 21,
+    "text": "cultural aspects of naming people:",
+    "options": {
+     "A": "Joe will definitely include this topic",
+     "B": "Joe will not include this topic",
+     "C": "Joe might include this topic"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 22,
+    "text": "similarities across languages in naming practices:",
+    "options": {
+     "A": "Joe will definitely include this topic",
+     "B": "Joe will not include this topic",
+     "C": "Joe might include this topic"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 23,
+    "text": "meanings of first names:",
+    "options": {
+     "A": "Joe will definitely include this topic",
+     "B": "Joe will not include this topic",
+     "C": "Joe might include this topic"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 24,
+    "text": "place names describing geographic features:",
+    "options": {
+     "A": "Joe will definitely include this topic",
+     "B": "Joe will not include this topic",
+     "C": "Joe might include this topic"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 25,
+    "text": "influence of immigration on place names:",
+    "options": {
+     "A": "Joe will definitely include this topic",
+     "B": "Joe will not include this topic",
+     "C": "Joe might include this topic"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 26,
+    "text": "origins of names of countries:",
+    "options": {
+     "A": "Joe will definitely include this topic",
+     "B": "Joe will not include this topic",
+     "C": "Joe might include this topic"
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 27–30"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the summary below. Write <strong>ONE WORD ONLY</strong> in each gap."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     "Researchers showed a group of students many common nouns, brand names and {{27}} words.",
+     "Students found it easier to identify brand names when they were shown in {{28}} letters.",
+     "Researchers think that {{29}} is important in making brand names special within the brain.",
+     "Brand names create a number of {{30}} within the brain."
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 31–36"
+   },
+   {
+    "type": "instructions",
+    "html": "Label the diagram below.<br/>Write <strong>NO MORE THAN TWO WORDS</strong> for each answer."
+   },
+   {
+    "type": "map",
+    "image": "test-26-aug2026-test5-courtroom.png",
+    "alt": "Courtroom diagram",
+    "letters": "",
+    "rows": []
+   },
+   {
+    "type": "notes",
+    "lines": [
+     "{{31}}",
+     "{{32}}",
+     "{{33}}",
+     "{{34}}",
+     "{{35}}",
+     "{{36}}"
+    ],
+    "heading": "Courtroom diagram labels"
+   },
+   {
+    "type": "title",
+    "text": "Questions 37–40"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the flow chart below.<br/>Write <strong>NO MORE THAN TWO WORDS</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     "Once all court evidence is given and examined, the judge will summarise the case.",
+     "↓",
+     "Usually the contents of the summary are {{37}} a meeting between the judge and the lawyers for the defence and for the prosecution.",
+     "↓",
+     "The summing up may be split into two sections: a legal component and a summary.",
+     "↓",
+     "In the former section, legal procedure is outlined and {{38}} is given of the accusation being made against the defendant.",
+     "↓",
+     "In the latter section, the judge tries to ensure {{39}} summing up of the case.",
+     "↓",
+     "The judge will stress the importance of reaching a unanimous verdict to the jury.",
+     "↓",
+     "Before the jury retires, the judge may offer written guidelines, known as the '{{40}} to verdict'."
+    ],
+    "heading": "The process of reaching a court verdict"
+   }
+  ]
+ ],
+ "answers": {
+  "1": [
+   "5 hours"
+  ],
+  "2": [
+   "week"
+  ],
+  "3": [
+   "10 weeks"
+  ],
+  "4": [
+   "driver’s license",
+   "drivers license"
+  ],
+  "5": [
+   "references"
+  ],
+  "6": [
+   "gardening"
+  ],
+  "7": [
+   "friendly"
+  ],
+  "8": [
+   "display"
+  ],
+  "9": [
+   "rubbish"
+  ],
+  "10": [
+   "tent"
+  ],
+  "11": [
+   "B"
+  ],
+  "12": [
+   "B"
+  ],
+  "13": [
+   "A"
+  ],
+  "14": [
+   "A"
+  ],
+  "15": [
+   "F"
+  ],
+  "16": [
+   "B"
+  ],
+  "17": [
+   "G"
+  ],
+  "18": [
+   "D"
+  ],
+  "19": [
+   "H"
+  ],
+  "20": [
+   "C"
+  ],
+  "21": [
+   "A"
+  ],
+  "22": [
+   "B"
+  ],
+  "23": [
+   "A"
+  ],
+  "24": [
+   "C"
+  ],
+  "25": [
+   "B"
+  ],
+  "26": [
+   "A"
+  ],
+  "27": [
+   "meaningless"
+  ],
+  "28": [
+   "capital"
+  ],
+  "29": [
+   "color",
+   "colour"
+  ],
+  "30": [
+   "associations"
+  ],
+  "31": [
+   "witness stand"
+  ],
+  "32": [
+   "court reporter"
+  ],
+  "33": [
+   "bailiff"
+  ],
+  "34": [
+   "court clerk"
+  ],
+  "35": [
+   "jury box"
+  ],
+  "36": [
+   "spectators"
+  ],
+  "37": [
+   "determined by"
+  ],
+  "38": [
+   "clarification"
+  ],
+  "39": [
+   "an impartial"
+  ],
+  "40": [
+   "route"
+  ]
+ },
+ "evidence": {
+  "1": [
+   "\\b5\\ hours\\b",
+   "5 hours"
+  ],
+  "3": [
+   "\\b10\\ weeks\\b",
+   "10 weeks"
+  ],
+  "5": [
+   "\\breferences\\b",
+   "references"
+  ],
+  "6": [
+   "\\bgardening\\b",
+   "gardening"
+  ],
+  "7": [
+   "\\bfriendly\\b",
+   "friendly"
+  ],
+  "9": [
+   "\\brubbish\\b",
+   "rubbish"
+  ],
+  "10": [
+   "\\btent\\b",
+   "tent"
+  ],
+  "27": [
+   "\\bmeaningless\\b",
+   "meaningless"
+  ],
+  "28": [
+   "\\bcapital\\b",
+   "capital"
+  ],
+  "29": [
+   "\\bcolour\\b",
+   "colour"
+  ],
+  "30": [
+   "\\bassociations\\b",
+   "associations"
+  ],
+  "31": [
+   "\\bwitness\\ stand\\b",
+   "witness stand"
+  ],
+  "32": [
+   "\\bcourt\\ reporter\\b",
+   "court reporter"
+  ],
+  "33": [
+   "\\bbailiff\\b",
+   "bailiff"
+  ],
+  "34": [
+   "\\bcourt\\ clerk\\b",
+   "court clerk"
+  ],
+  "35": [
+   "\\bjury\\ box\\b",
+   "jury box"
+  ],
+  "36": [
+   "\\bspectators\\b",
+   "spectators"
+  ],
+  "37": [
+   "\\bdetermined\\ by\\b",
+   "determined by"
+  ],
+  "38": [
+   "\\bclarification\\b",
+   "clarification"
+  ],
+  "39": [
+   "\\ban\\ impartial\\b",
+   "an impartial"
+  ],
+  "40": [
+   "\\broute\\b",
+   "route"
+  ]
+ }
+}

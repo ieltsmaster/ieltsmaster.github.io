@@ -1,0 +1,472 @@
+{
+ "title": "August 2026 Test 1",
+ "transcript": "test-23-transcript.txt",
+ "parts": [
+  [
+   {
+    "type": "title",
+    "text": "Questions 1–10"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below.<br/>Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     "Example: the temperature will probably be about 40 degrees centigrade during the day",
+     "pack a {{1}}",
+     "drive from Tucson along the {{2}} trails",
+     "go to the {{3}} (highly recommended)",
+     "there is the possibility of playing {{4}}",
+     {
+      "sub": "Visit Susie's parents"
+     },
+     "Susie's parents live in a town called Williams",
+     "Address: 6073 {{5}} Drive",
+     "Town history: named after a local hunter",
+     "destroyed by fire in {{6}} (rebuilt later)",
+     "Susie's parents will be at home after 2nd July",
+     "4th July - Independence Day: there will be {{7}} in the evening",
+     "Susie's parents' phone number: {{8}}",
+     {
+      "sub": "Grand Canyon"
+     },
+     "tour by {{9}} (1½ hrs; 7 trips a day)",
+     "canoe (all day; important to take {{10}})"
+    ],
+    "heading": "Arizona – travel advice"
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 11–15"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct answer, <strong>A, B or C</strong>."
+   },
+   {
+    "type": "mcq",
+    "q": 11,
+    "text": "The walk is organised specifically for",
+    "options": {
+     "A": "extremely fit people.",
+     "B": "parents with their children.",
+     "C": "tourists unfamiliar with the local area."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 12,
+    "text": "The maximum number of people on the walk will be",
+    "options": {
+     "A": "220.",
+     "B": "250.",
+     "C": "280."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 13,
+    "text": "The organisers will stop walkers taking part if they",
+    "options": {
+     "A": "arrive without a waterproof coat.",
+     "B": "are causing a lot of trouble.",
+     "C": "are unable to answer basic safety questions."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 14,
+    "text": "The walk was cancelled two years previously because of",
+    "options": {
+     "A": "illness in the organising team.",
+     "B": "very stormy weather.",
+     "C": "problems getting people to help."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 15,
+    "text": "Badges can be obtained",
+    "options": {
+     "A": "only when they have been ordered before the walk.",
+     "B": "immediately people have completed the whole walk.",
+     "C": "one week after the walk has finished."
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 16–20"
+   },
+   {
+    "type": "instructions",
+    "html": "What advice does Peter give about the following objects? Choose the correct letter, <strong>A, B or C</strong> next to questions 16-20.<br/><em>Note: options A, B, C can be used more than once.</em>"
+   },
+   {
+    "type": "matching",
+    "id": "m1",
+    "rows": [
+     [
+      16,
+      "a pair of thick trousers"
+     ],
+     [
+      17,
+      "A mobile phone"
+     ],
+     [
+      18,
+      "A torch"
+     ],
+     [
+      19,
+      "Something to drink"
+     ],
+     [
+      20,
+      "A rucksack"
+     ]
+    ],
+    "options": {
+     "A": "Walkers are advised to have this",
+     "B": "Walkers can have this, if they wish",
+     "C": "Walkers are advised NOT to have this"
+    }
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 21–27"
+   },
+   {
+    "type": "instructions",
+    "html": "Label the plan. Write the correct letter, <strong>A–J</strong>, next to questions 21-27."
+   },
+   {
+    "type": "map",
+    "image": "test-23-aug2026-test1-plan.png",
+    "alt": "Potential Community Centre Plan",
+    "letters": "ABCDEFGHIJ",
+    "rows": [
+     [
+      21,
+      "Coffee lounge"
+     ],
+     [
+      22,
+      "Technology room"
+     ],
+     [
+      23,
+      "Music room"
+     ],
+     [
+      24,
+      "TV room"
+     ],
+     [
+      25,
+      "Reading room"
+     ],
+     [
+      26,
+      "Meeting room"
+     ],
+     [
+      27,
+      "Office"
+     ]
+    ]
+   },
+   {
+    "type": "title",
+    "text": "Questions 28–30"
+   },
+   {
+    "type": "instructions",
+    "html": "Who do Linda and Baz agree should do each job?<br/>Write the correct letter, <strong>A, B or C</strong>, next to questions 28-30."
+   },
+   {
+    "type": "matching",
+    "id": "m2",
+    "rows": [
+     [
+      28,
+      "investigate other community centers"
+     ],
+     [
+      29,
+      "find out about planning regulations"
+     ],
+     [
+      30,
+      "research the history of the house"
+     ]
+    ],
+    "options": {
+     "A": "Lindy",
+     "B": "Baz",
+     "C": "both Lindy and Baz"
+    }
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 31–33"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B, or C</strong>."
+   },
+   {
+    "type": "mcq",
+    "q": 31,
+    "text": "Caves are",
+    "options": {
+     "A": "Often ignored.",
+     "B": "Mostly in remote areas.",
+     "C": "Often difficult to explore."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 32,
+    "text": "People who explore caves",
+    "options": {
+     "A": "Mostly need to know about cartography",
+     "B": "Enjoy overcoming the difficulties.",
+     "C": "Usually know about cave sciences."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 33,
+    "text": "China has",
+    "options": {
+     "A": "Probably the most undiscovered caves.",
+     "B": "A growing number of cave explorers.",
+     "C": "Some of the best documented caves."
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 34–40"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the table and notes. Write <strong>NO MORE THAN TWO WORDS</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     "Dissolution | Volcanic Lava Tubes | Action of Waves",
+     "mainly involves {{34}}",
+     "topmost surface cools down and {{35}}",
+     "hotter lava continue to flow beneath",
+     "waves pound in to cliffs then erode into {{36}} or less rigid rocks.",
+     "Limestone caves often have formations made of {{37}} carbonate",
+     "e.g. stalactites, stalagmites, an {{38}}",
+     "e.g. Lechuguilla finally revealed in {{39}}",
+     "interestingly, formed from the {{40}}"
+    ],
+    "heading": "Three Main Reasons for Cave Formation"
+   }
+  ]
+ ],
+ "answers": {
+  "1": [
+   "jacket"
+  ],
+  "2": [
+   "desert"
+  ],
+  "3": [
+   "space museum"
+  ],
+  "4": [
+   "golf"
+  ],
+  "5": [
+   "fearnleigh",
+   "fearn leigh"
+  ],
+  "6": [
+   "1901"
+  ],
+  "7": [
+   "fireworks"
+  ],
+  "8": [
+   "9286352271",
+   "928-635-2271"
+  ],
+  "9": [
+   "helicopter"
+  ],
+  "10": [
+   "sun cream",
+   "sunscreen"
+  ],
+  "11": [
+   "B"
+  ],
+  "12": [
+   "C"
+  ],
+  "13": [
+   "B"
+  ],
+  "14": [
+   "C"
+  ],
+  "15": [
+   "A"
+  ],
+  "16": [
+   "C"
+  ],
+  "17": [
+   "B"
+  ],
+  "18": [
+   "C"
+  ],
+  "19": [
+   "B"
+  ],
+  "20": [
+   "A"
+  ],
+  "21": [
+   "F"
+  ],
+  "22": [
+   "I"
+  ],
+  "23": [
+   "J"
+  ],
+  "24": [
+   "D"
+  ],
+  "25": [
+   "A"
+  ],
+  "26": [
+   "E"
+  ],
+  "27": [
+   "G"
+  ],
+  "28": [
+   "B"
+  ],
+  "29": [
+   "A"
+  ],
+  "30": [
+   "C"
+  ],
+  "31": [
+   "C"
+  ],
+  "32": [
+   "C"
+  ],
+  "33": [
+   "A"
+  ],
+  "34": [
+   "limestone"
+  ],
+  "35": [
+   "solidifies"
+  ],
+  "36": [
+   "fault lines"
+  ],
+  "37": [
+   "calcium"
+  ],
+  "38": [
+   "flowstone"
+  ],
+  "39": [
+   "1986"
+  ],
+  "40": [
+   "bottom up"
+  ]
+ },
+ "evidence": {
+  "1": [
+   "\\bjacket\\b",
+   "jacket"
+  ],
+  "2": [
+   "\\bdesert\\b",
+   "desert"
+  ],
+  "3": [
+   "\\bspace\\ museum\\b",
+   "space museum"
+  ],
+  "4": [
+   "\\bgolf\\b",
+   "golf"
+  ],
+  "6": [
+   "\\b1901\\b",
+   "1901"
+  ],
+  "7": [
+   "\\bfireworks\\b",
+   "fireworks"
+  ],
+  "8": [
+   "\\b928\\-635\\-2271\\b",
+   "928-635-2271"
+  ],
+  "9": [
+   "\\bhelicopter\\b",
+   "helicopter"
+  ],
+  "10": [
+   "\\bsun\\ cream\\b",
+   "sun cream"
+  ],
+  "34": [
+   "\\blimestone\\b",
+   "limestone"
+  ],
+  "35": [
+   "\\bsolidifies\\b",
+   "solidifies"
+  ],
+  "36": [
+   "\\bfault\\ lines\\b",
+   "fault lines"
+  ],
+  "37": [
+   "\\bcalcium\\b",
+   "calcium"
+  ],
+  "38": [
+   "\\bflowstone\\b",
+   "flowstone"
+  ],
+  "39": [
+   "\\b1986\\b",
+   "1986"
+  ],
+  "40": [
+   "\\bbottom\\ up\\b",
+   "bottom up"
+  ]
+ }
+}

@@ -1,0 +1,499 @@
+{
+ "title": "August 2026 Test 2",
+ "transcript": "test-24-transcript.txt",
+ "parts": [
+  [
+   {
+    "type": "title",
+    "text": "Questions 1–10"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below.<br/>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     "How the scheme works: Every member has access to a fleet of cars",
+     "Nearest location:",
+     "{{1}} Street, near the {{2}}",
+     "Using the car:",
+     "Use membership card to unlock the car",
+     "Enter number on the {{3}} in the car",
+     "Booking:",
+     "Small charge for using the {{4}} to book",
+     "Cost:",
+     "Maximum cost: 5 €{{5}} an hour",
+     "Cost of {{6}} is included",
+     "There is a {{7}} or family members",
+     "£10 months a month supplement to cover the higher price of {{8}} younger drivers",
+     "Members can have a 'frequent users card' for an extra 9 € {{9}} a month",
+     "Other information:",
+     "Pets are not allowed in the cars",
+     "Scheme is good for the {{10}}"
+    ],
+    "heading": "Car Club Scheme"
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 11–16"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B or C</strong>."
+   },
+   {
+    "type": "mcq",
+    "q": 11,
+    "text": "What is the speaker`s profession?",
+    "options": {
+     "A": "a travel agent",
+     "B": "an actor",
+     "C": "a journalist"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 12,
+    "text": "Why does he love traveling?",
+    "options": {
+     "A": "He watched documentaries as a child",
+     "B": "He is influenced by his parents` passion",
+     "C": "His parents are geographers"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 13,
+    "text": "When was the first British ski resort established?",
+    "options": {
+     "A": "1920s",
+     "B": "1930s",
+     "C": "1950s"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 14,
+    "text": "Which activity is offered by a school in the other town?",
+    "options": {
+     "A": "skydiving",
+     "B": "playing golf",
+     "C": "visiting a brewry"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 15,
+    "text": "What does the speaker recommend in Edmore region?",
+    "options": {
+     "A": "a hot spring",
+     "B": "a museum",
+     "C": "a local market"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 16,
+    "text": "What programs will be available soon?",
+    "options": {
+     "A": "landscape of UK",
+     "B": "mountain walking in Europe",
+     "C": "wildlife around the world"
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 17–20"
+   },
+   {
+    "type": "instructions",
+    "html": "Which features does each of the following skiing locations have?"
+   },
+   {
+    "type": "matching",
+    "id": "m1",
+    "rows": [
+     [
+      17,
+      "Lakeside"
+     ],
+     [
+      18,
+      "Petersburg"
+     ],
+     [
+      19,
+      "Winterton"
+     ],
+     [
+      20,
+      "Al slops"
+     ]
+    ],
+    "options": {
+     "A": "a well-known ski school",
+     "B": "suitable for beginners",
+     "C": "Olympics champion training location",
+     "D": "would-be Olympics Rink",
+     "E": "good ski facilities",
+     "F": "popular for many years",
+     "G": "children provided"
+    }
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 21–25"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B or C</strong>."
+   },
+   {
+    "type": "mcq",
+    "q": 21,
+    "text": "Why is Beth unconvinced that allergies are linked to vitamin D deficiency?",
+    "options": {
+     "A": "because people’s diets have improved since the 1950s",
+     "B": "because most people get enough vitamin D",
+     "C": "because the evidence only applies in Britain"
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 22,
+    "text": "Eliot explains that rising CO2 levels",
+    "options": {
+     "A": "will mean distribution of pollen over a wider area.",
+     "B": "are having less impact on pollen than milder winters.",
+     "C": "are responsible for higher quantities of pollen."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 23,
+    "text": "What does Beth say about seasonal changes?",
+    "options": {
+     "A": "There is no clear short-term trend for the arrival of spring.",
+     "B": "In general, spring is likely to continue arriving early.",
+     "C": "Springs are becoming milder and longer."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 24,
+    "text": "What point is made about the plant ragweed?",
+    "options": {
+     "A": "It is spreading to more countries.",
+     "B": "It is the most widespread cause of allergies globally.",
+     "C": "It causes the most severe type of allergy."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 25,
+    "text": "Why is tree pollen a more serious problem in cities?",
+    "options": {
+     "A": "Trees produce more pollen there.",
+     "B": "There is less to absorb the tree pollen.",
+     "C": "There is not enough control over tree-planting."
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 26–30"
+   },
+   {
+    "type": "instructions",
+    "html": "What comment is made about the seasonal changes in pollen in each of the following European countries? Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–G</strong>, next to questions 26–30."
+   },
+   {
+    "type": "matching",
+    "id": "m2",
+    "rows": [
+     [
+      26,
+      "Austria"
+     ],
+     [
+      27,
+      "France"
+     ],
+     [
+      28,
+      "The Netherlands"
+     ],
+     [
+      29,
+      "Switzerland"
+     ],
+     [
+      30,
+      "UK"
+     ]
+    ],
+    "options": {
+     "A": "greatest change recorded for oak pollen",
+     "B": "changes identified for two pollen types only",
+     "C": "a longer season for grass pollen",
+     "D": "earlier start dates for all pollen types",
+     "E": "significant change in start date of birch pollen",
+     "F": "little difference in start dates",
+     "G": "information only available for birch pollen"
+    }
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 31–40"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     {
+      "sub": "Ernabella Arts Centre"
+     },
+     "Artists produce craft and learn new techniques",
+     "Initially, artists produced rugs made from {{31}}",
+     "Later artists made batik and screen-printed fabrics",
+     {
+      "sub": "Tiwi Designs"
+     },
+     "Early designs included {{32}} images",
+     "Designs are linked to traditional beliefs, e.g. some designs are believed to bring {{33}}",
+     {
+      "sub": "Jimmy Pike"
+     },
+     "Inspired by the Australian landscape, especially the {{34}}",
+     "Started creating art when he was in {{35}}",
+     "His textiles were used to make {{36}}",
+     {
+      "sub": "Bronwyn Bancroft"
+     },
+     "Her work is a modern look at {{37}} and nature",
+     "1995 - painted a successful Aboriginal athlete's jeans with lizards and a {{38}}",
+     "2001 - designed a 'Journey of a Nation' parade outfit with part of a {{39}} on it",
+     {
+      "sub": "Copyright Issues"
+     },
+     "Exploiting Aboriginal imagery affects the artists and the cultural group,",
+     "e.g. 'The {{40}} Case'"
+    ],
+    "heading": "Aboriginal Textile Design"
+   }
+  ]
+ ],
+ "answers": {
+  "1": [
+   "islip"
+  ],
+  "2": [
+   "school"
+  ],
+  "3": [
+   "computer"
+  ],
+  "4": [
+   "phone"
+  ],
+  "5": [
+   "5.96"
+  ],
+  "6": [
+   "fuel"
+  ],
+  "7": [
+   "discount"
+  ],
+  "8": [
+   "insurance"
+  ],
+  "9": [
+   "12.50"
+  ],
+  "10": [
+   "environment"
+  ],
+  "11": [
+   "B"
+  ],
+  "12": [
+   "B"
+  ],
+  "13": [
+   "C"
+  ],
+  "14": [
+   "A"
+  ],
+  "15": [
+   "B"
+  ],
+  "16": [
+   "A"
+  ],
+  "17": [
+   "D"
+  ],
+  "18": [
+   "C"
+  ],
+  "19": [
+   "F"
+  ],
+  "20": [
+   "E"
+  ],
+  "21": [
+   "C"
+  ],
+  "22": [
+   "C"
+  ],
+  "23": [
+   "A"
+  ],
+  "24": [
+   "A"
+  ],
+  "25": [
+   "B"
+  ],
+  "26": [
+   "G"
+  ],
+  "27": [
+   "B"
+  ],
+  "28": [
+   "A"
+  ],
+  "29": [
+   "D"
+  ],
+  "30": [
+   "C"
+  ],
+  "31": [
+   "wool"
+  ],
+  "32": [
+   "bird"
+  ],
+  "33": [
+   "rain"
+  ],
+  "34": [
+   "desert"
+  ],
+  "35": [
+   "prison"
+  ],
+  "36": [
+   "clothing"
+  ],
+  "37": [
+   "family"
+  ],
+  "38": [
+   "rainbow"
+  ],
+  "39": [
+   "snake"
+  ],
+  "40": [
+   "carpet"
+  ]
+ },
+ "evidence": {
+  "1": [
+   "\\bislip\\b",
+   "islip"
+  ],
+  "2": [
+   "\\bschool\\b",
+   "school"
+  ],
+  "3": [
+   "\\bcomputer\\b",
+   "computer"
+  ],
+  "4": [
+   "\\bphone\\b",
+   "phone"
+  ],
+  "5": [
+   "\\b5\\.96\\b",
+   "5.96"
+  ],
+  "6": [
+   "\\bfuel\\b",
+   "fuel"
+  ],
+  "7": [
+   "\\bdiscount\\b",
+   "discount"
+  ],
+  "8": [
+   "\\binsurance\\b",
+   "insurance"
+  ],
+  "9": [
+   "\\b12\\.50\\b",
+   "12.50"
+  ],
+  "10": [
+   "\\benvironment\\b",
+   "environment"
+  ],
+  "31": [
+   "\\bwool\\b",
+   "wool"
+  ],
+  "32": [
+   "\\bbird\\b",
+   "bird"
+  ],
+  "33": [
+   "\\brain\\b",
+   "rain"
+  ],
+  "34": [
+   "\\bdesert\\b",
+   "desert"
+  ],
+  "35": [
+   "\\bprison\\b",
+   "prison"
+  ],
+  "36": [
+   "\\bclothing\\b",
+   "clothing"
+  ],
+  "37": [
+   "\\bfamily\\b",
+   "family"
+  ],
+  "38": [
+   "\\brainbow\\b",
+   "rainbow"
+  ],
+  "39": [
+   "\\bsnake\\b",
+   "snake"
+  ],
+  "40": [
+   "\\bcarpet\\b",
+   "carpet"
+  ]
+ }
+}
