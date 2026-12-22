@@ -112,3 +112,5 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 ## Dec 22 – Listening Test 27 + text/badge fix
 - Test 27 (July 2026 Test 1, from user HTML) built via convert_user_listening.py (now handles multi-block + grid rows with q-box). Locked, in Admin (lists 1..27). Campsite map image is a PLACEHOLDER (`tools/listening_specs/test-27-jul2026-test1-campsite.png`) – replace with real map and rebuild + re-run all patch_*.py. No audio yet (Test 27.mp3).
 - `tools/patch_bold.py` (BOLDFIX): all 4 parts – bigger darker text, true black bold, uniform rounded-square number badge (MCQ/grid/matching too). Re-run after rebuilding any test.
+- `tools/patch_layout.py` (LAYOUTFIX): two-answer MCQ = badges row on top + full-width text (`.mq-t`; helper `multi()` emits it); drag&drop matching with more questions than options lets every option be reused. Re-run after rebuilding any test. Test 16 Q11-14 is now a matching block.
+- RULE: when user reports a design problem, fix it in ALL tests (patch scripts do this), not only the one named.

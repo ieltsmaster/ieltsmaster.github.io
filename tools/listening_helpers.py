@@ -10,7 +10,7 @@ def mcq(q,text,opts):
     for L,t in opts: h+='<label class="mcq-option" onclick="selectMCQ(this,%d,\'%s\')"><span class="letter">%s</span><span class="text">%s</span></label>'%(q,L,L,t)
     return h+'</div>'
 def multi(g,q1,q2,text,opts):
-    h='<div class="multi-block" data-group="%s"><div class="mcq-q"><span class="q-box">%d</span><span class="q-box">%d</span> %s</div>'%(g,q1,q2,text)
+    h='<div class="multi-block" data-group="%s"><div class="mcq-q"><span class="q-box">%d</span><span class="q-box">%d</span><div class="mq-t">%s</div></div>'%(g,q1,q2,text)
     for L,t in opts: h+='<label class="multi-option" onclick="toggleMulti(this,\'%s\',\'%s\')"><span class="check">✓</span><span class="text">%s. %s</span></label>'%(g,L,L,t)
     return h+'</div>'
 def title(t,extra=''): return '<div class="section-title"%s>%s</div>'%(extra,t)
