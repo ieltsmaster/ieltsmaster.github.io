@@ -11,6 +11,10 @@ def body(fn):
     return re.sub(r'<nav>.*?</nav>','',m,flags=re.S).strip()
 nav=re.search(r'<nav>.*?</nav>',main,re.S).group(0)
 nav=nav.replace('</nav>','<div class="tab" id="agtab"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4"/><circle cx="12" cy="3.500" r="1"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M9.500 16.500h5"/></svg>Agent</div></nav>')
+import re as _re
+_m=_re.search(r'<div class="tab"(?: [^>]*)?>(?:(?!<div class="tab").)*?Settings</div>',nav,_re.S)
+if _m and nav.find('id="agtab"')>_m.start():
+    _st=_m.group(0);nav=nav.replace(_st,'',1).replace('</nav>',_st+'</nav>')
 names={'home':'Main','learn':'learn','practice':'practice','reading':'reading','listening':'listening','writing':'writing','speaking':'speaking','progress':'progress','history':'history','settings':'settings'}
 secs='<section class="scr" id="s-sub" hidden></section>'+''.join(f'<section class="scr" id="s-{k}" hidden>{body(v+".dc.html")}</section>' for k,v in names.items())
 extra='''

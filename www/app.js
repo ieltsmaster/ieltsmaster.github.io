@@ -5,7 +5,7 @@ var LS={get:function(k,d){try{var v=localStorage.getItem('im_'+k);return v===nul
 function getKey(){try{return localStorage.getItem('ielts_gkey')||''}catch(e){return ''}}
 function setKey(v){try{localStorage.setItem('ielts_gkey',v)}catch(e){}}
 var MODEL_DEF='gemini-3.8-flash';
-var ORDER=['home','learn','practice','progress','history','settings','agent'];
+var ORDER=['home','learn','practice','progress','history','agent','settings'];
 var NOTAB=[];
 var cur={id:'home',fn:null,tab:0},stack=[];
 (function(){if(document.getElementById('gtop'))return;var g=document.createElement('div');g.id='gtop';g.innerHTML='<div class="gl"><img src="icons/logo-mark.png" alt=""><span>IELTS Master</span></div><div class="gr"></div>';document.body.appendChild(g)})();
@@ -234,15 +234,22 @@ function lisStateK(n,pre){
  var C=window.IMCfg||{},key=pre+n,G=window.IMGate||{hidden:function(){return false},isPrimeOnly:function(){return false},locked:function(){return false}};
  var done=hist().some(function(h){return h.mod==='Mock'&&Number(h.mockN)===n}),open=(C.lisOpen||[]).indexOf(key)>=0,po=G.isPrimeOnly(key),pr=po&&!G.locked(key);
  var ad=!!(G.isAdminOnly&&G.isAdminOnly(key)),al=ad&&G.locked(key);return {hidden:G.hidden(key),open:open,prime:po,done:done,adm:al,ok:!al&&(open||done||pr)}}
+var ltab='mock';
+var LDATE=function(n){return n<=15?'October 2026':n<=20?'September 2026':n<=22?'September 2026':n<=26?'August 2026':'July 2026'};
+var LGRAD=[['#0F766E','#2DD4BF'],['#1D4ED8','#60A5FA'],['#7C3AED','#A78BFA'],['#BE185D','#F472B6'],['#C2410C','#FB923C'],['#0369A1','#38BDF8']];
 function rListening(){
  var s=$('#s-sub'),H=hist().filter(function(h){return h.mod==='Listening'&&h.file});
  function best(f){var b=H.filter(function(h){return h.file===f&&h.band}).map(function(h){return h.band});return b.length?Math.max.apply(0,b):null}
- var rows=[];for(var n=1;n<=27;n++){(function(n){var st=lisState(n);if(st.hidden)return;var f='listening/test-'+String(n).padStart(2,'0')+'.html',bb=best(f);
-  var sub=st.ok?(st.open?'Open · 40 questions':st.done?'Unlocked · 40 questions':'⭐ Prime · 40 questions'):(st.adm?'🛡️ Admin permission needed':st.prime?(n>15?'🔒 Prime only':'🔒 Prime only · or finish Mock Test '+n):(n>15?'🔒 Locked for now':'🔒 Finish Mock Test '+n+' to unlock'));
-  rows.push('<div class="mr'+(st.ok?'':' lk')+'" data-f="'+f+'" data-n="'+n+'" style="'+(st.ok?'':'opacity:.72')+'"><div class="ic" style="background:var(--lb);color:var(--lc)"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg></div><div class="ct"><b>Listening Test '+n+'</b><span>'+esc(sub)+'</span></div><div class="sc">'+(st.ok?(bb?'<b>'+bb.toFixed(1)+'</b>':'<span>›</span>'):'<span>🔒</span>')+'</div></div>')})(n)}
- var body=rows.length?rows.join(''):'<div class="empty"><b>No Listening tests are available right now.</b></div>';
- s.innerHTML='<div class="in">'+head('Listening','Practice and Exam mode')+'<div class="cd mod">'+body+'</div><div class="note" style="margin:10px 4px;font-size:13px;opacity:.75">Listening Test N unlocks after you complete Full Mock Test N (Tests 16–26: locked for now).</div></div>';wireBack(s);
- $$('.mr[data-f]',s).forEach(function(r){r.onclick=function(){var n=+r.dataset.n,st=lisState(n);
+ var mk=ltab==='mock',lo=mk?1:16,hi=mk?15:27,cards=[],cnt=0;
+ for(var n=lo;n<=hi;n++){(function(n){var st=lisState(n);if(st.hidden)return;cnt++;var f='listening/test-'+String(n).padStart(2,'0')+'.html',bb=best(f),g=LGRAD[n%6],nn=String(n).padStart(2,'0');
+  var bd=st.ok?(st.open?'FREE':st.done?'UNLOCKED':'⭐ PRIME · Unlocked'):(st.adm?'🛡️ ADMIN PERMISSION':st.prime?'🔒 PRIME':'🔒 LOCKED');
+  var note=st.ok?'':'<div class="rtt" style="color:#B45309">'+(st.adm?'Admin permission needed':st.prime?(n>15?'Prime only':'Prime only · or finish Mock Test '+n):(n>15?'Locked for now':'Finish Mock Test '+n+' to unlock'))+'</div>';
+  cards.push('<div class="rcard'+(st.ok?'':' lk')+'" data-f="'+f+'" data-n="'+n+'" style="'+(st.ok?'':'opacity:.8')+'"><div class="rimg" style="background:linear-gradient(135deg,'+g[0]+','+g[1]+');display:flex;align-items:center;justify-content:center"><span style="font-size:44px;line-height:1">🎧</span><span style="position:absolute;right:12px;top:6px;font-size:46px;font-weight:900;color:rgba(255,255,255,.28)">'+nn+'</span><span class="rbd" style="'+(st.ok?'':'background:#64748B')+'">'+bd+'</span>'+(bb?'<span class="rbb">Band '+bb.toFixed(1)+'</span>':'')+'</div><div class="rbody"><h3>Listening Test '+nn+'</h3><span class="rhot" style="'+(mk?'':'background:linear-gradient(135deg,#2563EB,#7C3AED)')+'">'+(mk?'🏆 MOCK TEST '+n:'🆕 NEW TEST')+'</span><div class="rtm">🎧 Listening · 4 Parts · 40 Qs<br>⏱ 30 min · 📅 '+LDATE(n)+'</div>'+note+'</div></div>')})(n)}
+ var body=cnt?'<div class="rgrid">'+cards.join('')+'</div>':'<div class="empty"><b>No Listening tests are available right now.</b></div>';
+ var nm=hi-lo+1;
+ s.innerHTML='<div class="in wide">'+head('Listening','Practice and Exam mode')+'<div class="chips"><div class="chip'+(mk?' on':'')+'" data-t="mock">Mock Tests '+bn(15)+'</div><div class="chip'+(!mk?' on':'')+'" data-t="new">New Tests '+bn(12)+'</div></div><div class="note" style="margin:8px 4px 0;font-size:13px;opacity:.75">'+(mk?'These tests are part of Full Mock Tests 1–15. Listening Test N unlocks after you complete Full Mock Test N.':'Recent exam Listening tests (16–'+hi+'), separate from the Mock Tests. Locked for now.')+'</div>'+body+'</div>';wireBack(s);
+ $$('.chip',s).forEach(function(c){c.onclick=function(){ltab=c.dataset.t;rListening()}});
+ $$('.rcard[data-f]',s).forEach(function(r){r.onclick=function(){var n=+r.dataset.n,st=lisState(n);
   if(!st.ok){if(st.adm){IMGate.deny('lis:'+n);return}if(st.prime&&window.IMExtras){toast('Prime users can open this test, or finish Mock Test '+n);IMExtras.prime();return}if(n>15){toast('This test is locked for now');return}toast('Finish Full Mock Test '+n+' to unlock this test');openMocks();return}
   openTest(r.dataset.f,'Listening Test '+n)}});
 }

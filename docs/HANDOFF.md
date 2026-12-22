@@ -114,3 +114,8 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - `tools/patch_bold.py` (BOLDFIX): all 4 parts – bigger darker text, true black bold, uniform rounded-square number badge (MCQ/grid/matching too). Re-run after rebuilding any test.
 - `tools/patch_layout.py` (LAYOUTFIX): two-answer MCQ = badges row on top + full-width text (`.mq-t`; helper `multi()` emits it); drag&drop matching with more questions than options lets every option be reused. Re-run after rebuilding any test. Test 16 Q11-14 is now a matching block.
 - RULE: when user reports a design problem, fix it in ALL tests (patch scripts do this), not only the one named.
+
+## Dec 22 – Listening cards, nav, Agent
+- Listening list = card grid (like Reading) with 2 tabs: "Mock Tests 15" (tests 1-15) and "New Tests 12" (16-27, `ltab` in app.js). Dates on cards = month from test title (LDATE in app.js) – exact exam DAYS are not in the sources; edit LDATE if user gives them.
+- Bottom nav: Agent before Settings (Settings far right). Done in tools/build_www.py + ORDER in app.js.
+- Agent welcome card redesigned + site-specific common-question chips + more site knowledge (agent.js siteKnowledge).
