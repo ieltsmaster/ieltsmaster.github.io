@@ -1,0 +1,415 @@
+{
+ "title": "July 2026 Test 1",
+ "transcript": "test-27-transcript.txt",
+ "parts": [
+  [
+   {
+    "type": "title",
+    "text": "Questions 1–10"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     {
+      "sub": "Hotel"
+     },
+     "Location: near the bank",
+     "Activities available:",
+     "mornings: a free  {{1}}",
+     "afternoons:  {{2}}",
+     "Nearby attractions:",
+     "a large fish market",
+     "a small  {{3}} factory",
+     "Each room:",
+     "has a tiny  {{4}}",
+     "Cost per person:",
+     "$299 a night (low season)",
+     {
+      "sub": "Bed and breakfast"
+     },
+     "Location: near the  {{5}}",
+     "Activities available:",
+     "a walk around the island to look at local  {{6}}",
+     "Nearby attractions: vegetarian restaurant",
+     "Each room: has free  {{7}} use",
+     "Cost per person: $249 a night",
+     {
+      "sub": "Youth hostel"
+     },
+     "Location: near the park",
+     "Activities available:",
+     "mornings: a  {{8}} lesson",
+     "afternoons:  {{9}}",
+     "Nearby attraction",
+     "a new  {{10}}",
+     "Cost per person: $120 a night"
+    ],
+    "heading": "Accommodation on Po Shan Island"
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 11–16"
+   },
+   {
+    "type": "instructions",
+    "html": "Label the plan below. Choose the correct letter, <strong>A–H</strong>, next to questions 11–16."
+   },
+   {
+    "type": "map",
+    "image": "test-27-jul2026-test1-campsite.png",
+    "alt": "Campsite Plan",
+    "letters": "ABCDEFGH",
+    "rows": [
+     [
+      11,
+      "Toilet block"
+     ],
+     [
+      12,
+      "Shower block"
+     ],
+     [
+      13,
+      "Tent site"
+     ],
+     [
+      14,
+      "Cabins"
+     ],
+     [
+      15,
+      "Barbecue area"
+     ],
+     [
+      16,
+      "Bike trail"
+     ]
+    ]
+   },
+   {
+    "type": "title",
+    "text": "Questions 17–18"
+   },
+   {
+    "type": "multi",
+    "q1": 17,
+    "q2": 18,
+    "text": "Choose <strong>TWO</strong> letters, A–E. Which TWO items is it recommended that campers bring?",
+    "options": {
+     "A": "earplugs",
+     "B": "sunscreen",
+     "C": "swimming toy",
+     "D": "torch",
+     "E": "boots"
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 19–20"
+   },
+   {
+    "type": "multi",
+    "q1": 19,
+    "q2": 20,
+    "text": "Choose <strong>TWO</strong> letters, A–E. Which does the organiser suggest are the TWO most popular concert items?",
+    "options": {
+     "A": "acting",
+     "B": "dancing",
+     "C": "poetry recital",
+     "D": "singing",
+     "E": "storytelling"
+    }
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 21–30"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes and sentences below."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     "In Southeast Mexico, farmers did too much  {{21}} so the environment has been destroyed.",
+     "According to Dick, vegetation problems caused  {{22}}",
+     "A back issue of a periodical reported interviews with  {{23}}",
+     "According to one of the articles in the periodical, land  {{24}} it is very tough for plant growth there.",
+     "In the past ten years, almost  {{25}} kilometres of forest has disappeared."
+    ],
+    "heading": "Environmental Change Discussion"
+   },
+   {
+    "type": "notes",
+    "lines": [
+     "\"Growing Area\" is about  {{26}} kilometres.",
+     "Scientists have taken  {{27}} of the soil in the Yucatan.",
+     "The university's own Geology Department has also analysed the  {{28}} at the site.",
+     "The  {{29}} in Dr Horst's book are very useful and worth studying.",
+     "The student needs a  {{30}} to do the presentation."
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 31–40"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     "Sustainability: Term first used in 1987 by writers of United Nations report",
+     "Lecture aim: Analysis of the  {{31}} surrounding sustainability",
+     "Sustainable development: Development that will meet the needs of both present and future  {{32}}",
+     {
+      "sub": "Myth 1:"
+     },
+     "No mention of the  {{33}} in original definition",
+     "Original focus: poorer nations should have the same  {{34}} to natural resources as richer nations",
+     "This would help them achieve better  {{35}} conditions",
+     {
+      "sub": "Myth 2: 'Green' vs Sustainable"
+     },
+     "Key difference: unlike 'green', 'sustainable' is not always associated with things that are natural",
+     "For the sustainability lobby, the key problem is finding  {{36}} to develop technology",
+     "Sustainability lobby is prepared to  {{37}} nuclear energy",
+     {
+      "sub": "Myth 3: Role of technology"
+     },
+     "Introduction of battery stations on  {{38}} is an example of new business thinking, not new technology",
+     "Agriculture: some farmers plant crops like sunflowers which don't use much water, unlike  {{39}}",
+     "Greater use of water is a result of changes in our  {{40}}"
+    ],
+    "heading": "Sustainability"
+   }
+  ]
+ ],
+ "answers": {
+  "1": [
+   "tour"
+  ],
+  "2": [
+   "sailing"
+  ],
+  "3": [
+   "pottery"
+  ],
+  "4": [
+   "balcony"
+  ],
+  "5": [
+   "beach"
+  ],
+  "6": [
+   "birds"
+  ],
+  "7": [
+   "internet"
+  ],
+  "8": [
+   "cookery"
+  ],
+  "9": [
+   "cycling"
+  ],
+  "10": [
+   "gym"
+  ],
+  "11": [
+   "B"
+  ],
+  "12": [
+   "C"
+  ],
+  "13": [
+   "F"
+  ],
+  "14": [
+   "H"
+  ],
+  "15": [
+   "D"
+  ],
+  "16": [
+   "G"
+  ],
+  "21": [
+   "farming"
+  ],
+  "22": [
+   "deforestation"
+  ],
+  "23": [
+   "tourists"
+  ],
+  "24": [
+   "samples"
+  ],
+  "25": [
+   "21000"
+  ],
+  "26": [
+   "10.5"
+  ],
+  "27": [
+   "measurements"
+  ],
+  "28": [
+   "soil"
+  ],
+  "29": [
+   "photographs"
+  ],
+  "30": [
+   "map"
+  ],
+  "31": [
+   "confusion"
+  ],
+  "32": [
+   "generations"
+  ],
+  "33": [
+   "environment"
+  ],
+  "34": [
+   "rights"
+  ],
+  "35": [
+   "living"
+  ],
+  "36": [
+   "solutions"
+  ],
+  "37": [
+   "accept"
+  ],
+  "38": [
+   "roads"
+  ],
+  "39": [
+   "rice"
+  ],
+  "40": [
+   "lifestyle"
+  ],
+  "17-18": [
+   "A",
+   "E"
+  ],
+  "19-20": [
+   "B",
+   "D"
+  ]
+ },
+ "evidence": {
+  "1": [
+   "\\btour\\b",
+   "tour"
+  ],
+  "2": [
+   "\\bsailing\\b",
+   "sailing"
+  ],
+  "3": [
+   "\\bpottery\\b",
+   "pottery"
+  ],
+  "4": [
+   "\\bbalcony\\b",
+   "balcony"
+  ],
+  "5": [
+   "\\bbeach\\b",
+   "beach"
+  ],
+  "6": [
+   "\\bbirds\\b",
+   "birds"
+  ],
+  "7": [
+   "\\binternet\\b",
+   "internet"
+  ],
+  "8": [
+   "\\bcookery\\b",
+   "cookery"
+  ],
+  "9": [
+   "\\bcycling\\b",
+   "cycling"
+  ],
+  "10": [
+   "\\bgym\\b",
+   "gym"
+  ],
+  "21": [
+   "\\bfarming\\b",
+   "farming"
+  ],
+  "22": [
+   "\\bdeforestation\\b",
+   "deforestation"
+  ],
+  "23": [
+   "\\btourists\\b",
+   "tourists"
+  ],
+  "24": [
+   "\\bsamples\\b",
+   "samples"
+  ],
+  "26": [
+   "\\b10\\.5\\b",
+   "10.5"
+  ],
+  "27": [
+   "\\bmeasurements\\b",
+   "measurements"
+  ],
+  "28": [
+   "\\bsoil\\b",
+   "soil"
+  ],
+  "29": [
+   "\\bphotographs\\b",
+   "photographs"
+  ],
+  "30": [
+   "\\bmap\\b",
+   "map"
+  ],
+  "31": [
+   "\\bconfusion\\b",
+   "confusion"
+  ],
+  "32": [
+   "\\bgenerations\\b",
+   "generations"
+  ],
+  "33": [
+   "\\benvironment\\b",
+   "environment"
+  ],
+  "34": [
+   "\\brights\\b",
+   "rights"
+  ],
+  "35": [
+   "\\bliving\\b",
+   "living"
+  ]
+ }
+}

@@ -208,7 +208,7 @@ function mockAdmin(cb){
     box.innerHTML='<div class="adn" style="margin:0 0 6px"><b>'+esc(u.data().name||em)+'</b> এর ব্যবহার করা মক টেস্ট:</div>'+m.docs.map(function(d){return '<div class="adrow"><div class="nm"><b>Mock Test '+esc(d.id)+'</b><span>'+new Date((d.data()||{}).ts||0).toLocaleString()+'</span></div><button type="button" class="adbtn p" data-u="'+esc(d.id)+'">আনলক করুন</button></div>'}).join('');
     $$('[data-u]',box).forEach(function(bt){bt.onclick=function(){if(!guard())return;m.docs.filter(function(d){return d.id===bt.dataset.u})[0].ref.delete().then(function(){bt.textContent='✓ আনলক হয়েছে';bt.disabled=true;log('mock unlock '+em+' #'+bt.dataset.u);H.toast('আনলক হয়েছে')}).catch(function(e){H.toast(e.message)})}})})}).catch(function(e){box.textContent='ত্রুটি: '+e.message})}}
 function lisAdmin(cb,PRE,LBL){PRE=PRE||'lis:';LBL=LBL||'Listening Test';
- var N=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26],hid=(CFG.hidden||[]).slice(),po=(CFG.primeOnly||[]).slice(),op=(CFG.lisOpen||[]).slice(),timer=null;
+ var N=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27],hid=(CFG.hidden||[]).slice(),po=(CFG.primeOnly||[]).slice(),op=(CFG.lisOpen||[]).slice(),timer=null;
  function k(n){return PRE+n}
  function has(a,x){return a.indexOf(x)>=0}
  function put(a,x,on){var i=a.indexOf(x);if(on&&i<0)a.push(x);if(!on&&i>=0)a.splice(i,1)}
@@ -285,7 +285,7 @@ function permAdmin(cb){
  function show(){var k=PERM_SEL;pb.innerHTML='<div class="adn">লোড হচ্ছে…</div>';
   if(k==='rfull')return cTests(pb,'full');if(k==='rsingle')return cTests(pb,'single');
   if(k==='g_mw'&&PM!=='prime'){var L2=[];for(var n2=1;n2<=15;n2++)L2.push({f:'wm:'+n2,t:'Mock Writing '+n2,s:'wm:'+n2});return cKeys(pb,'',[{h:'Mock Writing',items:L2}],false)}
-  if(k==='g_lis'&&PM!=='prime'){var L=[];for(var n=1;n<=26;n++)L.push({f:'lis:'+n,t:'Listening Test '+n,s:'lis:'+n});return cKeys(pb,'',[{h:'Listening টেস্ট',items:L}],false)}
+  if(k==='g_lis'&&PM!=='prime'){var L=[];for(var n=1;n<=27;n++)L.push({f:'lis:'+n,t:'Listening Test '+n,s:'lis:'+n});return cKeys(pb,'',[{h:'Listening টেস্ট',items:L}],false)}
   return cGate(pb,k)}
  $$('#pk button',cb).forEach(function(b){b.onclick=function(){PERM_SEL=b.dataset.q;permAdmin(cb)}});
  show()}

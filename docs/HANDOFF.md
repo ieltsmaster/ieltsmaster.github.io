@@ -108,3 +108,7 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - align_transcripts.py v2 (syllable-rate DP on pause onsets) re-run on tests 1-16,18-20 (tests 1,2,8,9 keep older times: no window match). No offline speech-recognition available, so exact (100%) sync can't be guaranteed or verified without listening; user reports off lines → fix by hand.
 - Listening sizes (like Reading): answer blank 7.5em x 1.9em (≈135x34px at 18px text), number badge white with black border + "." (min 1.75em x 1.55em, bold), text 18px mobile / clamp(19px,1.35vw,28px) on desktop; all em-based so they scale. Set in tools/patch_blank_css.py + patch_desktop.py (re-run after rebuilding tests).
 - tools/patch_qgroup.py: badge+box stay together (.qgrp), blue glow on focus, answered nav buttons green, review nav/boxes green/red. Re-run after rebuilding tests (with patch_blank_css, patch_grid, patch_desktop).
+
+## Dec 22 – Listening Test 27 + text/badge fix
+- Test 27 (July 2026 Test 1, from user HTML) built via convert_user_listening.py (now handles multi-block + grid rows with q-box). Locked, in Admin (lists 1..27). Campsite map image is a PLACEHOLDER (`tools/listening_specs/test-27-jul2026-test1-campsite.png`) – replace with real map and rebuild + re-run all patch_*.py. No audio yet (Test 27.mp3).
+- `tools/patch_bold.py` (BOLDFIX): all 4 parts – bigger darker text, true black bold, uniform rounded-square number badge (MCQ/grid/matching too). Re-run after rebuilding any test.

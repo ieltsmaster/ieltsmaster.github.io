@@ -42,7 +42,7 @@ for p in soup.select('.part-panel'):
                     t=ch[i];i+=1
                     letters=''.join(th.get_text().strip() for th in t.select('thead th') if th.get_text().strip())
                     for tr in t.select('tbody tr'):
-                        rn=tr.select_one('.row-num');q=int(rn.get_text());rn.decompose()
+                        rn=tr.select_one('.row-num') or tr.select_one('.q-box');q=int(tr.get('data-q') or rn.get_text());rn.decompose()
                         rows.append([q,tr.select_one('.row-label').get_text().strip()])
                 local='test-%d-%s'%(N,fn)
                 if not os.path.exists(D+local): placeholders.append((local,fn))
@@ -72,6 +72,11 @@ for p in soup.select('.part-panel'):
             for r in area.select('.match-row'):
                 qb=r.select_one('.q-box');q=int(qb.get_text());qb.decompose();rows.append([q,r.select_one('.match-label').decode_contents().strip()])
             mid+=1;blocks.append({'type':'matching','id':'m%d'%mid,'rows':rows,'options':opts})
+        elif 'multi-block' in cl:
+            a,b_=[int(x) for x in c['data-group'].split('-')]
+            txt=''
+            if blocks and blocks[-1]['type']=='instructions': txt=blocks.pop()['html']
+            blocks.append({'type':'multi','q1':a,'q2':b_,'text':txt,'options':{o.select_one('.text').get_text().split('. ',1)[0].strip():o.select_one('.text').get_text().split('. ',1)[1].strip() for o in c.select('.multi-option')}})
         else: print('UNHANDLED',p['id'],c.name,cl,str(c)[:120])
     parts.append(blocks)
 assert len(parts)==4
@@ -87,6 +92,7 @@ open(D+'test-%d-transcript.txt'%N,'w',encoding='utf-8').write('\n'.join(out))
 ev={};norm=lambda s:re.sub(r'\s+',' ',s.lower())
 def partof(q): return 1 if q<=10 else 2 if q<=20 else 3 if q<=30 else 4
 for q,a in answers.items():
+    if '-' in q: continue
     q=int(q)
     if not isinstance(a,list) or re.fullmatch(r'[A-H]',a[0] or ''): continue
     txt=norm(TR.get(str(partof(q)),''))
