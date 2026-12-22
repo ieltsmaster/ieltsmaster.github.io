@@ -186,7 +186,7 @@ body.exam .audio-row{display:none!important}body.exam .audio-load-row{justify-co
 #stOv .note{font-size:12.5px;color:#64748B;margin:8px 2px 0;text-align:center}
 @media(min-width:900px){#stOv .w{zoom:1.25}}
 
-/*BLANKFIX*/.note-line{display:block!important;line-height:2}.note-line .q-box{display:inline-flex;vertical-align:middle;margin:0 3px 0 0}.blank,.ftable .blank,.note-line .blank{width:76px!important;min-width:76px!important;max-width:76px!important;box-sizing:border-box;vertical-align:middle;padding:5px 7px;margin:0 2px}</style>
+/*BLANKFIX*/.note-line{display:block!important;font-size:18px;line-height:2.25!important}.q-box{display:inline-flex!important;align-items:center;justify-content:center;background:#fff!important;color:#111!important;border:1.8px solid #111!important;border-radius:8px;min-width:1.75em;height:1.55em;padding:0 .35em;font-size:.82em!important;font-weight:800;line-height:1;margin:0 .35em 0 0;vertical-align:middle;box-sizing:border-box}.note-line .q-box::after,.ftable .q-box::after,.mcq-q .q-box::after,.lgrid .q-box::after,.match-label .q-box::after{content:"."}.blank,.ftable .blank,.note-line .blank{width:7.5em!important;min-width:7.5em!important;max-width:7.5em!important;height:1.9em!important;font-size:1em!important;font-weight:700;box-sizing:border-box;vertical-align:middle;padding:2px 8px;margin:0 .2em;border:1.5px solid #98a2b3;border-radius:5px;background:#fff;overflow:hidden;white-space:nowrap}</style>
 </head>
 <body>
 <div id="stOv"><div class="w">
@@ -770,9 +770,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  .section-title{font-size:26px;margin-bottom:10px}.practice-badge{font-size:14px;padding:5px 12px}
  .instructions{font-size:19px;line-height:1.6}
  .notes-card{padding:26px 30px}.notes-card .heading{font-size:23px}.notes-card .subheading,.subheading{font-size:19px!important}
- .note-line{font-size:19px!important;line-height:2.3!important}
- .q-box{min-width:32px;height:28px;font-size:16px}
- .blank,.ftable .blank,.note-line .blank{width:130px!important;min-width:130px!important;max-width:130px!important;font-size:18px;padding:7px 10px}
+ .note-line,.ftable td,.mcq-q,.lgrid td.rl{font-size:clamp(19px,1.35vw,28px)!important}.note-line{line-height:2.2!important}
  .mcq-q{font-size:20px}.mcq-option{font-size:19px;padding:14px 16px;margin:6px 0}.mcq-option .letter{width:34px;height:34px;font-size:16px}
  .multi-option,.multi-block .mcq-q{font-size:19px}
  .match-label{font-size:19px}.drop-zone{font-size:17px;min-height:48px;padding:12px 16px}.opt-chip{font-size:18px;padding:13px 16px}.options-pool .hint{font-size:15px}
