@@ -57,11 +57,11 @@
    },
    {
     "type": "instructions",
-    "html": "Which type of accommodation includes the following features?<br>Write the correct letter, <strong>A, B or C</strong>, next to Questions 11–14.<br>You may use any letter more than once.<br><b>A.</b> The flat &nbsp; <b>B.</b> The house &nbsp; <b>C.</b> The hostel"
+    "html": "Which type of accommodation includes the following features?<br>Write the correct letter, <strong>A, B or C</strong>, next to Questions 11–14.<br>You may use any letter more than once."
    },
    {
-    "type": "letters",
-    "letters": "ABC",
+    "type": "matching",
+    "id": "m1",
     "rows": [
      [
       11,
@@ -79,7 +79,12 @@
       14,
       "New furniture"
      ]
-    ]
+    ],
+    "options": {
+     "A": "The flat",
+     "B": "The house",
+     "C": "The hostel"
+    }
    },
    {
     "type": "title",
