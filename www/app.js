@@ -152,7 +152,7 @@ function homeExtra(s,tg,o){
  '<div class="hxab"><b>About IELTS Master</b><span>IELTS Master helps you practise all four IELTS modules in one place: real-style Reading tests, AI-marked Writing and Speaking, and daily vocabulary and spelling practice. Study a little every day and watch your Band grow.</span></div>';
  $('#hxhelp',ab).onclick=function(){if(window.IMExtras&&IMExtras.help)IMExtras.help();else toast('Help is not available right now')};
 }
-function goMod(m){if(m==='Reading')sub(rReading,2);else if(m==='Listening')sub(rListening,2);else if(m==='Writing')sub(rWritingHome,2);else show('speaking',true,rSpeaking,2)}
+function goMod(m){if(m==='Listening')ltab=null;if(m==='Reading')sub(rReading,2);else if(m==='Listening')sub(rListening,2);else if(m==='Writing')sub(rWritingHome,2);else show('speaking',true,rSpeaking,2)}
 
 /* ---------- practice ---------- */
 (function(){var s=$('#s-practice');$$('.mod .mr',s).forEach(function(r,i){if(!$('.pst',r)){var b=document.createElement('button');b.type='button';b.className='btn f pst';b.textContent='Start';r.appendChild(b)}r.onclick=function(){goMod(['Listening','Reading','Writing','Speaking'][i])}});
@@ -234,24 +234,30 @@ function lisStateK(n,pre){
  var C=window.IMCfg||{},key=pre+n,G=window.IMGate||{hidden:function(){return false},isPrimeOnly:function(){return false},locked:function(){return false}};
  var done=hist().some(function(h){return h.mod==='Mock'&&Number(h.mockN)===n}),open=(C.lisOpen||[]).indexOf(key)>=0,po=G.isPrimeOnly(key),pr=po&&!G.locked(key);
  var ad=!!(G.isAdminOnly&&G.isAdminOnly(key)),al=ad&&G.locked(key);return {hidden:G.hidden(key),open:open,prime:po,done:done,adm:al,ok:!al&&(open||done||pr)}}
-var ltab='new';
+var ltab=null;
 var LDATE=function(n){return n<=15?'October 2026':n<=20?'September 2026':n<=22?'September 2026':n<=26?'August 2026':'July 2026'};
 var LGRAD=[['#0F766E','#2DD4BF'],['#1D4ED8','#60A5FA'],['#7C3AED','#A78BFA'],['#BE185D','#F472B6'],['#C2410C','#FB923C'],['#0369A1','#38BDF8']];
+function rListHome(){
+ var s=$('#s-sub'),C=[['new','Recent Exam Tests','12 tests · Listening 16–27','listening/cards/cat-recent.jpg'],['mock','Mock Tests','15 tests · part of Full Mock Tests','listening/cards/cat-mock.jpg'],['actual','IELTS Recent Actual Tests Academic','Part-by-part audio · more coming','listening/cards/cat-actual.jpg']];
+ s.innerHTML='<div class="in wide">'+head('Listening','Choose a collection')+'<div style="display:flex;flex-direction:column;gap:14px;margin-top:12px">'+C.map(function(c){return '<div class="rcard" data-t="'+c[0]+'"><div class="rimg" style="background-image:url('+c[3]+')"></div><div class="rbody"><h3>'+c[1]+'</h3><div class="rtm">'+c[2]+'</div><button class="btn f" type="button">Open →</button></div></div>'}).join('')+'</div></div>';wireBack(s);
+ $$('.rcard',s).forEach(function(r){r.onclick=function(){ltab=r.dataset.t;rListening()}});
+}
 function rListening(){
+ if(!ltab)return rListHome();
  var s=$('#s-sub'),H=hist().filter(function(h){return h.mod==='Listening'&&h.file});
  function best(f){var b=H.filter(function(h){return h.file===f&&h.band}).map(function(h){return h.band});return b.length?Math.max.apply(0,b):null}
- var mk=ltab==='mock',lo=mk?1:16,hi=mk?15:27,cards=[],cnt=0;
- for(var n=lo;n<=hi;n++){(function(n){var st=lisState(n);if(st.hidden)return;cnt++;var f='listening/test-'+String(n).padStart(2,'0')+'.html',bb=best(f),g=LGRAD[n%6],nn=String(n).padStart(2,'0');
+ var mk=ltab==='mock',ac=ltab==='actual',lo=mk?1:16,hi=mk?15:27,cards=[],cnt=0,NS=[];if(ac)NS=[101,102];else for(var q=lo;q<=hi;q++)NS.push(q);
+ NS.forEach(function(n){(function(n){var st=lisState(n);if(st.hidden)return;cnt++;var f='listening/test-'+String(n).padStart(2,'0')+'.html',bb=best(f),g=LGRAD[n%6],nn=String(n).padStart(2,'0');
   var bd=st.ok?(st.open?'FREE':st.done?'UNLOCKED':'⭐ PRIME · Unlocked'):(st.adm?'🛡️ ADMIN PERMISSION':st.prime?'🔒 PRIME':'🔒 LOCKED');
   var note=st.ok?'':'<div class="rtt" style="color:#B45309">'+(st.adm?'Admin permission needed':st.prime?(n>15?'Prime only':'Prime only · or finish Mock Test '+n):(n>15?'Locked for now':'Finish Mock Test '+n+' to unlock'))+'</div>';
-  cards.push('<div class="rcard'+(st.ok?'':' lk')+'" data-f="'+f+'" data-n="'+n+'" style="'+(st.ok?'':'opacity:.8')+'"><div class="rimg" style="background-image:url(listening/cards/test-'+nn+'.jpg),linear-gradient(135deg,'+g[0]+','+g[1]+')"><span class="rbd" style="left:auto;bottom:auto;right:8px;top:8px;'+(st.ok?'':'background:#64748B')+'">'+bd+'</span>'+(bb?'<span class="rbb" style="top:auto;bottom:8px">Band '+bb.toFixed(1)+'</span>':'')+'</div><div class="rbody"><h3>Listening Test '+nn+'</h3><span class="rhot" style="'+(mk?'':'background:linear-gradient(135deg,#2563EB,#7C3AED)')+'">'+(mk?'🏆 MOCK TEST '+n:'🔥 RECENT EXAM TEST')+'</span><div class="rtm">🎧 Listening · 4 Parts · 40 Qs<br>⏱ 30 min · 📅 '+LDATE(n)+'</div>'+note+'<button class="btn f'+(st.ok?'':' pmb')+'" type="button">'+(st.ok?(st.open||st.done?'🔓 Start Test →':'⭐ Start Test →'):(st.adm?'🛡️ Admin permission':st.prime?'🔒 Prime only':'🔒 Locked'))+'</button></div></div>')})(n)}
+  cards.push('<div class="rcard'+(st.ok?'':' lk')+'" data-f="'+f+'" data-n="'+n+'" style="'+(st.ok?'':'opacity:.8')+'"><div class="rimg" style="background-image:url(listening/cards/'+(n>100?'actual-'+n:'test-'+nn)+'.jpg),linear-gradient(135deg,'+g[0]+','+g[1]+')"><span class="rbd" style="left:auto;bottom:auto;right:8px;top:8px;'+(st.ok?'':'background:#64748B')+'">'+bd+'</span>'+(bb?'<span class="rbb" style="top:auto;bottom:8px">Band '+bb.toFixed(1)+'</span>':'')+'</div><div class="rbody"><h3>'+(n>100?'IELTS Recent Actual Test 6 Academic Listening Test '+(n-96):'Listening Test '+nn)+'</h3><span class="rhot" style="'+(mk?'':'background:linear-gradient(135deg,#2563EB,#7C3AED)')+'">'+(mk?'🏆 MOCK TEST '+n:ac?'📘 RECENT ACTUAL TEST':'🔥 RECENT EXAM TEST')+'</span><div class="rtm">🎧 Listening · 4 Parts · 40 Qs<br>⏱ 30 min · '+(n>100?'🎧 4 audio files':'📅 '+LDATE(n))+'</div>'+note+'<button class="btn f'+(st.ok?'':' pmb')+'" type="button">'+(st.ok?(st.open||st.done?'🔓 Start Test →':'⭐ Start Test →'):(st.adm?'🛡️ Admin permission':st.prime?'🔒 Prime only':'🔒 Locked'))+'</button></div></div>')})(n)})
  var body=cnt?'<div class="rgrid">'+cards.join('')+'</div>':'<div class="empty"><b>No Listening tests are available right now.</b></div>';
  var nm=hi-lo+1;
- s.innerHTML='<div class="in wide">'+head('Listening','Practice and Exam mode')+'<div class="chips"><div class="chip'+(!mk?' on':'')+'" data-t="new">Recent Exam Tests '+bn(12)+'</div><div class="chip'+(mk?' on':'')+'" data-t="mock">Mock Tests '+bn(15)+'</div></div><div class="note" style="margin:8px 4px 0;font-size:13px;opacity:.75">'+(mk?'These tests are part of Full Mock Tests 1–15. Listening Test N unlocks after you complete Full Mock Test N.':'Recent exam Listening tests (16–'+hi+'), separate from the Mock Tests. Locked for now.')+'</div>'+body+'</div>';wireBack(s);
+ s.innerHTML='<div class="in wide">'+head('Listening','Practice and Exam mode')+'<div class="chips"><div class="chip'+(ltab==='new'?' on':'')+'" data-t="new">Recent Exam '+bn(12)+'</div><div class="chip'+(mk?' on':'')+'" data-t="mock">Mock '+bn(15)+'</div><div class="chip'+(ac?' on':'')+'" data-t="actual">Actual Tests '+bn(2)+'</div></div><div class="note" style="margin:8px 4px 0;font-size:13px;opacity:.75">'+(mk?'These tests are part of Full Mock Tests 1–15. Listening Test N unlocks after you complete Full Mock Test N.':ac?'IELTS Recent Actual Tests (Academic). Each part has its own audio.':'Recent exam Listening tests (16–'+hi+'), separate from the Mock Tests. Locked for now.')+'</div>'+body+'</div>';wireBack(s);
  $$('.chip',s).forEach(function(c){c.onclick=function(){ltab=c.dataset.t;rListening()}});
  $$('.rcard[data-f]',s).forEach(function(r){r.onclick=function(){var n=+r.dataset.n,st=lisState(n);
   if(!st.ok){if(st.adm){IMGate.deny('lis:'+n);return}if(st.prime&&window.IMExtras){toast('Prime users can open this test, or finish Mock Test '+n);IMExtras.prime();return}if(n>15){toast('This test is locked for now');return}toast('Finish Full Mock Test '+n+' to unlock this test');openMocks();return}
-  openTest(r.dataset.f,'Listening Test '+n)}});
+  openTest(r.dataset.f,n>100?'IELTS Recent Actual Test 6 Academic Listening Test '+(n-96):'Listening Test '+n)}});
 }
 
 /* ---------- Gemini ---------- */

@@ -32,7 +32,7 @@ def render(b,first):
         return h+'</tbody></table></div>'
     if t=='mcq': return mcq(b['q'],ph(b['text']),opts(b['options']))
     if t=='multi':
-        groups.append(['%d-%d'%(b['q1'],b['q2']),b['q1'],b['q2']])
+        groups.append(['%d-%d'%(b['q1'],b['q2']),b['q1'],b['q2']])  # q2-q1 may be 2 (choose THREE)
         return multi('%d-%d'%(b['q1'],b['q2']),b['q1'],b['q2'],b['text'],opts(b['options']))
     if t=='matching': return matchblock(b['id'],[tuple(r) for r in b['rows']],opts(b['options']))
     if t in('map','letters'):   # rows of letter buttons, optional image above

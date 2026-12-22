@@ -1,0 +1,428 @@
+{
+ "title": "IELTS Recent Actual Test 6 Academic Listening Test 5",
+ "transcript": "test-101-transcript.txt",
+ "parts": [
+  [
+   {
+    "type": "title",
+    "text": "Questions 1–5"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes.<br>Write <strong>NO MORE THAN TWO WORDS AND/OR NUMBERS</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "Basic Details of Project",
+    "lines": [
+     {
+      "sub": "Pre-phase"
+     },
+     "• involves selecting rooms & {{1}}",
+     {
+      "sub": "Phase 1"
+     },
+     "• time needed: 3 days",
+     "• staff involved: Jenna, Marco, & {{2}}",
+     {
+      "sub": "Phase 2"
+     },
+     "• time needed: {{3}}",
+     "• staff involved: {{4}}, with assistance from {{5}}"
+    ]
+   },
+   {
+    "type": "title",
+    "text": "Questions 6–10"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B, or C</strong>.<br>"
+   },
+   {
+    "type": "mcq",
+    "q": 6,
+    "text": "The main form of data collection will be",
+    "options": {
+     "A": "questionnaires.",
+     "B": "Internet polling.",
+     "C": "face-to-face interviews."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 7,
+    "text": "To finish in time, the staff will have to",
+    "options": {
+     "A": "work late.",
+     "B": "come in early.",
+     "C": "take some work home."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 8,
+    "text": "The final report will contain",
+    "options": {
+     "A": "three appendices.",
+     "B": "material from the company website.",
+     "C": "a supplementary booklet."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 9,
+    "text": "The final report will be handed in on the",
+    "options": {
+     "A": "5th.",
+     "B": "15th.",
+     "C": "25th."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 10,
+    "text": "At the end, there will be",
+    "options": {
+     "A": "an office party.",
+     "B": "a restaurant dinner.",
+     "C": "presents for all involved."
+    }
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 11–15"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the repair schedule.<br>Write the correct letter, <strong>A–F</strong>, for each answer."
+   },
+   {
+    "type": "letters",
+    "image": "test-101-schedule.jpg",
+    "alt": "Schedule of repairs timeline",
+    "letters": "ABCDEF",
+    "rows": [
+     [
+      11,
+      "Slot 11"
+     ],
+     [
+      12,
+      "Slot 12"
+     ],
+     [
+      13,
+      "Slot 13"
+     ],
+     [
+      14,
+      "Slot 14"
+     ],
+     [
+      15,
+      "Slot 15"
+     ]
+    ]
+   },
+   {
+    "type": "html",
+    "html": "<div class='instructions'>A Birds in ceiling &nbsp; B Broken windows &nbsp; C Electrical fault<br>D Fallen tree &nbsp; E Leaking roof &nbsp; F Staining on walls</div>"
+   },
+   {
+    "type": "title",
+    "text": "Questions 16–20"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the sentences.<br>Write <strong>NO MORE THAN TWO WORDS</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     "• The stained walls will be painted {{16}}.",
+     "• Extra paint will be left in the {{17}}.",
+     "• The baby birds will be given to a {{18}}.",
+     "• The fallen tree will be used as {{19}}.",
+     "• The smaller parts of the tree will be put in a {{20}}."
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 21–26"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the table.<br>Write <strong>NO MORE THAN TWO WORDS</strong> for each answer."
+   },
+   {
+    "type": "table",
+    "columns": [
+     "Subject",
+     "Textbook Used",
+     "Criticism of this book"
+    ],
+    "rows": [
+     [
+      "Social History",
+      "{{21}}",
+      "It is {{22}}"
+     ],
+     [
+      "Cultural Studies",
+      "{{23}}",
+      "It {{24}}"
+     ],
+     [
+      "{{25}}",
+      "Government in Action",
+      "It is {{26}}"
+     ]
+    ]
+   },
+   {
+    "type": "title",
+    "text": "Questions 27–30"
+   },
+   {
+    "type": "instructions",
+    "html": "Which subject does each person think is the best?<br>Choose the correct letter, <strong>S, C, or P</strong>.<br>NB You may use a letter more than once."
+   },
+   {
+    "type": "matching",
+    "id": "m27",
+    "rows": [
+     [
+      27,
+      "Steve"
+     ],
+     [
+      28,
+      "David"
+     ],
+     [
+      29,
+      "Susan"
+     ],
+     [
+      30,
+      "Olive"
+     ]
+    ],
+    "options": {
+     "S": "Social History",
+     "C": "Cultural Studies",
+     "P": "Political Theory"
+    }
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 31–32"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B, or C</strong>.<br>"
+   },
+   {
+    "type": "mcq",
+    "q": 31,
+    "text": "Originally, country towns",
+    "options": {
+     "A": "required fewer workers.",
+     "B": "had lots of animals.",
+     "C": "were more interesting places."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 32,
+    "text": "Now, the problems there",
+    "options": {
+     "A": "can be solved.",
+     "B": "are numerous.",
+     "C": "are expected."
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 33–35"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose <strong>THREE</strong> answers from the list and write the correct letter, A–F.<br>"
+   },
+   {
+    "type": "multi",
+    "q1": 33,
+    "q2": 35,
+    "text": "Which <strong>THREE</strong> factors are typical of modern farming?",
+    "options": {
+     "A": "Many overheads",
+     "B": "More machines",
+     "C": "Fewer types of products",
+     "D": "More frequent feeding",
+     "E": "Greater numbers of products",
+     "F": "More factories"
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 36–40"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the table.<br>Write <strong>NO MORE THAN TWO WORDS</strong> for each answer."
+   },
+   {
+    "type": "table",
+    "columns": [
+     "Possible Solution",
+     "Important Factor",
+     "Examples"
+    ],
+    "rows": [
+     [
+      "tourism",
+      "Locals must {{36}}",
+      "Daylesford area uses its {{37}}"
+     ],
+     [
+      "using the {{38}}",
+      "area is {{39}} by its distinctive product and must market the idea effectively",
+      "Shepparton is known for its {{40}}"
+     ]
+    ]
+   }
+  ]
+ ],
+ "answers": {
+  "1": [
+   "equipment"
+  ],
+  "2": [
+   "Fred"
+  ],
+  "3": [
+   "6 days",
+   "six days",
+   "6",
+   "six"
+  ],
+  "4": [
+   "Mike"
+  ],
+  "5": [
+   "Leo"
+  ],
+  "6": [
+   "C"
+  ],
+  "7": [
+   "A"
+  ],
+  "8": [
+   "C"
+  ],
+  "9": [
+   "B"
+  ],
+  "10": [
+   "C"
+  ],
+  "11": [
+   "E"
+  ],
+  "12": [
+   "A"
+  ],
+  "13": [
+   "D"
+  ],
+  "14": [
+   "F"
+  ],
+  "15": [
+   "C"
+  ],
+  "16": [
+   "yellow"
+  ],
+  "17": [
+   "garden shed"
+  ],
+  "18": [
+   "wildlife reserve"
+  ],
+  "19": [
+   "firewood"
+  ],
+  "20": [
+   "garden bin"
+  ],
+  "21": [
+   "Welfare State"
+  ],
+  "22": [
+   "too long"
+  ],
+  "23": [
+   "In Perspective"
+  ],
+  "24": [
+   "oversimplifies"
+  ],
+  "25": [
+   "Political Theory"
+  ],
+  "26": [
+   "not relevant",
+   "irrelevant"
+  ],
+  "27": [
+   "C"
+  ],
+  "28": [
+   "S"
+  ],
+  "29": [
+   "P"
+  ],
+  "30": [
+   "P"
+  ],
+  "31": [
+   "C"
+  ],
+  "32": [
+   "C"
+  ],
+  "33-35": [
+   "B",
+   "C",
+   "E"
+  ],
+  "36": [
+   "participate"
+  ],
+  "37": [
+   "natural springs"
+  ],
+  "38": [
+   "local product"
+  ],
+  "39": [
+   "characterized",
+   "characterised"
+  ],
+  "40": [
+   "mature cheese",
+   "mature"
+  ]
+ }
+}

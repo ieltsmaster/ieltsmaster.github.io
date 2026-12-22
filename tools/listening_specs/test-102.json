@@ -1,0 +1,392 @@
+{
+ "title": "IELTS Recent Actual Test 6 Academic Listening Test 6",
+ "transcript": "test-102-transcript.txt",
+ "parts": [
+  [
+   {
+    "type": "title",
+    "text": "Questions 1–6"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the table.<br>Write <strong>ONE WORD ONLY</strong> for each answer."
+   },
+   {
+    "type": "html",
+    "html": "<div class='instructions'><strong>Example:</strong> Name of new tenant: Anders</div>"
+   },
+   {
+    "type": "table",
+    "columns": [
+     "",
+     "Good Points About Him",
+     "Bad Points About Him"
+    ],
+    "rows": [
+     [
+      "Behaviour",
+      "He is {{1}}",
+      "He is {{2}}"
+     ],
+     [
+      "His Friends",
+      "His friends visit {{3}}",
+      "They {{4}}"
+     ],
+     [
+      "Other",
+      "He pays rent {{5}}",
+      "He doesn’t {{6}}"
+     ]
+    ]
+   },
+   {
+    "type": "title",
+    "text": "Questions 7–10"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the notes.<br>Write <strong>NO MORE THAN TWO WORDS</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "Issues to Discuss",
+    "lines": [
+     "Communication: {{7}}",
+     "Friends: {{8}}",
+     "Cigarettes: {{9}}",
+     "Cleaning: must {{10}}"
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 11–17"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the sentences.<br>Write <strong>ONE WORD ONLY</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "lines": [
+     "• It is important for everyone to know simple first aid {{11}}.",
+     "• After an accident, one must firstly be aware of {{12}}.",
+     "• After that, the first-aider must {{13}}.",
+     "• Clearing of airways may not happen when patients are {{14}}.",
+     "• The mouth must be checked for {{15}}.",
+     "• CPR must be done if breathing is absent or {{16}}.",
+     "• CPR must be done up to the arrival of {{17}}."
+    ]
+   },
+   {
+    "type": "title",
+    "text": "Questions 18–20"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose <strong>THREE</strong> answers from the list and write the correct letter, A–G.<br>"
+   },
+   {
+    "type": "multi",
+    "q1": 18,
+    "q2": 20,
+    "text": "Which <strong>THREE</strong> pieces of advice does the first-aid officer say are most important?",
+    "options": {
+     "A": "Have proper equipment",
+     "B": "Give regular first-aid training",
+     "C": "Have a safety officer",
+     "D": "Instil safe behaviour",
+     "E": "Put posters on walls",
+     "F": "Have safety meetings",
+     "G": "Have first-aid boxes"
+    }
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 21–25"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B, or C</strong>.<br>"
+   },
+   {
+    "type": "mcq",
+    "q": 21,
+    "text": "Nicole received the best information from the",
+    "options": {
+     "A": "staff.",
+     "B": "students.",
+     "C": "cleaners."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 22,
+    "text": "The product used most wastefully was",
+    "options": {
+     "A": "copying paper.",
+     "B": "plastic.",
+     "C": "paper plates and cups."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 23,
+    "text": "The proportion of interviewed people who expressed concern over waste was",
+    "options": {
+     "A": "30%.",
+     "B": "45%.",
+     "C": "55%."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 24,
+    "text": "The proportion who claim they take action over this problem was",
+    "options": {
+     "A": "10%.",
+     "B": "one third",
+     "C": "one half."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 25,
+    "text": "Nicole thinks many people do nothing because they are",
+    "options": {
+     "A": "lazy.",
+     "B": "uncaring.",
+     "C": "uninformed."
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 26–30"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the flowchart.<br>Write <strong>ONE WORD ONLY</strong> for each answer."
+   },
+   {
+    "type": "notes",
+    "heading": "Procedure to Reduce Copying Waste",
+    "lines": [
+     "{{26}} that the staff do double-sided copying.",
+     "↓",
+     "Unwanted copies are {{27}} into a special recycling tray.",
+     "↓",
+     "{{28}} these clearly, for easy reuse.",
+     "↓",
+     "Stack them in a special copying tray each morning.",
+     "↓",
+     "{{29}} codes which allow each user to access this tray.",
+     "↓",
+     "Give highest users a {{30}} (e.g. cinema tickets)."
+    ]
+   }
+  ],
+  [
+   {
+    "type": "title",
+    "text": "Questions 31–33"
+   },
+   {
+    "type": "instructions",
+    "html": "Choose the correct letter, <strong>A, B, or C</strong>.<br>"
+   },
+   {
+    "type": "mcq",
+    "q": 31,
+    "text": "Society cannot",
+    "options": {
+     "A": "find more coal and oil.",
+     "B": "reduce waste CO2.",
+     "C": "take CO2 from power stations."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 32,
+    "text": "Turning carbon dioxide into a solid",
+    "options": {
+     "A": "is slow but practical.",
+     "B": "can be made faster.",
+     "C": "cannot happen naturally."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": 33,
+    "text": "Seawater",
+    "options": {
+     "A": "has lots of carbonic acid.",
+     "B": "has closely connected types of life.",
+     "C": "is highly acidic."
+    }
+   },
+   {
+    "type": "title",
+    "text": "Questions 34–40"
+   },
+   {
+    "type": "instructions",
+    "html": "Complete the table.<br>Write <strong>NO MORE THAN TWO WORDS OR A NUMBER</strong> for each answer."
+   },
+   {
+    "type": "table",
+    "heading": "Three Problems of Geosequestration",
+    "columns": [],
+    "rows": [
+     [
+      "Risk of leaks",
+      "Cost",
+      "{{34}} still not proven"
+     ],
+     [
+      "Gas would become {{35}}",
+      "expensive, particularly the {{36}}",
+      "Require the plant to burn {{37}} of its coal"
+     ],
+     [
+      "↓",
+      "↓",
+      "↓"
+     ],
+     [
+      "risk of widespread {{38}}",
+      "Price of electricity could {{39}}",
+      "release of more sulphur, ash, and {{40}}"
+     ]
+    ]
+   }
+  ]
+ ],
+ "answers": {
+  "1": [
+   "quiet"
+  ],
+  "2": [
+   "impolite"
+  ],
+  "3": [
+   "rarely"
+  ],
+  "4": [
+   "smoke"
+  ],
+  "5": [
+   "promptly"
+  ],
+  "6": [
+   "co-operate",
+   "cooperate"
+  ],
+  "7": [
+   "attend meeting"
+  ],
+  "8": [
+   "follow rules"
+  ],
+  "9": [
+   "strictly forbidden",
+   "forbidden"
+  ],
+  "10": [
+   "be done"
+  ],
+  "11": [
+   "steps"
+  ],
+  "12": [
+   "danger"
+  ],
+  "13": [
+   "respond"
+  ],
+  "14": [
+   "unconscious"
+  ],
+  "15": [
+   "blockages"
+  ],
+  "16": [
+   "irregular"
+  ],
+  "17": [
+   "medics"
+  ],
+  "18-20": [
+   "C",
+   "D",
+   "F"
+  ],
+  "21": [
+   "C"
+  ],
+  "22": [
+   "A"
+  ],
+  "23": [
+   "B"
+  ],
+  "24": [
+   "C"
+  ],
+  "25": [
+   "C"
+  ],
+  "26": [
+   "ensure"
+  ],
+  "27": [
+   "deposited"
+  ],
+  "28": [
+   "display"
+  ],
+  "29": [
+   "distribute"
+  ],
+  "30": [
+   "reward"
+  ],
+  "31": [
+   "B"
+  ],
+  "32": [
+   "B"
+  ],
+  "33": [
+   "B"
+  ],
+  "34": [
+   "effectiveness"
+  ],
+  "35": [
+   "liquid",
+   "a liquid"
+  ],
+  "36": [
+   "pipework"
+  ],
+  "37": [
+   "a quarter",
+   "one quarter",
+   "quarter"
+  ],
+  "38": [
+   "suffocation"
+  ],
+  "39": [
+   "double",
+   "almost double"
+  ],
+  "40": [
+   "heavy metals"
+  ]
+ }
+}

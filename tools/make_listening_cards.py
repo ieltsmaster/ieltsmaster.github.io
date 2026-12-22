@@ -22,17 +22,27 @@ def waves(im,x0,y0,n,col):
         h=30+int(70*abs(math.sin(i*.55))+r.randint(0,18));x=x0+i*26
         d.rounded_rectangle((x,y0-h//2,x+14,y0+h//2),radius=7,fill=col)
     return Image.alpha_composite(im,ov)
-for n in range(1,28):
-    r=random.Random(n*977);im=SC[SCS[(n*5)%len(SCS)]](r).convert('RGBA')
+def card(scene,tag,lines,sub,out,seed):
+    r=random.Random(seed);im=SC[scene](r).convert('RGBA')
     ov=Image.new('RGBA',(W,H),(0,0,0,0));od=ImageDraw.Draw(ov)
     od.rectangle((0,0,W,H),fill=(20,30,90,70))
     for y in range(int(H*.52),H):od.line((0,y,W,y),fill=(8,15,45,int(235*((y-H*.52)/(H*.48)))))
     im=Image.alpha_composite(im,ov)
     im=headphones(im,820,330,150);im=waves(im,80,300,14,(255,255,255,170))
     d=ImageDraw.Draw(im)
-    tag='IELTS LISTENING';ft=ImageFont.truetype(FS,34);tw=d.textlength(tag,font=ft)
+    ft=ImageFont.truetype(FS,34);tw=d.textlength(tag,font=ft)
     d.rounded_rectangle((36,36,36+tw+44,100),radius=32,fill=(255,255,255,235));d.text((58,48),tag,font=ft,fill=(15,118,110))
-    f=ImageFont.truetype(FB,92);d.text((52,H-215+4),'Listening Test %d'%n,font=f,fill=(0,0,0,150));d.text((50,H-215),'Listening Test %d'%n,font=f,fill=(255,255,255))
-    f2=ImageFont.truetype(FS,44);d.text((52,H-95),('Mock Test %d  ·  '%n if n<=15 else 'Recent Exam  ·  ')+month(n),font=f2,fill=(220,235,255))
-    im.convert('RGB').resize((600,400),Image.LANCZOS).save(OUT+'/test-%02d.jpg'%n,quality=86,optimize=True)
+    sz=92 if len(lines)==1 else 72
+    f=ImageFont.truetype(FB,sz);y=H-95-int(len(lines)*sz*1.12)-10
+    for l in lines:
+        d.text((52,y+4),l,font=f,fill=(0,0,0,150));d.text((50,y),l,font=f,fill=(255,255,255));y+=int(sz*1.12)
+    f2=ImageFont.truetype(FS,44);d.text((52,H-95),sub,font=f2,fill=(220,235,255))
+    im.convert('RGB').resize((600,400),Image.LANCZOS).save(OUT+'/'+out,quality=86,optimize=True)
+for n in range(1,28):
+    card(SCS[(n*5)%len(SCS)],'IELTS LISTENING',['Listening Test %d'%n],('Mock Test %d  ·  '%n if n<=15 else 'Recent Exam  ·  ')+month(n),'test-%02d.jpg'%n,n*977)
+card('city','IELTS LISTENING',['Recent Exam Tests'],'12 tests  ·  16 to 27','cat-recent.jpg',11)
+card('space','IELTS LISTENING',['Mock Tests'],'15 tests  ·  with Full Mock','cat-mock.jpg',12)
+card('book','IELTS LISTENING',['IELTS Recent Actual','Tests Academic'],'4 separate audio files','cat-actual.jpg',13)
+for n,t in((101,'Test 5'),(102,'Test 6')):
+    card('forest' if n==101 else 'sea','IELTS RECENT ACTUAL TEST 6',['Academic Listening',t],'Part-by-part audio','actual-%d.jpg'%n,n)
 print('ok')

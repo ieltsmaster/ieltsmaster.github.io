@@ -22,8 +22,15 @@ m=re.search(r'const ANSWERS=\{.*?\n\};',s,re.S)
 s=s[:m.start()]+ans+s[m.end():]
 G=cfg['groups']
 gmap={}
-for g,a,b in G: gmap[a]=g;gmap[b]=g
+for g,a,b in G:
+    for _q in range(a,b+1): gmap[_q]=g
 rep("const GMAP={39:'39-40',40:'39-40'};","const GMAP="+json.dumps({str(k):v for k,v in gmap.items()})+";")
+if any(b-a>1 for g,a,b in G):
+    s=s.replace("if(skipped)skip+=2; else wrong+=(2-got);","if(skipped)skip+=k.length; else wrong+=(k.length-got);")
+    s=s.replace("correct:got===2,key:k,marks:got,skip:skipped};","correct:got===k.length,key:k,marks:got,skip:skipped};")
+    s=s.replace("detail[q1]={user:u.join(', ')||'',correct:u.includes(k[0]),key:k,skip:skipped};","for(let qq=q1,ii=0;qq<=q2;qq++,ii++)detail[qq]={user:u.join(', ')||'',correct:u.includes(k[ii]),key:k,skip:skipped};")
+    s=s.replace("    detail[q2]={user:u.join(', ')||'',correct:u.includes(k[1]),key:k,skip:skipped};\n","")
+    s=s.replace("block.querySelectorAll('.multi-option.selected').length>=2)return","block.querySelectorAll('.multi-option.selected').length>=(+block.dataset.cap||2))return")
 rep("[['39-40',39,40]].forEach(","%s.forEach("%json.dumps(G))
 rep("[11,12,13,14,15,27,28,29,30].forEach(q=>{","%s.forEach(q=>{"%json.dumps(cfg['maps']))
 if STAND:
