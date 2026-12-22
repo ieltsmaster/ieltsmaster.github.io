@@ -27,6 +27,8 @@ reg('sport',[94])
 reg('book',[93])
 reg('brain',[95])
 reg('food',[98])
+reg('forest',[96,106]);reg('stage',[97,113,117,121]);reg('city',[99,102,105]);reg('mammoth',[100,104]);reg('brain',[101,111,112,119])
+reg('book',[103,107,109,120,125]);reg('sea',[108,115,116,123]);reg('food',[110,114,118]);reg('music',[122,124])
 def hsv(h,s,v):return tuple(int(c*255) for c in colorsys.hsv_to_rgb(h%1,s,v))
 def grad(top,bot):
     im=Image.new('RGB',(W,H));d=ImageDraw.Draw(im)
@@ -230,6 +232,7 @@ def title_wrap(d,txt,ft,mw):
     L.append(c);return L
 os.makedirs(R+'/cards/single',exist_ok=True)
 for n,title in items:
+    if os.path.exists(R+'/cards/single/test-%02d.jpg'%n) and not os.environ.get('ALL'):continue
     r=random.Random(n*131);im=SC[M.get(n,'city')](r).convert('RGBA')
     ov=Image.new('RGBA',(W,H),(0,0,0,0));od=ImageDraw.Draw(ov)
     for y in range(int(H*.58),H):od.line((0,y,W,y),fill=(8,15,35,int(240*((y-H*.58)/(H*.42))**1.0)))

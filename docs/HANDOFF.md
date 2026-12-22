@@ -120,3 +120,4 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Bottom nav: Agent before Settings (Settings far right). Done in tools/build_www.py + ORDER in app.js.
 - Agent welcome card redesigned + site-specific common-question chips + more site knowledge (agent.js siteKnowledge).
 - Writing feedback (app.js ~341/405 prompts + fbHTML): AI lists EVERY mistake (short spans, up to 40); fbHTML marks ALL occurrences in red (merged, whole-word). Model answer = the user's OWN essay improved (same ideas), band 7.0 if overall<=5.5, 7.5 if 6.0, 8.0 if >=6.5 (never <7); heading shows model_band.
+- Cards: tools/make_listening_cards.py -> www/listening/cards/test-NN.jpg; tools/make_cards.py now skips existing and has scenes for reading 96-125 (all 125 single cards exist). New reading test -> add reg(...) line + run make_cards.py.
