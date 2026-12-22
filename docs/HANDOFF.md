@@ -105,3 +105,4 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 
 ## RULE (user got angry twice): Listening transcript MUST be split per part
 - `TRANSCRIPTS` must have keys "1".."4", each part's lines in its own key (Detailed Report shows Part 1/2/3/4 separately). `tools/make_listening_n.py` now splits automatically at "Part N –" header lines and asserts 4 headers; `tools/check_listening_test.py` FAILS if not 4 parts. Tests 16–26 rebuilt + re-aligned (16,18,19,20). Never ship a listening test without running the checker.
+- align_transcripts.py v2 (syllable-rate DP on pause onsets) re-run on tests 1-16,18-20 (tests 1,2,8,9 keep older times: no window match). No offline speech-recognition available, so exact (100%) sync can't be guaranteed or verified without listening; user reports off lines → fix by hand.

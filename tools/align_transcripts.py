@@ -88,31 +88,34 @@ def align_lines(lines,db,mask,runs,MIN=None):
             for i,e in zip(idx,est):new[i]=e
             continue
         cand=np.array(cand)
-        # DP monotone assignment (strictly increasing onsets) minimising |onset-estimate|; lines may share by moving to the next onset
         n=len(idx);m=len(cand)
-        INF=1e18
-        cost=np.full((n,m),INF);back=np.zeros((n,m),dtype=int)
-        for j in range(m):cost[0,j]=abs(cand[j]-est[0])
-        for i in range(1,n):
-            best=INF;bj=-1
-            for j in range(m):
-                # best over previous < j
-                if j>0 and cost[i-1,j-1]<best:best=cost[i-1,j-1];bj=j-1
-                if j>0 and False:pass
-                if bj>=0:
-                    cost[i,j]=best+abs(cand[j]-est[i]);back[i,j]=bj
-            # running min needs full prefix min:
-            pm=INF;pj=-1
-            for j in range(m):
-                if j>0 and cost[i-1,j-1]<pm:pm=cost[i-1,j-1];pj=j-1
-                if pj>=0:cost[i,j]=pm+abs(cand[j]-est[i]);back[i,j]=pj
         if n>m:
             for i,e in zip(idx,est):new[i]=e
             continue
-        j=int(np.argmin(cost[n-1]));pick=[0]*n
-        if cost[n-1,j]>=INF:
+        # v2: choose strictly increasing onsets so every line's voiced duration matches its syllable count at the window's speaking rate
+        syl=[max(1,len(re.findall(r'[aeiouy]+',lines[i][1].lower()))+len(re.findall(r'\d',lines[i][1]))*2) for i in idx]
+        rate=total/sum(syl)                      # voiced seconds per syllable
+        cv=np.concatenate([[0],np.cumsum(mask[fa:fb])*T])   # voiced time up to frame
+        def V(t):
+            k=int(round((t-a)/T));return cv[min(max(k,0),len(cv)-1)]
+        Vc=np.array([V(x) for x in cand]);Vend=cv[-1]
+        INF=1e18
+        cost=np.full((n,m),INF);back=np.zeros((n,m),dtype=int)
+        # line 0 must start near the window start (first onsets)
+        for j in range(m):cost[0,j]=abs(Vc[j])*2
+        for i in range(1,n):
+            exp=syl[i-1]*rate
+            # cost[i,j]=min_k<j cost[i-1,k]+|(Vc[j]-Vc[k])-exp|*(1+0.0)
+            for j in range(1,m):
+                prev=cost[i-1,:j]+np.abs((Vc[j]-Vc[:j])-exp)
+                k=int(np.argmin(prev));cost[i,j]=prev[k];back[i,j]=k
+        lastexp=syl[-1]*rate
+        fin=cost[n-1]+np.abs((Vend-Vc)-lastexp)
+        j=int(np.argmin(fin))
+        if fin[j]>=INF:
             for i,e in zip(idx,est):new[i]=e
             continue
+        pick=[0]*n
         for i in range(n-1,-1,-1):
             pick[i]=j;j=back[i,j]
         for i,p in zip(idx,pick):new[i]=float(cand[p])
