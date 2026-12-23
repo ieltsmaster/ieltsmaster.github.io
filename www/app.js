@@ -244,12 +244,15 @@ function rListHome(){
  var R=function(a,b){var o=[];for(var i=a;i<=b;i++)o.push(i);return o};
  var C=[['new','Recent Exam Listening','Real recent exam Listening tests · coming soon',[],'#2563EB','#7C3AED','🔥'],['mock','Mock Test Listening','Listening tests 1–27 · used to build Full Mock Tests',R(1,27),'#0F766E','#14B8A6','🏆'],['actual','IELTS Recent Actual Tests Academic','Actual-test style · every part has its own audio',[101,102],'#C2410C','#F59E0B','📘']];
  s.innerHTML='<div class="in wide">'+head('Listening','Choose a collection')+'<div style="display:flex;flex-direction:column;gap:14px;margin-top:12px">'+C.map(function(c){var tot=c[3].length,d=cnt(c[3]),pc=tot?Math.round(d*100/tot):0;
-  return '<div class="lcat" data-t="'+c[0]+'" style="cursor:pointer;background:var(--cd,#fff);border:1px solid var(--ln,#E2E8F0);border-radius:20px;padding:16px 16px 14px;position:relative;overflow:hidden;box-shadow:0 4px 16px rgba(15,23,42,.06)"><div style="position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,'+c[4]+','+c[5]+')"></div>'+
-  '<div style="display:flex;align-items:center;gap:12px;padding-left:6px"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,'+c[4]+','+c[5]+');display:flex;align-items:center;justify-content:center;font-size:22px;flex:none">'+c[6]+'</div><div style="min-width:0"><div style="font-size:17px;font-weight:900;line-height:1.25">'+c[1]+'</div><div style="font-size:12.5px;opacity:.7;margin-top:2px;line-height:1.4">'+c[2]+'</div></div></div>'+
-  '<div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px 6px;font-size:13px;font-weight:700"><span>🎧 '+tot+' tests</span><span style="color:'+c[4]+'">'+d+' / '+tot+' completed · '+pc+'%</span></div>'+
-  '<div style="height:9px;border-radius:99px;background:rgba(100,116,139,.18);margin-left:6px;overflow:hidden"><div style="height:100%;width:'+pc+'%;border-radius:99px;background:linear-gradient(90deg,'+c[4]+','+c[5]+')"></div></div>'+
-  '<div style="text-align:right;margin-top:10px;font-size:13px;font-weight:800;color:'+c[4]+'">Open →</div></div>'}).join('')+'</div></div>';wireBack(s);
- $$('.lcat',s).forEach(function(r){r.onclick=function(){ltab=r.dataset.t;rListening()}});
+  var B='#2563EB',ic='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="'+B+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5" fill="'+B+'22"/><rect x="17" y="14" width="4" height="6" rx="1.5" fill="'+B+'22"/><path d="M10 12.5v3M12 10.5v7M14 12.5v3"/></svg>';
+  return '<div class="lcat" style="background:var(--cd,#fff);border:1px solid var(--ln,#E2E8F0);border-radius:20px;padding:18px;box-shadow:0 2px 10px rgba(15,23,42,.06)">'+
+  '<div style="display:flex;justify-content:space-between;align-items:center"><span style="display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:12px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1D4ED8;font-weight:800;font-size:14px">'+ic+'Listening Test</span><span style="font-size:14px;font-weight:700;opacity:.6">'+tot+' tests</span></div>'+
+  '<div style="font-size:20px;font-weight:900;line-height:1.25;margin:14px 0 4px">'+c[1]+'</div><div style="font-size:13px;opacity:.65;line-height:1.4">'+c[2]+'</div>'+
+  '<div style="display:flex;justify-content:space-between;margin:16px 0 8px;font-size:14px;font-weight:700"><span style="opacity:.6">Progress</span><span>'+pc+'%</span></div>'+
+  '<div style="height:9px;border-radius:99px;background:#DBEAFE;overflow:hidden"><div style="height:100%;width:'+pc+'%;background:'+B+';border-radius:99px"></div></div>'+
+  '<div style="font-size:12.5px;opacity:.6;margin:6px 0 14px">'+d+' / '+tot+' completed</div>'+
+  '<button class="lopen" data-t="'+c[0]+'" style="width:100%;padding:14px;border:0;border-radius:12px;background:'+B+';color:#fff;font-size:16px;font-weight:800;cursor:pointer">Open</button></div>'}).join('')+'</div></div>';wireBack(s);
+ $$('.lopen',s).forEach(function(r){r.onclick=function(){ltab=r.dataset.t;rListening()}});
 }
 function rListening(){
  if(!ltab)return rListHome();

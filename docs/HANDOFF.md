@@ -143,3 +143,4 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 ## Dec 23: Listening cards
 - Mock Test Listening = tests 1-27; Recent Exam Listening card empty (user will upload real recent-exam tests). sw cache im-v138.
 - PAUSED: audio-script narrator-line sync + green bar check. Remind user.
+- Listening home cards redesigned (white/blue, Open button only, headphone logo). sw im-v139
