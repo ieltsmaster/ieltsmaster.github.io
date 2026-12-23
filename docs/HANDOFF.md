@@ -139,3 +139,7 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 ## PAUSED (user asked, remind him!): Audio-script sync
 - (1) The green left bar in Detailed Report script still shows on the user's phone (cached old version? verify after refresh; patch_script.py removes it). (2) Highlight drifts: transcript lacks the narrator/instruction speech ("look at the questions…", "you now have one minute…", "now listen") that the audio really contains, but the aligner/highlight treats time as if it were missing -> add those narrator lines to every transcript (or model silent gaps) then re-align. User will give the go-ahead later.
 - Listening home cards: no images, progress bar (completed/total) per collection; card names: Recent Exam Listening / Mock Test Listening / IELTS Recent Actual Tests Academic.
+
+## Dec 23: Listening cards
+- Mock Test Listening = tests 1-27; Recent Exam Listening card empty (user will upload real recent-exam tests). sw cache im-v138.
+- PAUSED: audio-script narrator-line sync + green bar check. Remind user.
