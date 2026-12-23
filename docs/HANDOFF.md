@@ -144,3 +144,4 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Mock Test Listening = tests 1-27; Recent Exam Listening card empty (user will upload real recent-exam tests). sw cache im-v138.
 - PAUSED: audio-script narrator-line sync + green bar check. Remind user.
 - Listening home cards redesigned (white/blue, Open button only, headphone logo). sw im-v139
+- Dec 23: 110 Active Listening tests (user zip) in www/listening/active/test-001..110.html (audio via remote URLs inside files, untouched). Keys lis:201..310; names table ACT in app.js; admin list added. Home card 'Active Listening Test' (old Recent Exam). sw im-v140. Verified: 110 load, no dup, 40 answers each. Locked by default; open via Admin.
