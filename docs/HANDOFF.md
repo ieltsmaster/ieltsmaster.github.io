@@ -135,3 +135,7 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Tests 21-27: `tools/fix_user_evidence.py N` rewrites clean transcript (no escaped HTML, 4 parts) + evidence from the user's own HTML marks; then build_listening_spec N.
 - `tools/align_voiced.py N`: anchors long silences (check time) to cue lines + voiced-time mapping. Agrees with the older aligner within ~1-2 s median on tests 2,9,16,19,21 -> used for 1,2,8,17,22-27. Not verifiable by ear here.
 - All 27 audio files exist (Test 1..27.mp3).
+
+## PAUSED (user asked, remind him!): Audio-script sync
+- (1) The green left bar in Detailed Report script still shows on the user's phone (cached old version? verify after refresh; patch_script.py removes it). (2) Highlight drifts: transcript lacks the narrator/instruction speech ("look at the questions…", "you now have one minute…", "now listen") that the audio really contains, but the aligner/highlight treats time as if it were missing -> add those narrator lines to every transcript (or model silent gaps) then re-align. User will give the go-ahead later.
+- Listening home cards: no images, progress bar (completed/total) per collection; card names: Recent Exam Listening / Mock Test Listening / IELTS Recent Actual Tests Academic.

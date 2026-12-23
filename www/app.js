@@ -238,9 +238,18 @@ var ltab=null;
 var LDATE=function(n){return n<=15?'October 2026':n<=20?'September 2026':n<=22?'September 2026':n<=26?'August 2026':'July 2026'};
 var LGRAD=[['#0F766E','#2DD4BF'],['#1D4ED8','#60A5FA'],['#7C3AED','#A78BFA'],['#BE185D','#F472B6'],['#C2410C','#FB923C'],['#0369A1','#38BDF8']];
 function rListHome(){
- var s=$('#s-sub'),C=[['new','Recent Exam Tests','12 tests · Listening 16–27','listening/cards/cat-recent.jpg'],['mock','Mock Tests','15 tests · part of Full Mock Tests','listening/cards/cat-mock.jpg'],['actual','IELTS Recent Actual Tests Academic','Part-by-part audio · more coming','listening/cards/cat-actual.jpg']];
- s.innerHTML='<div class="in wide">'+head('Listening','Choose a collection')+'<div style="display:flex;flex-direction:column;gap:14px;margin-top:12px">'+C.map(function(c){return '<div class="rcard" data-t="'+c[0]+'"><div class="rimg" style="background-image:url('+c[3]+')"></div><div class="rbody"><h3>'+c[1]+'</h3><div class="rtm">'+c[2]+'</div><button class="btn f" type="button">Open →</button></div></div>'}).join('')+'</div></div>';wireBack(s);
- $$('.rcard',s).forEach(function(r){r.onclick=function(){ltab=r.dataset.t;rListening()}});
+ var s=$('#s-sub'),done={};
+ hist().forEach(function(h){if(h.mod==='Listening'&&h.file){var m=/test-(\d+)\.html/.exec(h.file);if(m)done[+m[1]]=1}});
+ function cnt(arr){return arr.filter(function(n){return done[n]}).length}
+ var R=function(a,b){var o=[];for(var i=a;i<=b;i++)o.push(i);return o};
+ var C=[['new','Recent Exam Listening','Latest exam-style tests, kept separate from the Mock Tests',R(16,27),'#2563EB','#7C3AED','🔥'],['mock','Mock Test Listening','The Listening tests of Full Mock Tests 1–15',R(1,15),'#0F766E','#14B8A6','🏆'],['actual','IELTS Recent Actual Tests Academic','Actual-test style · every part has its own audio',[101,102],'#C2410C','#F59E0B','📘']];
+ s.innerHTML='<div class="in wide">'+head('Listening','Choose a collection')+'<div style="display:flex;flex-direction:column;gap:14px;margin-top:12px">'+C.map(function(c){var tot=c[3].length,d=cnt(c[3]),pc=tot?Math.round(d*100/tot):0;
+  return '<div class="lcat" data-t="'+c[0]+'" style="cursor:pointer;background:var(--cd,#fff);border:1px solid var(--ln,#E2E8F0);border-radius:20px;padding:16px 16px 14px;position:relative;overflow:hidden;box-shadow:0 4px 16px rgba(15,23,42,.06)"><div style="position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,'+c[4]+','+c[5]+')"></div>'+
+  '<div style="display:flex;align-items:center;gap:12px;padding-left:6px"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,'+c[4]+','+c[5]+');display:flex;align-items:center;justify-content:center;font-size:22px;flex:none">'+c[6]+'</div><div style="min-width:0"><div style="font-size:17px;font-weight:900;line-height:1.25">'+c[1]+'</div><div style="font-size:12.5px;opacity:.7;margin-top:2px;line-height:1.4">'+c[2]+'</div></div></div>'+
+  '<div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px 6px;font-size:13px;font-weight:700"><span>🎧 '+tot+' tests</span><span style="color:'+c[4]+'">'+d+' / '+tot+' completed · '+pc+'%</span></div>'+
+  '<div style="height:9px;border-radius:99px;background:rgba(100,116,139,.18);margin-left:6px;overflow:hidden"><div style="height:100%;width:'+pc+'%;border-radius:99px;background:linear-gradient(90deg,'+c[4]+','+c[5]+')"></div></div>'+
+  '<div style="text-align:right;margin-top:10px;font-size:13px;font-weight:800;color:'+c[4]+'">Open →</div></div>'}).join('')+'</div></div>';wireBack(s);
+ $$('.lcat',s).forEach(function(r){r.onclick=function(){ltab=r.dataset.t;rListening()}});
 }
 function rListening(){
  if(!ltab)return rListHome();
