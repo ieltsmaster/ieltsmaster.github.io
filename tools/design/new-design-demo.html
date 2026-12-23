@@ -1,0 +1,249 @@
+<title>IELTS Master sunrise</title>
+<meta name="claude:search" content="Interactive demo of a redesigned IELTS practice app. Tap through Home, Learn, Practice (Listening, Reading, Writing, Speaking collections and test lists), Progress, Agent chat and Settings. Design direction: bright white with orange accent and navy ink, illustrated mascot, full marketing website plus app.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--page:#FCEBDD;--bg:#FFFFFF;--card:#FFFFFF;--nav:#FFFFFF;--ink:#14213D;--mute:#5E6A82;--line:#F0E1D5;--acc:#F26B1D;--onacc:#fff;--acc2:#14213D;--accs:#FFEBDD;--tile:#FFE3CE;--herobg:#FFF3E9;--band:#FFF8F2;--footbg:#14213D;--track:#F5E6DA;--ok:#0F8A5F;--oks:#E1F5EC;--hero:#F26B1D;--onhero:#fff;--ringc:#fff;--ringtrack:rgba(255,255,255,.3);--r:20px;--r2:14px;--sh:0 6px 20px rgba(20,33,61,.07);--disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Plus Jakarta Sans',system-ui,sans-serif;--dt:-.02em;--dw:800;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}body.isapp,body.isapp html{height:100%}
+body{background:var(--page);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px));-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+svg{display:block}
+.stage{height:100vh;display:flex;justify-content:center;align-items:center}
+.app{position:relative;width:100%;max-width:430px;height:100%;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:520px){.stage{padding:20px}.app{height:min(880px,100%);border-radius:34px;box-shadow:0 30px 80px rgba(0,0,0,.28),0 0 0 1px var(--line)}}
+.scroll{flex:1;overflow-y:auto;padding:18px max(16px,env(safe-area-inset-left,0px)) 28px max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;gap:12px;padding:14px 16px 6px}
+.top h1{font-family:var(--disp);font-size:22px;line-height:1.15;letter-spacing:var(--dt);font-weight:var(--dw)}
+.top small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.ib{width:40px;height:40px;border-radius:var(--r2);border:1px solid var(--line);display:grid;place-items:center;background:var(--card);flex:none}
+.nav{display:flex;border-top:1px solid var(--line);background:var(--nav);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--mute);padding:6px 0;border-radius:12px}
+.nav button.on{color:var(--acc)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{font-family:var(--disp);font-size:18px;letter-spacing:var(--dt);font-weight:var(--dw)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 10px}
+.sec a{font-size:13px;color:var(--acc);font-weight:600;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;background:var(--accs);color:var(--acc);font-size:12.5px;font-weight:700}
+.btn{display:block;width:100%;text-align:center;padding:13px;border-radius:var(--r2);background:var(--acc);color:var(--onacc);font-weight:700;font-size:15px}
+.btn.o{background:none;border:1.5px solid var(--acc);color:var(--acc)}
+.bar{height:8px;border-radius:9px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.row{display:flex;align-items:center;gap:12px}.sp{flex:1;min-width:0}
+.mute{color:var(--mute)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.skill{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;cursor:pointer}.skill .art{margin:-2px auto 0}
+.ico{width:38px;height:38px;border-radius:var(--r2);background:var(--accs);color:var(--acc);display:grid;place-items:center;flex:none}
+.skill b{font-size:15px;display:block}.skill span{font-size:12.5px;color:var(--mute)}
+.list>*+*{margin-top:10px}
+.li{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer}
+.li b{display:block;font-size:14.5px}.li span.s{font-size:12.5px;color:var(--mute)}
+.pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--accs);color:var(--acc);white-space:nowrap}
+.pill.g{background:var(--oks);color:var(--ok)}.pill.l{background:var(--track);color:var(--mute)}
+.coll .tag{margin-bottom:12px}.coll h3{font-family:var(--disp);font-size:20px;line-height:1.25;letter-spacing:var(--dt);font-weight:var(--dw)}
+.coll p{font-size:13px;color:var(--mute);margin:4px 0 14px}
+.coll .m{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:7px}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.seg button{padding:7px 13px;border-radius:99px;border:1px solid var(--line);font-size:13px;font-weight:600;white-space:nowrap;background:var(--card);color:var(--mute)}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.hero{border-radius:var(--r);padding:20px;background:var(--hero);color:var(--onhero);position:relative;overflow:hidden}
+.hero h2{font-size:24px;line-height:1.2;margin:6px 0 14px}
+.hero .btn{background:var(--onhero);color:var(--hero);width:auto;display:inline-block;padding:11px 20px}
+.ring{width:84px;height:84px;flex:none}
+.sheet{position:absolute;inset:0;background:rgba(10,14,24,.5);display:flex;align-items:flex-end;z-index:20;animation:f .18s}
+.sheet>div{background:var(--bg);width:100%;border-radius:var(--r) var(--r) 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));animation:u .22s}
+@keyframes f{from{opacity:0}}@keyframes u{from{transform:translateY(30px)}}
+.mode{border:1.5px solid var(--line);border-radius:var(--r2);padding:12px 14px;margin-top:10px;cursor:pointer;background:var(--card)}
+.mode.on{border-color:var(--acc);background:var(--accs)}.mode b{display:block}.mode span{font-size:12.5px;color:var(--mute)}
+.chat{display:flex;flex-direction:column;gap:10px}
+.msg{max-width:84%;padding:11px 14px;border-radius:var(--r2);font-size:14.5px;white-space:pre-wrap}
+.msg.a{background:var(--card);border:1px solid var(--line);align-self:flex-start}
+.msg.u{background:var(--acc);color:var(--onacc);align-self:flex-end}
+.compose{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--nav)}
+.compose input{flex:1;min-width:0;border:1px solid var(--line);border-radius:99px;padding:11px 16px;font:inherit;background:var(--card);color:var(--ink);outline:none}
+.compose input:focus-visible,.btn:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.send{width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;flex:none}
+.tg{width:46px;height:28px;border-radius:99px;background:var(--track);position:relative;flex:none;transition:.15s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tg.on{background:var(--acc)}.tg.on::after{left:21px}
+.av{width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:20px;flex:none}
+.note{text-align:center;color:var(--mute);font-size:13px;padding:18px 12px 4px}
+.chart text{fill:var(--mute);font-size:10.5px;font-family:var(--body)}
+.hero .btn{color:#F26B1D}.btn{box-shadow:0 6px 14px rgba(242,107,29,.28)}.btn.o,.btn.lt{box-shadow:none}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:12px 10px;text-align:center}.stat b{display:block;font-family:var(--disp);font-size:24px;line-height:1.1}.stat span{font-size:11.5px;color:var(--mute);font-weight:600}
+.hero2{display:flex;align-items:center;gap:6px;padding:18px 8px 18px 18px;overflow:hidden}.hero2 .owl{width:112px;flex:none;margin:-6px -4px -10px 0;animation:none}.hero2 h2{font-size:21px;margin:4px 0 6px}.hero2 .bar{background:rgba(255,255,255,.28);margin:0 0 14px}.hero2 .bar i{background:#fff}
+.mod2{padding:12px 12px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}.mod2 .art{margin:0 auto -2px}.mod2 b{font-family:var(--disp);font-size:16px}.mod2 span{font-size:12px;color:var(--mute);margin-bottom:10px}.mod2 .btn{padding:10px;font-size:14px}
+.ban{display:flex;align-items:center;gap:12px;padding:16px;border-radius:var(--r);color:#fff;background:linear-gradient(120deg,#14213D,#2A3F7A);position:relative;overflow:hidden}.ban .art{flex:none}.ban h3{font-family:var(--disp);font-size:18px;line-height:1.2}.ban p{font-size:12.5px;opacity:.8;margin:3px 0 10px}.ban .btn{display:inline-block;width:auto;padding:9px 16px;font-size:13.5px}.ban.o{background:linear-gradient(120deg,#F26B1D,#FF9A55)}.ban.o .btn{background:#fff;color:#F26B1D}.ban .btn{background:#F26B1D}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tc{padding:0;overflow:hidden;display:flex;flex-direction:column}.tc .th{position:relative;background:var(--tile);display:grid;place-items:center;padding:10px 0 4px}.tc .th .bd{position:absolute;top:8px;left:8px}.tc .tb{padding:12px;display:flex;flex-direction:column;gap:3px;flex:1}.tc b{font-size:14px;line-height:1.25}.tc span{font-size:12px;color:var(--mute)}.tc .btn{margin:10px 12px 12px;padding:10px;font-size:14px;width:auto}.tc .btn.lk{background:var(--track);color:var(--mute)}
+.pill.br{background:var(--acc);color:#fff}.academy{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ac{padding:12px 12px 14px;display:flex;flex-direction:column;gap:2px;cursor:pointer}.ac .th{border-radius:var(--r2);display:grid;place-items:center;padding:6px 0;margin-bottom:8px}.ac b{font-family:var(--disp);font-size:15px}.ac span{font-size:12px;color:var(--mute)}
+.wel{text-align:center;padding:18px}.wel .owl{width:120px;margin:0 auto;animation:none}.wel h2{margin:4px 0}.wel .seg{justify-content:center;flex-wrap:wrap;overflow:visible}
+.big4{display:grid;gap:12px}.big4 .card{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 8px;cursor:pointer}
+.sm3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.k1{fill:var(--k1)}.k2{fill:var(--k2)}.kt{fill:var(--kt)}.ks1{stroke:var(--k1)}.ks2{stroke:var(--k2)}
+.mod2{position:relative;border:0;background:var(--kt);box-shadow:none;padding:14px 12px 14px;min-height:196px;overflow:hidden}
+.mod2 .art{margin:-2px auto 2px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.08))}.mod2 b{font-size:17px}.mod2 span{color:#3b4660}
+.mod2 .btn{background:var(--k1);box-shadow:none;border-radius:99px;margin-top:auto}
+.tc .th{background:var(--kt);padding:14px 0 8px}.tc .btn{background:var(--k1);border-radius:99px;box-shadow:none}.tc .btn.lk{background:var(--track)}
+.ac .th{padding:10px 0}.big4 .card{background:var(--kt);border:0;box-shadow:none;padding:14px 16px 14px 10px}
+.ban{padding:20px 18px;border-radius:24px}.hero2{padding:22px 10px 22px 20px;border-radius:26px}.scroll{padding-top:12px}.sec{margin:28px 0 12px}
+.mod2:nth-child(odd){border-radius:26px 26px 26px 10px}.mod2:nth-child(even){border-radius:26px 10px 26px 26px}
+.f1{fill:var(--acc)}.f2{fill:var(--acc2)}.f3{fill:var(--tile)}.fw{fill:#fff}.fi{fill:var(--ink)}.s1{stroke:var(--acc)}.s2{stroke:var(--acc2)}.si{stroke:var(--ink)}
+.switch{position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.switch button{padding:7px 16px;border-radius:99px;font-size:13px;font-weight:700;color:var(--mute)}.switch button.on{background:var(--acc);color:var(--onacc)}
+body.isapp .stage{padding-top:52px}
+@media(min-width:520px){body.isapp .stage{padding-top:60px}body.isapp .app{height:min(840px,100%)}}
+#site{background:var(--bg);color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.lh{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding-top:max(0px,env(safe-area-inset-top,0px))}
+.lhi{display:flex;justify-content:space-between;align-items:center;padding-top:10px;padding-bottom:10px;margin-top:44px}
+.lh{padding-top:0}.lhi{margin-top:0;padding-top:54px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:var(--dw);font-size:19px}
+.lm{width:34px;height:34px;border-radius:var(--r2);background:var(--acc);color:var(--onacc);display:grid;place-items:center}
+.btn.sm{display:inline-block;width:auto;padding:9px 18px;font-size:14px}.btn.lt{background:#fff;color:var(--acc);width:auto;display:inline-block;padding:14px 26px}
+a.btn{text-decoration:none;display:inline-block;width:auto}
+.lhero{background:var(--herobg);padding:34px 0 20px}
+.lhg{display:grid;gap:26px;align-items:center}
+.badge{display:inline-block;padding:6px 13px;border-radius:99px;background:var(--accs);color:var(--acc);font-weight:700;font-size:13px}
+.badge.pop{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--acc2);color:#fff}
+.big{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(32px,5.4vw,56px);line-height:1.08;letter-spacing:var(--dt);margin:14px 0;text-wrap:balance}
+.lead{font-size:17px;color:var(--mute);max-width:520px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.ctas .btn{padding:14px 26px;width:auto;display:inline-block}
+.trust{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:14px}.trust b{color:var(--ink);font-family:var(--disp);font-size:18px}
+.heroart{position:relative;max-width:380px;margin:0 auto;width:100%}.owl{width:100%;height:auto}
+.fc{position:absolute;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 10px 26px rgba(0,0,0,.12);font-size:13px;font-weight:700;color:var(--ink)}
+.fc b{font-family:var(--disp);font-size:18px;display:block;line-height:1}.fc span{color:var(--mute);font-weight:600}
+.fc.c1{top:6%;left:-2%;flex-direction:column;align-items:flex-start;gap:2px}.fc.c2{top:42%;right:-2%;color:var(--acc)}.fc.c3{bottom:6%;left:2%;color:var(--acc)}
+.ls{padding-top:46px;padding-bottom:46px}.band{background:var(--band)}
+.shead{text-align:center;margin-bottom:26px}.shead .eyebrow{color:var(--acc)}.h2{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(26px,3.6vw,38px);line-height:1.15;letter-spacing:var(--dt);margin-top:6px;text-wrap:balance}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.mc{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px}.mc h3,.ft h3,.st h3,.pl h3{font-family:var(--disp);font-size:19px;font-weight:var(--dw)}.mc .btn{margin-top:10px}
+.ft{display:flex;flex-direction:column;gap:10px;padding:22px}.ft .ico{width:46px;height:46px}
+.st{padding:24px;display:flex;flex-direction:column;gap:8px}.num{width:42px;height:42px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:19px}
+.pl{position:relative;padding:28px 22px;display:flex;flex-direction:column;gap:6px}.pl.hot{border:2px solid var(--acc);box-shadow:0 14px 40px rgba(0,0,0,.12)}
+.price{font-family:var(--disp);font-size:44px;font-weight:800;line-height:1.1}.price span{font-size:15px;color:var(--mute);margin-right:6px;font-weight:600}
+.pl ul{list-style:none;padding:0;margin:14px 0 18px;display:flex;flex-direction:column;gap:9px;flex:1}.pl li{padding-left:26px;position:relative;font-size:14.5px}
+.pl li::before{content:"";position:absolute;left:2px;top:4px;width:12px;height:7px;border-left:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(-45deg)}
+.cmp{padding:6px 0;max-width:760px;margin:0 auto;overflow:hidden}.ch,.cr{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;padding:14px 18px;align-items:center;font-size:14.5px}
+.cr{border-top:1px solid var(--line)}.ch{font-family:var(--disp)}.us{color:var(--acc)}.cr b.us{font-family:var(--body)}
+.rv{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.rc{flex:0 0 min(340px,84%);scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;padding:22px}.stars{color:var(--acc2);letter-spacing:3px;font-size:17px}
+.av.sm{width:40px;height:40px;font-size:16px}
+.faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px}.fq{padding:0}.fq button{display:flex;justify-content:space-between;gap:12px;width:100%;padding:16px 18px;font-size:15.5px}.fq button span{color:var(--acc);font-size:22px;line-height:1}.fq p{padding:0 18px 16px}
+.cta{background:var(--hero);color:var(--onhero);border-radius:calc(var(--r) + 6px);padding:34px 26px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-bottom:46px}
+.foot{background:var(--footbg);color:#E9EDF5;padding:40px 0 22px}.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}.fg a,.fg b{display:block;margin-bottom:9px;font-size:14.5px}.fg a{opacity:.75;cursor:pointer}
+.copy{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;opacity:.6}
+.help{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.28);z-index:40}
+body.isapp .help{display:none}
+@media(min-width:860px){.lhg{grid-template-columns:1.1fr .9fr}.lhero{padding:56px 0 40px}.lhi{padding-top:54px}}
+@media(max-width:560px){.fg{grid-template-columns:1fr}.ch,.cr{grid-template-columns:1.2fr .9fr .9fr;padding:12px;font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.owl{animation:fl 5s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-6px)}}}
+
+</style>
+<div class="switch" role="tablist"><button data-view="site" id="vs">Website</button><button data-view="app" id="va">App</button></div><div id="site"></div><div class="stage" id="stage"><div class="app" id="app"></div></div>
+<script>
+const I={
+home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+learn:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/>',
+practice:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+progress:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
+agent:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/>',
+settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+Listening:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+Reading:'<path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/>',
+Writing:'<path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"/><path d="M13.5 7.5l3 3"/>',
+Speaking:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',send:'<path d="M5 12l14-7-5 14-2.5-5.5z"/>',chev:'<path d="M9 5l7 7-7 7"/>',
+clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+mock:'<path d="M7 3h10v4a5 5 0 0 1-10 0z"/><path d="M12 12v4M8 20h8M10 16h4"/>',star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/>',help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.1"/>'};
+const ic=(n,s=22,w=1.8)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[n]||''}</svg>`;
+const $=s=>document.querySelector(s);
+const S={tab:'home',stack:[],mod:null,coll:null,sub:null,chat:[{r:'a',t:'Hello! I am your IELTS Master assistant. Ask me about the app, your band score, or how to prepare.'}],dark:false,tg:{n:true,s:true,w:false}};
+const MODS={Listening:{d:'4 parts · 40 questions',c:[['Mock Test Listening','Tests 1–27 · used to build Full Mocks',27,6],['Practice Listening Test','110 tests · Cambridge, Collins and more',110,14],['Recent Actual Tests','Every part has its own audio',2,0]]},
+Reading:{d:'3 passages · 60 minutes',c:[['Full Tests','Complete 3-passage tests',11,3],['Single Tests','One passage at a time',125,22]]},
+Writing:{d:'Task 1 and Task 2 with AI feedback',c:[['Recent Exam Writing','100 real exam questions',100,9],['Mock Test Writing','Task 1 + 2 of each Full Mock',15,2],['Practice Writing','Cambridge questions',60,11]]},
+Speaking:{d:'Parts 1, 2 and 3',c:[['Speaking Practice','Cue cards and follow-ups',80,5]]}};
+const TESTS=[['Cambridge IELTS 19 · Test 1','Free',0,7.5],['Cambridge IELTS 19 · Test 2','Free',0,null],['Cambridge IELTS 18 · Test 4','Prime',0,null],['Collins Practice Tests · Test 2','Prime',0,null],['Practice Tests Plus 3 · Test 5','Locked',1,null],['Recent Actual Test 6 · Test 3','Locked',1,null]];
+const HIST=[['Listening · Cambridge 19 Test 1',7.5,'Today'],['Reading · Full Test 4',7.0,'Yesterday'],['Writing · Task 2',6.5,'Mon'],['Listening · Mock 3',7.0,'Sun']];
+function ring(p){const r=34,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" fill="none" stroke="var(--ringtrack)" stroke-width="8"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="var(--ringc)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" style="font:700 17px var(--disp);fill:var(--onhero)">${p}%</text></svg>`}
+
+const ART={
+Listening:'<circle cx="80" cy="68" r="54" class="kt"/><circle cx="32" cy="30" r="5" class="k2"/><circle cx="132" cy="22" r="3.5" class="k1"/><path d="M28 78V62a52 52 0 0 1 104 0v16" fill="none" class="ks2" stroke-width="9" stroke-linecap="round"/><rect x="18" y="70" width="26" height="42" rx="13" class="k1"/><rect x="116" y="70" width="26" height="42" rx="13" class="k1"/><circle cx="31" cy="91" r="5" class="fw"/><circle cx="129" cy="91" r="5" class="fw"/><path d="M62 54q18-14 36 0M68 66q12-9 24 0M74 78q6-4 12 0" fill="none" class="ks1" stroke-width="5" stroke-linecap="round"/><g class="k2"><circle cx="142" cy="46" r="4.5"/><path d="M146 46V30l8 3"/></g>',
+Reading:'<circle cx="80" cy="68" r="54" class="kt"/><path d="M80 46C62 34 38 36 24 44v54c14-8 38-10 56 2z" fill="#fff"/><path d="M80 46c18-12 42-10 56-2v54c-14-8-38-10-56 2z" class="k1"/><path d="M80 46v54" stroke="#00000022" stroke-width="3"/><path d="M34 58h34M34 70h34M34 82h24" stroke="#c9ced8" stroke-width="4" stroke-linecap="round"/><path d="M92 58h34M92 70h34M92 82h24" stroke="#ffffffcc" stroke-width="4" stroke-linecap="round"/><path d="M112 40v24l7-5 7 5V42z" class="k2"/><path d="M134 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" class="k2"/><circle cx="22" cy="30" r="4" class="k1"/><rect x="26" y="102" width="108" height="10" rx="5" class="k2" opacity=".9"/>',
+Writing:'<circle cx="80" cy="68" r="54" class="kt"/><rect x="36" y="20" width="76" height="96" rx="10" fill="#fff"/><rect x="36" y="20" width="76" height="14" rx="7" class="k1"/><path d="M48 50h40M48 64h52M48 78h30" stroke="#c9ced8" stroke-width="4" stroke-linecap="round"/><path d="M48 94l6 6 12-12" fill="none" class="ks2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(38 118 78)"><rect x="108" y="30" width="16" height="64" rx="3" class="k2"/><path d="M108 94h16l-8 20z" fill="#FFD7A8"/><path d="M113 106h6l-3 8z" class="k1"/><rect x="108" y="30" width="16" height="9" rx="3" class="k1"/></g><path d="M138 24l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" class="k2"/>',
+Speaking:'<circle cx="80" cy="68" r="54" class="kt"/><rect x="62" y="22" width="36" height="58" rx="18" class="k1"/><path d="M68 40h24M68 50h24M68 60h24" stroke="#ffffff88" stroke-width="3" stroke-linecap="round"/><path d="M48 66a32 32 0 0 0 64 0M80 98v16M62 114h36" fill="none" class="ks2" stroke-width="7" stroke-linecap="round"/><path d="M110 28h30a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8h-10l-9 9v-9h-11a8 8 0 0 1-8-8V36a8 8 0 0 1 8-8z" class="k2"/><path d="M118 38h22M118 47h14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M14 52v12M22 44v28M30 50v16" stroke="var(--k1)" stroke-width="5" stroke-linecap="round"/>'};
+const SK={Listening:['#F26B1D','#14213D','#FFE3CE'],Reading:['#2F6BFF','#FFB020','#DCE8FF'],Writing:['#12A67A','#F26B1D','#D6F2E6'],Speaking:['#7A4DF0','#FF6B8A','#EADFFD']};
+const sk=m=>{const c=SK[m]||SK.Listening;return `--k1:${c[0]};--k2:${c[1]};--kt:${c[2]}`};
+const art=(k,w=120)=>`<svg class="art" viewBox="0 0 160 130" width="${w}" style="${sk(k)}" role="img" aria-label="${k}">${ART[k]}</svg>`;
+const OWL=`<svg class="owl" viewBox="0 0 260 260" role="img" aria-label="Study mascot"><ellipse cx="130" cy="236" rx="78" ry="12" fill="#000" opacity=".08"/><path d="M60 98c-8-30 6-58 34-66l12 18h48l12-18c28 8 42 36 34 66 10 40 0 98-70 98S50 138 60 98z" class="f1"/><ellipse cx="130" cy="150" rx="52" ry="58" class="f3"/><g class="fw"><circle cx="102" cy="96" r="25"/><circle cx="158" cy="96" r="25"/></g><circle cx="106" cy="98" r="11" class="fi"/><circle cx="154" cy="98" r="11" class="fi"/><circle cx="110" cy="94" r="4" fill="#fff"/><circle cx="158" cy="94" r="4" fill="#fff"/><path d="M118 116l12 16 12-16z" class="f2"/><path d="M52 90a78 78 0 0 1 156 0" fill="none" class="si" stroke-width="9" stroke-linecap="round"/><rect x="40" y="86" width="22" height="42" rx="11" class="f2"/><rect x="198" y="86" width="22" height="42" rx="11" class="f2"/><path d="M60 150c-22 8-26 36-10 52 14-6 22-30 10-52zM200 150c22 8 26 36 10 52-14-6-22-30-10-52z" class="f2" opacity=".85"/><path d="M104 196l-6 22M156 196l6 22" class="s2" stroke-width="7" stroke-linecap="round"/><g transform="translate(104 150) rotate(-6)"><rect width="52" height="38" rx="6" class="fw"/><path d="M8 12h36M8 22h36M8 31h22" stroke="#c9ced8" stroke-width="3" stroke-linecap="round"/></g></svg>`;
+const FEAT=[['Real exam interface','Timer, question palette and audio player that behave like the computer-delivered test.','practice'],['Instant band score','Every Listening and Reading answer is checked with correct answers and evidence.','progress'],['AI writing feedback','Mistakes marked in red and a model answer built from your own essay.','agent'],['Audio script with evidence','Read the script after the test and tap a line to replay that part.','Listening'],['Phone and desktop','The same tests on your phone, tablet or laptop, with progress synced.','home'],['Track your progress','See your band trend, strong skills and weak question types.','settings']];
+const PLANS=[['Free','0','Start now',['Free practice tests','Basic progress tracking','Writing feedback with daily limit'],0],['Prime 1 Month','499','per month',['All Listening, Reading and Writing tests','Unlimited AI feedback','Full mock tests'],0],['Prime 2 Months','799','+15 days free',['Everything in 1 Month','Priority support','Save 20%'],1]];
+const REV=[['Sample review','Daniel R.','Toronto, Canada','The mock tests feel like the real exam. My Listening score went from 6.0 to 7.5 in a month.'],['Sample review','Aisha M.','Manchester, UK','The Writing feedback shows exactly which sentences lose marks. The model answer is based on my own essay.'],['Sample review','Lucas P.','Sydney, Australia','I practise on my phone on the bus and review the audio script at night. Very easy to use.']];
+const FAQ=[['Is there a free plan?','Yes. Many tests are free. Prime unlocks every test and raises the AI feedback limit.'],['Which tests are included?','Listening, Reading, Writing and Speaking practice, plus full mock tests.'],['Does it work on my phone?','Yes. It works in any browser and as an Android app.'],['How is my band score calculated?','Listening and Reading use the official raw score to band conversion. Writing and Speaking use AI feedback.']];
+const CMP=[['Practice any time','Fixed class hours'],['Instant score and review','Wait for teacher feedback'],['Same price for all tests','Fees per batch'],['Unlimited retakes','Limited sessions'],['Works anywhere','Travel to the centre']];
+function landing(){return `<header class="lh"><div class="wrap lhi"><div class="logo"><span class="lm">${ic('Listening',20,2.2)}</span>IELTS Master</div><div class="row"><button class="btn sm" data-view="app">Log in</button></div></div></header>
+<section class="lhero"><div class="wrap lhg"><div><span class="badge">Computer-based IELTS practice</span><h1 class="big">Practise IELTS the way the real exam feels</h1><p class="lead">Full mock tests, Listening and Reading with instant band scores, and AI feedback for Writing. Built for students in Bangladesh.</p><div class="ctas"><button class="btn" data-view="app">Start free practice</button><a class="btn o" href="#plans">See plans</a></div><div class="trust"><span><b>137</b> Listening tests</span><span><b>136</b> Reading tests</span><span><b>100</b> Writing questions</span></div></div><div class="heroart">${OWL}<div class="fc c1"><b>Band 8.0</b><span>Listening</span></div><div class="fc c2">${ic('clock',18)}<span>29:40 left</span></div><div class="fc c3">${ic('agent',18)}<span>AI feedback ready</span></div></div></div></section>
+<section class="wrap ls"><div class="shead"><span class="eyebrow">Four skills</span><h2 class="h2">Everything you need in one place</h2></div><div class="g4">${Object.keys(MODS).map(m=>`<div class="card mc">${art(m,130)}<h3>${m}</h3><p class="mute">${MODS[m].d}</p><button class="btn o sm" data-view="app" data-mod2="${m}">Try ${m}</button></div>`).join('')}</div></section>
+<section class="band"><div class="wrap ls"><div class="shead"><span class="eyebrow">Why students choose us</span><h2 class="h2">Practice that matches the exam</h2></div><div class="g3">${FEAT.map(f=>`<div class="card ft"><div class="ico">${ic(f[2],22)}</div><h3>${f[0]}</h3><p class="mute">${f[1]}</p></div>`).join('')}</div></div></section>
+<section class="wrap ls"><div class="shead"><span class="eyebrow">How it works</span><h2 class="h2">Three steps to your target band</h2></div><div class="g3">${[['Create a free account','Sign up with email or Google. Your progress syncs on every device.'],['Take a test','Choose Practice mode to learn, or Exam mode with real timing.'],['Review and improve','Check answers with evidence, read the script and fix mistakes.']].map((s,i)=>`<div class="card st"><span class="num">${i+1}</span><h3>${s[0]}</h3><p class="mute">${s[1]}</p></div>`).join('')}</div></section>
+<section class="band" id="plans"><div class="wrap ls"><div class="shead"><span class="eyebrow">Plans</span><h2 class="h2">Choose how long you need</h2><p class="mute">Demo prices for the design preview.</p></div><div class="g3">${PLANS.map(p=>`<div class="card pl ${p[4]?'hot':''}">${p[4]?'<span class="badge pop">Most popular</span>':''}<h3>${p[0]}</h3><div class="price"><span>BDT</span>${p[1]}</div><div class="mute">${p[2]}</div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn ${p[4]?'':'o'}" data-view="app">${p[1]==='0'?'Start free':'Choose plan'}</button></div>`).join('')}</div></div></section>
+<section class="wrap ls"><div class="shead"><span class="eyebrow">Compare</span><h2 class="h2">Coaching centres vs IELTS Master</h2></div><div class="card cmp"><div class="ch"><span></span><b class="us">IELTS Master</b><b>Coaching centre</b></div>${CMP.map(c=>`<div class="cr"><span>${c[0]}</span><b class="us">Yes</b><span class="mute">${c[1]}</span></div>`).join('')}</div></section>
+<section class="band"><div class="wrap ls"><div class="shead"><span class="eyebrow">Testimonials</span><h2 class="h2">What students say</h2><p class="mute">Placeholder reviews for the design preview.</p></div><div class="rv">${REV.map(r=>`<div class="card rc"><div class="stars">★★★★★</div><p>${r[3]}</p><div class="row"><div class="av sm">${r[1][0]}</div><div><b>${r[1]}</b><span class="mute" style="display:block;font-size:13px">${r[2]}</span></div></div></div>`).join('')}</div></div></section>
+<section class="wrap ls"><div class="shead"><span class="eyebrow">FAQ</span><h2 class="h2">Common questions</h2></div><div class="faq">${FAQ.map((f,i)=>`<div class="card fq"><button data-faq="${i}"><b>${f[0]}</b><span>+</span></button><p class="mute" hidden>${f[1]}</p></div>`).join('')}</div></section>
+<section class="wrap"><div class="cta"><div><h2 class="h2" style="color:inherit">Ready for your first mock test?</h2><p style="opacity:.85;margin-top:6px">Create a free account and start in a minute.</p></div><button class="btn lt" data-view="app">Start free practice</button></div></section>
+<footer class="foot"><div class="wrap fg"><div><div class="logo"><span class="lm">${ic('Listening',20,2.2)}</span>IELTS Master</div><p style="opacity:.7;margin-top:10px;max-width:280px">Official-style IELTS practice platform for Listening, Reading, Writing and Speaking.</p></div><div><b>Product</b><a>Mock tests</a><a>Practice</a><a>Pricing</a></div><div><b>Support</b><a>Help centre</a><a>Contact</a><a>FAQ</a></div></div><div class="wrap copy">Design preview. Sample content.</div></footer><button class="help" aria-label="Help">${ic('agent',24)}</button>`}
+function hdr(t,sub,back){return `<div class="top">${back?`<button class="ib" data-back aria-label="Back">${ic('back',20)}</button>`:''}<div class="sp"><h1>${t}</h1>${sub?`<small>${sub}</small>`:''}</div>${back?'':`<button class="ib" aria-label="Notifications">${ic('bell',20)}</button>`}</div>`}
+function collCard(mod,c,i){const p=Math.round(c[3]*100/c[2]);return `<div class="card coll"><div class="chip tag">${ic(mod,16,2)}${mod} Test</div><h3>${c[0]}</h3><p>${c[1]}</p><div class="m"><span class="mute">Progress</span><span>${p}%</span></div><div class="bar"><i style="width:${p}%"></i></div><div class="mute" style="font-size:12.5px;margin:6px 0 14px">${c[3]} / ${c[2]} completed · ${c[2]} tests</div><button class="btn" data-coll="${i}">Open</button></div>`}
+const views={
+home(){return `<div class="top"><div class="av" style="width:44px;height:44px;font-size:17px">R</div><div class="sp"><h1 style="font-size:19px">Good morning, Rahim</h1><small>Exam date: 7 Feb 2027 · 41 days left</small></div><button class="ib" aria-label="Notifications">${ic('bell',20)}</button></div><div class="scroll">
+<div class="stats"><div class="card stat"><b style="color:var(--acc)">7.0</b><span>Target band</span></div><div class="card stat"><b>6.5</b><span>Estimated band</span></div><div class="card stat"><b>16</b><span>Day streak</span></div></div>
+<div class="hero hero2" style="margin-top:14px"><div class="sp"><div class="eyebrow" style="color:inherit;opacity:.85">Daily goal</div><h2>42 of 90 minutes</h2><div class="bar"><i style="width:47%"></i></div><button class="btn" data-go="practice">Continue practice</button></div>${OWL}</div>
+<div class="sec"><h2>Four modules</h2><a data-go="practice">View all</a></div>
+<div class="grid2">${Object.keys(MODS).map(m=>`<div class="card mod2" style="${sk(m)}">${art(m,124)}<b>${m}</b><span>${MODS[m].d}</span><button class="btn" data-mod="${m}">Start</button></div>`).join('')}</div>
+<div class="sec"><h2>Full mock tests</h2></div>
+<div class="ban">${art('Reading',84)}<div><h3>Take a full exam under real timing</h3><p>Listening, Reading and Writing in one sitting</p><button class="btn" data-mock>View mock tests</button></div></div>
+<div class="ban o" style="margin-top:12px">${art('Speaking',84)}<div><h3>Talk with your AI partner</h3><p>Instant feedback on pronunciation and fluency</p><button class="btn" data-mod="Speaking">Start speaking</button></div></div>
+<div class="sec"><h2>Latest attempts</h2><a data-go="progress">View all</a></div>
+<div class="list">${HIST.slice(0,3).map(h=>`<div class="card li"><div class="ico">${ic(h[0].split(' ')[0],20)}</div><div class="sp"><b>${h[0]}</b><span class="s">${h[2]}</span></div><span class="pill br">Band ${h[1].toFixed(1)}</span></div>`).join('')}</div></div>`},
+learn(){const L=[['Vocabulary Builder','1,000+ words','Reading','#FFE3CE'],['Spelling Master','1,061 words','Writing','#DDE8FF'],['Paraphrasing','62 lessons','Speaking','#E3F5E8'],['Sentence Structures','166 structures','Listening','#F1E4FA']];
+return hdr('Learn','Short lessons, then practice')+`<div class="scroll"><div class="ban o"><div><h3>Learn Speaking</h3><p>Answer building, Parts 1 to 3 and pronunciation</p><button class="btn">Get started</button></div>${art('Speaking',92)}</div><div class="sec"><h2>Academy</h2></div><div class="academy">${L.map(l=>`<div class="card ac"><div class="th" style="background:${l[3]}">${art(l[2],92)}</div><b>${l[0]}</b><span>${l[1]}</span></div>`).join('')}</div></div>`},
+practice(){return hdr('Practice','Choose a module')+`<div class="scroll"><div class="big4">${Object.keys(MODS).map(m=>`<div class="card" style="${sk(m)}" data-mod="${m}">${art(m,96)}<div class="sp"><b style="font-family:var(--disp);font-size:18px;display:block">${m}</b><span class="mute" style="font-size:13px">${MODS[m].d}</span></div>${ic('chev',18)}</div>`).join('')}</div></div>`},
+mod(){const m=S.mod;return hdr(m,'Choose a collection',1)+`<div class="scroll"><div class="list">${MODS[m].c.map((c,i)=>collCard(m,c,i)).join('')}</div><div class="note">New tests are uploaded here regularly.<br>Check back often for fresh practice material.</div></div>`},
+coll(){const c=MODS[S.mod].c[S.coll];return hdr(c[0],S.mod,1)+`<div class="scroll"><div class="seg"><button class="on">All</button><button>Not started</button><button>Completed</button><button>Free</button></div><div class="tgrid">${TESTS.map((t,i)=>`<div class="card tc" style="${sk(S.mod)}"><div class="th"><span class="pill bd ${t[2]?'l':t[1]==='Free'?'g':''}">${t[2]?'Locked':t[1]}</span>${art(S.mod,112)}</div><div class="tb"><b>${t[0]}</b><span>${S.mod==='Listening'?'4 parts · 40 questions · 30 min':'3 passages · 60 min'}</span>${t[3]?`<span class="pill br" style="align-self:flex-start;margin-top:4px">Band ${t[3]}</span>`:''}</div><button class="btn ${t[2]?'lk':''}" data-t="${i}">${t[2]?'Locked':t[3]?'Try again':'Start test'}</button></div>`).join('')}</div></div>`},
+progress(){const b=[6,6.5,6,7,6.5,7,7.5],mx=9,H=140,W=330;const pts=b.map((v,i)=>[26+i*(W-40)/6,H-20-(v-4)/(mx-4)*(H-40)]);
+return hdr('My results','56 attempts')+`<div class="scroll"><div class="stats"><div class="card stat"><b style="color:var(--acc)">9.0</b><span>Best band</span></div><div class="card stat"><b>4.8</b><span>Average</span></div><div class="card stat"><b>52</b><span>Reports ready</span></div></div>
+<div class="card" style="margin-top:14px"><div class="row"><div class="sp"><div class="eyebrow">Overall band</div><div style="font-family:var(--disp);font-size:38px;font-weight:800;line-height:1.1">7.0</div></div><span class="pill g">+0.5 this month</span></div>
+<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" style="margin-top:10px">${[5,6,7,8].map(v=>{const y=H-20-(v-4)/(mx-4)*(H-40);return `<line x1="22" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="0" y="${y+4}">${v}.0</text>`}).join('')}<path d="M${pts.map(p=>p.join(',')).join(' L')} L${pts[6][0]},${H-20} L${pts[0][0]},${H-20}Z" fill="var(--accs)"/><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i==6?5:3}" fill="${i==6?'var(--acc)':'var(--card)'}" stroke="var(--acc)" stroke-width="2"/>`).join('')}</svg></div>
+<div class="sec"><h2>By skill</h2></div><div class="grid2">${[['Listening',7.5],['Reading',7.0],['Writing',6.5],['Speaking',6.5]].map(x=>`<div class="card mod2" style="${sk(x[0])};min-height:0;padding-bottom:12px">${art(x[0],84)}<b>${x[0]}</b><span style="margin-bottom:6px">Band ${x[1].toFixed(1)}</span><div class="bar" style="width:100%"><i style="width:${x[1]/9*100}%"></i></div></div>`).join('')}</div>
+<div class="sec"><h2>History</h2></div><div class="list">${HIST.map(h=>`<div class="card li"><div class="ico">${ic(h[0].split(' ')[0],20)}</div><div class="sp"><b>${h[0]}</b><span class="s">${h[2]}</span></div><span class="pill br">Band ${h[1].toFixed(1)}</span></div>`).join('')}</div></div>`},
+agent(){return hdr('Agent','IELTS Master assistant')+`<div class="scroll" id="chatbox"><div class="card wel">${OWL}<h2>Hi, I am Ollie</h2><span class="mute" style="font-size:13.5px">Ask about the app, your preparation or your band score.</span><div class="seg" style="margin-top:12px">${['How do mock tests work?','Improve my Writing','Is Prime worth it?'].map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div></div><div class="chat" style="margin-top:14px">${S.chat.slice(1).map(m=>`<div class="msg ${m.r}">${m.t}</div>`).join('')}</div></div><form class="compose" id="cf"><input id="ci" placeholder="Ask about IELTS or the app" autocomplete="off"><button class="send" aria-label="Send">${ic('send',20)}</button></form>`},
+settings(){const T=(k,l,s,i)=>`<div class="li"><div class="ico">${ic(i,20)}</div><div class="sp"><b>${l}</b><span class="s">${s}</span></div><button class="tg ${k==='dark'?(S.dark?'on':''):(S.tg[k]?'on':'')}" data-tg="${k}" aria-label="${l}"></button></div>`;
+return hdr('Settings','')+`<div class="scroll"><div class="card row"><div class="av">R</div><div class="sp"><b>Rahim Uddin</b><span class="mute" style="font-size:13px;display:block">rahim@example.com</span></div><span class="pill">Free</span></div>
+<div class="hero" style="margin-top:14px"><div class="eyebrow" style="color:inherit;opacity:.7">Prime</div><h2 style="font-size:20px">Unlock every test and unlimited AI feedback</h2><button class="btn">View plans</button></div>
+<div class="sec"><h2>Preferences</h2></div><div class="card" style="padding:4px 0">${T('dark','Dark mode','Easier on the eyes at night','moon')}${T('n','Study reminders','Every day at 8:00 PM','bell')}${T('s','Sound effects','Timer and answer sounds','Listening')}</div>
+<div class="sec"><h2>Account</h2></div><div class="card" style="padding:4px 0"><div class="li"><div class="ico">${ic('globe',20)}</div><div class="sp"><b>Language</b><span class="s">English</span></div>${ic('chev',18)}</div><div class="li"><div class="ico">${ic('help',20)}</div><div class="sp"><b>Help and support</b><span class="s">Send a question to the team</span></div>${ic('chev',18)}</div></div></div>`}};
+function sheet(t){const x=TESTS[t];if(x[2]){return `<div class="sheet" data-x><div><h2>${x[0]}</h2><p class="mute" style="margin:8px 0 16px">This test is locked. Prime members can open it, or finish the matching Full Mock Test.</p><button class="btn" data-x>Upgrade to Prime</button></div></div>`}
+return `<div class="sheet" data-x><div><div class="eyebrow">${S.mod} Test</div><h2 style="margin:4px 0 4px">${x[0]}</h2><span class="mute" style="font-size:13px">${S.mod==='Listening'?'4 parts · 40 questions · 30 minutes':'3 passages · 60 minutes'}</span><div class="mode on" data-m><b>Practice mode</b><span>No time limit. Pause, replay and check as you go.</span></div><div class="mode" data-m><b>Exam mode</b><span>Real timing. Submits automatically when time ends.</span></div><button class="btn" style="margin-top:16px" data-x>Start test</button></div></div>`}
+function nav(){return `<nav class="nav">${[['home','Home'],['learn','Learn'],['practice','Practice'],['progress','Progress'],['agent','Agent'],['settings','Settings']].map(t=>`<button data-tab="${t[0]}" class="${S.tab===t[0]?'on':''}">${ic(t[0],22)}${t[1]}</button>`).join('')}</nav>`}
+function render(keep){const v=S.stack.length?(S.stack.length==1?'mod':'coll'):S.tab;const sc=$('.scroll');const y=sc&&keep?sc.scrollTop:0;
+$('#app').innerHTML=views[v]()+nav()+(S.sheet!=null?sheet(S.sheet):'');document.documentElement.dataset.theme=S.dark?'dark':'light';
+const n=$('.scroll');if(n)n.scrollTop=v==='agent'?n.scrollHeight:y;wire()}
+function wire(){const A=$('#app');
+A.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.stack=[];S.sheet=null;render()});
+A.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.go;S.stack=[];render()});
+A.querySelectorAll('[data-mod]').forEach(b=>b.onclick=()=>{S.mod=b.dataset.mod;S.stack=['mod'];render()});
+A.querySelectorAll('[data-coll]').forEach(b=>b.onclick=()=>{S.coll=+b.dataset.coll;S.stack=['mod','coll'];render()});
+A.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{S.stack.pop();render()});
+A.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.sheet=+b.dataset.t;render(1)});
+A.querySelectorAll('[data-x]').forEach(b=>b.onclick=e=>{if(e.target===b){S.sheet=null;render(1)}});
+A.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{A.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b))});
+A.querySelectorAll('[data-mock]').forEach(b=>b.onclick=()=>{S.tab='practice';S.mod='Listening';S.stack=['mod'];render()});
+A.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const k=b.dataset.tg;if(k==='dark')S.dark=!S.dark;else S.tg[k]=!S.tg[k];render(1)});
+const f=$('#cf');if(f){const go=q=>{if(!q.trim())return;S.chat.push({r:'u',t:q});render();setTimeout(()=>{S.chat.push({r:'a',t:reply(q)});render()},500)};f.onsubmit=e=>{e.preventDefault();go($('#ci').value)};A.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>go(b.dataset.q))}}
+function reply(q){q=q.toLowerCase();if(/mock/.test(q))return 'A Full Mock Test has Listening, Reading and Writing in one sitting. Each mock unlocks its matching Listening test when you finish it.';if(/writ/.test(q))return 'Submit an essay and you get a band score, marked mistakes and a model answer built from your own essay. Start with Task 2 and review every red mark.';if(/prime/.test(q))return 'Prime opens every locked test and raises the daily AI feedback limit. Start with the free tests first and upgrade when you need more.';return 'I can help with tests, scoring and study plans. Try asking about mock tests, Writing feedback or Prime.'}
+function setView(v){S.view=v;$('#site').hidden=v!=='site';$('#stage').hidden=v!=='app';$('#vs').classList.toggle('on',v==='site');$('#va').classList.toggle('on',v==='app');document.body.classList.toggle('isapp',v==='app');if(v==='app')render();else window.scrollTo(0,0)}
+function wireSite(){document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{const m=b.dataset.mod2;if(m){S.tab='practice';S.mod=m;S.stack=['mod']}setView(b.dataset.view)});
+document.querySelectorAll('[data-faq]').forEach(b=>b.onclick=()=>{const p=b.nextElementSibling;p.hidden=!p.hidden;b.lastElementChild.textContent=p.hidden?'+':'−'})}
+$('#site').innerHTML=landing();wireSite();setView('site');
+</script>

@@ -249,7 +249,7 @@ html=f'''<!doctype html>
 <style>{css}{dark}{extra}</style></head>
 <body><noscript><h1>IELTS Master</h1><p>Free IELTS practice for Reading, Listening, Writing and Speaking. Take full IELTS mock tests, check your band score and get AI feedback on your Writing and Speaking. Please enable JavaScript to use the app.</p></noscript><div class="app" id="app">{secs}{nav}</div>
 <div id="viewer" hidden><div class="vb"><button id="vback" type="button">‹ ফিরে যান</button><span id="vtitle"></span></div><iframe id="vf" title="test"></iframe></div>
-<script src="tts-bridge.js?v={VER}" onerror="this.remove()"></script><script src="reading/data/single.js?v={VER}"></script><script src="reading/data/single-meta.js?v={VER}"></script><script src="reading/data/full.js?v={VER}"></script><script src="listening/tests.js"></script><script src="auth.js?v={VER}"></script><script src="sync.js?v={VER}"></script><script src="app.js?v={VER}"></script><script src="admin.js?v={VER}"></script><script src="extras.js?v={VER}"></script><script src="agent.js?v={VER}"></script></body></html>'''
+<script src="landing.js?v={VER}"></script><script src="tts-bridge.js?v={VER}" onerror="this.remove()"></script><script src="reading/data/single.js?v={VER}"></script><script src="reading/data/single-meta.js?v={VER}"></script><script src="reading/data/full.js?v={VER}"></script><script src="listening/tests.js"></script><script src="auth.js?v={VER}"></script><script src="sync.js?v={VER}"></script><script src="app.js?v={VER}"></script><script src="admin.js?v={VER}"></script><script src="extras.js?v={VER}"></script><script src="agent.js?v={VER}"></script></body></html>'''
 import sys;sys.path.insert(0,'tools');from tr_ui import translate
 html=translate(html)
 open('www/index.html','w').write(html)
