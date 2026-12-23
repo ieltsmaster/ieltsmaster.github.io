@@ -18,7 +18,7 @@ If I can have your postcode, I can tell you that.
 I'm in London.
 So that's NW5 2JX.
 Okay.
-So the closest location would be three streets away on <span class="answer-evidence">Islip</span><span class="q-evidence-tag">Q1</span> Street.
+So the closest location would be three streets away on Islip Street.
 Sorry.
 Could you spell that, please?
 Certainly.
@@ -27,18 +27,18 @@ It's not far from where you live.
 It's less than a mile away.
 Okay.
 I know what you mean.
-<span class="answer-evidence">It's not far from the school where I work.</span><span class="q-evidence-tag">Q2</span>
+It's not far from the school where I work.
 And how easy is it to pick up a car?
 Well, once you have your membership card, you just go along to the nearest location and find a car there.
 Then you simply place your membership card over the card reader on the windscreen in order to unlock the car, so then you can just get in.
 Then isn't there a computer inside the car or something?
 Yes.
-<span class="answer-evidence">You enter a number on that,</span><span class="q-evidence-tag">Q3</span> and it releases the immobilization, which means the engine will start.
+You enter a number on that, and it releases the immobilization, which means the engine will start.
 Right.
 So how do I book a car?
 The easiest way is online on our website.
 What about by phone?
-<span class="answer-evidence">You can do it that way, but you will need to pay a small surcharge to use this facility.</span><span class="q-evidence-tag">Q4</span>
+You can do it that way, but you will need to pay a small surcharge to use this facility.
 Before you hear the rest of the conversation, you have some time to look at questions five to 10.
 Now listen and answer questions five to 10.
 Okay.
@@ -49,28 +49,28 @@ Well, it depends on the size of the car among other things, which I'll come to i
 Really?
 As little as that, no matter what vehicle I choose?
 No, sir.
-<span class="answer-evidence">The larger cars cost up to £5.96.</span><span class="q-evidence-tag">Q5</span>
+The larger cars cost up to £5.96.
 Right.
 So how does using this scheme mean I save thousands of pounds a year like you say on your website?
 Well, it means you don't need to own your own car.
 So we take into account all the things car owners have to pay.
 But of course, the amount you save depends on the kind of car you drive.
 But I suppose I still have to pay for the fuel, don't I?
-<span class="answer-evidence">Actually, you don't.</span><span class="q-evidence-tag">Q6</span>
+Actually, you don't.
 That's all covered in the cost.
 Wow.
 That is good.
 So if I decide to join, do my wife and son also need their own membership cards?
 Yes.
 They will.
-<span class="answer-evidence">However, they will get a discount on the standard rate.</span><span class="q-evidence-tag">Q7</span>
+However, they will get a discount on the standard rate.
 I should add, though, that there is an additional membership fee of £10 a month for drivers under the age of 20.
 Oh, why's that?
 It seems a bit unfair.
 I know, but I'm afraid we don't have any choice.
-<span class="answer-evidence">It's because for younger drivers we have to pay a lot more for insurance costs.</span><span class="q-evidence-tag">Q8</span>
+It's because for younger drivers we have to pay a lot more for insurance costs.
 Is there any other way of saving money?
-Well, we have a frequent user's card, <span class="answer-evidence">which costs an additional £12.50 per month,</span><span class="q-evidence-tag">Q9</span> but it entitles you to 20% off the hourly rates.
+Well, we have a frequent user's card, which costs an additional £12.50 per month, but it entitles you to 20% off the hourly rates.
 This means you save more money the more you use the car.
 Okay.
 Now what else do I need to know?
@@ -81,7 +81,7 @@ There's all sorts of problems with allergies and things.
 Okay.
 That's good to know at least.
 And lastly, we have good green credentials.
-Taking public transport more and only using a car when you really need one <span class="answer-evidence">is better for the environment.</span><span class="q-evidence-tag">Q10</span>
+Taking public transport more and only using a car when you really need one is better for the environment.
 And that's always a good thing in my wife's size.
 Okay.
 Well, I have all I need.
@@ -97,43 +97,43 @@ Now listen carefully and answer questions 11 to 16.
 Hello all.
 Welcome to Aspen Ski Resort near Cumbria.
 It is one of my about the resort, and from the first time I visited the place, it was love at first sight.
-Now, when I don't have <span class="answer-evidence">acting jobs</span><span class="q-evidence-tag">Q11</span> to do, I would come here and relax.
+Now, when I don't have acting jobs to do, I would come here and relax.
 My parents were both geographers, and their profession afforded my siblings and I the opportunity to travel with them all over the world when we were growing up, visiting some of the places I had seen in the television documentaries I had watched.
-<span class="answer-evidence">Their passion kept affecting me,</span><span class="q-evidence-tag">Q12</span> and eventually, I realized that traveling has been something I love for a long time.
+Their passion kept affecting me, and eventually, I realized that traveling has been something I love for a long time.
 A bit of background on the Aspen Ski Resort.
 The area of Cumbria was first known as a vacation spot in the nineteen twenties.
 However, that was only as a summer vacation spot.
 The area became home to a summer resort in the nineteen thirties.
-<span class="answer-evidence">In the nineteen sixties, with the increasing popularity of downhill skiing, the first British ski resort appeared.</span><span class="q-evidence-tag">Q13</span>
+In the nineteen sixties, with the increasing popularity of downhill skiing, the first British ski resort appeared.
 The Aspen Ski Resort was established soon after in 1968, and the Cumbria area became a popular destination for winter skiing vacations.
 Although snow skiing is the most popular winter activity at the resort, there are also some other popular activities.
 In the spring, summer, and fall seasons, playing golf is easily the favorite activity of most of the resort's guests.
 There are five top ranked courses within a short driving distance of the resort, and the resort offers many packages for visitors during the warmer months.
 Also, throughout the year, many of the resort's guests like to visit the Great Waters Brewing Company, but it is under reconstruction at the moment.
-<span class="answer-evidence">Also, many of our visitors take advantage of skydiving activities offered by a skydiving school, but the school is located in another town,</span><span class="q-evidence-tag">Q14</span> which is about two hour drive from here.
+Also, many of our visitors take advantage of skydiving activities offered by a skydiving school, but the school is located in another town, which is about two hour drive from here.
 Some people ask what activities are recommended in the nearby Edinburgh region.
 Many visitors to that popular destination often also visit either the hot springs near the city of Marlborough or the local market in the city of Jameston.
 The hot springs are geothermally heated groundwaters that rise from the crust of the Earth and are enjoyed by folks of all ages.
 However, the price of having a hot spa there is quite high this season.
-<span class="answer-evidence">The Edimor Nature Museum is a great alternative.</span><span class="q-evidence-tag">Q15</span>
+The Edimor Nature Museum is a great alternative.
 You will see details of the animals which are native to the area.
 Most visitors in the past gave really positive feedback about the museum.
 The market in Jamestown region has a nice selection of fruits and vegetables, which are grown on farms in the area, and also a selection of fresh seafood.
 The market is not open this week.
 Please note that the Aspen Resort sponsors monthly education and entertainment programs, which are open to the public.
 Previous programs have featured mountain walking in Europe and wildlife around the world.
-<span class="answer-evidence">The upcoming entertainment program, which will take place at 7PM, May 18, in the resort's conference center, will be about the landscape of The United Kingdom.</span><span class="q-evidence-tag">Q16</span>
+The upcoming entertainment program, which will take place at 7PM, May 18, in the resort's conference center, will be about the landscape of The United Kingdom.
 These events are free to those attending, but seats are available on a first come, first served basis.
 Before you hear the rest of the talk, you have some time to look at questions 17 to 20.
 Now listen and answer questions 17 to 20.
 Finally, let me outline what some of the Cumbria area's other skiing locations are popular for.
-<span class="answer-evidence">Lakeside is the oldest of the area resorts.</span><span class="q-evidence-tag">Q17</span>
+Lakeside is the oldest of the area resorts.
 Its popularity barely decreases over the years, and it was recently renovated.
 A newly built ski school there has attracted some attention, and it will be open to the public within a couple of months.
-<span class="answer-evidence">Petersburg is well known as a training site for skiing teams. It's the home training base for Olympic champion Billy Randolph.</span><span class="q-evidence-tag">Q18</span>
-<span class="answer-evidence">Winterton is a resort that is well known as a place for inexperienced skiers.</span><span class="q-evidence-tag">Q19</span>
+Petersburg is well known as a training site for skiing teams. It's the home training base for Olympic champion Billy Randolph.
+Winterton is a resort that is well known as a place for inexperienced skiers.
 It has many different Bunny Hills for new learners, and it doesn't require any good equipment.
-<span class="answer-evidence">El Slops is a resort that will provide you with some special service. They have a certified staff that will care for your kids while you are on the slopes.</span><span class="q-evidence-tag">Q20</span>
+El Slops is a resort that will provide you with some special service. They have a certified staff that will care for your kids while you are on the slopes.
 For people who want to enjoy the beauty of nature as well as having some exciting activities, these places are...
 That's the end of section two.
 You now have half a minute to check your answers.
@@ -149,7 +149,7 @@ Yeah.
 Me too.
 The main message is that seasonal allergies seem to be getting worse.
 In just the last twenty years, the amount of pollen that's produced by the flowers on birch trees has tripled, and one in four people suffers from either hay fever or asthma, which is triggered by pollen.
-<span class="answer-evidence">I read something about allergy sufferers being more likely to have a vitamin D deficiency because we no longer take cod liver oil as a vitamin supplement, like many people used to do in the nineteen fifties in Britain. And since then, allergies have quadrupled in most European countries. But it was only in Britain that cod liver oil was so popular, so that argument doesn't really make sense.</span><span class="q-evidence-tag">Q21</span>
+I read something about allergy sufferers being more likely to have a vitamin D deficiency because we no longer take cod liver oil as a vitamin supplement, like many people used to do in the nineteen fifties in Britain. And since then, allergies have quadrupled in most European countries. But it was only in Britain that cod liver oil was so popular, so that argument doesn't really make sense.
 No.
 It doesn't seem that relevant.
 What seems to be happening now is that an increasing number of people are getting their first attack in their forties and fifties.
@@ -157,21 +157,21 @@ That must be because of the link with climate change causing rising temperatures
 But CO2 levels are seriously affecting pollen counts too.
 As much as milder winters?
 Definitely.
-<span class="answer-evidence">CO2 helps stimulate plant growth. And several recent studies have shown that when plants are exposed to more CO2, they produce more pollen.</span><span class="q-evidence-tag">Q22</span>
+CO2 helps stimulate plant growth. And several recent studies have shown that when plants are exposed to more CO2, they produce more pollen.
 Really?
 So people might experience more severe allergic symptoms in future?
 That's right.
 And another factor is that the pollen season is changing.
 Yes.
 Scientists are predicting spring will come five weeks earlier by 2130.
-<span class="answer-evidence">That's in the long term, but that doesn't mean that spring will come earlier every year. Look at last winter. That was really cold until March and the pollen season was delayed.</span><span class="q-evidence-tag">Q23</span>
+That's in the long term, but that doesn't mean that spring will come earlier every year. Look at last winter. That was really cold until March and the pollen season was delayed.
 Whereas this year spring came earlier and lasted longer.
 Right.
 And another thing we should mention is ragweed.
 As an example of a plant species moving into new areas as a result of climate change?
 Yes.
-In the US, it's already the major allergen affecting millions of people in August and September. <span class="answer-evidence">But we're starting to see it grow in Europe for the first time,</span><span class="q-evidence-tag">Q24</span> which is really worrying because it's so allergenic.
-The problem with tree pollen is also worse in cities <span class="answer-evidence">because there are so many hard surfaces around and the pollen doesn't get absorbed so much, just stays in the air.</span><span class="q-evidence-tag">Q25</span>
+In the US, it's already the major allergen affecting millions of people in August and September. But we're starting to see it grow in Europe for the first time, which is really worrying because it's so allergenic.
+The problem with tree pollen is also worse in cities because there are so many hard surfaces around and the pollen doesn't get absorbed so much, just stays in the air.
 Yeah.
 Wasn't the pollen shown to be three times higher in one city?
 I think so.
@@ -185,27 +185,27 @@ So that's oak trees and birch trees and grass.
 Yes, that makes it more manageable.
 Shall we go through the data for each country in detail and pick out anything interesting?
 Alright.
-So, <span class="answer-evidence">starting with Austria. Well, here we've only got data for birch pollen.</span><span class="q-evidence-tag">Q26</span>
+So, starting with Austria. Well, here we've only got data for birch pollen.
 I wonder why there's no data for oak or grass.
 It would be interesting to compare with neighbouring countries.
 True.
-<span class="answer-evidence">The picture in France is unusual.</span><span class="q-evidence-tag">Q27</span>
+The picture in France is unusual.
 Yes.
 The pollen season starts earlier for both oak and birch, but it doesn't start any earlier for grass.
 I wonder why that is.
 In the Netherlands, we've got complete data for all three plants.
 So what does it show?
-<span class="answer-evidence">Grass and birch pollen are only starting a few days earlier, but oak pollen is starting much earlier, eighteen days in fact.</span><span class="q-evidence-tag">Q28</span>
+Grass and birch pollen are only starting a few days earlier, but oak pollen is starting much earlier, eighteen days in fact.
 That's unusual.
 There's not such a big difference in other countries.
 No.
-<span class="answer-evidence">Switzerland's an interesting case. The pollen season starts here earlier than in the past for oak, birch and grass.</span><span class="q-evidence-tag">Q29</span>
+Switzerland's an interesting case. The pollen season starts here earlier than in the past for oak, birch and grass.
 Yeah.
 From twenty one days to fourteen days earlier.
 Yeah.
 The UK shows a different picture again.
 Yeah.
-<span class="answer-evidence">Here the problem is that wet summers have extended the grass pollen season from five weeks to eight weeks,</span><span class="q-evidence-tag">Q30</span> which is bad news for allergy sufferers.
+Here the problem is that wet summers have extended the grass pollen season from five weeks to eight weeks, which is bad news for allergy sufferers.
 Right.
 Well, I think we should have another
 That is the end of part three.
@@ -219,37 +219,37 @@ Now listen carefully and answer questions 31 to 40.
 The indigenous people of Australia or Aboriginals have a long history of using animal and plant fibers to make a variety of fabric.
 Over the years, their traditional designs and stories have been incorporated into various textiles.
 The Erna Bella Arts Centre is a place where local Aboriginals can produce their traditional craft and also learn new techniques to decorate fabric.
-<span class="answer-evidence">For the first thirty years, the artist crafted rugs working with wool.</span><span class="q-evidence-tag">Q31</span>
+For the first thirty years, the artist crafted rugs working with wool.
 These rugs incorporated their own unique designs.
 However, as they became less economical to produce, the artists were introduced to batik which is an Indonesian method of dyeing textiles.
 Batik is quicker than weaving so many of the Erna Bella artists started to produce it themselves.
 Screen printing was later introduced to the center and Erna Bella's artists were commissioned to produce fabric for furniture that was to be used at popular tourist destinations such as the National Park offices at Uluru.
 Screen printing has also been used successfully by the Tiwi people who live on islands north of Darwin.
 Their company, Tiwi Designs, produces fabric that is inspired by their surroundings.
-<span class="answer-evidence">For example, they incorporated bird motifs into their early designs.</span><span class="q-evidence-tag">Q32</span>
+For example, they incorporated bird motifs into their early designs.
 Tiwi art culture and language are very different from those of mainland Aboriginal groups.
 The patterns on their fabric are related to the beliefs and legends in their culture.
-<span class="answer-evidence">For example, some textile designs are chosen because they are thought to cause rain.</span><span class="q-evidence-tag">Q33</span>
+For example, some textile designs are chosen because they are thought to cause rain.
 Another successful Aboriginal Design Company was founded by Jimmy Pike.
-His dynamic prints, paintings and fabrics are greatly influenced by the Australian landscape, <span class="answer-evidence">in particular that of the desert</span><span class="q-evidence-tag">Q34</span> which is often featured in this work.
+His dynamic prints, paintings and fabrics are greatly influenced by the Australian landscape, in particular that of the desert which is often featured in this work.
 Pike worked with acrylic paint, oil pastels and screen printing.
-<span class="answer-evidence">Surprisingly, Jimmy Pike's life as an artist began in prison</span><span class="q-evidence-tag">Q35</span> where he was serving a sentence for murder.
+Surprisingly, Jimmy Pike's life as an artist began in prison where he was serving a sentence for murder.
 The art teachers there recognized his talent and gave him the technical skills he needed to become a successful artist.
 After Pike's release, he started his own company aiming to create a product that would sell well commercially but still retain its Aboriginal cultural identity.
-<span class="answer-evidence">Eventually, he decided to bring his artwork onto textiles which were used to produce clothing.</span><span class="q-evidence-tag">Q36</span>
+Eventually, he decided to bring his artwork onto textiles which were used to produce clothing.
 The designs he selected were transferred onto cotton and had both a strong linear character and a good colour range.
 Bronwyn Bancroft is one of the most successful Aboriginal artists and designers to date.
 She has produced a great deal of artwork and textiles and many of her paintings are held by Australian art galleries.
-<span class="answer-evidence">Her work reflects her Aboriginal roots but always with a contemporary fresh view of family and the natural environment.</span><span class="q-evidence-tag">Q37</span>
+Her work reflects her Aboriginal roots but always with a contemporary fresh view of family and the natural environment.
 In 1995, she was chosen by a charity organization to paint a pair of jeans owned by Kathy Freeman, a famous Aboriginal Australian athlete.
-<span class="answer-evidence">She used imagery of lizards moving quickly over the Australian terrain and she added a rainbow</span><span class="q-evidence-tag">Q38</span> which represents the optimism that Kathy symbolizes for all Aboriginal people.
+She used imagery of lizards moving quickly over the Australian terrain and she added a rainbow which represents the optimism that Kathy symbolizes for all Aboriginal people.
 In 2001, she was chosen to design costumes for the opening of the biggest street parade ever held in Australia, the Journey of a Nation parade.
 The people in Bancroft's section of the parade all wore an outfit she designed.
-<span class="answer-evidence">It featured the image of a snake that had no head or tail</span><span class="q-evidence-tag">Q39</span> to represent an ongoing culture.
+It featured the image of a snake that had no head or tail to represent an ongoing culture.
 Exploitation of creative work can be a problem for any artist and copyright laws exist to protect individual artists from the unauthorized use of his or her work.
 This issue is often more complex for Aboriginal artists as the symbols and motifs used in their designs also hold cultural significance for them.
 An example of this was when a businessman had rugs made overseas incorporating images stolen from Aboriginal paintings.
-<span class="answer-evidence">The carpet case, as it became known,</span><span class="q-evidence-tag">Q40</span> was taken to court where luckily the artists won.
+The carpet case, as it became known, was taken to court where luckily the artists won.
 That is the end of section four.
 You now have half a minute to check your answers.
 That is the end of the listening test.

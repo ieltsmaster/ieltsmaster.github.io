@@ -129,3 +129,9 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - "Choose THREE" (3-answer groups, Q33-35 / Q18-20) supported: multi block data-cap, scoring generalized in make_listening_n.py (only when a group spans >2).
 - Transcript highlight times for these two are NOT aligned yet (no audio). Needs a per-part version of tools/align_transcripts.py once audio exists.
 - New test pipeline for more Actual tests: add spec test-103.json…, build with build_listening_spec.py N, run patch_*.py, patch_perpart.py, add N to NS=[101,102] in app.js (rListening) and admin.js lists, card image in make_listening_cards.py.
+
+## Dec 23 – Audio script look + evidence + alignment
+- `tools/patch_script.py` (SCRIPTFIX): Detailed Report script = paragraphs with INLINE sentences; playing sentence highlighted; click sentence plays from it; evidence = light-green answer sentence, word answers: key word darker+bold+underline, green Q pill; no side bar. Re-run after rebuilding any test (order: blank_css, grid, desktop, qgroup, bold, layout, script; then patch_perpart for 101/102).
+- Tests 21-27: `tools/fix_user_evidence.py N` rewrites clean transcript (no escaped HTML, 4 parts) + evidence from the user's own HTML marks; then build_listening_spec N.
+- `tools/align_voiced.py N`: anchors long silences (check time) to cue lines + voiced-time mapping. Agrees with the older aligner within ~1-2 s median on tests 2,9,16,19,21 -> used for 1,2,8,17,22-27. Not verifiable by ear here.
+- All 27 audio files exist (Test 1..27.mp3).

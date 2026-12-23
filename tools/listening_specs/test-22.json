@@ -413,76 +413,164 @@
   ]
  },
  "evidence": {
+  "1": [
+   "the\\s+cheapest\\s+flight\\s+is\\s+one\\s+hundred\\s+and\\s+t",
+   ""
+  ],
   "2": [
-   "\\bcertificate\\b",
+   "we\\s+will\\s+provide\\s+each\\s+participant\\s+with\\s+a",
    "certificate"
   ],
   "3": [
-   "\\bonline\\b",
+   "to\\s+pick\\s+a\\s+specific\\s+date,\\s+you\\s+must\\s+book\\s+o",
    "online"
   ],
+  "4": [
+   "the\\s+highest\\s+altitude\\s+ever\\s+recorded\\s+for\\s+a",
+   ""
+  ],
   "5": [
-   "\\bnight\\b",
+   "Night\\s+flights\\s+are\\s+avoided\\s+due\\s+to\\s+weather",
    "night"
   ],
   "6": [
-   "\\bautumn\\b",
+   "Autumn\\s+is\\s+the\\s+best\\s+time\\s+of\\s+year\\s+to\\s+take",
    "autumn"
   ],
   "7": [
-   "\\bthunderstorm\\b",
+   "It\\s+can\\s+be\\s+quite\\s+dangerous\\s+to\\s+fly\\s+under\\s+b",
    "thunderstorm"
   ],
   "8": [
-   "\\bhelmet\\b",
+   "Wearing\\s+a\\s+helmet\\s+for\\s+safety\\s+concerns\\s+is",
    "helmet"
   ],
   "9": [
-   "\\bage\\b",
+   "However,\\s+an\\s+adult\\s+has\\s+no\\s+age\\s+limit\\s+as\\s+lo",
    "age"
   ],
   "10": [
-   "\\bstand\\b",
+   "They\\s+must\\s+also\\s+stand\\s+unassisted\\s+for\\s+an\\s+h",
    "stand"
   ],
+  "11": [
+   "you\\s+must\\s+be\\s+a\\s+UK\\s+resident\\.",
+   ""
+  ],
+  "12": [
+   "you\\s+will\\s+need\\s+to\\s+visit\\s+an\\s+official\\s+agenc",
+   ""
+  ],
+  "13": [
+   "The\\s+majority\\s+of\\s+rejected\\s+photos\\s+are\\s+the",
+   ""
+  ],
+  "14": [
+   "Ideally,\\s+I\\s+would\\s+like\\s+to\\s+see\\s+the\\s+process",
+   ""
+  ],
+  "15": [
+   "The\\s+only\\s+advice\\s+I\\s+would\\s+give\\s+is\\s+that\\s+the",
+   ""
+  ],
+  "16": [
+   "But\\s+on\\s+the\\s+whole,\\s+I\\s+find\\s+the\\s+traffic\\s+sig",
+   ""
+  ],
+  "17": [
+   "but\\s+they're\\s+extremely\\s+efficient\\s+as\\s+they'",
+   ""
+  ],
+  "18": [
+   "and\\s+the\\s+extra\\s+lanes\\s+of\\s+the\\s+dual\\s+carriage",
+   ""
+  ],
+  "19": [
+   "Instead\\s+of\\s+going\\s+through\\s+the\\s+town\\s+center",
+   ""
+  ],
+  "20": [
+   "I\\s+like\\s+the\\s+many\\s+options\\s+for\\s+getting\\s+in\\s+a",
+   ""
+  ],
+  "21": [
+   "Well,\\s+I'd\\s+specify\\s+where\\s+they\\s+are\\s+then\\.",
+   ""
+  ],
+  "22": [
+   "It's\\s+just\\s+that\\s+in\\s+my\\s+experience,\\s+a\\s+lot\\s+o",
+   ""
+  ],
+  "23": [
+   "A\\s+spontaneous\\s+response\\s+to\\s+one\\s+or\\s+two\\s+ope",
+   ""
+  ],
+  "24": [
+   "farmers\\s+complain\\s+that\\s+the\\s+government\\s+sen",
+   ""
+  ],
+  "25": [
+   "but\\s+they're\\s+actually\\s+just\\s+too\\s+busy\\s+to\\s+wo",
+   ""
+  ],
+  "26": [
+   "the\\s+majority\\s+of\\s+Australian\\s+sheep\\s+farmers",
+   ""
+  ],
+  "27": [
+   "but\\s+It's\\s+so\\s+dull\\.",
+   ""
+  ],
+  "28": [
+   "a\\s+lot\\s+of\\s+the\\s+information\\s+is\\s+either\\s+misle",
+   ""
+  ],
+  "29": [
+   "and\\s+that's\\s+why\\s+it's\\s+a\\s+required\\s+textbook",
+   ""
+  ],
+  "30": [
+   "I\\s+borrowed\\s+How\\s+to\\s+Survive\\s+in\\s+Farming\\s+fro",
+   ""
+  ],
   "31": [
-   "\\bvertical\\b",
+   "For\\s+fixed\\s+transhumance,\\s+the\\s+pattern\\s+is\\s+s",
    "vertical"
   ],
   "32": [
-   "\\bcabin\\b",
+   "such\\s+as\\s+a\\s+cabin,",
    "cabin"
   ],
   "33": [
-   "\\bcamel\\b",
+   "the\\s+Gabra\\s+pastoralist\\s+carries\\s+the\\s+frame",
    "camel"
   ],
   "34": [
-   "\\byoung\\b",
+   "These\\s+are\\s+normally\\s+the\\s+young\\s+ones",
    "young"
   ],
   "35": [
-   "\\bfarmers\\b",
+   "those\\s+who\\s+do\\s+not\\s+move\\s+from\\s+the\\s+valleys\\s+o",
    "farmers"
   ],
   "36": [
-   "\\bgrain\\b",
+   "they\\s+may\\s+also\\s+trade\\s+animals\\s+for\\s+grain\\.",
    "grain"
   ],
   "37": [
-   "\\bclothing\\b",
+   "and\\s+they\\s+obtain\\s+food\\s+such\\s+as\\s+cheese\\s+and",
    "clothing"
   ],
   "38": [
-   "\\bharvest\\b",
+   "They\\s+have\\s+traditionally\\s+assisted\\s+local\\s+f",
    "harvest"
   ],
   "39": [
-   "\\btents\\b",
+   "It\\s+is\\s+true\\s+they\\s+live\\s+in\\s+tents,",
    "tents"
   ],
   "40": [
-   "\\bintermediate\\b",
+   "which\\s+we\\s+might\\s+more\\s+precisely\\s+refer\\s+to\\s+a",
    "intermediate"
   ]
  }

@@ -395,88 +395,164 @@
   ]
  },
  "evidence": {
-  "1": [
-   "\\bwent\\ blank\\b",
-   "went blank"
-  ],
   "2": [
-   "\\bplugged\\ in\\b",
+   "plugged\\s+in",
    "plugged in"
   ],
+  "1": [
+   "went\\s+blank",
+   "went blank"
+  ],
   "3": [
-   "\\busing\\ the\\ internet\\b",
+   "using\\s+the\\s+internet",
    "using the internet"
   ],
   "4": [
-   "\\bantivirus\\b",
+   "antivirus",
    "antivirus"
   ],
   "5": [
-   "\\bmorningside\\b",
+   "I'm\\s+in\\s+the\\s+Morningside\\s+area\\.",
    "morningside"
   ],
+  "6": [
+   "7\\.45",
+   ""
+  ],
   "7": [
-   "\\bbranston\\b",
+   "branston",
    "branston"
   ],
+  "8": [
+   "Saranson\\.",
+   ""
+  ],
+  "9": [
+   "My\\s+call\\-out\\s+fee\\s+is\\s+£60",
+   "60"
+  ],
   "10": [
-   "\\bhalf\\ an\\ hour\\b",
+   "if\\s+it\\s+takes\\s+much\\s+more\\s+than\\s+half\\s+an\\s+hour,",
    "half an hour"
   ],
+  "11": [
+   "but\\s+I\\s+love\\s+it\\s+because\\s+of\\s+its\\s+incredibly",
+   ""
+  ],
+  "12": [
+   "this\\s+year\\s+we\\s+have\\s+added\\s+four\\s+computers\\s+w",
+   ""
+  ],
+  "13": [
+   "the\\s+most\\s+effective\\s+method\\s+is\\s+by\\s+checking",
+   ""
+  ],
+  "14": [
+   "we\\s+have\\s+lowered\\s+the\\s+entrance\\s+fee,\\s+which",
+   ""
+  ],
+  "15": [
+   "I\\s+strongly\\s+advise\\s+you\\s+to\\s+sign\\s+up\\s+for\\s+the",
+   ""
+  ],
+  "16": [
+   "As\\s+an\\s+experienced\\s+instructor,\\s+he\\s+will\\s+in",
+   ""
+  ],
+  "17": [
+   "A\\s+list\\s+of\\s+problems\\s+may\\s+occur\\s+to\\s+novice\\s+s",
+   ""
+  ],
+  "18": [
+   "The\\s+third\\s+speech\\s+is\\s+about\\s+a\\s+documentary",
+   ""
+  ],
+  "19": [
+   "It\\s+is\\s+most\\s+useful\\s+for\\s+those\\s+who\\s+have\\s+alr",
+   ""
+  ],
+  "20": [
+   "Jason\\s+Smith\\s+will\\s+be\\s+the\\s+last\\s+presenter\\s+m",
+   ""
+  ],
+  "21": [
+   "It\\s+would\\s+be\\s+a\\s+good\\s+way\\s+to\\s+start,\\s+bringin",
+   ""
+  ],
+  "22": [
+   "I'm\\s+not\\s+ruling\\s+it\\s+out\\.",
+   ""
+  ],
+  "23": [
+   "Yes,\\s+there\\s+are\\s+all\\s+sorts\\s+of\\s+different\\s+pr",
+   ""
+  ],
+  "24": [
+   "Don't\\s+you\\s+think\\s+you\\s+might\\s+give\\s+that\\s+a\\s+mi",
+   ""
+  ],
+  "25": [
+   "Actually,\\s+the\\s+way\\s+migrants\\s+often\\s+used\\s+to",
+   ""
+  ],
+  "26": [
+   "No,\\s+there's\\s+still\\s+country\\s+names,\\s+the\\s+ori",
+   ""
+  ],
   "27": [
-   "\\bmeaningless\\b",
+   "meaningless",
    "meaningless"
   ],
   "28": [
-   "\\bcapital\\b",
+   "capital",
    "capital"
   ],
   "29": [
-   "\\bcolour\\b",
+   "colour\\s+has\\s+a\\s+major\\s+effect\\s+in\\s+helping\\s+us",
    "colour"
   ],
   "30": [
-   "\\bassociations\\b",
+   "they\\s+conjure\\s+up\\s+a\\s+range\\s+of\\s+associations",
    "associations"
   ],
   "31": [
-   "\\bfactory\\b",
+   "factory",
    "factory"
   ],
   "32": [
-   "\\bstone\\b",
+   "but\\s+instead\\s+the\\s+main\\s+structure\\s+is\\s+built",
    "stone"
   ],
   "33": [
-   "\\bview\\b",
+   "view",
    "view"
   ],
   "34": [
-   "\\bflexible\\b",
+   "Therefore,\\s+the\\s+core\\s+belief\\s+of\\s+the\\s+builde",
    "flexible"
   ],
   "35": [
-   "\\bsocial\\b",
+   "As\\s+a\\s+result,\\s+the\\s+overall\\s+design\\s+places\\s+a",
    "social"
   ],
   "36": [
-   "\\bkitchen\\b",
+   "What's\\s+particularly\\s+interesting\\s+is\\s+that",
    "kitchen"
   ],
   "37": [
-   "\\bvillage\\b",
+   "In\\s+fact,\\s+rather\\s+than\\s+an\\s+institution,\\s+the",
    "village"
   ],
   "38": [
-   "\\blight\\b",
+   "light",
    "light"
   ],
   "39": [
-   "\\bglass\\b",
+   "but\\s+here\\s+the\\s+top\\s+structure\\s+actually\\s+feat",
    "glass"
   ],
   "40": [
-   "\\bwater\\b",
+   "So\\s+an\\s+integral\\s+part\\s+of\\s+the\\s+sustainable\\s+s",
    "water"
   ]
  }

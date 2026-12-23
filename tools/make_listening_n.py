@@ -87,7 +87,7 @@ for i,sx in enumerate(sents):
     if i in ev:
         for q,bw in ev[i]:
             j=h.lower().find(H.escape(bw,quote=False).lower())
-            if j>=0 and '<strong>' not in h: h=h[:j]+'<strong>'+h[j:j+len(bw)]+'</strong>'+h[j+len(bw):]
+            if bw and j>=0 and '<strong>' not in h: h=h[:j]+'<strong>'+h[j:j+len(bw)]+'</strong>'+h[j+len(bw):]
         h="<span class='answer-evidence'>%s</span> "%h+' '.join("<span class='q-evidence-tag'>Q%d</span>"%q for q,_ in ev[i])
     lines.append({'t':int(t),'html':h})
     w=len(sx.split());t+=max(1.2,w/2.6)

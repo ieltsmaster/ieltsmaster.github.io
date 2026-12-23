@@ -316,99 +316,127 @@
  },
  "evidence": {
   "1": [
-   "\\btour\\b",
+   "they\\s+do\\s+run\\s+a\\s+tour\\s+of\\s+the\\s+island\\s+every\\s+m",
    "tour"
   ],
   "2": [
-   "\\bsailing\\b",
+   "guests\\s+have\\s+the\\s+chance\\s+to\\s+go\\s+out\\s+sailing",
    "sailing"
   ],
   "3": [
-   "\\bpottery\\b",
+   "there's\\s+also\\s+a\\s+pottery\\s+factory\\.",
    "pottery"
   ],
   "4": [
-   "\\bbalcony\\b",
-   "balcony"
+   "they're\\s+very\\s+small,",
+   ""
   ],
   "5": [
-   "\\bbeach\\b",
-   "beach"
+   "but\\s+the\\s+location's\\s+fabulous\\.",
+   ""
   ],
   "6": [
-   "\\bbirds\\b",
+   "the\\s+birds",
    "birds"
   ],
   "7": [
-   "\\binternet\\b",
+   "Internet\\s+connection",
    "internet"
   ],
   "8": [
-   "\\bcookery\\b",
+   "cookery\\s+class",
    "cookery"
   ],
   "9": [
-   "\\bcycling\\b",
+   "you\\s+can\\s+go\\s+cycling\\.",
    "cycling"
   ],
   "10": [
-   "\\bgym\\b",
+   "There's\\s+a\\s+well\\s+equipped\\s+gym\\s+you\\s+are\\s+welc",
    "gym"
   ],
+  "11": [
+   "the\\s+first\\s+building\\s+you'll\\s+come\\s+to\\s+is\\s+the",
+   ""
+  ],
+  "12": [
+   "And\\s+built\\s+onto\\s+that,\\s+so\\s+this\\s+is\\s+across\\s+t",
+   ""
+  ],
+  "13": [
+   "there\\s+is\\s+a\\s+special\\s+flat\\s+site\\s+set\\s+up\\s+for",
+   ""
+  ],
+  "14": [
+   "there's\\s+a\\s+block\\s+of\\s+small\\s+cabins\\.",
+   ""
+  ],
+  "15": [
+   "we\\s+have\\s+a\\s+lovely\\s+place\\s+for\\s+barbecues",
+   ""
+  ],
+  "16": [
+   "you'll\\s+see\\s+a\\s+trail\\s+for\\s+mountain\\s+biking,",
+   ""
+  ],
   "21": [
-   "\\bfarming\\b",
+   "There\\s+are\\s+too\\s+many\\s+farmers\\s+doing\\s+too\\s+muc",
    "farming"
   ],
   "22": [
-   "\\bdeforestation\\b",
-   "deforestation"
+   "It\\s+brought\\s+environmental\\s+damage,",
+   ""
   ],
   "23": [
-   "\\btourists\\b",
+   "It\\s+includes\\s+interviews\\s+with\\s+tourists",
    "tourists"
   ],
   "24": [
-   "\\bsamples\\b",
+   "soil\\s+samples",
    "samples"
   ],
+  "25": [
+   "21,000",
+   ""
+  ],
   "26": [
-   "\\b10\\.5\\b",
+   "10\\.5",
    "10.5"
   ],
   "27": [
-   "\\bmeasurements\\b",
+   "measurements",
    "measurements"
   ],
   "28": [
-   "\\bsoil\\b",
+   "The\\s+geology\\s+department\\s+in\\s+our\\s+own\\s+univer",
    "soil"
   ],
   "29": [
-   "\\bphotographs\\b",
+   "Here,\\s+study\\s+these\\s+photographs",
    "photographs"
   ],
   "30": [
-   "\\bmap\\b",
+   "I'm\\s+headed\\s+over\\s+to\\s+the\\s+geography\\s+departm",
    "map"
   ],
   "31": [
-   "\\bconfusion\\b",
+   "I\\s+want\\s+to\\s+analyze\\s+what\\s+seems\\s+to\\s+me\\s+to\\s+be",
    "confusion"
   ],
   "32": [
-   "\\bgenerations\\b",
+   "generations",
    "generations"
   ],
   "33": [
-   "\\benvironment\\b",
-   "environment"
+   "nothing\\s+about\\s+it",
+   ""
   ],
   "34": [
-   "\\brights\\b",
+   "rights",
    "rights"
   ],
   "35": [
-   "\\bliving\\b",
+   "living",
    "living"
   ]
  }

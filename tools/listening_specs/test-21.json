@@ -404,83 +404,79 @@
  },
  "evidence": {
   "1": [
-   "\\bcash\\b",
+   "cash",
    "cash"
   ],
   "2": [
-   "\\bmuseum\\b",
+   "museum",
    "museum"
   ],
   "3": [
-   "\\bcaravan\\b",
+   "caravan",
    "caravan"
   ],
   "4": [
-   "\\bsailing\\b",
+   "sailing",
    "sailing"
   ],
   "5": [
-   "\\bfour\\ days\\b",
+   "four\\s+days",
    "four days"
   ],
   "6": [
-   "\\bwhite\\ mountain\\b",
+   "white\\s+mountain",
    "white mountain"
   ],
   "7": [
-   "\\bsnowboarding\\b",
+   "snowboarding",
    "snowboarding"
   ],
   "8": [
-   "\\bcakes\\b",
+   "cakes",
    "cakes"
   ],
   "9": [
-   "\\bcar\\b",
+   "car",
    "car"
   ],
-  "10": [
-   "\\bmap\\b",
-   "map"
-  ],
   "31": [
-   "\\bkindness\\b",
+   "kindness",
    "kindness"
   ],
   "32": [
-   "\\bpoverty\\b",
+   "poverty",
    "poverty"
   ],
   "33": [
-   "\\bface\\b",
+   "face",
    "face"
   ],
   "34": [
-   "\\binteraction\\b",
+   "interaction",
    "interaction"
   ],
   "35": [
-   "\\bobligation\\b",
+   "obligation",
    "obligation"
   ],
   "36": [
-   "\\bprocess\\b",
+   "process",
    "process"
   ],
   "37": [
-   "\\bcooperation\\b",
+   "cooperation",
    "cooperation"
   ],
   "38": [
-   "\\bexpectations\\b",
+   "expectations",
    "expectations"
   ],
   "39": [
-   "\\bhigher\\b",
+   "higher",
    "higher"
   ],
   "40": [
-   "\\bglue\\b",
+   "glue",
    "glue"
   ]
  }

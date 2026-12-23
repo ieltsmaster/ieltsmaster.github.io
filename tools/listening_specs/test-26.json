@@ -394,87 +394,159 @@
  },
  "evidence": {
   "1": [
-   "\\b5\\ hours\\b",
+   "No,\\s+there\\s+we\\s+do\\s+say\\s+people\\s+have\\s+to\\s+give",
    "5 hours"
   ],
+  "2": [
+   "in\\s+the\\s+weekdays",
+   "week"
+  ],
   "3": [
-   "\\b10\\ weeks\\b",
-   "10 weeks"
+   "We\\s+ask\\s+for\\s+that\\s+as\\s+a\\s+minimum\\s+commitment\\.",
+   ""
+  ],
+  "4": [
+   "but\\s+if\\s+you\\s+have\\s+a\\s+driving\\s+license,\\s+that'",
+   ""
   ],
   "5": [
-   "\\breferences\\b",
+   "but\\s+you'll\\s+need\\s+a\\s+couple\\s+of\\s+references\\.",
    "references"
   ],
   "6": [
-   "\\bgardening\\b",
+   "And\\s+you\\s+probably\\s+also\\s+be\\s+gardening\\s+for\\s+t",
    "gardening"
   ],
   "7": [
-   "\\bfriendly\\b",
+   "So\\s+it\\s+helps\\s+if\\s+you\\s+are\\s+a\\s+friendly\\s+person",
    "friendly"
   ],
   "9": [
-   "\\brubbish\\b",
+   "the\\s+main\\s+task\\s+is\\s+rubbish\\s+collection\\.",
    "rubbish"
   ],
   "10": [
-   "\\btent\\b",
+   "everyone\\s+sleeps\\s+in\\s+a\\s+tent\\.",
    "tent"
   ],
+  "11": [
+   "We\\s+had\\s+some\\s+excellent\\s+people\\s+last\\s+year\\s+b",
+   ""
+  ],
+  "12": [
+   "Are\\s+you\\s+the\\s+kind\\s+of\\s+person\\s+that\\s+can\\s+moti",
+   ""
+  ],
+  "13": [
+   "you'll\\s+need\\s+to\\s+go\\s+along\\s+to\\s+an\\s+important",
+   ""
+  ],
+  "14": [
+   "and\\s+parents\\s+must\\s+hire\\s+one\\s+from\\s+the\\s+schoo",
+   ""
+  ],
+  "15": [
+   "the\\s+station\\s+will\\s+be\\s+set\\s+up\\s+on\\s+the\\s+other",
+   ""
+  ],
+  "16": [
+   "The\\s+crossing\\s+point\\s+is\\s+at\\s+the\\s+end\\s+of\\s+the",
+   ""
+  ],
+  "17": [
+   "The\\s+halfway\\s+point\\s+is\\s+just\\s+to\\s+the\\s+right\\s+o",
+   ""
+  ],
+  "18": [
+   "The\\s+quickest\\s+way\\s+to\\s+get\\s+to\\s+first\\s+aid\\s+is",
+   ""
+  ],
+  "19": [
+   "The\\s+rest\\s+area\\s+is\\s+for\\s+children\\s+needing\\s+a",
+   ""
+  ],
+  "20": [
+   "And\\s+the\\s+filming\\s+spot\\s+is\\s+just\\s+there\\s+in\\s+fr",
+   ""
+  ],
+  "21": [
+   "It\\s+would\\s+be\\s+a\\s+good\\s+way\\s+to\\s+start,\\s+bringin",
+   ""
+  ],
+  "22": [
+   "I'm\\s+not\\s+ruling\\s+it\\s+out\\.",
+   ""
+  ],
+  "23": [
+   "There\\s+are\\s+all\\s+sorts\\s+of\\s+different\\s+princip",
+   ""
+  ],
+  "24": [
+   "Don't\\s+you\\s+think\\s+you\\s+might\\s+give\\s+that\\s+a\\s+mi",
+   ""
+  ],
+  "25": [
+   "Actually,\\s+the\\s+way\\s+migrants\\s+often\\s+use\\s+to",
+   ""
+  ],
+  "26": [
+   "No,\\s+there's\\s+still\\s+country\\s+names,\\s+the\\s+ori",
+   ""
+  ],
   "27": [
-   "\\bmeaningless\\b",
+   "meaningless\\s+words,",
    "meaningless"
   ],
   "28": [
-   "\\bcapital\\b",
+   "capital\\s+letters",
    "capital"
   ],
   "29": [
-   "\\bcolour\\b",
+   "colour\\s+has\\s+a\\s+major\\s+effect\\s+in\\s+helping\\s+us",
    "colour"
   ],
   "30": [
-   "\\bassociations\\b",
+   "they\\s+conjure\\s+up\\s+a\\s+range\\s+of\\s+associations",
    "associations"
   ],
   "31": [
-   "\\bwitness\\ stand\\b",
+   "the\\s+witness\\s+stand",
    "witness stand"
   ],
   "32": [
-   "\\bcourt\\ reporter\\b",
+   "court\\s+reporter",
    "court reporter"
   ],
   "33": [
-   "\\bbailiff\\b",
+   "the\\s+bailiff\\s+stands\\s+against\\s+the\\s+wall",
    "bailiff"
   ],
   "34": [
-   "\\bcourt\\ clerk\\b",
+   "the\\s+court\\s+clerk\\s+sits",
    "court clerk"
   ],
   "35": [
-   "\\bjury\\ box\\b",
+   "the\\s+jury\\s+box",
    "jury box"
   ],
   "36": [
-   "\\bspectators\\b",
+   "spectators",
    "spectators"
   ],
   "37": [
-   "\\bdetermined\\ by\\b",
+   "determined\\s+by",
    "determined by"
   ],
   "38": [
-   "\\bclarification\\b",
+   "clarification",
    "clarification"
   ],
   "39": [
-   "\\ban\\ impartial\\b",
+   "an\\s+impartial",
    "an impartial"
   ],
   "40": [
-   "\\broute\\b",
+   "route",
    "route"
   ]
  }

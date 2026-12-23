@@ -416,83 +416,163 @@
  },
  "evidence": {
   "1": [
-   "\\bislip\\b",
+   "islip",
    "islip"
   ],
   "2": [
-   "\\bschool\\b",
+   "It's\\s+not\\s+far\\s+from\\s+the\\s+school\\s+where\\s+I\\s+wor",
    "school"
   ],
   "3": [
-   "\\bcomputer\\b",
-   "computer"
+   "You\\s+enter\\s+a\\s+number\\s+on\\s+that,",
+   ""
   ],
   "4": [
-   "\\bphone\\b",
-   "phone"
+   "You\\s+can\\s+do\\s+it\\s+that\\s+way,\\s+but\\s+you\\s+will\\s+nee",
+   ""
   ],
   "5": [
-   "\\b5\\.96\\b",
+   "The\\s+larger\\s+cars\\s+cost\\s+up\\s+to\\s+£5\\.96\\.",
    "5.96"
   ],
   "6": [
-   "\\bfuel\\b",
-   "fuel"
+   "Actually,\\s+you\\s+don't\\.",
+   ""
   ],
   "7": [
-   "\\bdiscount\\b",
+   "However,\\s+they\\s+will\\s+get\\s+a\\s+discount\\s+on\\s+the",
    "discount"
   ],
   "8": [
-   "\\binsurance\\b",
+   "It's\\s+because\\s+for\\s+younger\\s+drivers\\s+we\\s+have",
    "insurance"
   ],
   "9": [
-   "\\b12\\.50\\b",
+   "which\\s+costs\\s+an\\s+additional\\s+£12\\.50\\s+per\\s+mon",
    "12.50"
   ],
   "10": [
-   "\\benvironment\\b",
+   "is\\s+better\\s+for\\s+the\\s+environment\\.",
    "environment"
   ],
+  "11": [
+   "acting\\s+jobs",
+   ""
+  ],
+  "12": [
+   "Their\\s+passion\\s+kept\\s+affecting\\s+me,",
+   ""
+  ],
+  "13": [
+   "In\\s+the\\s+nineteen\\s+sixties,\\s+with\\s+the\\s+increa",
+   ""
+  ],
+  "14": [
+   "Also,\\s+many\\s+of\\s+our\\s+visitors\\s+take\\s+advantag",
+   ""
+  ],
+  "15": [
+   "The\\s+Edimor\\s+Nature\\s+Museum\\s+is\\s+a\\s+great\\s+alte",
+   ""
+  ],
+  "16": [
+   "The\\s+upcoming\\s+entertainment\\s+program,\\s+whic",
+   ""
+  ],
+  "17": [
+   "Lakeside\\s+is\\s+the\\s+oldest\\s+of\\s+the\\s+area\\s+resor",
+   ""
+  ],
+  "18": [
+   "It's\\s+the\\s+home\\s+training\\s+base\\s+for\\s+Olympic",
+   ""
+  ],
+  "19": [
+   "Winterton\\s+is\\s+a\\s+resort\\s+that\\s+is\\s+well\\s+known",
+   ""
+  ],
+  "20": [
+   "They\\s+have\\s+a\\s+certified\\s+staff\\s+that\\s+will\\s+ca",
+   ""
+  ],
+  "21": [
+   "I\\s+read\\s+something\\s+about\\s+allergy\\s+sufferers",
+   ""
+  ],
+  "22": [
+   "And\\s+several\\s+recent\\s+studies\\s+have\\s+shown\\s+th",
+   ""
+  ],
+  "23": [
+   "That's\\s+in\\s+the\\s+long\\s+term,\\s+but\\s+that\\s+doesn'",
+   ""
+  ],
+  "24": [
+   "But\\s+we're\\s+starting\\s+to\\s+see\\s+it\\s+grow\\s+in\\s+Eur",
+   ""
+  ],
+  "25": [
+   "because\\s+there\\s+are\\s+so\\s+many\\s+hard\\s+surfaces",
+   ""
+  ],
+  "26": [
+   "Well,\\s+here\\s+we've\\s+only\\s+got\\s+data\\s+for\\s+birch",
+   ""
+  ],
+  "27": [
+   "The\\s+picture\\s+in\\s+France\\s+is\\s+unusual\\.",
+   ""
+  ],
+  "28": [
+   "Grass\\s+and\\s+birch\\s+pollen\\s+are\\s+only\\s+starting",
+   ""
+  ],
+  "29": [
+   "The\\s+pollen\\s+season\\s+starts\\s+here\\s+earlier\\s+th",
+   ""
+  ],
+  "30": [
+   "Here\\s+the\\s+problem\\s+is\\s+that\\s+wet\\s+summers\\s+hav",
+   ""
+  ],
   "31": [
-   "\\bwool\\b",
+   "For\\s+the\\s+first\\s+thirty\\s+years,\\s+the\\s+artist\\s+c",
    "wool"
   ],
   "32": [
-   "\\bbird\\b",
+   "For\\s+example,\\s+they\\s+incorporated\\s+bird\\s+moti",
    "bird"
   ],
   "33": [
-   "\\brain\\b",
+   "For\\s+example,\\s+some\\s+textile\\s+designs\\s+are\\s+ch",
    "rain"
   ],
   "34": [
-   "\\bdesert\\b",
+   "in\\s+particular\\s+that\\s+of\\s+the\\s+desert",
    "desert"
   ],
   "35": [
-   "\\bprison\\b",
+   "Surprisingly,\\s+Jimmy\\s+Pike's\\s+life\\s+as\\s+an\\s+ar",
    "prison"
   ],
   "36": [
-   "\\bclothing\\b",
+   "Eventually,\\s+he\\s+decided\\s+to\\s+bring\\s+his\\s+artw",
    "clothing"
   ],
   "37": [
-   "\\bfamily\\b",
+   "Her\\s+work\\s+reflects\\s+her\\s+Aboriginal\\s+roots\\s+b",
    "family"
   ],
   "38": [
-   "\\brainbow\\b",
+   "She\\s+used\\s+imagery\\s+of\\s+lizards\\s+moving\\s+quick",
    "rainbow"
   ],
   "39": [
-   "\\bsnake\\b",
+   "It\\s+featured\\s+the\\s+image\\s+of\\s+a\\s+snake\\s+that\\s+ha",
    "snake"
   ],
   "40": [
-   "\\bcarpet\\b",
+   "The\\s+carpet\\s+case,\\s+as\\s+it\\s+became\\s+known,",
    "carpet"
   ]
  }

@@ -405,67 +405,163 @@
  },
  "evidence": {
   "1": [
-   "\\bjacket\\b",
+   "so\\s+a\\s+jacket\\s+would\\s+be\\s+a\\s+good\\s+idea\\.",
    "jacket"
   ],
   "2": [
-   "\\bdesert\\b",
+   "in\\s+the\\s+desert\\.",
    "desert"
   ],
   "3": [
-   "\\bspace\\ museum\\b",
+   "but\\s+I\\s+think\\s+the\\s+most\\s+interesting\\s+is\\s+the",
    "space museum"
   ],
   "4": [
-   "\\bgolf\\b",
+   "golf",
    "golf"
   ],
+  "5": [
+   "Fearnley",
+   ""
+  ],
   "6": [
-   "\\b1901\\b",
+   "but\\s+there\\s+was\\s+a\\s+big\\s+fire\\s+in\\s+1901",
    "1901"
   ],
   "7": [
-   "\\bfireworks\\b",
+   "fireworks",
    "fireworks"
   ],
   "8": [
-   "\\b928\\-635\\-2271\\b",
+   "They're\\s+on\\s+928\\-635\\-2271\\.",
    "928-635-2271"
   ],
   "9": [
-   "\\bhelicopter\\b",
-   "helicopter"
+   "That\\s+tour\\s+takes\\s+about\\s+one\\s+and\\s+a\\s+half\\s+hou",
+   ""
   ],
   "10": [
-   "\\bsun\\ cream\\b",
+   "but\\s+they\\s+recommend\\s+you\\s+bring\\s+sun\\s+cream\\.",
    "sun cream"
   ],
+  "11": [
+   "The\\s+walk\\s+is\\s+mainly\\s+aimed\\s+at\\s+families\\.",
+   ""
+  ],
+  "12": [
+   "but\\s+this\\s+year\\s+we've\\s+been\\s+able\\s+to\\s+expand",
+   ""
+  ],
+  "13": [
+   "The\\s+only\\s+time\\s+we\\s+do\\s+that\\s+is\\s+if\\s+people\\s+be",
+   ""
+  ],
+  "14": [
+   "However\\s+a\\s+couple\\s+of\\s+years\\s+ago\\s+the\\s+organi",
+   ""
+  ],
+  "15": [
+   "If\\s+you\\s+want\\s+one,\\s+you\\s+have\\s+to\\s+order\\s+it\\s+on",
+   ""
+  ],
+  "16": [
+   "Now,\\s+it\\s+must\\s+be\\s+emphasised\\s+that\\s+this\\s+doe",
+   ""
+  ],
+  "17": [
+   "Some\\s+people\\s+like\\s+to\\s+bring\\s+their\\s+mobile\\s+p",
+   ""
+  ],
+  "18": [
+   "but\\s+frankly\\s+they're\\s+a\\s+waste\\s+of\\s+space\\s+and",
+   ""
+  ],
+  "19": [
+   "Whether\\s+you\\s+carry\\s+things\\s+like\\s+high\\s+energ",
+   ""
+  ],
+  "20": [
+   "And\\s+finally\\s+we\\s+say\\s+it's\\s+a\\s+very\\s+good\\s+idea",
+   ""
+  ],
+  "21": [
+   "But\\s+the\\s+front\\s+door\\s+opens\\s+into\\s+quite\\s+a\\s+bi",
+   ""
+  ],
+  "22": [
+   "Let's\\s+put\\s+it\\s+in\\s+the\\s+west\\s+wing,\\s+the\\s+room",
+   "I"
+  ],
+  "23": [
+   "How\\s+about\\s+putting\\s+it\\s+at\\s+the\\s+far\\s+end\\s+of\\s+t",
+   ""
+  ],
+  "24": [
+   "Maybe\\s+the\\s+first\\s+room\\s+to\\s+the\\s+right\\s+when\\s+y",
+   ""
+  ],
+  "25": [
+   "No,\\s+let's\\s+have\\s+the\\s+reading\\s+room\\s+at\\s+the\\s+f",
+   ""
+  ],
+  "26": [
+   "I\\s+think\\s+that\\s+room\\s+that\\s+sticks\\s+out\\s+into\\s+t",
+   ""
+  ],
+  "27": [
+   "Okay,\\s+so\\s+the\\s+room\\s+on\\s+the\\s+left\\s+of\\s+the\\s+ent",
+   ""
+  ],
+  "28": [
+   "I\\s+wouldn't\\s+mind\\s+doing\\s+that,\\s+if\\s+that's\\s+OK",
+   ""
+  ],
+  "29": [
+   "I\\s+quite\\s+fancy\\s+doing\\s+that\\.",
+   ""
+  ],
+  "30": [
+   "We\\s+can\\s+work\\s+on\\s+that\\s+together\\s+as\\s+it\\s+will",
+   ""
+  ],
+  "31": [
+   "Whatever\\s+the\\s+case,\\s+if\\s+the\\s+caves\\s+are\\s+know",
+   ""
+  ],
+  "32": [
+   "But\\s+with\\s+the\\s+difficulties\\s+and\\s+dangers\\s+in",
+   ""
+  ],
+  "33": [
+   "China,\\s+for\\s+example,\\s+has\\s+huge\\s+areas\\s+of\\s+li",
+   ""
+  ],
   "34": [
-   "\\blimestone\\b",
+   "The\\s+largest\\s+and\\s+most\\s+common\\s+of\\s+these\\s+inv",
    "limestone"
   ],
   "35": [
-   "\\bsolidifies\\b",
+   "the\\s+topmost\\s+surface\\s+cools\\s+and\\s+solidifies",
    "solidifies"
   ],
   "36": [
-   "\\bfault\\ lines\\b",
+   "formed\\s+from\\s+waves\\s+pounding\\s+into\\s+coastal",
    "fault lines"
   ],
   "37": [
-   "\\bcalcium\\b",
+   "calcium",
    "calcium"
   ],
   "38": [
-   "\\bflowstone\\b",
+   "the\\s+water\\s+may\\s+flow\\s+over\\s+a\\s+large\\s+surface",
    "flowstone"
   ],
   "39": [
-   "\\b1986\\b",
+   "and\\s+two\\s+years\\s+later,\\s+in\\s+1986,\\s+they\\s+broke",
    "1986"
   ],
   "40": [
-   "\\bbottom\\ up\\b",
+   "dissolving\\s+the\\s+limestone\\s+from\\s+the\\s+bottom",
    "bottom up"
   ]
  }
