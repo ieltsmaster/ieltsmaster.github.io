@@ -145,3 +145,4 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - PAUSED: audio-script narrator-line sync + green bar check. Remind user.
 - Listening home cards redesigned (white/blue, Open button only, headphone logo). sw im-v139
 - Dec 23: 110 Active Listening tests (user zip) in www/listening/active/test-001..110.html (audio via remote URLs inside files, untouched). Keys lis:201..310; names table ACT in app.js; admin list added. Home card 'Active Listening Test' (old Recent Exam). sw im-v140. Verified: 110 load, no dup, 40 answers each. Locked by default; open via Admin.
+- Dec 23: Reading/Writing/Listening collection cards (catCards), no chips inside lists, back returns to cards; 'Practice Listening Test' (110); footer 'new tests regularly'; Agent chats saved to Firestore agentchats + admin AI tab viewer (needs firestore.rules publish). sw im-v141
