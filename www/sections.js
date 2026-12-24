@@ -33,7 +33,7 @@ var css='.sx-wrap{grid-column:1/-1;width:100%;min-width:0}@media(min-width:900px
 '@media(min-width:700px){.sx-g.g2{grid-template-columns:1fr 1fr}.sx-g.g3{grid-template-columns:repeat(3,1fr)}.sx-b{padding:28px}.sx-s h2{font-size:28px}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function put(){Object.keys(T).forEach(function(k){var s=document.getElementById('s-'+k);if(!s)return;var in_=s.querySelector('.in');if(!in_||in_.querySelector(':scope>.sx-wrap'))return;var w=document.createElement('div');w.className='sx-wrap';w.innerHTML=T[k]();in_.appendChild(w)})}
-var q=0;function run(){if(q)return;q=setTimeout(function(){q=0;put()},120)}
-function boot(){run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true})}
+var ob2,r2=0;function run(){if(r2)return;r2=1;try{put()}catch(e){}r2=0;if(ob2)ob2.takeRecords()}
+function boot(){run();ob2=new MutationObserver(run);ob2.observe(document.body,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

@@ -56,7 +56,7 @@ function learn(){var g=document.querySelectorAll('#s-learn .lgrid>.lcard');if(!g
  g.forEach(function(c){if(c.querySelector('.skgo'))return;var t=(c.querySelector('.lbd b')||{}).textContent||'';var w=t.toLowerCase().split(' ')[0];var used=w&&keys.some(function(k){return k.indexOf(w.slice(0,5))>-1});
   var d=document.createElement('div');d.className='skgo';d.innerHTML='<div class="skbar"><i style="width:'+(used?40:0)+'%"></i></div><button type="button" class="skbtn">'+(used?'Continue':'Start')+'</button>';(c.querySelector('.lbd')||c).appendChild(d);
   d.querySelector('button').onclick=function(e){e.stopPropagation();c.click()}})}
-var q=0;function run(){if(q)return;q=setTimeout(function(){q=0;home();learn();fab();var a=document.querySelector('.app');if(a)sweep(a)},60)}
-function boot(){run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}
+var obs,ru=0;function run(){if(ru)return;ru=1;try{home();learn();fab();var a=document.querySelector('.app');if(a)sweep(a)}catch(e){}ru=0;if(obs)obs.takeRecords();var pre=document.getElementById('skpre');if(pre){clearTimeout(window.__skt);if(document.querySelector('#skhero'))window.__skt=setTimeout(function(){var x=document.getElementById('skpre');if(x&&document.querySelector('#skhero'))x.remove()},700)}}
+function boot(){run();obs=new MutationObserver(run);obs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
