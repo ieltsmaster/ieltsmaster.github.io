@@ -232,7 +232,7 @@ import time
 VER=str(int(time.time()))
 html=f'''<!doctype html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2563EB"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#F26A12"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>IELTS Master – Free IELTS Practice, Mock Tests &amp; AI Feedback</title>
 <meta name="description" content="IELTS Master: free IELTS Reading, Listening, Writing and Speaking practice with full mock tests, band score estimates and AI feedback. Made for Bangladeshi IELTS learners.">
 <link rel="canonical" href="https://ieltsmaster.github.io/">
