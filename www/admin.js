@@ -341,7 +341,7 @@ function compose(preset){
  function emails(){var g=$('#ecg',o).value;return g==='pick'?sel.filter(function(u){return u.email}):pickUsers(g)}
  function paint(){var g=$('#ecg',o).value,q=($('#ecq',o).value||'').toLowerCase();
   $('#ecq',o).parentNode.style.display=g==='pick'?'':'none';$('#ecl',o).style.display=g==='pick'?'':'none';
-  if(g==='pick'){var L=D.users.filter(function(u){return u.email&&(!q||((u.name||'')+u.email).toLowerCase().indexOf(q)>=0)}).slice(0,60);
+  if(g==='pick'){var L=D.users.filter(function(u){return u.email&&(!q||((u.name||'')+u.email).toLowerCase().indexOf(q)>=0)});
    $('#ecl',o).innerHTML=L.map(function(u,i){return '<label class="adrow" style="padding:7px 0;cursor:pointer"><input type="checkbox" data-i="'+i+'"'+(sel.indexOf(u)>=0?' checked':'')+'><div class="nm"><b>'+esc(u.name||'(নাম নেই)')+'</b><span>'+esc(u.email)+'</span></div></label>'}).join('');
    $$('#ecl input',o).forEach(function(c){c.onchange=function(){var u=L[+c.dataset.i],p=sel.indexOf(u);if(c.checked&&p<0)sel.push(u);if(!c.checked&&p>=0)sel.splice(p,1);paint2()}})}
   paint2()}
@@ -442,7 +442,7 @@ function cardMail(){
  '<div class="adn">ছোট ট্যাগ</div><input class="ki" id="cmr"><div class="adn">শিরোনাম</div><input class="ki" id="cmh"><div class="adn">উপশিরোনাম</div><input class="ki" id="cms"><div class="adn">মেসেজ (প্রতি লাইন = একটা অনুচ্ছেদ)</div><textarea class="adta" id="cmb" style="min-height:150px"></textarea><div class="adn">বাটনের লেখা</div><input class="ki" id="cmx"><div class="adn">বাটনের লিংক</div><input class="ki" id="cmu">'+
  '<div class="adn" style="margin-top:10px">👁 প্রিভিউ</div><div id="cmp" style="max-height:340px;overflow:auto;border:1px solid #E6EAF2;border-radius:12px"></div>'+
  '<div class="adn" style="margin-top:10px">কাকে পাঠাবেন?</div><select class="adsel" id="cmg" style="width:100%"><option value="all">সব ইউজার</option><option value="pick">বেছে নেব</option><option value="prime">Prime ইউজার</option><option value="active">গত ৭ দিনে সক্রিয়</option><option value="inactive">১৪ দিনের বেশি আসেনি</option><option value="none">এখনো কোনো টেস্ট দেয়নি</option></select>'+
- '<div class="adq" style="margin-top:8px"><input class="ki" id="cmq" placeholder="🔍 ইউজার খুঁজুন"></div><div id="cml" style="max-height:200px;overflow:auto"></div><div class="adn" id="cmn" style="font-weight:800"></div>'+
+ '<div class="adq" style="margin-top:8px"><input class="ki" id="cmq" placeholder="🔍 নাম বা ইমেইল লিখে ছাঁটুন (ফাঁকা রাখলে সবাই দেখাবে)"></div><div id="cmsa" style="display:flex;gap:8px;margin:6px 0"><button type="button" class="adbtn" id="cma" style="flex:1;padding:8px">✅ এই তালিকার সব সিলেক্ট</button><button type="button" class="adbtn" id="cmc" style="flex:1;padding:8px">✖ সব বাদ দিন</button></div><div id="cml" style="max-height:300px;overflow:auto;border:1px solid #E6EAF2;border-radius:12px;padding:2px 10px"></div><div class="adn" id="cmn" style="font-weight:800"></div>'+
  '<label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="cmi" checked> অ্যাপের ইনবক্সেও পাঠান</label><div class="adn">EmailJS ফ্রি প্ল্যানে মাসে ২০০টা ইমেইল যায়। প্রতি ইউজারের জন্য ১টা করে গোনা হয়।</div>'+
  '<button class="adbtn p" id="cms2" type="button" style="width:100%;margin-top:8px">📤 এখনই পাঠান</button><div class="adn" id="cmo"></div>',function(){},'বন্ধ');
  var ok=o.querySelector('[data-ok]');if(ok)ok.style.display='none';o.firstChild.style.maxHeight='92vh';o.firstChild.style.overflow='auto';
@@ -450,12 +450,14 @@ function cardMail(){
  function read(){val={ribbon:$('#cmr',o).value.trim(),title:$('#cmh',o).value.trim(),sub:$('#cms',o).value.trim(),body:$('#cmb',o).value.trim(),btn:$('#cmx',o).value.trim(),url:$('#cmu',o).value.trim()||SITE}}
  function prev(){read();$('#cmp',o).innerHTML=cardHtml(val,'Student')}
  function users(){var g=$('#cmg',o).value;return g==='pick'?sel.filter(function(u){return u.email}):pickUsers(g)}
- function paint(){var g=$('#cmg',o).value,q=($('#cmq',o).value||'').toLowerCase();$('#cmq',o).parentNode.style.display=g==='pick'?'':'none';$('#cml',o).style.display=g==='pick'?'':'none';
-  if(g==='pick'){var L=D.users.filter(function(u){return u.email&&(!q||((u.name||'')+u.email).toLowerCase().indexOf(q)>=0)}).slice(0,60);
+ function paint(){var g=$('#cmg',o).value,q=($('#cmq',o).value||'').toLowerCase();$('#cmq',o).parentNode.style.display=g==='pick'?'':'none';$('#cml',o).style.display=g==='pick'?'':'none';$('#cmsa',o).style.display=g==='pick'?'flex':'none';
+  if(g==='pick'){var L=D.users.filter(function(u){return u.email&&(!q||((u.name||'')+u.email).toLowerCase().indexOf(q)>=0)});
    $('#cml',o).innerHTML=L.map(function(u,i){return '<label class="adrow" style="padding:7px 0;cursor:pointer"><input type="checkbox" data-i="'+i+'"'+(sel.indexOf(u)>=0?' checked':'')+'><div class="nm"><b>'+esc(u.name||'(নাম নেই)')+'</b><span>'+esc(u.email)+'</span></div></label>'}).join('');
    $$('#cml input',o).forEach(function(c){c.onchange=function(){var u=L[+c.dataset.i],p=sel.indexOf(u);if(c.checked&&p<0)sel.push(u);if(!c.checked&&p>=0)sel.splice(p,1);cnt()}})}
   cnt()}
- function cnt(){$('#cmn',o).textContent=H.bn(users().length)+' জনকে যাবে'}
+ function curList(){var q=($('#cmq',o).value||'').toLowerCase();return D.users.filter(function(u){return u.email&&(!q||((u.name||'')+u.email).toLowerCase().indexOf(q)>=0)})}
+ $('#cma',o).onclick=function(){curList().forEach(function(u){if(sel.indexOf(u)<0)sel.push(u)});paint()};$('#cmc',o).onclick=function(){sel.length=0;paint()};
+ function cnt(){var g=$('#cmg',o).value;$('#cmn',o).textContent=H.bn(users().length)+' জনকে যাবে'+(g==='pick'?' (মোট অ্যাকাউন্ট '+H.bn(D.users.filter(function(u){return u.email}).length)+')':'')}
  $('#cmt',o).onchange=function(){cur=CARDS[+this.value];val=cp(cur);fill();prev()};
  ['cmr','cmh','cms','cmb','cmx','cmu'].forEach(function(id){$('#'+id,o).oninput=prev});
  $('#cmg',o).onchange=paint;$('#cmq',o).oninput=paint;fill();prev();paint();
