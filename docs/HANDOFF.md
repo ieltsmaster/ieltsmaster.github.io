@@ -154,3 +154,4 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Base theme in `tools/build_www.py` is now orange (blue vars replaced at build); static shell no longer shows old blue/History/Agent.
 - Dec 25: new logo (orange M) replaces old in www/icons (icon-192/512/1024, logo-mark, logo-full, login-logo, logo.svg) and IMArt.logo in art.js; manifest theme orange. APK icon comes from icons/icon-1024.png.
 - Dec 26: admin permission: live perms listener (extras.js users/{uid} snapshot -> imperms event, 'Access granted' notice), generic labelOf, ticket status granted/rejected with revoke. Card email: admin Inbox tab -> '🎴 কার্ড ইমেইল' (admin.js cardMail, CARDS presets, EmailJS same template as mock result: to_email/subject/message_html; images from /icons/logo-mark.png and /icons/duck-card.png).
+- Dec 26: deep link ?go=mock|tests|learn|results|progress (head script stores im_go, extras.js opens it after login). Card emails use ?go=mock.
