@@ -29,6 +29,7 @@ reg('brain',[95])
 reg('food',[98])
 reg('forest',[96,106]);reg('stage',[97,113,117,121]);reg('city',[99,102,105]);reg('mammoth',[100,104]);reg('brain',[101,111,112,119])
 reg('book',[103,107,109,120,125]);reg('sea',[108,115,116,123]);reg('food',[110,114,118]);reg('music',[122,124])
+reg('sea',[126,129,140]);reg('city',[127,135,136]);reg('brain',[128,131,134,137]);reg('book',[130,139]);reg('factory',[132]);reg('sport',[133]);reg('forest',[138])
 def hsv(h,s,v):return tuple(int(c*255) for c in colorsys.hsv_to_rgb(h%1,s,v))
 def grad(top,bot):
     im=Image.new('RGB',(W,H));d=ImageDraw.Draw(im)

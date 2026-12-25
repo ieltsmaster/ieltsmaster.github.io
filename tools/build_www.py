@@ -252,6 +252,9 @@ html=f'''<!doctype html>
 <script src="art.js?v={VER}"></script><script src="landing.js?v={VER}"></script><script src="tts-bridge.js?v={VER}" onerror="this.remove()"></script><script src="reading/data/single.js?v={VER}"></script><script src="reading/data/single-meta.js?v={VER}"></script><script src="reading/data/full.js?v={VER}"></script><script src="listening/tests.js"></script><script src="auth.js?v={VER}"></script><script src="sync.js?v={VER}"></script><script src="app.js?v={VER}"></script><script src="admin.js?v={VER}"></script><script src="extras.js?v={VER}"></script><script src="agent.js?v={VER}"></script><script src="skin.js?v={VER}"></script><script src="sections.js?v={VER}"></script></body></html>'''
 import sys;sys.path.insert(0,'tools');from tr_ui import translate
 html=translate(html)
+# bake the new orange palette into the base theme (no blue base is shipped any more)
+for a,b in [('--bg:#F4F6FB;','--bg:#FFF8F2;'),('--pr:#2563EB;--pt:#fff;--pl:#E8F0FF;--ln:#E3E8F2;--lc:#0F766E;--lb:#DDF5F1;--rc:#2563EB;--rb:#E3EDFF;--wc:#B45309;--wb:#FDF0D5;--sc:#BE185D;--sb:#FCE4F0','--pr:#F26A12;--pt:#fff;--pl:#FFE9D8;--ln:#F1E6DC;--lc:#EA580C;--lb:#FFE5D1;--rc:#2563EB;--rb:#E3EDFF;--wc:#16A06E;--wb:#DDF5E8;--sc:#7C4DFF;--sb:#EDE5FF'),('--pr:#5B8CFF;--pt:#0B1220;--pl:#1B2748','--pr:#FF8A3D;--pt:#0B1220;--pl:#3A2414')]:
+    html=html.replace(a,b)
 html=html.replace('</svg>History</div>','</svg>My Results</div>')
 open('www/index.html','w').write(html)
 print(len(html))
