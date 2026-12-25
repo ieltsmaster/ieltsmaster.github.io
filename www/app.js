@@ -51,6 +51,7 @@ function gl(keys){if(need()){window.__blk=1;return true}for(var i=0;i<(keys||[])
 function gf(k){if(feat(k)){window.__blk=1;return true}return false}
 function ghide(k){return !!(window.IMGate&&IMGate.hidden(k))}
 function glock(k){return !!(window.IMGate&&IMGate.locked(k))}
+window.addEventListener('imperms',function(){try{lockUI()}catch(e){}});
 function lockUI(){function pm(e,k,on,off){if(e)e.textContent=glock(k)?lkt(k):off}
  var pb=$('#s-practice .mod .mr:nth-child(4) .pst');if(pb){pb.textContent=glock('f:speaking')?lkt('f:speaking'):'Start';pb.classList.toggle('pmb',glock('f:speaking'))}
  var lb=$('#s-learn .lhero button');if(lb){lb.textContent=glock('f:learnspeaking')?lkt('f:learnspeaking'):'Get started';lb.classList.toggle('pmb',glock('f:learnspeaking'))}
