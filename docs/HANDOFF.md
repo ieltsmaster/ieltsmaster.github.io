@@ -159,3 +159,5 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Card email: single 'চালিয়ে যান' button auto-copies card + opens Gmail with BCC (40/batch) + subject. sw im-v159.
 
 - Reading 141-151 imported (08-13,50-54), 150 summary drag-drop, ans-hl red 126-151; import_reading.py forces red. sw im-v161.
+
+- Tests 59, 63: summary word list added as options so drag-drop works. Mock1 (full-test-07 Q36-40) verified working in real mock iframe (touch tap). sw im-v162.
