@@ -173,3 +173,5 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - archiveNew.zip: tests 28,149,150,151 replaced with updated files; 19 new tests 152-170 added (single.js, meta, cards). Zip files 41-51 (=132-140,147,148) were identical to site, skipped; graffiti passage-2 duplicate of 136 skipped. sw im-v167.
 
 - Speaking mock: visible countdown #mktm (Preparation 1:00, Speaking 2:00, Part3 Answer 0:40); LOCK/USERFIN guard so Part 2/3 answers submit only on timer end or Finish Answer button. www/data/speaking.html. sw im-v168.
+
+- Resume check (app.js): after >15s in background, on return cover with logo splash (#imrs), fetch sw.js version; if newer -> reload (skipped when a test iframe/mock is visible). Fixes old design showing from stale in-memory page. sw im-v169.

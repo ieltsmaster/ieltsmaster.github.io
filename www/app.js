@@ -892,6 +892,20 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')goBack()});
 document.addEventListener('backbutton',function(){if(!goBack()){if(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App)Capacitor.Plugins.App.exitApp()}});
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){try{r.update()}catch(e){}}).catch(function(){});
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){var _rl=0;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_rl)return;_rl=1;location.reload()})}
+/* Resume check: a page left in the background keeps the OLD version in memory. When the app comes back, cover it, look for a newer version and reload before the old design is seen. */
+(function(){var V0=null,hid=0,busy=0;
+ function ver(){return fetch('sw.js?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var C='(im-v\d+)'/);return m?m[1]:null})}
+ function live(){var f=document.querySelectorAll('iframe');for(var i=0;i<f.length;i++){var c=f[i];if(c.offsetWidth>40&&c.offsetHeight>40)return true}return !!document.getElementById('mkx')}
+ function cover(){var d=document.getElementById('imrs');if(d)return d;d=document.createElement('div');d.id='imrs';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#FFF8F2;display:flex;align-items:center;justify-content:center';d.innerHTML='<img src="icons/logo-mark.png" alt="" style="width:84px;height:84px;object-fit:contain">';document.body.appendChild(d);return d}
+ function uncover(){var d=document.getElementById('imrs');if(d)d.remove()}
+ try{ver().then(function(v){V0=v}).catch(function(){})}catch(e){}
+ function back(){if(busy||!V0)return;var away=Date.now()-hid;if(away<15000){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()})}catch(e){}return}
+  var lv=live();busy=1;if(!lv)cover();
+  var done=false,to=setTimeout(function(){if(!done){done=true;busy=0;uncover()}},3000);
+  ver().then(function(v){if(done)return;done=true;clearTimeout(to);busy=0;if(v&&v!==V0&&!lv){location.reload();return}uncover()}).catch(function(){if(done)return;done=true;clearTimeout(to);busy=0;uncover()})}
+ document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else back()});
+ window.addEventListener('pageshow',function(e){if(e.persisted){hid=hid||Date.now()-60000;back()}});
+})();
 show('home',false);
 window.addEventListener('imauth',function(){show('home',false);});window.addEventListener('imsynced',function(){if(cur.id!=='sub'&&!inEdit())show(cur.id,false,cur.fn,cur.tab,true)});window.addEventListener('imcfg',function(){if(cur.fn===rReading||cur.id==='home')show(cur.id,false,cur.fn,cur.tab,true)});
 function inEdit(){var a=document.activeElement;return a&&/TEXTAREA|INPUT/.test(a.tagName)}
