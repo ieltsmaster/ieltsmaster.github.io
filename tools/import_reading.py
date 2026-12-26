@@ -13,3 +13,9 @@ t=re.sub(r'(<title>IELTS REP Test )\d+',r'\g<1>'+n,t,1)
 pre='<style id="imPre">html,body{background:#fff!important}body:not(.im-started)>*:not(#imStart){visibility:hidden!important}</style>'
 if 'id="imPre"' not in t: t=t.replace('</head>',pre+'\n</head>',1)
 open('www/reading/test-%s.html'%n,'w',encoding='utf-8').write(t.rstrip()+'\n')
+# force red evidence highlight (site standard)
+_p='www/reading/test-%s.html'%n
+_t=open(_p,encoding='utf-8').read()
+_t=re.sub(r'(\.ans-hl\{background:)#bbf7d0',r'\1#fecaca',_t)
+_t=re.sub(r'(\.ans-hl-badge\{[^}]*?background:)#059669',r'\1#dc2626',_t)
+open(_p,'w',encoding='utf-8').write(_t)

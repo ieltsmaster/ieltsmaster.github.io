@@ -157,3 +157,5 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Dec 26: deep link ?go=mock|tests|learn|results|progress (head script stores im_go, extras.js opens it after login). Card emails use ?go=mock.
 - Dec 26: card email also has manual Gmail flow (copy card HTML to clipboard + Gmail compose link with BCC list).
 - Card email: single 'চালিয়ে যান' button auto-copies card + opens Gmail with BCC (40/batch) + subject. sw im-v159.
+
+- Reading 141-151 imported (08-13,50-54), 150 summary drag-drop, ans-hl red 126-151; import_reading.py forces red. sw im-v161.
