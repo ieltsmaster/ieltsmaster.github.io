@@ -18,8 +18,8 @@ def site_index():
 def docfile(no):
     for f in os.listdir(EX):
         if f.startswith('%03d - '%no): return f
-LAB=re.compile(r'^(প্রশ্ন|অর্থ|ব্যাখ্যা|Analysis|IELTS Tip|Tip|Keywords?|Location|Evidence|Vocabulary|Ans)\s*[.:]\s*(.*)$',re.S)
-KEY={'প্রশ্ন':'question','অর্থ':'question','ব্যাখ্যা':'explanation','Analysis':'explanation','IELTS Tip':'tip','Tip':'tip','Evidence':'evidence_doc','Ans':'ans','Keyword':'kw','Keywords':'kw','Location':'loc'}
+LAB=re.compile(r'^(প্রশ্ন|অর্থ|ব্যাখ্যা|Analysis|IELTS Tip|Smart Tip|Tip|Keywords?|Location|Evidence|Vocabulary|Reason|Explanation|Ans)\s*[.:]\s*(.*)$',re.S)
+KEY={'প্রশ্ন':'question','অর্থ':'question','ব্যাখ্যা':'explanation','Analysis':'explanation','IELTS Tip':'tip','Tip':'tip','Smart Tip':'tip','Explanation':'explanation','Reason':'reason','Evidence':'evidence_doc','Ans':'ans','Keyword':'kw','Keywords':'kw','Location':'loc'}
 def parse(path):
     d=docx.Document(path);qs={};cur=None;sec=''
     for p in d.paragraphs:
@@ -35,9 +35,13 @@ def parse(path):
             continue
         m=re.match(r'^(?:Question\s+)?(\d+)\s*[.:]\s*(.*)$',x)
         if m:
-            cur={'n':int(m.group(1)),'ans':'','sec':sec,'stmt':m.group(2)};qs[cur['n']]=cur
+            st=re.sub(r'^Statement\s*:\s*','',m.group(2));cur={'n':int(m.group(1)),'ans':'','sec':sec,'stmt':st};qs[cur['n']]=cur
             m2=re.search(r'Ans\s*[.:]\s*(.*)$',m.group(2))
             if m2: cur['ans']=m2.group(1).strip()
+    for c in qs.values():
+        if not c.get('explanation') and c.get('question'):
+            c['explanation']=c['question'];c['question']=c.get('stmt','')
+        if not c.get('question') and c.get('stmt'): c['question']=c['stmt']
     return qs
 def quotes(s):
     out=[]
@@ -65,7 +69,7 @@ STOP=set("the a an of to in on at for and or is are was were be been by with as 
 def toks(x): return {w[:5] for w in re.findall(r"[a-z]{3,}",x.lower()) if w not in STOP}
 def para_sel(passage,loc):
     if not loc: return list(range(len(passage)))
-    loc=loc.replace('অনুচ্ছেদ','Paragraph')
+    loc=re.sub(r',?\s*Lines?\s*[\d–\-, ]+','',loc.replace('অনুচ্ছেদ','Paragraph'))
     m=re.search(r'(\d+)\s*[–-]\s*(\d+)',loc)
     if m:
         a,b=int(m.group(1)),int(m.group(2));return [i for i in range(a-1,b) if i<len(passage)]
@@ -86,13 +90,18 @@ def kw_evidence(passage,kw,loc):
         items.append(side)
     want=toks(' '.join(items))
     if not want: return []
-    best=None
-    for pi in para_sel(passage,loc):
-        for st in sentences(passage[pi]):
-            sc=len(want&toks(st))
-            if sc and (best is None or sc>best[0]): best=(sc,st)
-    if best and best[0]>=min(2,len(want)) and best[0]>=max(1,len(want)//3): return [best[1]]
-    return []
+    def pick(idxs,strict):
+        best=None
+        for pi in idxs:
+            for st in sentences(passage[pi]):
+                sc=len(want&toks(st))
+                if sc and (best is None or sc>best[0]): best=(sc,st)
+        if not best: return []
+        need=max(2,-(-len(want)//2)) if strict else min(2,len(want))
+        if best[0]>=need and (strict or best[0]>=max(1,len(want)//3)): return [best[1]]
+        return []
+    r=pick(para_sel(passage,loc),False)
+    return r or pick(range(len(passage)),True)
 def load(path):
     t=open(path,encoding='utf-8').read()
     i=t.index('\nconst TESTS = ')+len('\nconst TESTS = ')

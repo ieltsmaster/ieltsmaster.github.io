@@ -163,3 +163,5 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Tests 59, 63: summary word list added as options so drag-drop works. Mock1 (full-test-07 Q36-40) verified working in real mock iframe (touch tap). sw im-v162.
 
 - Explanations from IELTS_Explanations_by_Passage.zip: tools/apply_explanations.py DOC_NO... (needs docs unzipped in /tmp/ex). Batch 1 = docs 001-010 applied (tests 16,43,42,48,107,73,3,41,21,51). Evidence rebuilt from doc quotes/keywords; missing tips generated. sw im-v163.
+
+- Explanations batch 2 (docs 011-020) applied; parser handles doc variants (Analysis/Explanation/Smart Tip/Statement:). Docs 1-20 re-applied with improved evidence. sw im-v164. Flag: test 74 Q11 site=TRUE doc=NOT GIVEN (not changed).
