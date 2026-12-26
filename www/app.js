@@ -909,11 +909,15 @@ if('serviceWorker' in navigator&&navigator.serviceWorker.controller){var _rl=0;n
  V0=window.IM_V||null;
  /* page itself may be an OLD copy from the browser cache (Pages caches ~10 min): compare with the live version at start */
  try{ver().then(function(v){if(!V0)V0=v;if(window.IM_V&&v&&v!==window.IM_V){var k='im_rl_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');fetch(location.pathname,{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}
- function back(){if(busy||!V0)return;var away=Date.now()-hid;if(away<15000){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()})}catch(e){}return}
-  var lv=live();busy=1;if(!lv)cover();
-  var done=false,to=setTimeout(function(){if(!done){done=true;busy=0;uncover()}},3000);
-  ver().then(function(v){if(done)return;done=true;clearTimeout(to);busy=0;if(v&&v!==V0&&!lv){location.reload();return}uncover()}).catch(function(){if(done)return;done=true;clearTimeout(to);busy=0;uncover()})}
+ function typing(){var t=document.querySelectorAll('textarea');for(var i=0;i<t.length;i++)if(t[i].value&&t[i].value.length>20)return true;return false}
+ function fresh(){fetch(location.pathname,{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}
+ function back(){if(busy)return;var away=Date.now()-hid;if(away<15000){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()})}catch(e){}return}
+  var lv=live();if(lv||typing())return;busy=1;cover();
+  /* away for a while: the page in memory may be an old copy. Reload it fresh (no guessing, no network race). */
+  if(away>=60000){fresh();return}
+  var n=0;(function tryv(){ver().then(function(v){if(v&&V0&&v!==V0){fresh();return}busy=0;uncover()}).catch(function(){if(++n<4)setTimeout(tryv,1200);else{busy=0;uncover()}})})()}
  document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else back()});
+ document.addEventListener('freeze',function(){hid=hid||Date.now()});document.addEventListener('resume',function(){back()});window.addEventListener('focus',function(){if(hid&&Date.now()-hid>=60000)back()});
  window.addEventListener('pageshow',function(e){if(e.persisted){hid=hid||Date.now()-60000;back()}});
 })();
 show('home',false);
