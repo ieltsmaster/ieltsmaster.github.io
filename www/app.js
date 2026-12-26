@@ -170,17 +170,18 @@ function openViewer(url,title){if(need())return;$('#viewer').classList.toggle('n
 window.__rptView=false;
 /* a fresh iframe each time: re-using one adds history entries and the Back button then steps through them instead of leaving */
 function vfSet(url){var f=$('#vf'),n=f.cloneNode(false);n.removeAttribute('src');n.id='vf';f.parentNode.replaceChild(n,f);n.src=url}
-function closeViewer(){window.__rptView=false;$('#viewer').hidden=true;vfSet('about:blank')}
+function closeViewer(){window.__rptView=false;var _c=$('#rptcv');if(_c)_c.remove();$('#viewer').hidden=true;vfSet('about:blank')}
 function testRunning(){try{var f=$('#vf');if($('#viewer').hidden||!f)return 0;var w=f.contentWindow,d=w.document,u=w.location.href;if(/report=/.test(u))return 0;if(/\/reading\//.test(u)){if(d.body.classList.contains('reviewing'))return 0;var rv=d.getElementById('resultView');if(rv&&!rv.classList.contains('hidden'))return 0;return d.body.classList.contains('im-started')?1:0}if(/\/listening\//.test(u)){if(w.__subm)return 0;var o=d.getElementById('stOv');return o&&o.style.display==='none'?1:0}}catch(e){}return 0}
 $('#vback').onclick=function(){goBack()};
 function openHub(){sub(rHubScreen,1)}
 function rHubScreen(){if(gl(['f:learnspeaking']))return;var s=$('#s-sub');s.innerHTML='<div class="in hubw">'+head('Learn Speaking','')+'<div class="hubf"><div class="sk" style="height:100%;margin:0"></div><iframe src="data/hub.html" title="Learn Speaking"></iframe></div></div>';wireBack(s);var f=$('iframe',s);f.onload=function(){var k=$('.sk',s);if(k)k.remove()}}
 setTimeout(function(){try{fetch('data/hub.html',{cache:'force-cache'})}catch(e){}},4000);
-function openReport(file,title,id){var u=(/^listening\//.test(file)?file:'reading/'+file)+'?report='+encodeURIComponent(id);openViewer(u,title);window.__rptView=true}
+function openReport(file,title,id){var u=(/^listening\//.test(file)?file:'reading/'+file)+'?report='+encodeURIComponent(id);openViewer(u,title);window.__rptView=true;var v=$('#viewer'),c=document.createElement('div');c.id='rptcv';c.style.cssText='position:absolute;inset:0;z-index:5;background:#fff;display:flex;align-items:center;justify-content:center;color:#64748B;font:600 15px system-ui';c.textContent='Loading report…';v.appendChild(c);setTimeout(function(){var x=$('#rptcv');if(x)x.remove()},5000)}
 function openTest(file,title){openViewer(/^listening\//.test(file)?file:'reading/'+file,title)}
 window.addEventListener('message',function(e){var d=e.data;if(!d||!d.imaster)return;if(window.__mockRun)return;
  if(d.imaster==='home'){var _go=function(){closeViewer();stack=[];show('home',false)};if(testRunning()){dlg('<b>Leave this test?</b><div class="note">Your answers in this test will be lost.</div>',_go,'Leave')}else _go()}
  else if(d.imaster==='closeviewer'){goBack()}
+ else if(d.imaster==='rptready'){var _x=$('#rptcv');if(_x)_x.remove()}
  else if(d.imaster==='attempt'){if(window.__rptView)return;var a=LS.get('hist',[]),x=a[0];if(x&&x.file===d.file){x.sec=d.sec;x.pm=d.pm;if(d.ua)x.ua=d.ua;LS.set('hist',a)}}
  else if(d.imaster==='result'){if(window.__rptView)return;addHist({mod:d.mod==='Listening'?'Listening':'Reading',title:d.title,sub:d.mod==='Listening'?('Listening · '+(d.mode==='exam'?'Exam':'Practice')):'Reading',band:Number(d.band)||null,correct:d.correct,total:d.total,wrong:d.total-d.correct,file:d.file,items:d.items||null,ts:Date.now()});toast('Result saved: Band '+(Number(d.band)||0).toFixed(1))}
  else if(d.imaster==='speaking'){addHist({mod:'Speaking',title:'Speaking · '+({p1:'Part 1',p2:'Part 2',p3:'Part 3',full:'Full Test',coach:'Coach'}[d.mode]||'Practice'),sub:'AI examiner',band:d.band||null,transcript:d.transcript,text:d.text,ts:Date.now()});toast('Feedback saved to My Results')}});

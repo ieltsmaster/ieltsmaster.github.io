@@ -330,10 +330,10 @@ setTimeout(run,300);
 })();
 
 /* ---------- report replay (My Results > Report) ---------- */
-(function(){var m=location.search.match(/[?&]report=([^&]+)/);if(!m)return;window.__imRpt=1;
+(function(){var m=location.search.match(/[?&]report=([^&]+)/);if(!m)return;window.__imRpt=1;document.body.classList.add('im-started');
  setTimeout(function(){try{var id=decodeURIComponent(m[1]),h=JSON.parse(localStorage.getItem('im_hist')||'[]').filter(function(x){return x.id===id})[0];
   if(!h||!h.items)return;var tid=(0,eval)('TESTS[0].id'),ans={};Object.keys(h.items).forEach(function(n){ans[n]=h.items[n].yours});
   localStorage.setItem('ielts_answers_'+tid,JSON.stringify(ans));
   window.__imMode=h.pm||'exam';window.__imSavedEl=h.sec||0;
-  window.startTest(tid,0);window.submitTest(false);document.body.classList.add('im-started');var st=document.getElementById('imStart');if(st)st.remove();
- }catch(e){console.error('rpt',e)}},500)})();
+  window.startTest(tid,0);window.submitTest(false);document.body.classList.add('im-started');var st=document.getElementById('imStart');if(st)st.remove();setTimeout(function(){try{parent.postMessage({imaster:'rptready'},'*')}catch(e){}},120);
+ }catch(e){console.error('rpt',e)}},20)})();
