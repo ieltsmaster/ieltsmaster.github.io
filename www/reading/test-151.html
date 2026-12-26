@@ -438,6 +438,7 @@ body.dark .predator-drop.filled{background:#173548}
 }
 </style>
 <style id="imPre">html,body{background:#fff!important}body:not(.im-started)>*:not(#imStart){visibility:hidden!important}</style>
+<style>.ans-hl[data-bad]{background:#fecaca !important}.ans-hl-badge[data-bad]{background:#dc2626 !important}</style>
 </head>
 <body>
 <header id="topbar" class="topbar">
@@ -619,7 +620,7 @@ const TESTS = [ {
    "type": "completion",
    "answer": "disease",
    "ngNote": false,
-   "evidence": "the source of a prevalent disease was isolated"
+   "evidence": "Eventually, partly as a result of this research, the source of a prevalent disease was isolated."
   },
   {
    "number": 3,
@@ -628,7 +629,7 @@ const TESTS = [ {
    "type": "completion",
    "answer": "challenge",
    "ngNote": false,
-   "evidence": "Birdseye relished the challenge that came with the cold climate"
+   "evidence": "It appeared that Birdseye relished the challenge that came with the cold climate and rugged landscape of Labrador."
   },
   {
    "number": 4,
@@ -637,7 +638,7 @@ const TESTS = [ {
    "type": "completion",
    "answer": "discovery",
    "ngNote": false,
-   "evidence": "the young adventurer had made a powerful discovery"
+   "evidence": "Unwittingly, the young adventurer had made a powerful discovery."
   },
   {
    "number": 5,
@@ -646,7 +647,7 @@ const TESTS = [ {
    "type": "completion",
    "answer": "prisons",
    "ngNote": false,
-   "evidence": "it was even banned in New York State prisons"
+   "evidence": "In fact, it was even banned in New York State prisons for being beneath the culinary standard of convicts."
   },
   {
    "number": 6,
@@ -655,7 +656,7 @@ const TESTS = [ {
    "type": "completion",
    "answer": "membranes",
    "ngNote": false,
-   "evidence": "broke the membranes surrounding and protecting each of the cells"
+   "evidence": "A slow freeze allowed ice to form larger crystals that broke the membranes surrounding and protecting each of the cells within the food."
   },
   {
    "number": 7,
@@ -664,7 +665,7 @@ const TESTS = [ {
    "type": "completion",
    "answer": "ink",
    "ngNote": false,
-   "evidence": "as well as a waterproof ink for the labels"
+   "evidence": "This included inventing a glue for the packaging boxes to withstand the changes in temperature, as well as a waterproof ink for the labels."
   },
   {
    "number": 8,
@@ -686,7 +687,7 @@ const TESTS = [ {
    "type": "tfng",
    "answer": "FALSE",
    "ngNote": false,
-   "evidence": "frozen food has fallen out of favor with the public"
+   "evidence": "In our current age of locally sourced food production, frozen food has fallen out of favor with the public."
   },
   {
    "number": 9,
@@ -730,7 +731,7 @@ const TESTS = [ {
    "type": "tfng",
    "answer": "FALSE",
    "ngNote": false,
-   "evidence": "scientists at the University of Chester in England came to the same conclusion"
+   "evidence": "And scientists at the University of Chester in England came to the same conclusion after performing tests on the nutritional value of frozen produce."
   },
   {
    "number": 11,
@@ -752,7 +753,7 @@ const TESTS = [ {
    "type": "tfng",
    "answer": "TRUE",
    "ngNote": false,
-   "evidence": "the minute a fruit or vegetable is harvested, it begins to decay"
+   "evidence": "This is because the minute a fruit or vegetable is harvested, it begins to decay."
   },
   {
    "number": 12,
@@ -774,7 +775,7 @@ const TESTS = [ {
    "type": "tfng",
    "answer": "TRUE",
    "ngNote": false,
-   "evidence": "most frozen fruits and vegetables are flash-frozen within hours of their harvest, at their peak of ripeness"
+   "evidence": "But, as most frozen fruits and vegetables are flash-frozen within hours of their harvest, at their peak of ripeness, this locks in many of the important nutrients."
   },
   {
    "number": 13,
@@ -1089,7 +1090,7 @@ function applyAnswerHighlights(){
   let html=$("#passage").innerHTML;
   // strip previous answer highlights (keep user marks)
   html=html.replace(/<span class="ans-hl"[^>]*>([\s\S]*?)<\/span>/g,'$1');
-  html=html.replace(/<span class="ans-hl-badge">[\d\s]+<\/span>/g,'');
+  html=html.replace(/<span class="ans-hl-badge"[^>]*>[\d\s]+<\/span>/g,'');
   html=html.replace(/<div class="ng-notes"[^>]*>[\s\S]*?<\/div>/g,'');
   const items=[];
   const ngList=[];
@@ -1176,8 +1177,9 @@ function applyAnswerHighlights(){
   groups.forEach(g=>{
     g.nums.sort((a,b)=>a-b);
     const matched=html.slice(g.idx,g.end);
-    const badges=g.nums.map(n=>`<span class="ans-hl-badge">${n}</span>`).join('');
-    const wrapped=`<span class="ans-hl" data-ans-q="${g.nums.join(',')}">${matched}</span>${badges}`;
+    const bad=g.nums.some(n=>!window.reviewData?.items?.[n]?.ok)?' data-bad="1"':'';
+    const badges=g.nums.map(n=>`<span class="ans-hl-badge"${bad}>${n}</span>`).join('');
+    const wrapped=`<span class="ans-hl" data-ans-q="${g.nums.join(',')}"${bad}>${matched}</span>${badges}`;
     html=html.slice(0,g.idx)+wrapped+html.slice(g.end);
   });
   if(ngList.length){

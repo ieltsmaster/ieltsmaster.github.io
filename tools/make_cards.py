@@ -251,3 +251,4 @@ for n,title in items:
         d.text((52,y+3),l,font=f,fill=(0,0,0,150));d.text((50,y),l,font=f,fill=(255,255,255));y+=int(sz*1.15)
     im.convert('RGB').resize((600,400),Image.LANCZOS).save(R+'/cards/single/test-%02d.jpg'%n,quality=86,optimize=True)
 reg('forest',[141,148,150]);reg('city',[142,145]);reg('book',[143,146]);reg('sea',[144,147]);reg('brain',[149]);reg('food',[151])
+reg('book',[152,161,162]);reg('brain',[153,154,157]);reg('factory',[155]);reg('stage',[156]);reg('space',[158]);reg('forest',[159,164,166,167,170]);reg('sea',[160]);reg('city',[163,168,169]);reg('food',[165])

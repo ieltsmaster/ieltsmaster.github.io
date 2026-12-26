@@ -438,6 +438,7 @@ body.dark .predator-drop.filled{background:#173548}
 }
 </style>
 <style id="imPre">html,body{background:#fff!important}body:not(.im-started)>*:not(#imStart){visibility:hidden!important}</style>
+<style>.ans-hl[data-bad]{background:#fecaca !important}.ans-hl-badge[data-bad]{background:#dc2626 !important}</style>
 </head>
 <body>
 <header id="topbar" class="topbar">
@@ -646,7 +647,7 @@ const TESTS = [ {
    "type": "tfng",
    "answer": "FALSE",
    "ngNote": false,
-   "evidence": "the laughing owl turned the tables and adapted its diet to include the rodent"
+   "evidence": "Where other native birds suffered from predation by the Polynesian rat, the laughing owl turned the tables and adapted its diet to include the rodent."
   },
   {
    "number": 3,
@@ -668,7 +669,7 @@ const TESTS = [ {
    "type": "tfng",
    "answer": "TRUE",
    "ngNote": false,
-   "evidence": "it is the smaller owl, the morepork, that has managed to survive until this day"
+   "evidence": "Surprisingly, it is the smaller owl, the morepork, that has managed to survive until this day."
   },
   {
    "number": 4,
@@ -690,7 +691,7 @@ const TESTS = [ {
    "type": "tfng",
    "answer": "TRUE",
    "ngNote": false,
-   "evidence": "eggs and chicks will also be at risk from rats"
+   "evidence": "As the female is a hole-nester, she is vulnerable to predators such as stoats and possums during the breeding season, and eggs and chicks will also be at risk from rats."
   },
   {
    "number": 5,
@@ -712,7 +713,7 @@ const TESTS = [ {
    "type": "tfng",
    "answer": "FALSE",
    "ngNote": false,
-   "evidence": "taking steps to ensure the preservation of New Zealand's only native owl"
+   "evidence": "The New Zealand Department of Conservation is taking steps to ensure the preservation of New Zealand's only native owl."
   },
   {
    "number": 6,
@@ -756,7 +757,7 @@ const TESTS = [ {
    "type": "tfng",
    "answer": "FALSE",
    "ngNote": false,
-   "evidence": "the lower-pitched and more common 'ruru' call heralded good news"
+   "evidence": "The occasional high, piercing call of the morepork signified bad news, but the lower-pitched and more common 'ruru' call heralded good news."
   },
   {
    "number": 8,
@@ -765,7 +766,7 @@ const TESTS = [ {
    "type": "completion",
    "answer": "29 centimeters",
    "ngNote": false,
-   "evidence": "around 29 centimeters long from head to tail",
+   "evidence": "Speckled dark brown, with yellow eyes and long tails, they are around 29 centimeters long from head to tail and 175 grams in weight.",
    "acceptedAnswers": [
     "29",
     "29 centimeters",
@@ -781,7 +782,7 @@ const TESTS = [ {
    "type": "completion",
    "answer": "rocks",
    "ngNote": false,
-   "evidence": "in cavities among rocks and roots"
+   "evidence": "Moreporks nest in tree hollows, in clumps of plants, or in cavities among rocks and roots."
   },
   {
    "number": 10,
@@ -790,7 +791,7 @@ const TESTS = [ {
    "type": "completion",
    "answer": "bill",
    "ngNote": false,
-   "evidence": "which it then carries away in its bill"
+   "evidence": "A morepork uses its sharp talons to catch or stun its prey, which it then carries away in its bill."
   },
   {
    "number": 11,
@@ -799,7 +800,7 @@ const TESTS = [ {
    "type": "completion",
    "answer": "day",
    "ngNote": false,
-   "evidence": "In the day, these small birds sometimes mob drowsy moreporks and chase them away"
+   "evidence": "In the day, these small birds sometimes mob drowsy moreporks and chase them away from their roosts."
   },
   {
    "number": 12,
@@ -808,7 +809,7 @@ const TESTS = [ {
    "type": "completion",
    "answer": "plovers",
    "ngNote": false,
-   "evidence": "establish a population of plovers on Motuora island"
+   "evidence": "Scientists trying to establish a population of plovers on Motuora island in New Zealand's Hauraki Gulf were mystified as to why only two birds survived out of 75 placed there."
   },
   {
    "number": 13,
@@ -817,7 +818,7 @@ const TESTS = [ {
    "type": "completion",
    "answer": "poison",
    "ngNote": false,
-   "evidence": "consuming prey that has ingested poison"
+   "evidence": "As moreporks are at the top of the food chain, they could be affected by an accumulative poison by consuming prey that has ingested poison."
   }
  ],
  "groups": [
@@ -1112,7 +1113,7 @@ function applyAnswerHighlights(){
   let html=$("#passage").innerHTML;
   // strip previous answer highlights (keep user marks)
   html=html.replace(/<span class="ans-hl"[^>]*>([\s\S]*?)<\/span>/g,'$1');
-  html=html.replace(/<span class="ans-hl-badge">[\d\s]+<\/span>/g,'');
+  html=html.replace(/<span class="ans-hl-badge"[^>]*>[\d\s]+<\/span>/g,'');
   html=html.replace(/<div class="ng-notes"[^>]*>[\s\S]*?<\/div>/g,'');
   const items=[];
   const ngList=[];
@@ -1199,8 +1200,9 @@ function applyAnswerHighlights(){
   groups.forEach(g=>{
     g.nums.sort((a,b)=>a-b);
     const matched=html.slice(g.idx,g.end);
-    const badges=g.nums.map(n=>`<span class="ans-hl-badge">${n}</span>`).join('');
-    const wrapped=`<span class="ans-hl" data-ans-q="${g.nums.join(',')}">${matched}</span>${badges}`;
+    const bad=g.nums.some(n=>!window.reviewData?.items?.[n]?.ok)?' data-bad="1"':'';
+    const badges=g.nums.map(n=>`<span class="ans-hl-badge"${bad}>${n}</span>`).join('');
+    const wrapped=`<span class="ans-hl" data-ans-q="${g.nums.join(',')}"${bad}>${matched}</span>${badges}`;
     html=html.slice(0,g.idx)+wrapped+html.slice(g.end);
   });
   if(ngList.length){
