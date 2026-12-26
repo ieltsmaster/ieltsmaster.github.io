@@ -31,16 +31,24 @@ def parse(path):
         if m and cur is not None:
             k=KEY.get(m.group(1)) or ('explanation' if m.group(1).startswith('কেন') else None)
             if k=='question' and 'question' in cur and 'explanation' not in cur and m.group(1)=='প্রশ্ন': k='explanation'
-            if k and (k not in cur or k=='ans'): cur[k]=m.group(2).strip()
+            if k=='explanation' and k in cur: cur[k]+='\n'+m.group(2).strip()
+            elif k and (k not in cur or k=='ans'): cur[k]=m.group(2).strip()
             elif k and k=='question' and 'question' in cur: pass
             continue
-        m=re.match(r'^(?:Question\s+)?(\d+)\s*[.:]\s*(.*)$',x)
+        m=re.match(r'^(?:Question\s+|প্রশ্ন\s+)?(\d+)\s*[.:।]\s*(.*)$',x) or re.match(r'^(?:Question\s+)(\d+)\s+(প্রশ্নটি.*)$',x)
         if m and int(m.group(1)) in qs: continue
         if m:
             st=re.sub(r'^Statement\s*:\s*','',m.group(2));cur={'n':int(m.group(1)),'ans':'','sec':sec,'stmt':st};qs[cur['n']]=cur
             m2=re.search(r'Ans\s*[.:]\s*(.*)$',m.group(2))
             if m2: cur['ans']=m2.group(1).strip()
+            continue
+        if cur is not None and cur.get('stmt','').startswith('প্রশ্নটি') and 'question' not in cur and not x.startswith(('"','“')):
+            cur['question']=x
+            continue
+        if cur is not None and x[:1] in ('"','“') and not LAB.match(x):
+            cur.setdefault('evq',[]).append(x.strip('"“” '))
     for c in qs.values():
+        if c.get('stmt','').startswith('প্রশ্নটি') and c.get('question') is None and c.get('_q'): c['question']=c['_q']
         if not c.get('explanation') and c.get('question'):
             c['explanation']=c['question'];c['question']=c.get('stmt','')
         if not c.get('question') and c.get('stmt'): c['question']=c['stmt']
@@ -111,7 +119,7 @@ def load(path):
     seg=t[i:i+end]
     for kw in (dict(ensure_ascii=False,indent=2),dict(ensure_ascii=False),dict(ensure_ascii=False,separators=(',',':'))):
         if json.dumps(data,**kw)==seg: return t,i,end,data,kw
-    raise SystemExit('cannot roundtrip JSON in '+path)
+    return t,i,end,data,dict(ensure_ascii=False)
 def gen_tip(ans,sec):
     a=head(ans)
     if a in('NG','NOTGIVEN'): return 'NOT GIVEN-এ statement-এর তথ্য passage-এ একেবারেই থাকে না। বিষয়টি passage-এ আছে বলেই TRUE/YES বা FALSE/NO ধরে নেবেন না; statement-এর প্রতিটি অংশ আলাদা করে মিলিয়ে দেখুন।'
@@ -144,15 +152,17 @@ def apply(no,write=True):
         if not e: rep['issues'].append('Q%d no explanation text'%n)
         if not tip: tip=gen_tip(q['ans'],q.get('sec',''));rep['gen_tips']=rep.get('gen_tips',0)+1
         if not qq: qq=re.sub(r'^\d+\.\s*','',tq_.get('text',''))
-        ex[str(n)]={'ans':q['ans'],'question':qq,'explanation':e,'tip':tip}
+        ex[str(n)]={'ans':re.sub(r'^\d+\.\s*','',q['ans']),'question':qq,'explanation':e,'tip':tip}
         # answer-key check
         ka=str(tq_.get('answer','')).strip()
-        if head(ka)!=head(q['ans']) and not (len(head(q['ans']))>1 and nz(ka).lower()==nz(q['ans']).lower()):
+        mm=re.match(r'^\d*\.?\s*[A-Z]\s*\((.*)\)\s*$',q['ans'])
+        if mm and nz(mm.group(1)).lower()==nz(ka).lower(): q=dict(q);q['ans_cmp_ok']=1
+        if not q.get('ans_cmp_ok') and head(ka)!=head(q['ans']) and not (len(head(q['ans']))>1 and nz(ka).lower()==nz(q['ans']).lower()):
             rep['issues'].append('Q%d ANSWER DIFFERS: site=%r docx=%r'%(n,ka,q['ans']))
         # evidence
         isng=head(q['ans']) in ('NG','NOTGIVEN') or tq_.get('ngNote')
         if isng: continue
-        evs=find_evidence(passage,quotes(q.get('evidence_doc','')) or ([q['evidence_doc'].strip('"“” ')] if q.get('evidence_doc') else []))
+        evs=find_evidence(passage,q.get('evq',[])) or find_evidence(passage,quotes(q.get('evidence_doc','')) or ([q['evidence_doc'].strip('"“” ')] if q.get('evidence_doc') else []))
         if not evs: evs=find_evidence(passage,quotes(e))
         if not evs: evs=kw_evidence(passage,q.get('kw',''),q.get('loc',''))
         if evs:

@@ -167,3 +167,5 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Explanations batch 2 (docs 011-020) applied; parser handles doc variants (Analysis/Explanation/Smart Tip/Statement:). Docs 1-20 re-applied with improved evidence. sw im-v164. Flag: test 74 Q11 site=TRUE doc=NOT GIVEN (not changed).
 
 - Explanations batch 3 (docs 021-030) applied; parser: Answer/Question Meaning/কেন X? labels, sub-numbered bullets ignored. Pre-existing checker FAILs: test 15 (Q32-35), test 11 (Q6/Q7 alt answers), test 73 (Q28-31). sw im-v165.
+
+- Explanations batch 4 (docs 031-040) applied; parser handles "Question N" format, quoted evidence lines, multi ব্যাখ্যা. Missing in docs: doc032 Q24, doc033 Q7. Pre-existing checker FAIL test 14 (summary Q27-32). sw im-v166.
