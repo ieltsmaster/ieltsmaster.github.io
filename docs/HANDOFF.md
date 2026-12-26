@@ -156,3 +156,4 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Dec 26: admin permission: live perms listener (extras.js users/{uid} snapshot -> imperms event, 'Access granted' notice), generic labelOf, ticket status granted/rejected with revoke. Card email: admin Inbox tab -> '🎴 কার্ড ইমেইল' (admin.js cardMail, CARDS presets, EmailJS same template as mock result: to_email/subject/message_html; images from /icons/logo-mark.png and /icons/duck-card.png).
 - Dec 26: deep link ?go=mock|tests|learn|results|progress (head script stores im_go, extras.js opens it after login). Card emails use ?go=mock.
 - Dec 26: card email also has manual Gmail flow (copy card HTML to clipboard + Gmail compose link with BCC list).
+- Card email: single 'চালিয়ে যান' button auto-copies card + opens Gmail with BCC (40/batch) + subject. sw im-v159.
