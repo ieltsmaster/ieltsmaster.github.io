@@ -161,3 +161,5 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Reading 141-151 imported (08-13,50-54), 150 summary drag-drop, ans-hl red 126-151; import_reading.py forces red. sw im-v161.
 
 - Tests 59, 63: summary word list added as options so drag-drop works. Mock1 (full-test-07 Q36-40) verified working in real mock iframe (touch tap). sw im-v162.
+
+- Explanations from IELTS_Explanations_by_Passage.zip: tools/apply_explanations.py DOC_NO... (needs docs unzipped in /tmp/ex). Batch 1 = docs 001-010 applied (tests 16,43,42,48,107,73,3,41,21,51). Evidence rebuilt from doc quotes/keywords; missing tips generated. sw im-v163.
