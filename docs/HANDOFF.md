@@ -165,3 +165,5 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Explanations from IELTS_Explanations_by_Passage.zip: tools/apply_explanations.py DOC_NO... (needs docs unzipped in /tmp/ex). Batch 1 = docs 001-010 applied (tests 16,43,42,48,107,73,3,41,21,51). Evidence rebuilt from doc quotes/keywords; missing tips generated. sw im-v163.
 
 - Explanations batch 2 (docs 011-020) applied; parser handles doc variants (Analysis/Explanation/Smart Tip/Statement:). Docs 1-20 re-applied with improved evidence. sw im-v164. Flag: test 74 Q11 site=TRUE doc=NOT GIVEN (not changed).
+
+- Explanations batch 3 (docs 021-030) applied; parser: Answer/Question Meaning/কেন X? labels, sub-numbered bullets ignored. Pre-existing checker FAILs: test 15 (Q32-35), test 11 (Q6/Q7 alt answers), test 73 (Q28-31). sw im-v165.

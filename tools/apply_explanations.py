@@ -18,8 +18,8 @@ def site_index():
 def docfile(no):
     for f in os.listdir(EX):
         if f.startswith('%03d - '%no): return f
-LAB=re.compile(r'^(প্রশ্ন|অর্থ|ব্যাখ্যা|Analysis|IELTS Tip|Smart Tip|Tip|Keywords?|Location|Evidence|Vocabulary|Reason|Explanation|Ans)\s*[.:]\s*(.*)$',re.S)
-KEY={'প্রশ্ন':'question','অর্থ':'question','ব্যাখ্যা':'explanation','Analysis':'explanation','IELTS Tip':'tip','Tip':'tip','Smart Tip':'tip','Explanation':'explanation','Reason':'reason','Evidence':'evidence_doc','Ans':'ans','Keyword':'kw','Keywords':'kw','Location':'loc'}
+LAB=re.compile(r'^(প্রশ্ন|অর্থ|ব্যাখ্যা|Analysis|IELTS Tip|Smart Tip|Tip|Keywords?|Location|Evidence|Vocabulary|Reason|Explanation|Question Meaning|Question|Answer|কেন\s*[A-Za-z0-9]+\s*\?|Ans)\s*[.:]\s*(.*)$',re.S)
+KEY={'প্রশ্ন':'question','অর্থ':'question','ব্যাখ্যা':'explanation','Analysis':'explanation','IELTS Tip':'tip','Tip':'tip','Smart Tip':'tip','Explanation':'explanation','Reason':'reason','Question Meaning':'question','Question':'question','Answer':'ans','Evidence':'evidence_doc','Ans':'ans','Keyword':'kw','Keywords':'kw','Location':'loc'}
 def parse(path):
     d=docx.Document(path);qs={};cur=None;sec=''
     for p in d.paragraphs:
@@ -29,11 +29,13 @@ def parse(path):
         if p.style.name.startswith('Heading 1'): continue
         m=LAB.match(x)
         if m and cur is not None:
-            k=KEY.get(m.group(1))
+            k=KEY.get(m.group(1)) or ('explanation' if m.group(1).startswith('কেন') else None)
+            if k=='question' and 'question' in cur and 'explanation' not in cur and m.group(1)=='প্রশ্ন': k='explanation'
             if k and (k not in cur or k=='ans'): cur[k]=m.group(2).strip()
             elif k and k=='question' and 'question' in cur: pass
             continue
         m=re.match(r'^(?:Question\s+)?(\d+)\s*[.:]\s*(.*)$',x)
+        if m and int(m.group(1)) in qs: continue
         if m:
             st=re.sub(r'^Statement\s*:\s*','',m.group(2));cur={'n':int(m.group(1)),'ans':'','sec':sec,'stmt':st};qs[cur['n']]=cur
             m2=re.search(r'Ans\s*[.:]\s*(.*)$',m.group(2))
