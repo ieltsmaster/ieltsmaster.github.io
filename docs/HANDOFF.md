@@ -182,3 +182,7 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 ## Dec 27: Reading 171-186
 - Added from user files: 171 Copy your neighbour,172 Coral reefs,173 Cuneiform,174 Decision Decision!,175 Decision Fatigue,176 Desertification,177 headphones,178 Songs of ourselves,179 Plant Wars,180 Sorry Who Are You?,181 Peter Drucker,182 Spider silk 2,183 Music: Language We All Speak,184 Foot Pedal Irrigation,185 Angelo Mosso (Qs numbered 14-26, passage 2),186 Save Endangered Language. All PASS.
 - BUG fixed in tools/make_cards.py: reg() for 141+ ran AFTER the loop so all cards were 'city'. Regs now before loop; 11 new scenes (desert, coral, tablet, plant, headphones, water, speech, chart, savanna, mountain, web). Regenerated 141-186.
+
+## Dec 27: Back button + stale old design
+- Back bug cause: #vf iframe was reused (src changed) -> each change added session-history entries, so Back stepped through iframe history. Now `vfSet()` replaces the iframe element each time. goBack(): dialog -> mock (#mkx, confirm then #mkcl) -> viewer (confirm if `testRunning()`) -> stack. Viewer "‹ Back", test Home and listening exit all go through goBack/confirm.
+- Stale old design cause: GitHub Pages caches index.html ~10 min; old index loads old ?v= assets. build_www.py now bakes `window.IM_V` (from www/sw.js — BUMP sw.js BEFORE building) and app.js compares with live sw.js at start (reload with cache:'reload' once). Also sw: data/*.html now network-first (was stale-while-revalidate -> old speaking/hub design). sw im-v172.

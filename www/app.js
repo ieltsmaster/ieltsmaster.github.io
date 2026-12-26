@@ -166,18 +166,21 @@ function rPractice(){
 }
 
 /* ---------- viewer (iframe overlay) ---------- */
-function openViewer(url,title){if(need())return;$('#viewer').classList.toggle('nb',/^(reading|listening)\//.test(url));$('#vtitle').textContent=title;$('#vf').src=url;$('#viewer').hidden=false}
+function openViewer(url,title){if(need())return;$('#viewer').classList.toggle('nb',/^(reading|listening)\//.test(url));$('#vtitle').textContent=title;vfSet(url);$('#viewer').hidden=false}
 window.__rptView=false;
-function closeViewer(){window.__rptView=false;$('#viewer').hidden=true;$('#vf').src='about:blank'}
-$('#vback').onclick=closeViewer;
+/* a fresh iframe each time: re-using one adds history entries and the Back button then steps through them instead of leaving */
+function vfSet(url){var f=$('#vf'),n=f.cloneNode(false);n.removeAttribute('src');n.id='vf';f.parentNode.replaceChild(n,f);n.src=url}
+function closeViewer(){window.__rptView=false;$('#viewer').hidden=true;vfSet('about:blank')}
+function testRunning(){try{var f=$('#vf');if($('#viewer').hidden||!f)return 0;var w=f.contentWindow,d=w.document,u=w.location.href;if(/report=/.test(u))return 0;if(/\/reading\//.test(u)){if(d.body.classList.contains('reviewing'))return 0;var rv=d.getElementById('resultView');if(rv&&!rv.classList.contains('hidden'))return 0;return d.body.classList.contains('im-started')?1:0}if(/\/listening\//.test(u)){if(w.__subm)return 0;var o=d.getElementById('stOv');return o&&o.style.display==='none'?1:0}}catch(e){}return 0}
+$('#vback').onclick=function(){goBack()};
 function openHub(){sub(rHubScreen,1)}
 function rHubScreen(){if(gl(['f:learnspeaking']))return;var s=$('#s-sub');s.innerHTML='<div class="in hubw">'+head('Learn Speaking','')+'<div class="hubf"><div class="sk" style="height:100%;margin:0"></div><iframe src="data/hub.html" title="Learn Speaking"></iframe></div></div>';wireBack(s);var f=$('iframe',s);f.onload=function(){var k=$('.sk',s);if(k)k.remove()}}
 setTimeout(function(){try{fetch('data/hub.html',{cache:'force-cache'})}catch(e){}},4000);
 function openReport(file,title,id){var u=(/^listening\//.test(file)?file:'reading/'+file)+'?report='+encodeURIComponent(id);openViewer(u,title);window.__rptView=true}
 function openTest(file,title){openViewer(/^listening\//.test(file)?file:'reading/'+file,title)}
 window.addEventListener('message',function(e){var d=e.data;if(!d||!d.imaster)return;if(window.__mockRun)return;
- if(d.imaster==='home'){closeViewer();stack=[];show('home',false)}
- else if(d.imaster==='closeviewer'){closeViewer()}
+ if(d.imaster==='home'){var _go=function(){closeViewer();stack=[];show('home',false)};if(testRunning()){dlg('<b>Leave this test?</b><div class="note">Your answers in this test will be lost.</div>',_go,'Leave')}else _go()}
+ else if(d.imaster==='closeviewer'){goBack()}
  else if(d.imaster==='attempt'){if(window.__rptView)return;var a=LS.get('hist',[]),x=a[0];if(x&&x.file===d.file){x.sec=d.sec;x.pm=d.pm;if(d.ua)x.ua=d.ua;LS.set('hist',a)}}
  else if(d.imaster==='result'){if(window.__rptView)return;addHist({mod:d.mod==='Listening'?'Listening':'Reading',title:d.title,sub:d.mod==='Listening'?('Listening · '+(d.mode==='exam'?'Exam':'Practice')):'Reading',band:Number(d.band)||null,correct:d.correct,total:d.total,wrong:d.total-d.correct,file:d.file,items:d.items||null,ts:Date.now()});toast('Result saved: Band '+(Number(d.band)||0).toFixed(1))}
  else if(d.imaster==='speaking'){addHist({mod:'Speaking',title:'Speaking · '+({p1:'Part 1',p2:'Part 2',p3:'Part 3',full:'Full Test',coach:'Coach'}[d.mode]||'Practice'),sub:'AI examiner',band:d.band||null,transcript:d.transcript,text:d.text,ts:Date.now()});toast('Feedback saved to My Results')}});
@@ -884,8 +887,9 @@ function editProfile(){
 function theme(){var t=LS.get('theme','auto'),d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);$('#app').classList.toggle('dk',d);document.body.classList.toggle('dk',d);var m=$('meta[name=theme-color]');if(m)m.content=d?'#0B1220':'#2563EB'}
 theme();
 function goBack(){
- if(!$('#viewer').hidden){closeViewer();return true}
  if($('[data-ok]')&&document.querySelector('#app > div[style*="z-index:40"]')){document.querySelector('#app > div[style*="z-index:40"]').remove();return true}
+ if($('#mkx')&&$('#mkcl')){dlg('<b>Leave this mock test?</b><div class="note">Your progress is saved so you can continue later.</div>',function(){var b=$('#mkcl');if(b)b.click()},'Leave');return true}
+ if(!$('#viewer').hidden){if(testRunning()){dlg('<b>Leave this test?</b><div class="note">Your answers in this test will be lost.</div>',function(){closeViewer()},'Leave');return true}closeViewer();return true}
  if(stack.length){back();return true}
  if(cur.id!=='home'){show('home',false);return true}
  return false}
@@ -901,7 +905,9 @@ if('serviceWorker' in navigator&&navigator.serviceWorker.controller){var _rl=0;n
  function live(){var f=document.querySelectorAll('iframe');for(var i=0;i<f.length;i++){var c=f[i];if(c.offsetWidth>40&&c.offsetHeight>40)return true}return !!document.getElementById('mkx')}
  function cover(){var d=document.getElementById('imrs');if(d)return d;d=document.createElement('div');d.id='imrs';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#FFF8F2;display:flex;align-items:center;justify-content:center';d.innerHTML='<img src="icons/logo-mark.png" alt="" style="width:84px;height:84px;object-fit:contain">';document.body.appendChild(d);return d}
  function uncover(){var d=document.getElementById('imrs');if(d)d.remove()}
- try{ver().then(function(v){V0=v}).catch(function(){})}catch(e){}
+ V0=window.IM_V||null;
+ /* page itself may be an OLD copy from the browser cache (Pages caches ~10 min): compare with the live version at start */
+ try{ver().then(function(v){if(!V0)V0=v;if(window.IM_V&&v&&v!==window.IM_V){var k='im_rl_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');fetch(location.pathname,{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}
  function back(){if(busy||!V0)return;var away=Date.now()-hid;if(away<15000){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()})}catch(e){}return}
   var lv=live();busy=1;if(!lv)cover();
   var done=false,to=setTimeout(function(){if(!done){done=true;busy=0;uncover()}},3000);
