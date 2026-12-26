@@ -60,6 +60,7 @@ input{flex:1;min-width:0;padding:11px;border-radius:12px;border:1px solid var(--
 .wvc.l b,.wvc.r b{opacity:.85}
 #mkq{order:2;background:#fff;border-radius:20px;padding:14px 16px;text-align:center;box-shadow:0 8px 24px rgba(79,70,229,.1);border:1px solid #e3e9ff}
 #mkq small{display:flex;gap:7px;align-items:center;justify-content:center;color:#1d4ed8;font-weight:800;font-size:15px}
+#mktm{display:inline-block;margin:6px 0 2px;padding:7px 20px;border-radius:999px;background:#1d4ed8;color:#fff;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:.3px}#mktm:empty{display:none}#mktm.sp{background:#dc2626}
 #mkqt{font-size:19px;font-weight:700;line-height:1.35;margin:8px 0 4px;color:#0b1b4d;min-height:30px}
 #mkcue{color:#475a8a;font-size:15.5px}#mkcue ul{text-align:left;margin:6px auto;max-width:420px;padding-left:20px}
 #mkrp{margin-top:10px;display:inline-flex;gap:8px;align-items:center;background:#fff;color:#1d4ed8;border:1.5px solid #93a8f5;border-radius:999px;padding:9px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
@@ -103,7 +104,7 @@ body.pr #log .m:not(.tip):not(.card):not(.keep){display:none}body.pr #log{min-he
 <div id="mk"><div class="mkh"><div class="tt"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg><div><h2><span class="m1">IELTS AI Speaking Practice</span><span class="lv">● LIVE</span></h2><span class="pq" id="mkpq">Part 1 • Question 1 of 5</span></div></div>
 <div class="mkt"><div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="mkclk">00:00</span></div><div class="mkp"><i id="mkbar"></i></div></div></div>
 <div class="mkb"><div class="mkL"><div class="mkpn" id="exp"><div class="tag"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.6-7 8-7s8 2.5 8 7z"/></svg>Examiner</div><div class="wvc l" id="wl"></div><div class="circ" id="circ"><canvas id="exc" width="576" height="576"></canvas></div><div class="wvc r" id="wr"></div></div>
-<div id="mkq"><small><svg width="22" height="22" viewBox="0 0 24 24" fill="#2563eb"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Examiner asks:</small><div id="mkqt">…</div><div id="mkcue"></div><button id="mkrp" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke-linecap="round"/></svg>Listen Question Again</button></div></div>
+<div id="mkq"><small><svg width="22" height="22" viewBox="0 0 24 24" fill="#2563eb"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Examiner asks:</small><div id="mkqt">…</div><div id="mktm" aria-live="off"></div><div id="mkcue"></div><button id="mkrp" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke-linecap="round"/></svg>Listen Question Again</button></div></div>
 <div class="mkR"><div class="mkpn" id="youp"><div class="tag"><svg width="20" height="20" viewBox="0 0 24 24" fill="#34d399"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3z"/></svg>You (Live)</div><button id="fsb" type="button" aria-label="Full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><video id="yv" autoplay muted playsinline></video><div id="ync"><span>📷 Camera is off</span><button type="button" id="ycb">Turn on camera</button></div></div>
 <div id="mkctl"><div class="wvm" id="wml"></div><div class="mrw" id="mrw"></div><div class="wvm" id="wmr"></div></div>
 <div id="mkfin"><div id="mklive"></div><button id="mkdone" type="button" style="display:none"></button><div id="mkst"></div></div></div></div></div>
@@ -243,7 +244,7 @@ let GSRC=null,GCTX=null,GTOK=0;
 function stopSpeak(){window.mkSpk&&mkSpk(false);VT++;EXAM=false;GTOK++;try{if(GSRC){GSRC.onended=null;GSRC.stop()}}catch(e){}GSRC=null;try{if(TTS)TTS.cancel()}catch(e){}try{const n=NTTS();if(n)n.stop()}catch(e){}}
 const TTS=window.speechSynthesis;
 let KEY='';try{KEY=localStorage.getItem('ielts_gkey')||''}catch(e){}
-let FORCE=false,mockPart=1;let mode=null,msgs=[],tr=[],rec=null,listening=false,buf='',sil=null,busy=false,over=false,phase='',tI=null,gen=0;
+let FORCE=false,mockPart=1,LOCK=false,USERFIN=false;let mode=null,msgs=[],tr=[],rec=null,listening=false,buf='',sil=null,busy=false,over=false,phase='',tI=null,gen=0;
 const AION=(()=>{try{return !!(parent&&parent.IMAI&&parent.IMAI.on())}catch(e){return false}})();
 if(!KEY&&!AION)$('#setup').hidden=false;
 const BASE=`You are a professional, friendly British IELTS Speaking examiner running a live spoken session. Use natural spoken English only, no markdown. Reply ONLY with these labelled lines: "SAY:" (exactly what you speak aloud; 1-2 short sentences), optional "CARD:" (a Part 2 cue card: topic sentence, then 4 bullet points, all separated by " | "), optional "TIP:" (Bengali feedback, only if the mode asks for it). Ask one question at a time and follow up naturally on the candidate's answers like a real examiner. Never reveal scores during the test. Only when the WHOLE test is completely finished, say it clearly using the words "that is the end of the test". Between parts never say "that is the end"; say "Now we will move on to Part 2" (or Part 3) instead.`;
@@ -427,7 +428,7 @@ function replay(text){
  const g=++gen;clearTimeout(sil);stopL();stopSpeak();st('🔊 আবার শোনাচ্ছি…');
  voice(t,()=>after(g))}
 function addReplay(d,text){const b=document.createElement('button');b.type='button';b.className='rpm';b.textContent='🔊';b.setAttribute('aria-label','আবার শুনুন');b.onclick=()=>replay(text);d.appendChild(b);return d}
-function p3Timer(g){let s=40;clearInterval(tI);const tk=()=>{$('#tm').textContent='Time left '+s+'s'};tk();tI=setInterval(()=>{if(g!==gen)return clearInterval(tI);s--;tk();if(s<=0){clearInterval(tI);FORCE=true;finishAndSend()}},1000)}
+function p3Timer(g){let s=40;LOCK=true;clearInterval(tI);const tk=()=>{$('#tm').textContent='Answer time 0:'+String(s).padStart(2,'0')};tk();tI=setInterval(()=>{if(g!==gen)return clearInterval(tI);s--;tk();if(s<=0){clearInterval(tI);FORCE=true;finishAndSend()}},1000)}
 function after(g){if(g!==gen)return;
  if(over){if(ISMOCK){mockFinish();return}st('✅ শেষ। এখন “ফিডব্যাক” বাটনে চাপ দিন।');return}
  if(phase==='prepwait'){if(ISMOCK){setTimeout(()=>{if(phase==='prepwait')$('#prep').click()},800);st('Preparation time is starting…');return}st('কার্ডটি পড়ুন, তারপর “প্রস্তুতি শুরু” চাপুন।');return}
@@ -495,21 +496,21 @@ function startL(){
  }
 }
 function autoSend(){if(rec&&rec.busyNow&&rec.busyNow()){sil=setTimeout(autoSend,700);return}finishAndSend()}
-function finishAndSend(){if(FS)return;FS=true;setTimeout(()=>{FS=false},9000);if(rec&&rec.flushAsync&&listening){st('✍️ টেক্সটে রূপান্তর হচ্ছে…');const r=rec;r.flushAsync().then(()=>{if(rec===r)send()})}else send()}
+function finishAndSend(){if(ISMOCK&&LOCK&&!FORCE&&!USERFIN)return;if(FS)return;FS=true;setTimeout(()=>{FS=false},9000);if(rec&&rec.flushAsync&&listening){st('✍️ টেক্সটে রূপান্তর হচ্ছে…');const r=rec;r.flushAsync().then(()=>{if(rec===r)send()})}else send()}
 function stopMic(){if(rec&&rec.flushAsync){const r=rec;st('✍️ টেক্সটে রূপান্তর হচ্ছে…');r.flushAsync().then(()=>{if(rec===r){stopL();st('মাইক বন্ধ। কথা ঠিক থাকলে “উত্তর শেষ” চাপুন।')}})}else stopL()}
 function stopL(){listening=false;clearTimeout(sil);if(rec){const r0=rec;r0.onresult=null;r0.onend=null;r0.onerror=null;try{r0.stop()}catch(e){}}$('#mic').classList.remove('rec')}
 function send(){
- if(busy||!mode)return;try{if(rec&&rec.flush)rec.flush()}catch(e){}let t=(buf+' '+curInt+' '+$('#txt').value).trim().replace(/\s+/g,' ');stopL();curInt='';FS=false;
+ if(busy||!mode)return;USERFIN=false;try{if(rec&&rec.flush)rec.flush()}catch(e){}let t=(buf+' '+curInt+' '+$('#txt').value).trim().replace(/\s+/g,' ');stopL();curInt='';FS=false;
  if(!t&&ISMOCK&&FORCE)t='(no answer)';FORCE=false;if(!t){if(!over){startL();setTimeout(()=>{if(listening&&!buf)st('⚠️ কোনো কথা ধরা পড়েনি। মাইকের কাছে স্পষ্ট করে বলুন, তারপর “উত্তর শেষ” চাপুন।')},2500)}return}
- buf='';$('#txt').value='';$('#live').textContent='';clearInterval(tI);$('#tm').textContent='';if(ISMOCK&&phase==='p2speak')mockPart=3;if(phase==='p2speak'||phase==='prepwait')phase='';
+ LOCK=false;buf='';$('#txt').value='';$('#live').textContent='';clearInterval(tI);$('#tm').textContent='';if(ISMOCK&&phase==='p2speak')mockPart=3;if(phase==='p2speak'||phase==='prepwait')phase='';
  add('you','আপনি',t);tr.push('Candidate: '+t);msgs.push({role:'user',content:t});turn()}
 $('#mic').onclick=()=>{if(!mode||busy)return;stopSpeak();listening?stopMic():startL()};
 $('#rp').onclick=()=>replay();$('#rt').onclick=retryQ;$('#nx').onclick=askNext;
-$('#done').onclick=()=>{if(ISMOCK&&(phase==='prep'||phase==='p2say'||phase==='prepwait'))return;finishAndSend()};$('#snd').onclick=()=>{stopSpeak();finishAndSend()};
+$('#done').onclick=()=>{if(ISMOCK&&(phase==='prep'||phase==='p2say'||phase==='prepwait'))return;USERFIN=true;finishAndSend()};$('#snd').onclick=()=>{stopSpeak();finishAndSend()};
 $('#txt').addEventListener('keydown',e=>{if(e.key==='Enter')$('#snd').click()});
 $('#prep').onclick=()=>{$('#prep').hidden=true;stopL();phase='prep';let s=60;const g=gen;
- const tick=()=>{$('#tm').textContent=(phase==='prep'?'প্রস্তুতি ':'বলুন ')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
- const speakPhase=()=>{phase='p2speak';s=120;st('এখন ২ মিনিট বলুন।');startL();tick();clearInterval(tI);
+ const tick=()=>{$('#tm').textContent=(ISMOCK?(phase==='prep'?'Preparation time ':'Speaking time '):(phase==='prep'?'প্রস্তুতি ':'বলুন '))+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+ const speakPhase=()=>{phase='p2speak';LOCK=true;s=120;st('এখন ২ মিনিট বলুন।');startL();tick();clearInterval(tI);
   tI=setInterval(()=>{if(g!==gen)return clearInterval(tI);s--;tick();if(s<=0){clearInterval(tI);FORCE=true;send()}},1000)};
  st('প্রস্তুতি নিন… নোট করতে পারেন।');tick();clearInterval(tI);
  tI=setInterval(()=>{if(g!==gen)return clearInterval(tI);s--;tick();if(s<=0){clearInterval(tI);
@@ -620,7 +621,7 @@ if(ISMOCK){
   if(card){const ps=card.split('|').map(x=>x.trim()),d=document.createElement('div');d.style.cssText='color:#b45309;font-weight:800;margin-top:6px';d.textContent='📝 '+ps[0];const u=document.createElement('ul');ps.slice(1).forEach(x=>{const li=document.createElement('li');li.textContent=x;u.appendChild(li)});c.appendChild(d);c.appendChild(u)}
   prog()};
  const mir=(a,b)=>{const f=()=>{q(b).textContent=q(a).textContent};f();new MutationObserver(f).observe(q(a),{childList:true,characterData:true,subtree:true})};
- mir('#st','#mkst');mir('#live','#mklive');
+ mir('#st','#mkst');mir('#live','#mklive');mir('#tm','#mktm');new MutationObserver(()=>{const e=q('#mktm');e.classList.toggle('sp',/Speaking|Answer/.test(e.textContent))}).observe(q('#mktm'),{childList:true,characterData:true,subtree:true});
  if(ISMOCK){const dn=q('#done'),fin=q('#mkfin');dn.innerHTML='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M5 22V3"/><path d="M5 4h14l-2.5 4L19 12H5" fill="#fff" fill-opacity=".9"/></svg>Finish Answer <span style="font-weight:600">→</span>'; fin.insertBefore(dn,fin.firstChild)}
  q('#mkrp').onclick=()=>q('#rp').click();
  q('#fsb').onclick=()=>{const e=q('#youp');try{document.fullscreenElement?document.exitFullscreen():e.requestFullscreen()}catch(x){}};

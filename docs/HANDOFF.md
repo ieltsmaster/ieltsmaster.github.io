@@ -171,3 +171,5 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Explanations batch 4 (docs 031-040) applied; parser handles "Question N" format, quoted evidence lines, multi ব্যাখ্যা. Missing in docs: doc032 Q24, doc033 Q7. Pre-existing checker FAIL test 14 (summary Q27-32). sw im-v166.
 
 - archiveNew.zip: tests 28,149,150,151 replaced with updated files; 19 new tests 152-170 added (single.js, meta, cards). Zip files 41-51 (=132-140,147,148) were identical to site, skipped; graffiti passage-2 duplicate of 136 skipped. sw im-v167.
+
+- Speaking mock: visible countdown #mktm (Preparation 1:00, Speaking 2:00, Part3 Answer 0:40); LOCK/USERFIN guard so Part 2/3 answers submit only on timer end or Finish Answer button. www/data/speaking.html. sw im-v168.
