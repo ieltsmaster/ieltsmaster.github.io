@@ -224,6 +224,105 @@ def sport(r):
     circ(d,420,520,16,(30,30,40))
     circ(d,200,230,60,(255,235,150));circ(d,200,230,60,(255,235,150))
     return im
+
+@sc
+def desert(r):
+    h=r.choice([.09,.1,.07]);im=grad(hsv(h-.02,.4,1),hsv(h,.3,.97));d=ImageDraw.Draw(im)
+    circ(d,880,240,100,(255,240,190))
+    for i,c in enumerate([hsv(h,.5,.9),hsv(h,.6,.78),hsv(h,.7,.62)]):hills(d,r,i*70,c,amp=70,y0=470)
+    x=250;d.rounded_rectangle((x-14,330,x+14,560),radius=14,fill=(60,130,80));d.rounded_rectangle((x-60,400,x-40,470),radius=10,fill=(60,130,80));d.rectangle((x-60,455,x-14,475),fill=(60,130,80));d.rounded_rectangle((x+40,380,x+60,450),radius=10,fill=(60,130,80));d.rectangle((x+14,440,x+60,460),fill=(60,130,80))
+    return im
+@sc
+def coral(r):
+    im=grad((20,120,170),(5,40,100));d=ImageDraw.Draw(im)
+    for x in range(0,W,26):d.line((x,0,x+40,H),fill=(255,255,255,0))
+    for _ in range(40):circ(d,r.randint(0,W),r.randint(0,H),r.randint(3,9),(150,210,235))
+    d.rectangle((0,640,W,H),fill=(190,160,110))
+    for x in range(60,W,110):
+        col=r.choice([(250,110,120),(250,170,60),(200,90,200),(255,130,80)])
+        for k in range(r.randint(3,5)):
+            a=r.uniform(-.5,.5);d.line((x,680,x+a*200+r.randint(-20,20),680-r.randint(120,260)),fill=col,width=r.randint(14,24))
+    for fx,fy,c in [(300,300,(255,170,40)),(800,250,(255,255,255)),(980,430,(255,120,60))]:
+        d.ellipse((fx-50,fy-22,fx+50,fy+22),fill=c);d.polygon([(fx-45,fy),(fx-90,fy-28),(fx-90,fy+28)],fill=c);circ(d,fx+30,fy-5,5,(20,20,20))
+    return im
+@sc
+def tablet(r):
+    im=grad((235,215,175),(205,175,130));d=ImageDraw.Draw(im)
+    d.rounded_rectangle((260,170,940,650),radius=40,fill=(190,140,95),outline=(130,90,55),width=8)
+    for row in range(7):
+        for k in range(r.randint(8,14)):
+            x=310+k*46;y=230+row*58
+            for j in range(r.randint(1,3)):d.polygon([(x+j*14,y),(x+j*14+10,y+4),(x+j*14+3,y+36)],fill=(120,80,45))
+    return im
+@sc
+def plant(r):
+    h=r.choice([.3,.33,.27]);im=grad(hsv(h,.35,1),hsv(h,.5,.8));d=ImageDraw.Draw(im)
+    circ(d,950,200,90,(255,245,190));d.rectangle((0,640,W,H),fill=(110,80,50))
+    d.line((600,640,600,330),fill=(50,120,50),width=18)
+    for sgn in (-1,1):
+        for k,(dx,dy,ln) in enumerate([(130,380,230),(210,470,260),(100,560,190)]):
+            cx=600+sgn*dx;cy=dy;d.ellipse((cx-ln//2,cy-45,cx+ln//2,cy+45),fill=hsv(h,.7,.55+k*.08))
+            d.line((600,640-k*90-90,cx,cy),fill=(40,100,40),width=6)
+    for x in range(40,W,90):d.polygon([(x,640),(x-10,590),(x+4,600),(x+14,580),(x+12,640)],fill=(70,150,70))
+    return im
+@sc
+def headphones(r):
+    h=r.choice([.72,.78,.65]);im=grad(hsv(h,.5,.6),hsv(h-.08,.6,.95));d=ImageDraw.Draw(im)
+    d.arc((330,160,870,700),180,360,fill=(250,250,255),width=36)
+    for x in (320,880):d.rounded_rectangle((x-70,420,x+70,650),radius=60,fill=(250,250,255));d.rounded_rectangle((x-45,450,x+45,620),radius=40,fill=hsv(h,.7,.45))
+    for k in range(4):d.arc((600-70-k*55,300-70-k*55,600+70+k*55,300+70+k*55),-40,40,fill=(255,255,255),width=6)
+    return im
+@sc
+def water(r):
+    im=grad((190,230,250),(120,190,140));d=ImageDraw.Draw(im)
+    circ(d,200,200,80,(255,240,170));d.rectangle((0,520,W,H),fill=(150,110,70))
+    for y in (560,640,720):d.rectangle((0,y,W,y+22),fill=(60,160,220))
+    for x in range(100,W,200):d.polygon([(x,520),(x-30,420),(x+30,420)],fill=(70,150,70));d.polygon([(x,520),(x+60,430),(x+20,520)],fill=(90,170,80))
+    for x,y in [(800,200),(900,300),(700,320)]:d.polygon([(x,y-50),(x-30,y+10),(x+30,y+10)],fill=(60,160,220));circ(d,x,y+10,30,(60,160,220))
+    d.rectangle((600,470,640,530),fill=(90,90,100));d.rectangle((560,455,720,478),fill=(90,90,100))
+    return im
+@sc
+def speech(r):
+    h=r.choice([.55,.1,.95]);im=grad(hsv(h,.35,1),hsv(h,.5,.85));d=ImageDraw.Draw(im)
+    d.rounded_rectangle((140,180,640,460),radius=70,fill=(255,255,255));d.polygon([(220,450),(190,560),(330,455)],fill=(255,255,255))
+    d.rounded_rectangle((560,300,1060,580),radius=70,fill=hsv(h,.7,.55));d.polygon([(960,570),(990,670),(860,575)],fill=hsv(h,.7,.55))
+    for i in range(3):circ(d,280+i*100,320,22,hsv(h,.6,.8));circ(d,720+i*100,440,22,(255,255,255))
+    return im
+@sc
+def chart(r):
+    h=r.choice([.58,.5,.62]);im=grad(hsv(h,.2,1),hsv(h,.3,.9));d=ImageDraw.Draw(im)
+    d.line((180,200,180,640),fill=(60,70,90),width=6);d.line((180,640,1040,640),fill=(60,70,90),width=6)
+    for i,v in enumerate([150,230,190,320,400]):d.rectangle((250+i*150,640-v,340+i*150,640),fill=hsv(h,.7,.4+i*.1))
+    d.line([(250,520),(430,430),(580,470),(730,340),(880,260)],fill=(250,110,60),width=12)
+    circ(d,880,260,18,(250,110,60));return im
+@sc
+def savanna(r):
+    im=grad((255,200,130),(255,235,190));d=ImageDraw.Draw(im)
+    circ(d,260,300,110,(255,170,90));d.rectangle((0,580,W,H),fill=(190,150,70));hills(d,r,0,(160,130,60),amp=30,y0=560)
+    d.rectangle((900,330,916,590),fill=(80,55,35));d.ellipse((780,260,1040,350),fill=(70,120,60))
+    d.rectangle((560,420,580,600),fill=(215,160,60));d.rectangle((620,420,640,600),fill=(215,160,60));d.ellipse((540,360,700,450),fill=(225,170,60))
+    d.polygon([(540,395),(570,395),(520,230),(500,240)],fill=(225,170,60));d.ellipse((470,205,540,255),fill=(225,170,60))
+    for _ in range(14):x,y=r.randint(555,690),r.randint(375,435);circ(d,x,y,9,(150,90,30))
+    return im
+@sc
+def mountain(r):
+    h=r.choice([.6,.55,.65]);im=grad(hsv(h,.3,1),hsv(h,.2,.95));d=ImageDraw.Draw(im)
+    circ(d,900,220,85,(255,245,200))
+    d.polygon([(0,700),(250,320),(450,700)],fill=hsv(h,.5,.55));d.polygon([(300,700),(620,240),(960,700)],fill=hsv(h,.6,.42));d.polygon([(620,240),(560,340),(620,320),(680,350)],fill=(255,255,255))
+    d.polygon([(700,700),(1000,380),(1200,700)],fill=hsv(h,.5,.5));d.rectangle((0,680,W,H),fill=(60,110,80))
+    pts=[(300,770),(500,700),(520,740),(760,690),(900,730)];d.line(pts,fill=(255,240,200),width=8)
+    for x,y in pts:circ(d,x,y,12,(250,110,60))
+    return im
+@sc
+def web(r):
+    im=grad((30,40,70),(60,90,130));d=ImageDraw.Draw(im)
+    c=(600,400)
+    for k in range(12):a=k*math.pi/6;d.line((c[0],c[1],c[0]+560*math.cos(a),c[1]+560*math.sin(a)),fill=(235,240,250),width=3)
+    for rad in range(60,420,60):
+        pts=[(c[0]+rad*math.cos(k*math.pi/6),c[1]+rad*math.sin(k*math.pi/6)) for k in range(13)];d.line(pts,fill=(235,240,250),width=3)
+    for x,y in [(350,350),(760,520),(620,250)]:circ(d,x,y,6,(255,255,255))
+    d.ellipse((580,380,620,420),fill=(20,20,30))
+    return im
 def title_wrap(d,txt,ft,mw):
     c='';L=[]
     for w in txt.split():
@@ -231,6 +330,9 @@ def title_wrap(d,txt,ft,mw):
         if d.textlength(x,font=ft)<=mw:c=x
         else:L.append(c);c=w
     L.append(c);return L
+
+reg('forest',[141,148,150]);reg('city',[142,145]);reg('book',[143,146]);reg('sea',[144,147]);reg('brain',[149]);reg('food',[151])
+reg('chart',[152,174,168]);reg('brain',[153,175,180]);reg('speech',[154,157,186]);reg('factory',[155,181]);reg('stage',[156]);reg('space',[158]);reg('mammoth',[159]);reg('desert',[160,176]);reg('book',[161,162]);reg('mountain',[163,169]);reg('forest',[164]);reg('food',[165]);reg('savanna',[166,167]);reg('plant',[170,179]);reg('bird',[171]);reg('coral',[172]);reg('tablet',[173]);reg('headphones',[177]);reg('music',[178,183]);reg('web',[182]);reg('water',[184]);reg('sport',[185])
 os.makedirs(R+'/cards/single',exist_ok=True)
 for n,title in items:
     if os.path.exists(R+'/cards/single/test-%02d.jpg'%n) and not os.environ.get('ALL'):continue
@@ -250,5 +352,5 @@ for n,title in items:
     for l in L:
         d.text((52,y+3),l,font=f,fill=(0,0,0,150));d.text((50,y),l,font=f,fill=(255,255,255));y+=int(sz*1.15)
     im.convert('RGB').resize((600,400),Image.LANCZOS).save(R+'/cards/single/test-%02d.jpg'%n,quality=86,optimize=True)
-reg('forest',[141,148,150]);reg('city',[142,145]);reg('book',[143,146]);reg('sea',[144,147]);reg('brain',[149]);reg('food',[151])
+
 reg('book',[152,161,162]);reg('brain',[153,154,157]);reg('factory',[155]);reg('stage',[156]);reg('space',[158]);reg('forest',[159,164,166,167,170]);reg('sea',[160]);reg('city',[163,168,169]);reg('food',[165])

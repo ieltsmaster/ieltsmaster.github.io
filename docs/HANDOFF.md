@@ -178,3 +178,7 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 
 ## My Results: Retake / Report (Reading + Listening)
 - Report opens the test page with `?report=<histId>`; test replays saved answers (Reading: hist.items; Listening: hist.ua) to render the same result screen, Detailed Report works. `imaster:'attempt'` message saves sec/pm/ua into latest hist entry. App ignores `result` messages while `__rptView`. Old entries without saved data fall back to the old detail page. theme.js v21, sw im-v170.
+
+## Dec 27: Reading 171-186
+- Added from user files: 171 Copy your neighbour,172 Coral reefs,173 Cuneiform,174 Decision Decision!,175 Decision Fatigue,176 Desertification,177 headphones,178 Songs of ourselves,179 Plant Wars,180 Sorry Who Are You?,181 Peter Drucker,182 Spider silk 2,183 Music: Language We All Speak,184 Foot Pedal Irrigation,185 Angelo Mosso (Qs numbered 14-26, passage 2),186 Save Endangered Language. All PASS.
+- BUG fixed in tools/make_cards.py: reg() for 141+ ran AFTER the loop so all cards were 'city'. Regs now before loop; 11 new scenes (desert, coral, tablet, plant, headphones, water, speech, chart, savanna, mountain, web). Regenerated 141-186.
