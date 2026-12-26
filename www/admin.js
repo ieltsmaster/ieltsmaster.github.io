@@ -463,12 +463,12 @@ function cardMail(){
  $('#cmg',o).onchange=paint;$('#cmq',o).oninput=paint;fill();prev();paint();
  $('#cms2',o).onclick=function(){if(!guard())return;read();if(!val.title||!val.body){H.toast('শিরোনাম ও মেসেজ লিখুন');return}var L=users();if(!L.length){H.toast('কাউকে বেছে নিন');return}
   var useMail=E.pub&&E.service&&E.template;if(!confirm(H.bn(L.length)+' জনকে কার্ড পাঠাবেন?'+(useMail?'':' (EmailJS নেই, শুধু অ্যাপের ইনবক্সে যাবে)')))return;
-  var btn=this,done=0,fail=0,i=0,inb=$('#cmi',o).checked;btn.disabled=true;
-  function step(){if(i>=L.length){btn.disabled=false;$('#cmo',o).textContent='শেষ: '+H.bn(done)+' টি গেছে'+(fail?', '+H.bn(fail)+' টি যায়নি':'');log('card mail '+cur.id+' to '+L.length);H.toast('পাঠানো শেষ');return}
+  var btn=this,done=0,fail=0,i=0,bad='',inb=$('#cmi',o).checked;btn.disabled=true;
+  function step(){if(i>=L.length){btn.disabled=false;$('#cmo',o).textContent='শেষ: '+H.bn(done)+' টি গেছে'+(fail?', '+H.bn(fail)+' টি যায়নি — কারণ: '+bad:'');log('card mail '+cur.id+' to '+L.length);H.toast('পাঠানো শেষ');return}
    var u=L[i++];$('#cmo',o).textContent='পাঠানো হচ্ছে… '+H.bn(i)+' / '+H.bn(L.length);
    if(inb)db.collection('users').doc(u.uid).collection('inbox').add({text:(val.title+' — '+val.body.split(/\n+/)[0]).slice(0,400),ts:Date.now(),read:false,from:'admin'}).catch(function(){});
    if(!useMail){done++;return setTimeout(step,60)}
-   fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({service_id:E.service,template_id:E.template,user_id:E.pub,template_params:{to_email:u.email,to_name:u.name||'',subject:val.title,message_html:cardHtml(val,(u.name||'').split(' ')[0])}})}).then(function(r){if(r.ok)done++;else fail++}).catch(function(){fail++}).then(function(){setTimeout(step,700)})}
+   fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({service_id:E.service,template_id:E.template,user_id:E.pub,template_params:{to_email:u.email,to_name:u.name||'',subject:val.title,message_html:cardHtml(val,(u.name||'').split(' ')[0])}})}).then(function(r){if(r.ok){done++;return}fail++;return r.text().then(function(t){if(!bad)bad=u.email+': '+String(t).slice(0,160)})}).catch(function(x){fail++;if(!bad)bad=u.email+': '+(x&&x.message||'network')}).then(function(){setTimeout(step,700)})}
   step()}}
 function rInbox(b){
  var an=CFG.announcement||{};
