@@ -1514,5 +1514,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var mo=new MutationObserver(fix);c.forEach(function(x){mo.observe(x,{attributes:true,attributeFilter:['class']})});fix();
   var h=b.querySelector('.hint');if(h&&!h.dataset.r){h.dataset.r=1;h.textContent+=' (you can use an option more than once)'}}})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
-</script></body>
+</script><script>/*IM-RPT*/(function(){var F=location.pathname.split('/').slice(-2).join('/');var _s=window.submitTest;if(typeof _s!=='function')return;var rp=/[?&]report=([^&]+)/.exec(location.search);
+window.submitTest=function(){var r=_s.apply(this,arguments);if(!rp){try{parent.postMessage({imaster:'attempt',file:F,ua:JSON.parse(JSON.stringify(userAns)),sec:Math.max(0,Math.floor((Date.now()-startTime)/1000)),pm:testMode},'*')}catch(e){}}return r};
+if(rp)setTimeout(function(){try{var h=JSON.parse(localStorage.getItem('im_hist')||'[]').filter(function(x){return x.id===decodeURIComponent(rp[1])})[0];if(!h||!h.ua)return;userAns=h.ua;testMode=h.pm||'practice';startTime=Date.now()-(h.sec||0)*1000;window.__rpt=1;var o=document.getElementById('stOv');if(o)o.style.display='none';window.submitTest()}catch(e){console.error(e)}},700)})();</script>
+</body>
 </html>

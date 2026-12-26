@@ -118,7 +118,7 @@ function buildResult(){
   var band=((($('#score')||{}).textContent||'').match(/([\d.]+)/)||[0,'—'])[1];
   var groups=G('current&&current.groups&&current.groups.map(function(g){return {s:g.start,e:g.end,t:g.title,q:g.questionType}})')||[{s:1,e:total,t:'Questions',q:''}];
   var pts=G('current&&current.parts&&current.parts.map(function(p){return {s:p.start,e:p.end}})');
-  var el=window.__imT0?Math.max(1,Math.round((Date.now()-window.__imT0)/1000)):0;
+  var el=window.__imSavedEl!=null?window.__imSavedEl:(window.__imT0?Math.max(1,Math.round((Date.now()-window.__imT0)/1000)):0);
   var tstr=el?(el>=120?Math.round(el/60)+' min':(el>=60?'1 min '+(el-60)+' sec':el+' sec')):'—';
   var weak=null,wv=0;groups.forEach(function(g){var w=rows.filter(function(r){return r.n>=g.s&&r.n<=g.e&&!r.ok}).length;if(w>wv){wv=w;weak=g}});
   var msg=!wv?'Excellent! Every answer was correct.':pretty(weak.q||weak.t)+' is where most marks slipped.';
@@ -135,6 +135,7 @@ function buildResult(){
   function paint(f){var h='';groups.forEach(function(g){var rs=rows.filter(function(r){return r.n>=g.s&&r.n<=g.e&&(f==='all'||(f==='ok'&&r.ok)||(f==='bad'&&!r.ok&&!r.skip)||(f==='skip'&&r.skip))});if(!rs.length)return;var gc=rows.filter(function(r){return r.n>=g.s&&r.n<=g.e&&r.ok}).length,gt=rows.filter(function(r){return r.n>=g.s&&r.n<=g.e}).length;
    h+='<div class="im-g"><div class="im-gh"><div><b>'+esc(g.t||'Questions')+'</b><small>'+esc(pretty(g.q))+'</small></div><span>'+gc+' of '+gt+'</span></div>'+rs.map(function(r){return '<div class="im-r '+(r.ok?'ok':r.skip?'sk':'bad')+'"><div class="im-rt"><b>'+r.n+'</b><span>'+(r.ok?'Correct':r.skip?'Skipped':'Wrong')+'</span></div><div class="im-rb"><div><small>YOUR ANSWER</small><p'+(r.ok?'':' class="x"')+'>'+esc(r.skip?'—':r.y)+'</p></div><div><small>CORRECT ANSWER</small><p>'+esc(r.c)+'</p></div></div></div>'}).join('')+'</div>'});
    $('#imList',box).innerHTML=h||'<div class="im-empty">Nothing here</div>'}
+  if(!window.__imRpt){try{parent.postMessage({imaster:'attempt',file:location.pathname.split('/').pop(),sec:el,pm:window.__imMode},'*')}catch(e){}}
   paint('all');$$('.im-flt button',box).forEach(function(b){b.onclick=function(){$$('.im-flt button',box).forEach(function(x){x.classList.toggle('on',x===b)});paint(b.dataset.f)}});
  }catch(e){console.error('report',e)}
  building=false}
@@ -327,3 +328,12 @@ var t1=null;new MutationObserver(function(){clearTimeout(t1);t1=setTimeout(run,6
 document.addEventListener('click',function(e){if(sel&&!(e.target.closest&&(e.target.closest('.dnd-chip')||e.target.closest('.dnd-slot')))){var s=sel.scope;sel=null;refresh(s)}});
 setTimeout(run,300);
 })();
+
+/* ---------- report replay (My Results > Report) ---------- */
+(function(){var m=location.search.match(/[?&]report=([^&]+)/);if(!m)return;window.__imRpt=1;
+ setTimeout(function(){try{var id=decodeURIComponent(m[1]),h=JSON.parse(localStorage.getItem('im_hist')||'[]').filter(function(x){return x.id===id})[0];
+  if(!h||!h.items)return;var tid=(0,eval)('TESTS[0].id'),ans={};Object.keys(h.items).forEach(function(n){ans[n]=h.items[n].yours});
+  localStorage.setItem('ielts_answers_'+tid,JSON.stringify(ans));
+  window.__imMode=h.pm||'exam';window.__imSavedEl=h.sec||0;
+  window.startTest(tid,0);window.submitTest(false);document.body.classList.add('im-started');var st=document.getElementById('imStart');if(st)st.remove();
+ }catch(e){console.error('rpt',e)}},500)})();

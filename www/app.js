@@ -167,16 +167,19 @@ function rPractice(){
 
 /* ---------- viewer (iframe overlay) ---------- */
 function openViewer(url,title){if(need())return;$('#viewer').classList.toggle('nb',/^(reading|listening)\//.test(url));$('#vtitle').textContent=title;$('#vf').src=url;$('#viewer').hidden=false}
-function closeViewer(){$('#viewer').hidden=true;$('#vf').src='about:blank'}
+window.__rptView=false;
+function closeViewer(){window.__rptView=false;$('#viewer').hidden=true;$('#vf').src='about:blank'}
 $('#vback').onclick=closeViewer;
 function openHub(){sub(rHubScreen,1)}
 function rHubScreen(){if(gl(['f:learnspeaking']))return;var s=$('#s-sub');s.innerHTML='<div class="in hubw">'+head('Learn Speaking','')+'<div class="hubf"><div class="sk" style="height:100%;margin:0"></div><iframe src="data/hub.html" title="Learn Speaking"></iframe></div></div>';wireBack(s);var f=$('iframe',s);f.onload=function(){var k=$('.sk',s);if(k)k.remove()}}
 setTimeout(function(){try{fetch('data/hub.html',{cache:'force-cache'})}catch(e){}},4000);
+function openReport(file,title,id){var u=(/^listening\//.test(file)?file:'reading/'+file)+'?report='+encodeURIComponent(id);openViewer(u,title);window.__rptView=true}
 function openTest(file,title){openViewer(/^listening\//.test(file)?file:'reading/'+file,title)}
 window.addEventListener('message',function(e){var d=e.data;if(!d||!d.imaster)return;if(window.__mockRun)return;
  if(d.imaster==='home'){closeViewer();stack=[];show('home',false)}
  else if(d.imaster==='closeviewer'){closeViewer()}
- else if(d.imaster==='result'){addHist({mod:d.mod==='Listening'?'Listening':'Reading',title:d.title,sub:d.mod==='Listening'?('Listening · '+(d.mode==='exam'?'Exam':'Practice')):'Reading',band:Number(d.band)||null,correct:d.correct,total:d.total,wrong:d.total-d.correct,file:d.file,items:d.items||null,ts:Date.now()});toast('Result saved: Band '+(Number(d.band)||0).toFixed(1))}
+ else if(d.imaster==='attempt'){if(window.__rptView)return;var a=LS.get('hist',[]),x=a[0];if(x&&x.file===d.file){x.sec=d.sec;x.pm=d.pm;if(d.ua)x.ua=d.ua;LS.set('hist',a)}}
+ else if(d.imaster==='result'){if(window.__rptView)return;addHist({mod:d.mod==='Listening'?'Listening':'Reading',title:d.title,sub:d.mod==='Listening'?('Listening · '+(d.mode==='exam'?'Exam':'Practice')):'Reading',band:Number(d.band)||null,correct:d.correct,total:d.total,wrong:d.total-d.correct,file:d.file,items:d.items||null,ts:Date.now()});toast('Result saved: Band '+(Number(d.band)||0).toFixed(1))}
  else if(d.imaster==='speaking'){addHist({mod:'Speaking',title:'Speaking · '+({p1:'Part 1',p2:'Part 2',p3:'Part 3',full:'Full Test',coach:'Coach'}[d.mode]||'Practice'),sub:'AI examiner',band:d.band||null,transcript:d.transcript,text:d.text,ts:Date.now()});toast('Feedback saved to My Results')}});
 
 /* ---------- Mock tests (engine lives in mock.js, loaded on demand) ---------- */
@@ -711,7 +714,7 @@ function rHistory(){
  function mring(v){var C=2*Math.PI*26,p=Math.max(0,Math.min(1,v/9));return '<svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="26" fill="none" stroke="#E2E8F0" stroke-width="6"/>'+(v?'<circle cx="32" cy="32" r="26" fill="none" stroke="#2563EB" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 32 32)"/>':'')+'</svg>'}
  box.innerHTML=f.map(function(h){var sub=h.total?bn(h.correct)+'/'+bn(h.total)+' correct':(h.sub||h.mod);
   return '<div class="cd mra"><div class="mri">'+(MIC[h.mod]||'📝')+'</div><div class="mrt"><b>'+esc(h.title)+'</b><span>'+esc(h.mod)+' · '+esc(sub)+'</span><span>'+fdate(h.ts)+' · '+ago(h.ts)+'</span></div><div class="mrb"><div class="mrg">'+mring(h.band||0)+'<em>'+(h.band?'<b>'+h.band.toFixed(1)+'</b><i>/ 9.0</i>':'<i>—</i>')+'</em></div></div><div class="mrx'+(h.mod==='Mock'?' one':'')+'">'+(h.mod==='Mock'?'':'<button class="btn rt" data-t="'+h.id+'" type="button">Retake</button>')+'<button class="btn rp" data-r="'+h.id+'" type="button">'+(h.mod==='Mock'?'Report Details':'Report')+'</button></div></div>'}).join('');
- $$('[data-r]',box).forEach(function(b){b.onclick=function(){var id=b.dataset.r;var hh=all.filter(function(x){return x.id===id})[0];if(hh&&hh.mod==='Mock'){withMock(function(){IMMock.report(hh)});return}sub(function(){rDetail(id)},4)}});
+ $$('[data-r]',box).forEach(function(b){b.onclick=function(){var id=b.dataset.r;var hh=all.filter(function(x){return x.id===id})[0];if(hh&&hh.mod==='Mock'){withMock(function(){IMMock.report(hh)});return}if(hh&&(hh.mod==='Reading'||hh.mod==='Listening')&&hh.file&&(hh.items||hh.ua)){openReport(hh.file,hh.title,hh.id);return}sub(function(){rDetail(id)},4)}});
  $$('[data-t]',box).forEach(function(b){b.onclick=function(){var h=all.filter(function(x){return x.id===b.dataset.t})[0];if(!h)return;
   if((h.mod==='Reading'||h.mod==='Listening')&&h.file)openTest(h.file,h.title);
   else if(h.mod==='Writing'&&h.wid){var p=h.wid.split('_');if(p[0]==='R'){sub(function(){rRecentEdit(+p[1])},2);return}loadJS(p[0]==='1'?'w1':'w2').then(function(D){var nm=D[+p[1]]&&D[+p[1]].n;if(nm)sub(function(){rWritingEdit(nm,p[0])},2)})}
