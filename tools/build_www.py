@@ -205,6 +205,7 @@ button,.chip,.cd,.mr,.opt,.tile{cursor:pointer}
 .rcard{background:#fff;border:2px solid #F59E0B33;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(15,23,42,.06);cursor:pointer;display:flex;flex-direction:column}
 .rimg{position:relative;aspect-ratio:3/2;background:#E2E8F0 center/cover no-repeat}
 .rimg .rbd{position:absolute;left:8px;bottom:8px;background:#16A34A;color:#fff;font-size:10.5px;font-weight:800;border-radius:999px;padding:4px 10px}
+.rimg .rst{position:absolute;left:8px;top:8px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#94A3B8;font-size:20px;line-height:34px;padding:0;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.25)}.rimg .rst.on{color:#F59E0B}.rstf{border:1.5px solid #CBD5E1;background:#fff;color:#334155;border-radius:12px;padding:9px 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}.rstf.on{background:#FEF3C7;border-color:#F59E0B;color:#92400E}
 .rimg .rbb{position:absolute;right:8px;top:8px;background:rgba(15,23,42,.8);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px}
 .rbody{padding:10px 11px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
 .rbody h3{margin:0;font-size:15px;font-weight:900;color:#0F172A}
