@@ -43,6 +43,12 @@ for n in range(1,28):
 card('city','IELTS LISTENING',['Recent Exam Tests'],'12 tests  ·  16 to 27','cat-recent.jpg',11)
 card('space','IELTS LISTENING',['Mock Tests'],'15 tests  ·  with Full Mock','cat-mock.jpg',12)
 card('book','IELTS LISTENING',['IELTS Recent Actual','Tests Academic'],'4 separate audio files','cat-actual.jpg',13)
-for n,t in((101,'Test 5'),(102,'Test 6')):
-    card('forest' if n==101 else 'sea','IELTS RECENT ACTUAL TEST 6',['Academic Listening',t],'Part-by-part audio','actual-%d.jpg'%n,n)
+def ratinfo(n):
+    if n==101:return 6,5
+    if n==102:return 6,6
+    if n<=132:return 1+(n-103)//6,1+(n-103)%6
+    return 6,n-132
+for n in [101,102]+list(range(103,137)):
+    x,y=ratinfo(n)
+    card(['forest','sea','city','space','music','book','food','stage','sport','bird'][(n*3)%10] if n>102 else ('forest' if n==101 else 'sea'),'IELTS RECENT ACTUAL TEST %d'%x,['Academic Listening','Test %d'%y],'Part-by-part audio','actual-%d.jpg'%n,n)
 print('ok')
