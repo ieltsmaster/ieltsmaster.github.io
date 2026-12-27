@@ -207,3 +207,6 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Header (#gtop) and agent button (#skfab) hidden while #viewer is open (body.vopen) → Report/Retake/tests show without them.
 - Resume: away >=2 min -> always hard reload (cover + fresh()), no version compare. sw im-v182.
 - PENDING (design shown first, not built): live Activity card on Home (fake+real activity), replaces the "Reading 9.0 / Review" latest card; no "Announcements"; names "A student".
+
+## Dec 27 – Home "Active students" live card
+- app.js `LV` module: card #lva replaces the "Latest/Review" card on Home (old card hidden). Fake count 800–3000 following time of day (7–11, 18–23 busy; midday quiet), per-day random shape, ±1–5 steps every 2–5 s; fake "A student …" feed every 25–70 s; real submits are posted to Firestore `liveAct` (k,b,ts) in addHist and merged into the feed (read every 60–90 s). NEEDS firestore.rules published (liveAct rule added to firestore.rules) – without it only fake items show. sw im-v183.

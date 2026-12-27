@@ -84,6 +84,12 @@ service cloud.firestore {
       allow read: if viewer();
     }
 
+    // Home 'Active students' feed: signed-in users add a tiny anonymous record when they finish a test.
+    match /liveAct/{d} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.resource.data.keys().hasOnly(['k','b','ts']);
+    }
+
     // App settings: everyone signed in can read, only the main admin can write.
     match /config/{d} {
       allow read: if signed();

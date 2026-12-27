@@ -69,7 +69,7 @@ function render(id){var f={home:rHome,learn:rLearn,progress:rProgress,history:rH
 
 /* ---------- history ---------- */
 function hist(){return LS.get('hist',[]).filter(function(h){return h.ts&&!/শুরু করা হয়েছে/.test(h.sub||'')})}
-function addHist(h){h.id=Date.now()+'_'+Math.floor(Math.random()*1000);var a=LS.get('hist',[]);a.unshift(h);LS.set('hist',a.slice(0,300));var d=LS.get('days',[]),t=today();if(d.indexOf(t)<0){d.push(t);LS.set('days',d)}}
+function addHist(h){try{LV.post(h)}catch(e){}h.id=Date.now()+'_'+Math.floor(Math.random()*1000);var a=LS.get('hist',[]);a.unshift(h);LS.set('hist',a.slice(0,300));var d=LS.get('days',[]),t=today();if(d.indexOf(t)<0){d.push(t);LS.set('days',d)}}
 function avg(m){var a=hist().filter(function(h){return h.band&&(!m||h.mod===m)}).map(function(h){return h.band});return a.length?Math.round(a.reduce(function(x,y){return x+y},0)/a.length*2)/2:null}
 function streak(){var d=LS.get('days',[]),n=0,x=new Date();function s(){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}
  if(d.indexOf(s())<0)x.setDate(x.getDate()-1);while(d.indexOf(s())>=0){n++;x.setDate(x.getDate()-1)}return n}
@@ -102,6 +102,36 @@ function aiWizard(done){
   return false},'Set up');
  $('#aio',o).onclick=function(){window.open('https://aistudio.google.com/apikey','_blank')};
 }
+/* ===== Live activity card (home): fake + real submissions ===== */
+var LV=(function(){
+var MOD={Listening:['#F26A1B','#FFE6D3','M3 14v-2a9 9 0 0 1 18 0v2M5 14h3v6H5zM16 14h3v6h-3z','submitted a Listening test'],Reading:['#2563EB','#E6EEFF','M4 5h7a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 5h-6','completed a Reading test'],Writing:['#7C3AED','#F0E8FF','M4 20l4-1 11-11-3-3L5 16z','completed a Writing task'],Speaking:['#E11D48','#FFE7EC','M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0','finished a Speaking mock']};
+var KS=['Listening','Reading','Listening','Reading','Writing','Speaking','Reading','Listening'];
+function rnd(a,b){return Math.floor(a+Math.random()*(b-a+1))}
+function band(k){return (k==='Reading'||k==='Listening'?rnd(9,17)/2:rnd(9,15)/2).toFixed(1)}
+var items=[],cur=0,wob=0,DS=0,DM=1,DP=0,timers=[],last=0;
+function dseed(){var d=new Date(),s=d.getFullYear()*372+d.getMonth()*31+d.getDate(),x=Math.sin(s*12.9898)*43758.5453;return x-Math.floor(x)}
+function target(){var d=new Date(),h=d.getHours()+d.getMinutes()/60+DP*.5,p=[[0,1000],[3,820],[6,1300],[8,2300],[10,2600],[11.5,2300],[13,1350],[15,1250],[17,1800],[19,2650],[21,2800],[23,2000],[24,1000]];
+ for(var i=1;i<p.length;i++)if(h<=p[i][0]){var a=p[i-1],b=p[i],f=(h-a[0])/(b[0]-a[0]);return(a[1]+(b[1]-a[1])*f)*DM}return 1000}
+function css(){if(document.getElementById('lvcss'))return;var s=document.createElement('style');s.id='lvcss';s.textContent='#lva{padding:0!important;overflow:hidden;border:0!important;box-shadow:0 12px 30px rgba(22,163,74,.10),0 2px 6px rgba(120,60,10,.06)}#lva .ah{display:flex;align-items:center;gap:11px;padding:12px 14px;background:linear-gradient(120deg,#E7F8EE,#fff 70%)}.dk #lva .ah{background:linear-gradient(120deg,#12301F,transparent 70%)}#lva .dot{position:relative;width:34px;height:34px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(22,163,74,.25)}.dk #lva .dot{background:#0B1220}#lva .dot b{width:10px;height:10px;border-radius:50%;background:#16A34A;box-shadow:0 0 10px #16A34A}#lva .dot i{position:absolute;inset:0;border-radius:50%;border:2px solid #16A34A;animation:lvp 2s ease-out infinite}#lva .dot i+i{animation-delay:1s}@keyframes lvp{from{transform:scale(.5);opacity:.7}to{transform:scale(1.35);opacity:0}}#lva .col{display:flex;flex-direction:column;flex:1;min-width:0}#lva .n{font:800 20px/1.05 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.3px}#lva .l{font-size:12px;opacity:.65}#lva .live{font:800 10px system-ui;letter-spacing:.12em;color:#fff;background:#16A34A;padding:4px 9px;border-radius:99px;box-shadow:0 3px 8px rgba(22,163,74,.35)}#lva .bars{display:flex;align-items:flex-end;gap:2px;height:22px}#lva .bars s{width:3px;border-radius:2px;background:#16A34A;opacity:.55;animation:lvb 1.2s ease-in-out infinite}#lva .bars s:nth-child(2){animation-delay:.2s}#lva .bars s:nth-child(3){animation-delay:.4s}#lva .bars s:nth-child(4){animation-delay:.6s}#lva .bars s:nth-child(5){animation-delay:.8s}@keyframes lvb{0%,100%{height:6px}50%{height:20px}}#lva ul{list-style:none;margin:0;padding:4px 14px 8px;position:relative}#lva ul:before{content:"";position:absolute;left:25px;top:12px;bottom:18px;width:2px;background:rgba(120,100,80,.18);border-radius:2px}#lva li{position:relative;display:flex;align-items:center;gap:10px;padding:6px 0;animation:lvi .7s ease}@keyframes lvi{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}#lva .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid #fff;z-index:1}.dk #lva .ic{border-color:#1E2535}#lva .ic svg{width:12px;height:12px}#lva .c2{flex:1;min-width:0;display:flex;flex-direction:column}#lva .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:13px}#lva .tm{font-size:11px;opacity:.6}#lva .bd{font:800 11.5px system-ui;padding:3px 8px;border-radius:99px;white-space:nowrap}@media(prefers-reduced-motion:reduce){#lva *{animation:none!important}}';document.head.appendChild(s)}
+function fmt(s){return s<45?'just now':s<90?'1 min ago':Math.round(s/60)+' min ago'}
+function li(it){var m=MOD[it.k]||MOD.Reading,e=document.createElement('li');e.innerHTML='<span class="ic" style="background:'+m[1]+';color:'+m[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+m[2]+'"/></svg></span><div class="c2"><span class="tx">A student '+m[3]+'</span><span class="tm"></span></div>'+(it.b?'<span class="bd" style="background:'+m[1]+';color:'+m[0]+'">Band '+it.b+'</span>':'');e.dataset.t=it.t;return e}
+function draw(){var u=document.getElementById('lvf');if(!u)return;items.sort(function(a,b){return b.t-a.t});var top=items.slice(0,4);
+ if(top.map(function(x){return x.t}).join()!==u.dataset.k){u.innerHTML='';top.forEach(function(x){u.appendChild(li(x))});u.dataset.k=top.map(function(x){return x.t}).join()}
+ [].forEach.call(u.children,function(e){e.querySelector('.tm').textContent=fmt((Date.now()-e.dataset.t)/1000)})}
+function tick(){wob=Math.max(-80,Math.min(80,wob+rnd(-3,3)));var tg=target()+wob,m=rnd(1,5);cur+=Math.random()<(tg>cur?.62:.38)?m:-m;if(cur>2960)cur-=rnd(3,8);if(cur<820)cur+=rnd(3,8);var c=document.getElementById('lvc');if(c)c.textContent=cur.toLocaleString('en-US')}
+function alive(){return !!document.getElementById('lvf')}
+function loop(f,a,b){var t=setTimeout(function(){if(!alive())return;f();loop(f,a,b)},rnd(a,b));timers.push(t)}
+function pullReal(){try{var d=window.IMSync&&IMSync.db&&IMSync.db();if(!d)return;d.collection('liveAct').orderBy('ts','desc').limit(6).get().then(function(q){q.forEach(function(x){var v=x.data();if(!v||!v.ts||Date.now()-v.ts>3600000)return;if(items.some(function(i){return i.t===v.ts}))return;items.push({k:MOD[v.k]?v.k:'Reading',b:v.b?Number(v.b).toFixed(1):'',t:v.ts})});draw()}).catch(function(){})}catch(e){}}
+function post(h){try{if(window.IMGuest||!h||!MOD[h.mod])return;var d=window.IMSync&&IMSync.db&&IMSync.db();if(!d)return;d.collection('liveAct').add({k:h.mod,b:h.band?Math.round(Number(h.band)*2)/2:0,ts:Date.now()}).catch(function(){})}catch(e){}}
+function mount(el){css();timers.forEach(clearTimeout);timers=[];DS=dseed();DM=.85+DS*.2;DP=(DS*2-1)*.8;
+ el.id='lva';el.className='cd';el.onclick=null;el.style.cursor='default';
+ el.innerHTML='<div class="ah"><span class="dot"><i></i><i></i><b></b></span><div class="col"><span class="n" id="lvc"></span><span class="l">Active students</span></div><span class="bars"><s></s><s></s><s></s><s></s><s></s></span><span class="live">LIVE</span></div><ul id="lvf"></ul>';
+ if(!cur)cur=Math.round(target()+rnd(-120,120));
+ if(items.length<4){items=items.filter(function(x){return x.real});[40,150,260,420].forEach(function(s){items.push({k:KS[rnd(0,7)],b:band('Reading'),t:Date.now()-s*1000-rnd(0,20000)})})}
+ document.getElementById('lvc').textContent=cur.toLocaleString('en-US');draw();
+ loop(tick,1800,5500);loop(function(){items.push({k:KS[rnd(0,7)],b:band('Reading'),t:Date.now()});if(items.length>14)items=items.slice(-14);draw()},25000,70000);loop(draw,14000,16000);loop(pullReal,60000,90000);setTimeout(pullReal,1500)}
+return{mount:mount,post:post}})();
+
 function rHome(){
  var s0=$('#s-home'),in0=$('.in',s0);var ob=$('.brand',s0);if(ob)ob.remove();
  var gb=$('#gbn',s0);if(window.IMGuest){if(!gb){gb=document.createElement('div');gb.id='gbn';gb.innerHTML='<b>Sign in first to use IELTS Master</b><span>You can look around everything. To take tests, practise Writing &amp; Speaking and save your results, please sign in or create a free account.</span><button class="btn" type="button">Sign in / Sign up</button>';in0.insertBefore(gb,in0.firstChild);$('button',gb).onclick=function(){IMAuth.login()}}}else if(gb)gb.remove();
@@ -116,8 +146,9 @@ function rHome(){
  var e=examInfo();ex.innerHTML=e?'<div class="cont"><div class="ct"><b>Exam date: '+fdate(e.date)+'</b><span>'+(e.left>0?bn(e.left)+' days left · Target Band '+tg.toFixed(1):(e.left===0?'Exam today! Good luck.':'Exam date has passed'))+'</span></div></div>':'<div class="cont"><div class="ct"><b>Set your exam date</b><span>Settings → Exam Date to see your plan</span></div></div>';
  ex.onclick=function(){show('settings',false)};
  var last=hist()[0],cc=$$('.cd',s).filter(function(c){return $('.cont',c)&&!c.id})[0];
+ var lv=$('#lva');if(!lv){lv=document.createElement('div');cc.before(lv)}LV.mount(lv);
  if(last){$('.ct b',cc).textContent='Latest · '+last.title;$('.ct span',cc).textContent=last.sub+(last.band?' · Band '+last.band.toFixed(1):'')}else{$('.ct b',cc).textContent='Get started';$('.ct span',cc).textContent='Pick a test from Practice'}
- var bt=$('.btn',cc);bt.textContent=last?'View':'Start';bt.onclick=function(){last?sub(function(){rDetail(last.id)},0):show('practice')};
+ cc.style.display='none';var bt=$('.btn',cc);bt.textContent=last?'View':'Start';bt.onclick=function(){last?sub(function(){rDetail(last.id)},0):show('practice')};
  var mods=['Listening','Reading','Writing','Speaking'],MI=[['🎧','#0F766E','#CCFBF1'],['📖','#2563EB','#DBEAFE'],['✍️','#B45309','#FEF3C7'],['🎤','#BE185D','#FCE7F3']],mb=$('.mod,.mcs',s);
  mb.className='mcs';mb.innerHTML=mods.map(function(m,i){var a=avg(m),pc=a?Math.round(a/9*100):0;return '<div class="mcc" data-m="'+m+'" style="--c:'+MI[i][1]+';--bg:'+MI[i][2]+'"><div class="mci">'+MI[i][0]+'</div><b>'+m+'</b><div class="mcb">'+(a?a.toFixed(1):'—')+'<small>Band</small></div><div class="mcp"><i style="width:'+pc+'%"></i></div><span>'+(a?pc+'% of Band 9':'Not started')+'</span></div>'}).join('');
  $$('.mcc',mb).forEach(function(c){c.onclick=function(){goMod(c.dataset.m)}});
