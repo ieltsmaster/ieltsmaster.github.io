@@ -914,17 +914,19 @@ if('serviceWorker' in navigator&&navigator.serviceWorker.controller){var _rl=0;n
  function cover(){var d=document.getElementById('imrs');if(d)return d;d=document.createElement('div');d.id='imrs';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#FFF8F2;display:flex;align-items:center;justify-content:center';d.innerHTML='<img src="icons/logo-mark.png" alt="" style="width:84px;height:84px;object-fit:contain">';document.body.appendChild(d);return d}
  function uncover(){var d=document.getElementById('imrs');if(d)d.remove()}
  V0=window.IM_V||null;
- /* page itself may be an OLD copy from the browser cache (Pages caches ~10 min): compare with the live version at start */
- try{ver().then(function(v){if(!V0)V0=v;if(window.IM_V&&v&&v!==window.IM_V){var k='im_rl_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');fetch(location.pathname,{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}
  function typing(){var t=document.querySelectorAll('textarea');for(var i=0;i<t.length;i++)if(t[i].value&&t[i].value.length>20)return true;return false}
- function fresh(){fetch(location.pathname,{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}
+ /* reload with a fresh copy of the page; waits for the network (right after resume the radio may still be off - reloading then would show the OLD cached page) */
+ var rl=0;function fresh(n){if(rl&&!n)return;rl=1;n=n||0;fetch(location.pathname,{cache:'reload'}).then(function(r){if(!r.ok)throw 0;location.reload()}).catch(function(){if(n<10)setTimeout(function(){fresh(n+1)},1500);else{rl=0;uncover();busy=0}})}
+ /* is the running page older than the live site? */
+ function check(cb){ver().then(function(v){var cur=window.IM_V||V0;if(v&&cur&&v!==cur&&!live()&&!typing()){fresh();cb&&cb(true)}else cb&&cb(false)}).catch(function(){cb&&cb(null)})}
  function back(){if(busy)return;var away=Date.now()-hid;if(away<15000){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()})}catch(e){}return}
-  var lv=live();if(lv||typing())return;busy=1;cover();
-  /* away for a while: the page in memory may be an old copy. Reload it fresh (no guessing, no network race). */
-  if(away>=60000){fresh();return}
-  var n=0;(function tryv(){ver().then(function(v){if(v&&V0&&v!==V0){fresh();return}busy=0;uncover()}).catch(function(){if(++n<4)setTimeout(tryv,1200);else{busy=0;uncover()}})})()}
+  if(live()||typing())return;busy=1;cover();
+  var n=0;(function tryv(){check(function(r){if(r===null&&++n<8){setTimeout(tryv,1200);return}if(r!==true){busy=0;uncover()}})})()}
+ /* also poll while the app is open and when the network comes back */
+ setInterval(function(){if(!document.hidden)check()},60000);window.addEventListener('online',function(){check()});
+ setTimeout(function(){check()},4000);
  document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else back()});
- document.addEventListener('freeze',function(){hid=hid||Date.now()});document.addEventListener('resume',function(){back()});window.addEventListener('focus',function(){if(hid&&Date.now()-hid>=60000)back()});
+ document.addEventListener('freeze',function(){hid=hid||Date.now()});document.addEventListener('resume',function(){back()});window.addEventListener('focus',function(){if(hid&&Date.now()-hid>=15000)back()});
  window.addEventListener('pageshow',function(e){if(e.persisted){hid=hid||Date.now()-60000;back()}});
 })();
 show('home',false);
