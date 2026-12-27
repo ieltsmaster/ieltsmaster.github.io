@@ -201,3 +201,9 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 ## Dec 27 – Reading zip (reading_file_.zip, 36 files)
 - 30 files were already identical to site (matched by title). Updated (longer evidence): Foot Pedal Irrigation (26), Angelo Mosso (27), Save Endangered Language (186).
 - New: 193 Sydney Opera House, 194 T-Rex Hunter, 195 Reef Fish Study, 196 Sign, Baby, Sign!, 197 The Role of Mothers in the Origins of Music (checker PASS; only NOT GIVEN questions have no evidence). Cards + single.js + meta done. sw im-v181.
+
+## Dec 27 – small fixes
+- Highlight/Remove popup now opens ~38px below selection (so drag handles don't cover it) in all reading/listening/mock pages.
+- Header (#gtop) and agent button (#skfab) hidden while #viewer is open (body.vopen) → Report/Retake/tests show without them.
+- Resume: away >=2 min -> always hard reload (cover + fresh()), no version compare. sw im-v182.
+- PENDING (design shown first, not built): live Activity card on Home (fake+real activity), replaces the "Reading 9.0 / Review" latest card; no "Announcements"; names "A student".

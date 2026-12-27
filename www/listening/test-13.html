@@ -427,7 +427,7 @@ function initHighlightUI(){
     if(el.closest('.no-hl')||el.closest('.letter-btn')||el.closest('.blank')){menu.classList.add('hidden');return}
     if(!el.closest('.markable')&&!el.closest('.transcript-line')){menu.classList.add('hidden');return}
     const rect=sel.getRangeAt(0).getBoundingClientRect();
-    let top=rect.bottom+8, left=Math.min(window.innerWidth-160,Math.max(8,rect.left+rect.width/2-70));
+    let top=rect.bottom+38, left=Math.min(window.innerWidth-160,Math.max(8,rect.left+rect.width/2-70));
     if(top+50>window.innerHeight) top=rect.top-48;
     menu.style.left=left+'px'; menu.style.top=top+'px'; menu.classList.remove('hidden');
   }

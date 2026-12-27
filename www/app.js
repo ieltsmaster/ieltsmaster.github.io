@@ -173,6 +173,7 @@ function vfSet(url){var f=$('#vf'),n=f.cloneNode(false);n.removeAttribute('src')
 function closeViewer(){window.__rptView=false;var _c=$('#rptcv');if(_c)_c.remove();$('#viewer').hidden=true;vfSet('about:blank')}
 function testRunning(){try{var f=$('#vf');if($('#viewer').hidden||!f)return 0;var w=f.contentWindow,d=w.document,u=w.location.href;if(/report=/.test(u))return 0;if(/\/reading\//.test(u)){if(d.body.classList.contains('reviewing'))return 0;var rv=d.getElementById('resultView');if(rv&&!rv.classList.contains('hidden'))return 0;return d.body.classList.contains('im-started')?1:0}if(/\/listening\//.test(u)){if(w.__subm)return 0;var o=d.getElementById('stOv');return o&&o.style.display==='none'?1:0}}catch(e){}return 0}
 $('#vback').onclick=function(){goBack()};
+try{new MutationObserver(function(){document.body.classList.toggle('vopen',!$('#viewer').hidden)}).observe($('#viewer'),{attributes:true,attributeFilter:['hidden']})}catch(e){}
 function openHub(){sub(rHubScreen,1)}
 function rHubScreen(){if(gl(['f:learnspeaking']))return;var s=$('#s-sub');s.innerHTML='<div class="in hubw">'+head('Learn Speaking','')+'<div class="hubf"><div class="sk" style="height:100%;margin:0"></div><iframe src="data/hub.html" title="Learn Speaking"></iframe></div></div>';wireBack(s);var f=$('iframe',s);f.onload=function(){var k=$('.sk',s);if(k)k.remove()}}
 setTimeout(function(){try{fetch('data/hub.html',{cache:'force-cache'})}catch(e){}},4000);
@@ -923,7 +924,7 @@ if('serviceWorker' in navigator&&navigator.serviceWorker.controller){var _rl=0;n
  /* is the running page older than the live site? */
  function check(cb){ver().then(function(v){var cur=window.IM_V||V0;if(v&&cur&&v!==cur&&!live()&&!typing()){fresh();cb&&cb(true)}else cb&&cb(false)}).catch(function(){cb&&cb(null)})}
  function back(){if(busy)return;var away=Date.now()-hid;if(away<15000){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()})}catch(e){}return}
-  if(live()||typing())return;busy=1;cover();
+  if(live()||typing())return;busy=1;cover();if(away>=120000){fresh();return}
   var n=0;(function tryv(){check(function(r){if(r===null&&++n<8){setTimeout(tryv,1200);return}if(r!==true){busy=0;uncover()}})})()}
  /* also poll while the app is open and when the network comes back */
  setInterval(function(){if(!document.hidden)check()},60000);window.addEventListener('online',function(){check()});

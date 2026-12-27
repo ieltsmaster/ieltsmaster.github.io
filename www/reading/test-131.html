@@ -1922,7 +1922,7 @@ function showMenu() {
   // Always open BELOW the selected text. The menu is fixed to the viewport,
   // so page/pane scrolling cannot move it away from the selection.
   menu.style.left=Math.min(Math.max(8,r.left),Math.max(8,window.innerWidth-menu.offsetWidth-8))+"px";
-  menu.style.top=(r.bottom+8)+"px";
+  menu.style.top=(r.bottom+38)+"px";
 }
 
 document.addEventListener("selectionchange",()=>{
