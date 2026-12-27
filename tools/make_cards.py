@@ -332,7 +332,7 @@ def title_wrap(d,txt,ft,mw):
     L.append(c);return L
 
 reg('forest',[141,148,150]);reg('city',[142,145]);reg('book',[143,146]);reg('sea',[144,147]);reg('brain',[149]);reg('food',[151])
-reg('chart',[152,174,168]);reg('brain',[153,175,180]);reg('speech',[154,157,186]);reg('factory',[155,181]);reg('stage',[156]);reg('space',[158]);reg('mammoth',[159]);reg('desert',[160,176]);reg('book',[161,162]);reg('mountain',[163,169]);reg('forest',[164]);reg('food',[165]);reg('savanna',[166,167]);reg('plant',[170,179]);reg('bird',[171]);reg('coral',[172]);reg('tablet',[173]);reg('headphones',[177]);reg('music',[178,183]);reg('web',[182]);reg('water',[184]);reg('sport',[185])
+reg('chart',[152,174,168]);reg('brain',[153,175,180]);reg('speech',[154,157,186]);reg('factory',[155,181]);reg('stage',[156]);reg('space',[158]);reg('mammoth',[159]);reg('desert',[160,176]);reg('book',[161,162]);reg('mountain',[163,169]);reg('forest',[164]);reg('food',[165]);reg('savanna',[166,167]);reg('plant',[170,179]);reg('bird',[171]);reg('coral',[172]);reg('tablet',[173]);reg('headphones',[177]);reg('music',[178,183]);reg('web',[182]);reg('water',[184]);reg('sport',[185]);reg('desert',[187]);reg('brain',[188]);reg('plant',[189]);reg('city',[190]);reg('book',[191]);reg('savanna',[192])
 os.makedirs(R+'/cards/single',exist_ok=True)
 for n,title in items:
     if os.path.exists(R+'/cards/single/test-%02d.jpg'%n) and not os.environ.get('ALL'):continue

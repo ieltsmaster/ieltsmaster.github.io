@@ -186,4 +186,10 @@ window.SINGLE_TESTS = [
   { n: 184, t: "Foot Pedal Irrigation", d: "27 Dec 2026", free: true },
   { n: 185, t: "Angelo Mosso’s Pioneering Work in the Study of Human Physiology", d: "27 Dec 2026", free: true },
   { n: 186, t: "Save Endangered Language", d: "27 Dec 2026", free: true },
+  { n: 187, t: "Stonehenge", d: "27 Dec 2026", free: true },
+  { n: 188, t: "Stress Less", d: "27 Dec 2026", free: true },
+  { n: 189, t: "Surviving City Life", d: "27 Dec 2026", free: true },
+  { n: 190, t: "A New Look for Talbot Park", d: "27 Dec 2026", free: true },
+  { n: 191, t: "What is Social History?", d: "27 Dec 2026", free: true },
+  { n: 192, t: "Sleep Study on Modern-Day Hunter-Gatherer Dispels Popular Notions", d: "27 Dec 2026", free: true },
 ];
