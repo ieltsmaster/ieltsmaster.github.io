@@ -192,4 +192,9 @@ window.SINGLE_TESTS = [
   { n: 190, t: "A New Look for Talbot Park", d: "27 Dec 2026", free: true },
   { n: 191, t: "What is Social History?", d: "27 Dec 2026", free: true },
   { n: 192, t: "Sleep Study on Modern-Day Hunter-Gatherer Dispels Popular Notions", d: "27 Dec 2026", free: true },
+  { n: 193, t: "Sydney Opera House", d: "27 Dec 2026", free: true },
+  { n: 194, t: "T-Rex Hunter", d: "27 Dec 2026", free: true },
+  { n: 195, t: "Reef Fish Study", d: "27 Dec 2026", free: true },
+  { n: 196, t: "Sign, Baby, Sign!", d: "27 Dec 2026", free: true },
+  { n: 197, t: "The Role of Mothers in the Origins of Music", d: "27 Dec 2026", free: true },
 ];

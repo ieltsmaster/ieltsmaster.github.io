@@ -197,3 +197,7 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - User's wrapper files (DATA JSON: p panels, A answers, T transcripts, u 4 remote audio URLs, g groups) -> `python3 tools/build_ls34.py <dir> 103` (base = patched test-102; validates answers vs panels; replaces panels/ANSWERS/GMAP/groups/TRANSCRIPTS/audio). Names from audio URL: recent_actual_test_X_academic_listening_test_Y -> "IELTS Recent Actual Test X Academic Listening Test Y".
 - Numbers: 103–108 = RAT1 LT1–6, 109–114 = RAT2, 115–120 = RAT3, 121–126 = RAT4, 127–132 = RAT5, 133–136 = RAT6 LT1–4 (101/102 = RAT6 LT5/6). `ratInfo/ratName/RAT_NS` in app.js; admin lists use them; cards `actual-N.jpg` via make_listening_cards.py.
 - Audio = REMOTE engnovatemedia URLs (AUDIO_URLS, per part, retry twice). Not testable from sandbox. Transcript highlight times are estimates (not aligned). All 34 pass tools/check_listening_test.py (40/40). sw im-v180.
+
+## Dec 27 – Reading zip (reading_file_.zip, 36 files)
+- 30 files were already identical to site (matched by title). Updated (longer evidence): Foot Pedal Irrigation (26), Angelo Mosso (27), Save Endangered Language (186).
+- New: 193 Sydney Opera House, 194 T-Rex Hunter, 195 Reef Fish Study, 196 Sign, Baby, Sign!, 197 The Role of Mothers in the Origins of Music (checker PASS; only NOT GIVEN questions have no evidence). Cards + single.js + meta done. sw im-v181.
