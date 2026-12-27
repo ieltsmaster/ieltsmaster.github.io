@@ -210,3 +210,7 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 
 ## Dec 27 – Home "Active students" live card
 - app.js `LV` module: card #lva replaces the "Latest/Review" card on Home (old card hidden). Fake count 800–3000 following time of day (7–11, 18–23 busy; midday quiet), per-day random shape, ±1–5 steps every 2–5 s; fake "A student …" feed every 25–70 s; real submits are posted to Firestore `liveAct` (k,b,ts) in addHist and merged into the feed (read every 60–90 s). NEEDS firestore.rules published (liveAct rule added to firestore.rules) – without it only fake items show. sw im-v183.
+
+## Dec 28 – Reading explanations from docs 41–108 (/tmp/ex, from IELTS_Explanations_by_Passage.zip)
+- Applied (tools/apply_explanations.py, now parses "Question N" header format, Matching Line, blank docx answers fall back to site answer): 41 42 43 45 46 47 48 50 51 53 54 56 58 59 60 61 62 63 64 66 67 68 69 70 71 72 73 74 75 76 77 79 80 82 83 85 86 89 92 93 94 96 97 98 99 101 102 103 104 105 106 107 108 (tests found by title). Checker PASS except old known fails (test 32, 39, 70 type issues exist before).
+- NOT applied (docs incomplete/odd format, need review): 44 Listening to the Ocean, 49 Multi-tasking, 52 Nanotechnology (Q23–26 missing), 55 Pacific navigation, 57 Practical Learning, 65 Synaesthesia, 78 History of Pencil, 81 Beatrix Potter, 84 Olmec, 87 Graffiti, 88 Placebos (Q24 answer conflict), 90 Black-footed ferret (Q25 conflict), 91 Rubber, 95 Tunnelling, 100 Star Performers. Doc 52/82 need fresh look.

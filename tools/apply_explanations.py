@@ -18,8 +18,8 @@ def site_index():
 def docfile(no):
     for f in os.listdir(EX):
         if f.startswith('%03d - '%no): return f
-LAB=re.compile(r'^(প্রশ্ন|অর্থ|ব্যাখ্যা|Analysis|IELTS Tip|Smart Tip|Tip|Keywords?|Location|Evidence|Vocabulary|Reason|Explanation|Question Meaning|Question|Answer|কেন\s*[A-Za-z0-9]+\s*\?|Ans)\s*[.:]\s*(.*)$',re.S)
-KEY={'প্রশ্ন':'question','অর্থ':'question','ব্যাখ্যা':'explanation','Analysis':'explanation','IELTS Tip':'tip','Tip':'tip','Smart Tip':'tip','Explanation':'explanation','Reason':'reason','Question Meaning':'question','Question':'question','Answer':'ans','Evidence':'evidence_doc','Ans':'ans','Keyword':'kw','Keywords':'kw','Location':'loc'}
+LAB=re.compile(r'^(প্রশ্ন|অর্থ|ব্যাখ্যা|Analysis|IELTS Tip|Smart Tip|Tip|Keywords?|Location|Evidence|Vocabulary|Reason|Explanation|Question Meaning|Question|Matching Line|Matching line|Answer|কেন\s*[A-Za-z0-9]+\s*\?|Ans)\s*[.:]\s*(.*)$',re.S)
+KEY={'প্রশ্ন':'question','অর্থ':'question','ব্যাখ্যা':'explanation','Analysis':'explanation','IELTS Tip':'tip','Tip':'tip','Smart Tip':'tip','Explanation':'explanation','Reason':'reason','Question Meaning':'question','Question':'question','Answer':'ans','Evidence':'evidence_doc','Matching Line':'evidence_doc','Matching line':'evidence_doc','Ans':'ans','Keyword':'kw','Keywords':'kw','Location':'loc'}
 def parse(path):
     d=docx.Document(path);qs={};cur=None;sec=''
     for p in d.paragraphs:
@@ -35,6 +35,11 @@ def parse(path):
             elif k and (k not in cur or k=='ans'): cur[k]=m.group(2).strip()
             elif k and k=='question' and 'question' in cur: pass
             continue
+        mh=re.match(r'^Question\s+(\d+)\s*$',x)
+        if mh and int(mh.group(1)) not in qs:
+            cur={'n':int(mh.group(1)),'ans':'','sec':sec,'stmt':'','hdr':1};qs[cur['n']]=cur;continue
+        if cur is not None and cur.get('hdr') and 'question' not in cur and not LAB.match(x) and not x.startswith(('"','“')):
+            cur['question']=x;continue
         m=re.match(r'^(?:Question\s+|প্রশ্ন\s+)?(\d+)\s*[.:।]\s*(.*)$',x) or re.match(r'^(?:Question\s+)(\d+)\s+(প্রশ্নটি.*)$',x)
         if m and int(m.group(1)) in qs: continue
         if m:
@@ -152,12 +157,12 @@ def apply(no,write=True):
         if not e: rep['issues'].append('Q%d no explanation text'%n)
         if not tip: tip=gen_tip(q['ans'],q.get('sec',''));rep['gen_tips']=rep.get('gen_tips',0)+1
         if not qq: qq=re.sub(r'^\d+\.\s*','',tq_.get('text',''))
-        ex[str(n)]={'ans':re.sub(r'^\d+\.\s*','',q['ans']),'question':qq,'explanation':e,'tip':tip}
+        ex[str(n)]={'ans':re.sub(r'^\d+\.\s*','',q['ans']) or str(tq_.get('answer','')).strip(),'question':qq,'explanation':e,'tip':tip}
         # answer-key check
         ka=str(tq_.get('answer','')).strip()
         mm=re.match(r'^\d*\.?\s*[A-Z]\s*\((.*)\)\s*$',q['ans'])
         if mm and nz(mm.group(1)).lower()==nz(ka).lower(): q=dict(q);q['ans_cmp_ok']=1
-        if not q.get('ans_cmp_ok') and head(ka)!=head(q['ans']) and not (len(head(q['ans']))>1 and nz(ka).lower()==nz(q['ans']).lower()):
+        if q['ans'] and not q.get('ans_cmp_ok') and head(ka)!=head(q['ans']) and not (len(head(q['ans']))>1 and nz(ka).lower()==nz(q['ans']).lower()):
             rep['issues'].append('Q%d ANSWER DIFFERS: site=%r docx=%r'%(n,ka,q['ans']))
         # evidence
         isng=head(q['ans']) in ('NG','NOTGIVEN') or tq_.get('ngNote')
