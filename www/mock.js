@@ -65,7 +65,7 @@ function takeLock(n,name){
  return d.collection('users').doc(u).collection('mocklock').doc(String(n)).set({n:n,ts:Date.now(),name:name||''}).catch(function(){})}
 
 /* ---------- purchases ---------- */
-function isPaid(n){var C=window.IMCfg||{};var p=C.mockPaid||[2,3,4,5,6,7,8,9,10,11,12,13,14,15];return p.indexOf(n)>=0}
+function isPaid(n){if(window.IMExtras&&IMExtras.isPrime&&IMExtras.isPrime())return false;var C=window.IMCfg||{};var p=C.mockPaid||[2,3,4,5,6,7,8,9,10,11,12,13,14,15];return p.indexOf(n)>=0}
 function admLock(n,buys){var G=window.IMGate;return !!(G&&G.isAdminOnly('mock:'+n)&&G.locked('mock:'+n)&&!(buys&&buys[n]))}
 function mprice(n){var C=window.IMCfg||{},p=C.mockPrice||{};return p[n]!=null?p[n]:200}
 M.buys=function(){var d=db(),u=uid();if(!d||!u)return Promise.resolve({});return d.collection('users').doc(u).collection('mockbuy').get().then(function(q){var o={};q.docs.forEach(function(x){o[x.id]=true});try{localStorage.setItem('im_mock_buys_'+u,JSON.stringify(o))}catch(e){}return o}).catch(function(){return M.cachedBuys()})};

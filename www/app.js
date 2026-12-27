@@ -248,7 +248,7 @@ var ACT=[["Barron's IELTS Practice Exams","Test 1"],["Barron's IELTS Practice Ex
 function lisState(n){return lisStateK(n,'lis:')}
 function lisStateK(n,pre){
  var C=window.IMCfg||{},key=pre+n,G=window.IMGate||{hidden:function(){return false},isPrimeOnly:function(){return false},locked:function(){return false}};
- var done=hist().some(function(h){return h.mod==='Mock'&&Number(h.mockN)===n}),open=(C.lisOpen||[]).indexOf(key)>=0,po=G.isPrimeOnly(key),pr=po&&!G.locked(key);
+ var done=hist().some(function(h){return h.mod==='Mock'&&Number(h.mockN)===n}),open=(C.lisOpen||[]).indexOf(key)>=0,po=G.isPrimeOnly(key),pr=(po&&!G.locked(key))||!!(window.IMExtras&&IMExtras.isPrime&&IMExtras.isPrime());
  var ad=!!(G.isAdminOnly&&G.isAdminOnly(key)),al=ad&&G.locked(key);return {hidden:G.hidden(key),open:open,prime:po,done:done,adm:al,ok:!al&&(open||done||pr)}}
 var ltab=null;
 var LDATE=function(n){return n<=15?'October 2026':n<=20?'September 2026':n<=22?'September 2026':n<=26?'August 2026':'July 2026'};
