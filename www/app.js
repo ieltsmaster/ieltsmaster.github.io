@@ -69,7 +69,7 @@ function render(id){var f={home:rHome,learn:rLearn,progress:rProgress,history:rH
 
 /* ---------- history ---------- */
 function hist(){return LS.get('hist',[]).filter(function(h){return h.ts&&!/শুরু করা হয়েছে/.test(h.sub||'')})}
-function addHist(h){try{LV.post(h)}catch(e){}h.id=Date.now()+'_'+Math.floor(Math.random()*1000);var a=LS.get('hist',[]);a.unshift(h);LS.set('hist',a.slice(0,300));var d=LS.get('days',[]),t=today();if(d.indexOf(t)<0){d.push(t);LS.set('days',d)}}
+function addHist(h){try{LV.post(h);if(h.mod==='Writing'&&h.wid)PROG.delWid(h.wid)}catch(e){}h.id=Date.now()+'_'+Math.floor(Math.random()*1000);var a=LS.get('hist',[]);a.unshift(h);LS.set('hist',a.slice(0,300));var d=LS.get('days',[]),t=today();if(d.indexOf(t)<0){d.push(t);LS.set('days',d)}}
 function avg(m){var a=hist().filter(function(h){return h.band&&(!m||h.mod===m)}).map(function(h){return h.band});return a.length?Math.round(a.reduce(function(x,y){return x+y},0)/a.length*2)/2:null}
 function streak(){var d=LS.get('days',[]),n=0,x=new Date();function s(){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}
  if(d.indexOf(s())<0)x.setDate(x.getDate()-1);while(d.indexOf(s())>=0){n++;x.setDate(x.getDate()-1)}return n}
@@ -102,6 +102,20 @@ function aiWizard(done){
   return false},'Set up');
  $('#aio',o).onclick=function(){window.open('https://aistudio.google.com/apikey','_blank')};
 }
+/* ===== In-progress tests (Continue) ===== */
+var PROG={list:function(){var a=LS.get('prog',[]);return Array.isArray(a)?a.filter(function(e){return e&&Date.now()-e.ts<14*864e5}):[]},
+ put:function(e){e.ts=Date.now();var a=PROG.list().filter(function(x){return x.id!==e.id});a.unshift(e);LS.set('prog',a.slice(0,8))},
+ del:function(id){var a=PROG.list(),b=a.filter(function(x){return x.id!==id});if(b.length!==a.length)LS.set('prog',b)},
+ delWid:function(w){var a=PROG.list(),b=a.filter(function(x){return x.wid!==w});if(b.length!==a.length)LS.set('prog',b)},
+ snap:function(){try{var v=$('#viewer');if(v.hidden||!window.__vfile||!testRunning())return;var f=$('#vf'),w=f.contentWindow,L=/^listening\//.test(window.__vfile),e={id:window.__vfile,file:window.__vfile,title:window.__vtitle,mod:L?'Listening':'Reading',kind:'t'};
+   if(L){if(w.updateAnswered)w.updateAnswered();e.ua=JSON.parse(JSON.stringify(w.userAns||{}));e.pm=w.testMode;e.part=w.currentPart;e.sec=Math.max(0,Math.floor((Date.now()-w.startTime)/1000));if(!Object.keys(e.ua).length)return}
+   else{e.sec=w.__imT0?Math.round((Date.now()-w.__imT0)/1000):0;var any=0;try{for(var i=0;i<w.localStorage.length;i++){var k=w.localStorage.key(i);if(k.indexOf('ielts_answers_')===0){var o=JSON.parse(w.localStorage.getItem(k)||'{}');for(var q in o){var x=o[q];if(x&&(!Array.isArray(x)||x.length)&&String(x).trim())any=1}}}}catch(er){}if(!any)return}
+   PROG.put(e)}catch(er){}},
+ discard:function(e){PROG.del(e.id);if(e.kind==='t'&&e.mod==='Reading'){try{var f=$('#vf').contentWindow;[].slice.call(Object.keys(f.localStorage)).forEach(function(k){if(/^ielts_(answers|marks)_/.test(k))f.localStorage.removeItem(k)})}catch(er){}}if(e.kind==='w'){LS.set(e.dk,'')}},
+ html:function(){var a=PROG.list();if(!a.length)return '';return a.slice(0,3).map(function(e){var ic={Listening:'🎧',Reading:'📖',Writing:'✍️'}[e.mod]||'📝';return '<div class="cd pgc" data-pg="'+esc(e.id)+'" style="border:1.5px solid #F26A1B"><div class="cont"><div class="ic" style="background:#FFE6D3;font-size:20px">'+ic+'</div><div class="ct"><b>Continue · '+esc(e.title)+'</b><span>You left this unfinished · '+ago(e.ts)+'</span></div><button class="btn" type="button" data-go>Continue</button><button class="ib" type="button" data-x aria-label="Discard" style="width:34px;height:34px;margin-left:6px">✕</button></div></div>'}).join('')},
+ wire:function(root,again){$$('[data-pg]',root).forEach(function(c){var e=PROG.list().filter(function(x){return x.id===c.dataset.pg})[0];if(!e)return;$('[data-go]',c).onclick=function(){if(e.kind==='w')sub(function(){rWritingEdit(e.name,e.mode,e.act)},0);else openResume(e)};$('[data-x]',c).onclick=function(ev){ev.stopPropagation();dlg('<b>Discard this unfinished test?</b><div class="note">Your saved answers will be deleted.</div>',function(){PROG.discard(e);again&&again()},'Discard')}})}};
+function ago(t){var m=Math.round((Date.now()-t)/60000);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}
+setInterval(function(){PROG.snap()},5000);
 /* ===== Live activity card (home): fake + real submissions ===== */
 var LV=(function(){
 var MOD={Listening:['#F26A1B','#FFE6D3','M3 14v-2a9 9 0 0 1 18 0v2M5 14h3v6H5zM16 14h3v6h-3z','submitted a Listening test'],Reading:['#2563EB','#E6EEFF','M4 5h7a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 5h-6','completed a Reading test'],Writing:['#7C3AED','#F0E8FF','M4 20l4-1 11-11-3-3L5 16z','completed a Writing task'],Speaking:['#E11D48','#FFE7EC','M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0','finished a Speaking mock']};
@@ -146,7 +160,7 @@ function rHome(){
  var e=examInfo();ex.innerHTML=e?'<div class="cont"><div class="ct"><b>Exam date: '+fdate(e.date)+'</b><span>'+(e.left>0?bn(e.left)+' days left · Target Band '+tg.toFixed(1):(e.left===0?'Exam today! Good luck.':'Exam date has passed'))+'</span></div></div>':'<div class="cont"><div class="ct"><b>Set your exam date</b><span>Settings → Exam Date to see your plan</span></div></div>';
  ex.onclick=function(){show('settings',false)};
  var last=hist()[0],cc=$$('.cd',s).filter(function(c){return $('.cont',c)&&!c.id})[0];
- var lv=$('#lva');if(!lv){lv=document.createElement('div');cc.before(lv)}LV.mount(lv);
+ var lv=$('#lva');if(!lv){lv=document.createElement('div');cc.before(lv)}LV.mount(lv);var pg=$('#pgw');if(!pg){pg=document.createElement('div');pg.id='pgw';lv.before(pg)}pg.innerHTML=PROG.html();PROG.wire(pg,rHome);
  if(last){$('.ct b',cc).textContent='Latest · '+last.title;$('.ct span',cc).textContent=last.sub+(last.band?' · Band '+last.band.toFixed(1):'')}else{$('.ct b',cc).textContent='Get started';$('.ct span',cc).textContent='Pick a test from Practice'}
  cc.style.display='none';var bt=$('.btn',cc);bt.textContent=last?'View':'Start';bt.onclick=function(){last?sub(function(){rDetail(last.id)},0):show('practice')};
  var mods=['Listening','Reading','Writing','Speaking'],MI=[['🎧','#0F766E','#CCFBF1'],['📖','#2563EB','#DBEAFE'],['✍️','#B45309','#FEF3C7'],['🎤','#BE185D','#FCE7F3']],mb=$('.mod,.mcs',s);
@@ -197,24 +211,25 @@ function rPractice(){
 }
 
 /* ---------- viewer (iframe overlay) ---------- */
-function openViewer(url,title){if(need())return;$('#viewer').classList.toggle('nb',/^(reading|listening)\//.test(url));$('#vtitle').textContent=title;vfSet(url);$('#viewer').hidden=false}
+function openViewer(url,title,key){window.__vfile=key||url.split('?')[0].replace(/^reading\//,'');window.__vtitle=title;if(need())return;$('#viewer').classList.toggle('nb',/^(reading|listening)\//.test(url));$('#vtitle').textContent=title;vfSet(url);$('#viewer').hidden=false}
 window.__rptView=false;
 /* a fresh iframe each time: re-using one adds history entries and the Back button then steps through them instead of leaving */
 function vfSet(url){var f=$('#vf'),n=f.cloneNode(false);n.removeAttribute('src');n.id='vf';f.parentNode.replaceChild(n,f);n.src=url}
-function closeViewer(){window.__rptView=false;var _c=$('#rptcv');if(_c)_c.remove();$('#viewer').hidden=true;vfSet('about:blank')}
+function closeViewer(){var _d=$('#rptdel');if(_d)_d.remove();window.__rptView=false;var _c=$('#rptcv');if(_c)_c.remove();$('#viewer').hidden=true;vfSet('about:blank')}
 function testRunning(){try{var f=$('#vf');if($('#viewer').hidden||!f)return 0;var w=f.contentWindow,d=w.document,u=w.location.href;if(/report=/.test(u))return 0;if(/\/reading\//.test(u)){if(d.body.classList.contains('reviewing'))return 0;var rv=d.getElementById('resultView');if(rv&&!rv.classList.contains('hidden'))return 0;return d.body.classList.contains('im-started')?1:0}if(/\/listening\//.test(u)){if(w.__subm)return 0;var o=d.getElementById('stOv');return o&&o.style.display==='none'?1:0}}catch(e){}return 0}
 $('#vback').onclick=function(){goBack()};
 try{new MutationObserver(function(){document.body.classList.toggle('vopen',!$('#viewer').hidden)}).observe($('#viewer'),{attributes:true,attributeFilter:['hidden']})}catch(e){}
 function openHub(){sub(rHubScreen,1)}
 function rHubScreen(){if(gl(['f:learnspeaking']))return;var s=$('#s-sub');s.innerHTML='<div class="in hubw">'+head('Learn Speaking','')+'<div class="hubf"><div class="sk" style="height:100%;margin:0"></div><iframe src="data/hub.html" title="Learn Speaking"></iframe></div></div>';wireBack(s);var f=$('iframe',s);f.onload=function(){var k=$('.sk',s);if(k)k.remove()}}
 setTimeout(function(){try{fetch('data/hub.html',{cache:'force-cache'})}catch(e){}},4000);
-function openReport(file,title,id){var u=(/^listening\//.test(file)?file:'reading/'+file)+'?report='+encodeURIComponent(id);openViewer(u,title);window.__rptView=true;var v=$('#viewer'),c=document.createElement('div');c.id='rptcv';c.style.cssText='position:absolute;inset:0;z-index:5;background:#fff;display:flex;align-items:center;justify-content:center;color:#64748B;font:600 15px system-ui';c.textContent='Loading report…';v.appendChild(c);setTimeout(function(){var x=$('#rptcv');if(x)x.remove()},5000)}
+function openReport(file,title,id){var u=(/^listening\//.test(file)?file:'reading/'+file)+'?report='+encodeURIComponent(id);openViewer(u,title);window.__rptView=true;var v=$('#viewer'),c=document.createElement('div');c.id='rptcv';c.style.cssText='position:absolute;inset:0;z-index:5;background:#fff;display:flex;align-items:center;justify-content:center;color:#64748B;font:600 15px system-ui';c.textContent='Loading report…';v.appendChild(c);var db0=document.createElement('div');db0.id='rptdel';db0.style.cssText='flex:none;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #E5E7EB;display:flex;justify-content:center';db0.innerHTML='<button type="button" style="background:#FEE2E2;color:#B91C1C;border:0;border-radius:12px;padding:10px 22px;font:700 14px system-ui">🗑 Delete this report</button>';v.appendChild(db0);db0.firstChild.onclick=function(){dlg('<b>Delete this report?</b><div class="note">This cannot be undone.</div>',function(){LS.set('hist',LS.get('hist',[]).filter(function(x){return x.id!==id}));closeViewer();if(cur.id==='history')rHistory()},'Delete')};setTimeout(function(){var x=$('#rptcv');if(x)x.remove()},5000)}
 function openTest(file,title){openViewer(/^listening\//.test(file)?file:'reading/'+file,title)}
+function openResume(e){openViewer((/^listening\//.test(e.file)?e.file:'reading/'+e.file)+'?resume=1',e.title,e.file)}
 window.addEventListener('message',function(e){var d=e.data;if(!d||!d.imaster)return;if(window.__mockRun)return;
- if(d.imaster==='home'){var _go=function(){closeViewer();stack=[];show('home',false)};if(testRunning()){dlg('<b>Leave this test?</b><div class="note">Your answers in this test will be lost.</div>',_go,'Leave')}else _go()}
+ if(d.imaster==='home'){var _go=function(){PROG.snap();closeViewer();stack=[];show('home',false)};if(testRunning()){dlg('<b>Leave this test?</b><div class="note">Your progress is saved. You can continue it later from Home or My Results.</div>',_go,'Leave')}else _go()}
  else if(d.imaster==='closeviewer'){goBack()}
  else if(d.imaster==='rptready'){var _x=$('#rptcv');if(_x)_x.remove()}
- else if(d.imaster==='attempt'){if(window.__rptView)return;var a=LS.get('hist',[]),x=a[0];if(x&&x.file===d.file){x.sec=d.sec;x.pm=d.pm;if(d.ua)x.ua=d.ua;LS.set('hist',a)}}
+ else if(d.imaster==='attempt'){if(window.__rptView)return;PROG.del(d.file);var a=LS.get('hist',[]),x=a[0];if(x&&x.file===d.file){x.sec=d.sec;x.pm=d.pm;if(d.ua)x.ua=d.ua;LS.set('hist',a)}}
  else if(d.imaster==='result'){if(window.__rptView)return;addHist({mod:d.mod==='Listening'?'Listening':'Reading',title:d.title,sub:d.mod==='Listening'?('Listening · '+(d.mode==='exam'?'Exam':'Practice')):'Reading',band:Number(d.band)||null,correct:d.correct,total:d.total,wrong:d.total-d.correct,file:d.file,items:d.items||null,ts:Date.now()});toast('Result saved: Band '+(Number(d.band)||0).toFixed(1))}
  else if(d.imaster==='speaking'){addHist({mod:'Speaking',title:'Speaking · '+({p1:'Part 1',p2:'Part 2',p3:'Part 3',full:'Full Test',coach:'Coach'}[d.mode]||'Practice'),sub:'AI examiner',band:d.band||null,transcript:d.transcript,text:d.text,ts:Date.now()});toast('Feedback saved to My Results')}});
 
@@ -222,7 +237,7 @@ window.addEventListener('message',function(e){var d=e.data;if(!d||!d.imaster)ret
 function withMock(cb){if(window.IMMock&&IMMock.ready)return cb();var sc=document.createElement('script');sc.src='mock.js?v=8';sc.onload=function(){IMMock.load().then(cb).catch(function(e){toast('Mock test failed to load: '+e.message)})};sc.onerror=function(){toast('Could not load Mock Tests. Check your internet.')};document.head.appendChild(sc)}
 function openMocks(){if(need())return;sub(function(){var s=$('#s-sub');s.innerHTML='<div class="in wide">'+head('Full Mock Tests','')+SKH+'</div>';wireBack(s);withMock(function(){IMMock.list(s)})},2)}
 setTimeout(function(){try{fetch('mock.js?v=8');fetch('mock/mocks.js?v=6')}catch(e){}},5000);
-window.IMApp={openAdmin:function(){if(window.IMAdmin&&IMAdmin.goTab)IMAdmin.goTab('inbox');sub(rAdmin,5)},openMocks:openMocks,openRecent:function(){if(need())return;sub(rRecentList,2)},gem:gem,$:$,$$:$$,esc:esc,md:md,bn:bn,head:head,wireBack:wireBack,sub:sub,show:show,toast:toast,LS:LS,addHist:addHist,hist:hist,fbHTML:fbHTML,imgData:imgData,jparse:jparse,SKH:SKH,glock:glock,ghide:ghide,need:need,fdate:fdate,back:back};
+window.IMApp={rHome:rHome,openReport:openReport,PROG:PROG,rHistory:rHistory,openAdmin:function(){if(window.IMAdmin&&IMAdmin.goTab)IMAdmin.goTab('inbox');sub(rAdmin,5)},openMocks:openMocks,openRecent:function(){if(need())return;sub(rRecentList,2)},gem:gem,$:$,$$:$$,esc:esc,md:md,bn:bn,head:head,wireBack:wireBack,sub:sub,show:show,toast:toast,LS:LS,addHist:addHist,hist:hist,fbHTML:fbHTML,imgData:imgData,jparse:jparse,SKH:SKH,glock:glock,ghide:ghide,need:need,fdate:fdate,back:back};
 /* ---------- Reading ---------- */
 var rtab='full';
 var RF={q:'',p:'all',ty:'all',st:false};
@@ -421,7 +436,7 @@ function rWritingEdit(name,mode,act){
   function paint(k){
    var D=k==='1'?m.a:m.b,i=k==='1'?m.i1:m.i2,x=D,min=k==='1'?150:250,dk='wd_'+k+'_'+i;
    $('#wbody',s).innerHTML='<div class="wsplit"><div class="cd sel wq"><div class="note" style="font-size:14px;color:var(--tx)">'+esc(x.q)+'</div>'+(x.img?'<img src="'+x.img+'" alt="chart">':'')+'</div><div class="wed"><textarea class="ed" id="wt" placeholder="Write here…">'+esc(LS.get(dk,''))+'</textarea><div class="note wwc">Words: <b id="wc">0</b> / '+min+'+</div><button class="btn f" id="wgo" type="button">Get AI feedback</button><div id="wfb"></div><div class="note">AI estimate, not an official IELTS score.</div></div></div>';
-   var tx=$('#wt',s),wc=function(){var n=(tx.value.trim().match(/\S+/g)||[]).length;$('#wc',s).textContent=n;LS.set(dk,tx.value)};tx.oninput=function(){wc();start()};wc();
+   var tx=$('#wt',s),wc=function(){var n=(tx.value.trim().match(/\S+/g)||[]).length;$('#wc',s).textContent=n;LS.set(dk,tx.value)};tx.oninput=function(){wc();start();if(tx.value.trim().length>10)PROG.put({id:'w:'+name+':'+k,kind:'w',mod:'Writing',title:'Writing · '+name+(ks.length>1||mode==='both'?' · Task '+k:' · Task '+k),name:name,mode:mode,act:k,wid:k+'_'+i,dk:dk})};wc();
    var go=$('#wgo',s);
    function submit(auto){
     var b=go;if((tx.value.match(/\S+/g)||[]).length<30){if(!auto)toast('Write at least 30 words first');return}
@@ -749,9 +764,10 @@ function rHistory(){
  var pills=['All','Mock','Listening','Reading','Writing','Speaking'];
  s.innerHTML='<div class="in mrin"><div class="mrhero"><h1 class="h1">My Results</h1></div>'
  +'<div class="mrcard"><div class="mrc1"><span class="mrpill">★ Best band: '+(best?best.toFixed(1):'—')+' / 9.0</span><span class="mrrr">Reports ready: '+bs.length+' / '+all.length+'</span></div><div class="mrc2"><div><small>Total attempts</small><b>'+all.length+'</b></div><div><small>Average band</small><b>'+(avg1?avg1.toFixed(1):'—')+'<i>/9.0</i></b></div><div><small>Reports ready</small><b>'+bs.length+'<i>/'+all.length+'</i></b></div></div></div>'
- +'<div class="mrbody"><div class="chips">'+pills.map(function(p){return '<div class="chip'+(p===hf?' on':'')+'" data-p="'+p+'">'+p+'</div>'}).join('')+'</div>'
+ +'<div class="mrbody"><div id="pgw2">'+PROG.html()+'</div><div class="chips">'+pills.map(function(p){return '<div class="chip'+(p===hf?' on':'')+'" data-p="'+p+'">'+p+'</div>'}).join('')+'</div>'
  +'<div class="mrq"><input class="ki" id="hq" placeholder="🔍 Search by test name" value="'+esc(hq)+'"><button class="btn o" id="hfl" type="button">'+((hfrom||hto)?'📅 ✕':'Filters')+'</button></div>'
  +'<div class="note" style="margin:6px 2px 10px">Showing '+f.length+' of '+all.length+' attempts</div><div id="mrl"></div></div></div>';
+ PROG.wire($('#pgw2',s),rHistory);
  $$('[data-p]',s).forEach(function(c){c.onclick=function(){hf=c.dataset.p;rHistory()}});
  var q=$('#hq',s);q.oninput=function(){hq=q.value;var pos=q.selectionStart;rHistory();var n=$('#hq',s);n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
  $('#hfl',s).onclick=function(){if(hfrom||hto){hfrom=hto='';rHistory();return}dlg('<b>Pick dates</b><label class="note">From</label><input class="ki" type="date" id="df"><label class="note">To</label><input class="ki" type="date" id="dt">',function(o){hfrom=$('#df',o).value;hto=$('#dt',o).value;rHistory()},'View')};
@@ -932,7 +948,7 @@ theme();
 function goBack(){
  if($('[data-ok]')&&document.querySelector('#app > div[style*="z-index:40"]')){document.querySelector('#app > div[style*="z-index:40"]').remove();return true}
  if($('#mkx')&&$('#mkcl')){dlg('<b>Leave this mock test?</b><div class="note">Your progress is saved so you can continue later.</div>',function(){var b=$('#mkcl');if(b)b.click()},'Leave');return true}
- if(!$('#viewer').hidden){if(testRunning()){dlg('<b>Leave this test?</b><div class="note">Your answers in this test will be lost.</div>',function(){closeViewer()},'Leave');return true}closeViewer();return true}
+ if(!$('#viewer').hidden){if(testRunning()){dlg('<b>Leave this test?</b><div class="note">Your progress is saved. You can continue it later from Home or My Results.</div>',function(){PROG.snap();closeViewer()},'Leave');return true}closeViewer();return true}
  if(stack.length){back();return true}
  if(cur.id!=='home'){show('home',false);return true}
  return false}
@@ -955,10 +971,10 @@ if('serviceWorker' in navigator&&navigator.serviceWorker.controller){var _rl=0;n
  /* is the running page older than the live site? */
  function check(cb){ver().then(function(v){var cur=window.IM_V||V0;if(v&&cur&&v!==cur&&!live()&&!typing()){fresh();cb&&cb(true)}else cb&&cb(false)}).catch(function(){cb&&cb(null)})}
  function back(){if(busy)return;var away=Date.now()-hid;if(away<15000){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()})}catch(e){}return}
-  if(live()||typing())return;busy=1;cover();if(away>=120000){fresh();return}
+  if(live()||typing())return;busy=1;cover();if(away>=90000){fresh();return}
   var n=0;(function tryv(){check(function(r){if(r===null&&++n<8){setTimeout(tryv,1200);return}if(r!==true){busy=0;uncover()}})})()}
  /* also poll while the app is open and when the network comes back */
- setInterval(function(){if(!document.hidden)check()},60000);window.addEventListener('online',function(){check()});
+ setInterval(function(){if(!document.hidden)check()},60000);var hb=Date.now();setInterval(function(){var n=Date.now(),gap=n-hb;hb=n;if(gap>150000&&!document.hidden&&!live()&&!typing()&&!busy){busy=1;cover();fresh()}},4000);window.addEventListener('online',function(){check()});
  setTimeout(function(){check()},4000);
  document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else back()});
  document.addEventListener('freeze',function(){hid=hid||Date.now()});document.addEventListener('resume',function(){back()});window.addEventListener('focus',function(){if(hid&&Date.now()-hid>=15000)back()});
