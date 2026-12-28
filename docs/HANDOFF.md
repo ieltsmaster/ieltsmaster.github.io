@@ -219,3 +219,8 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Written from passage+questions (tools/apply_out.py applies /tmp/wl/out-N.json): tests 7,47,61,28,8,64,29,4,23,35,36,184,20,30,25. Evidence verbatim, Bengali explanations; checker PASS. Also fixed test 5 Q24, 58 Q7 explanation+evidence, 14 Q30/Q32 evidence; stripped ": " prefix in explanation answers.
 - ALL 163 single-passage reading tests now have explanation+evidence for every question.
 - Answer-key doubts for the user: 47 Q16/Q17 (headings C/D look swapped: C=vi, D=ii in key), 14 Q30 answer 'weight' not literally in passage (passage says heavy), 36 Q24 'colour' vs passage 'color', 64 Q8 FALSE (passage 'at least 60 combinations'), 7 Q10 (Rayleigh=Strutt, A and B both fit), 4 Q2 'code' maybe also OK, 58 Q6 (old), 74 Q11 (old).
+
+## Dec 28 – IELTS Vol Listening (54) + Reading 198-200
+- New Listening collection card "IELTS Vol Academic Listening Tests" (ltab 'vol'): site numbers 401–454 in order Vol1T2…Vol9T9 (names in app.js `VOLS`/`volName`, `VOL_NS`). Order on Listening home: Practice, Vol, Recent Actual, Mock (last). Built by `python3 tools/build_vol.py /tmp/l54 401` from user's wrapper files; cards `vol-N.jpg` via make_listening_cards.py. Admin lists include them (locked by default, unlock in Admin).
+- Checker PASS 40/40 for all 54. Fixed 416 Q37 answer 'problem- solving' (+ alternatives). Audio is remote (engnovatemedia), untestable from sandbox.
+- Reading: 198 Sleep Study (hunter-gatherers, 2nd version), 199 Petrol Power, 200 Multitasking Debate. Checker PASS, evidence verbatim, answers checked vs passage.
