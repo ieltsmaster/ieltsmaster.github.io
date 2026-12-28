@@ -52,6 +52,7 @@ for idx,f in enumerate(files):
     d=json.loads(re.search(r'<script type="application/json" id="DATA">(.*?)</script>',raw,re.S).group(1))
     probs=[];title=d['name']
     assert title==os.path.basename(f)[:-5],(title,f)
+    title='Recent Exam Test %d'%(N-401+1) if False else title  # renamed after build: see docs/HANDOFF
     vv=_k(f)
     for u in d['u']:
         if 'vol-%d-academic-listening-test-%d-part'%vv not in u: probs.append('audio url mismatch '+u)
