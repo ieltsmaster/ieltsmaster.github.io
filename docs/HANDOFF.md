@@ -301,3 +301,6 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 
 ## Mock 16–27 (Dec 29)
 Listening: tools/make_mock_from_standalone.py N 14. Reading full-test-17..28 via tools/build_mock_reading.py PLAN (P1 from singles 127–144, P2 184,185,2,5,19,21,25,27,29,31,36,47, P3 79,6,8,14,15,16,18,41,50,62,66,78 — chosen by question ranges 1–13/14–26/27–40; 100+ pool has almost no Part 2/3). Writing Task 1 = "Coming soon" placeholders MOCK_W1[16..27]; Task 2 + cue cards picked unused; MOCKP1 added in speaking.html. sw v194.
+
+## archiveNew.zip (Dec 29)
+9 files (zip 61–64,66–70 = site 177,178,180,182,187–189,193,194) identical to site, nothing to update. New singles 204–231 imported (by title: see single.js). NOT imported: "William Gilbert and Magnetism" (needs "Choose THREE" multi-answer support, Q11–13 C,D,E). zip test-20 (Deep sea discovery / Jellyfish / The Pirahã) and test-27 (history of colours / Muscle Loss / Why We Sleep) are 40-question full tests -> pending full-test-29/30. sw v195.
