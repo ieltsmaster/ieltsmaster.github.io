@@ -968,7 +968,7 @@ if('serviceWorker' in navigator&&navigator.serviceWorker.controller){var _rl=0;n
  V0=window.IM_V||null;
  function typing(){var t=document.querySelectorAll('textarea');for(var i=0;i<t.length;i++)if(t[i].value&&t[i].value.length>20)return true;return false}
  /* reload with a fresh copy of the page; waits for the network (right after resume the radio may still be off - reloading then would show the OLD cached page) */
- var rl=0;function fresh(n){if(rl&&!n)return;rl=1;n=n||0;fetch(location.pathname,{cache:'reload'}).then(function(r){if(!r.ok)throw 0;location.reload()}).catch(function(){if(n<10)setTimeout(function(){fresh(n+1)},1500);else{rl=0;uncover();busy=0}})}
+ var rl=0;function fresh(n){if(rl&&!n)return;rl=1;n=n||0;fetch(location.pathname,{cache:'reload'}).then(function(r){if(!r.ok)throw 0;location.reload()}).catch(function(){if(n<10)setTimeout(function(){fresh(n+1)},1500);else{var cv=document.getElementById('imrs');if(cv&&!cv.querySelector('button')){var bt=document.createElement('button');bt.textContent='Waiting for internet… tap to continue offline';bt.style.cssText='position:absolute;bottom:90px;left:20px;right:20px;border:0;border-radius:12px;padding:12px;background:#F26A12;color:#fff;font-weight:700;font-size:14px';bt.onclick=function(){rl=-1;uncover();busy=0};cv.appendChild(bt)}if(rl!==-1)setTimeout(function(){fresh(1)},4000);else rl=0}})}
  /* is the running page older than the live site? */
  function check(cb){ver().then(function(v){var cur=window.IM_V||V0;if(v&&cur&&v!==cur&&!live()&&!typing()){fresh();cb&&cb(true)}else cb&&cb(false)}).catch(function(){cb&&cb(null)})}
  function back(){if(busy)return;var away=Date.now()-hid;if(away<15000){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()})}catch(e){}return}
@@ -977,6 +977,8 @@ if('serviceWorker' in navigator&&navigator.serviceWorker.controller){var _rl=0;n
  /* also poll while the app is open and when the network comes back */
  setInterval(function(){if(!document.hidden)check()},60000);var hb=Date.now();setInterval(function(){var n=Date.now(),gap=n-hb;hb=n;if(gap>150000&&!document.hidden&&!live()&&!typing()&&!busy){busy=1;cover();fresh()}},4000);window.addEventListener('online',function(){check()});
  setTimeout(function(){check()},4000);
+ /* watchdog: the new design must always be on screen. If Home is visible without the new hero (skin missing / died), re-run it, and if still missing, reload a fresh copy under a cover */
+ var wd=0;setInterval(function(){if(document.hidden||busy)return;var h=document.getElementById('s-home');if(!h||h.hidden||document.getElementById('authgate'))return;if(document.querySelector('#skhero')){wd=0;return}try{window.IMSkinRun&&window.IMSkinRun()}catch(e){}if(document.querySelector('#skhero')){wd=0;return}if(++wd>=2&&!live()&&!typing()){wd=0;var c=0,t0=Date.now();try{var z=JSON.parse(sessionStorage.getItem('imwd')||'[]').filter(function(v){return t0-v<300000});c=z.length;z.push(t0);sessionStorage.setItem('imwd',JSON.stringify(z))}catch(e){}if(c>=2)return;busy=1;cover();fresh()}},1500);
  document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else back()});
  document.addEventListener('freeze',function(){hid=hid||Date.now()});document.addEventListener('resume',function(){back()});window.addEventListener('focus',function(){if(hid&&Date.now()-hid>=15000)back()});
  window.addEventListener('pageshow',function(e){if(e.persisted){hid=hid||Date.now()-60000;back()}});

@@ -287,3 +287,7 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - Recent Exam Test 52 = IELTS Vol 9 Academic Listening Test 5
 - Recent Exam Test 53 = IELTS Vol 9 Academic Listening Test 7
 - Recent Exam Test 54 = IELTS Vol 9 Academic Listening Test 9
+
+## Dec 28 – old-design-after-background guard (im-v190)
+- app.js resume IIFE: watchdog every 1.5s: if Home visible but no #skhero → run skin again (IMSkinRun), else cover + fresh reload (max 2 per 5 min). fresh() no longer exposes the old page after 15 s: keeps cover, retries every 4 s, shows "tap to continue offline" button.
+- Pages already stale in memory (loaded before v190) cannot self-heal; need one manual refresh / new APK. APK bundles local files, so its version check can never see a newer site: rebuild APK.
