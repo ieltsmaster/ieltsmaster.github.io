@@ -294,3 +294,7 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 
 ## Dec 28 – cover-on-hide (im-v191)
 - The page is covered (logo on cream) the moment it goes hidden/pagehide/freeze (unless a test iframe is open or long text is being typed), so the frozen old frame is never shown on return. Short return (<15s) uncovers at once; long return keeps cover and reloads a fresh copy.
+
+## Dec 28 – Continue duplicates + Continue button on cards (im-v192)
+- PROG.list() dedupes by module+file(without query/reading/)+title; PROG.put removes same-test entries. PROG.has(file) gives the unfinished entry.
+- Reading single/full cards and Listening cards show "▶ Continue →" for an unfinished test and resume from saved answers (openResume).
