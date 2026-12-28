@@ -263,7 +263,7 @@ let CUR=null,CURI=-1;
 function cardStr(c){return c.t+' | '+c.p.join(' | ')}
 const MOCKP=new URLSearchParams(location.search);const MOCKI=MOCKP.has('mock')?parseInt(MOCKP.get('mock'),10):-1;const ISMOCK=MOCKI>=0;
 /* fixed Part 1 topics per mock (key = cue card index) so every mock has different topics */
-const MOCKP1={8:['food and cooking','sports and exercise'],36:['music','pets'],26:['weather','photography'],69:['friends','clothes'],61:['hometown','technology']};
+const MOCKP1={5:["hometown", "shopping"],22:["work", "family"],39:["daily routine", "sports and exercise"],54:["food and cooking", "movies"],72:["friends", "technology"],85:["hobbies", "travel"],98:["music", "festivals and holidays"],111:["reading", "neighbours"],124:["social media", "sleep"],137:["transport", "home and accommodation"],150:["clothes", "studies"],163:["health", "weather"],8:['food and cooking','sports and exercise'],36:['music','pets'],26:['weather','photography'],69:['friends','clothes'],61:['hometown','technology']};
 function pickCard(p3){if(ISMOCK){CUR=CARDS[MOCKI];CURI=MOCKI;return CUR}const idx=p3?P3IDX:CARDS.map((_,i)=>i);const i=pick(idx,p3?'ielts_cards_p3':'ielts_cards_all',1)[0];CUR=CARDS[i];CURI=i;return CUR}
 function p3Seed(){const q=P3Q[CURI]||[];const n=Math.min(5,q.length);const qs=pick(q,'ielts_p3q_'+CURI,n);return 'Part 3 questions: ask ONLY from this official list, in this exact shuffled order, one at a time: '+qs.map((x,i)=>(i+1)+') '+x).join(' ')+' . You may add a very short natural follow-up to what the candidate just said, but do not invent other topics or new main questions.'}
 function pick(arr,key,n){if(ISMOCK&&/^ielts_p3q_/.test(key))return arr.slice(0,n);let h=[];try{h=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}

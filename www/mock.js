@@ -11,7 +11,7 @@ function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error('Could not load '+src))};document.head.appendChild(s)})}
 M.load=function(){
  if(M.ready)return Promise.resolve();
- return Promise.all([window.MOCKS?0:loadScript('mock/mocks.js?v=6')]).then(function(){M.ready=true})};
+ return Promise.all([window.MOCKS?0:loadScript('mock/mocks.js?v=7')]).then(function(){M.ready=true})};
 
 /* ---------- css ---------- */
 var css=document.createElement('style');css.textContent=
@@ -65,7 +65,7 @@ function takeLock(n,name){
  return d.collection('users').doc(u).collection('mocklock').doc(String(n)).set({n:n,ts:Date.now(),name:name||''}).catch(function(){})}
 
 /* ---------- purchases ---------- */
-function isPaid(n){if(window.IMExtras&&IMExtras.isPrime&&IMExtras.isPrime())return false;var C=window.IMCfg||{};var p=C.mockPaid||[2,3,4,5,6,7,8,9,10,11,12,13,14,15];return p.indexOf(n)>=0}
+function isPaid(n){if(window.IMExtras&&IMExtras.isPrime&&IMExtras.isPrime())return false;var C=window.IMCfg||{};var p=C.mockPaid||[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27];return p.indexOf(n)>=0}
 function admLock(n,buys){var G=window.IMGate;return !!(G&&G.isAdminOnly('mock:'+n)&&G.locked('mock:'+n)&&!(buys&&buys[n]))}
 function mprice(n){var C=window.IMCfg||{},p=C.mockPrice||{};return p[n]!=null?p[n]:200}
 M.buys=function(){var d=db(),u=uid();if(!d||!u)return Promise.resolve({});return d.collection('users').doc(u).collection('mockbuy').get().then(function(q){var o={};q.docs.forEach(function(x){o[x.id]=true});try{localStorage.setItem('im_mock_buys_'+u,JSON.stringify(o))}catch(e){}return o}).catch(function(){return M.cachedBuys()})};
@@ -183,7 +183,7 @@ function phWr0(){modOff='wr';
  S.q1=t1.q;S.img1=t1.img;S.q2=t2.q;S.t2title=t2.t;
  var tab=1,cd;var wInit=(S.resume&&S.resume.left!=null)?Math.max(1,S.resume.left):3600;
  setView('<b>Writing</b><div class="mktabs" style="flex:2"><button data-t="1" class="on" type="button">Task 1</button><button data-t="2" type="button">Task 2</button></div><span class="tm" id="mktm">60:00</span><button class="mkb" id="mksub" type="button" style="padding:7px 12px;font-size:13.5px">Submit</button>',
- '<div class="mkw" id="mkw1"><div class="mkcd"><b>WRITING TASK 1</b><p class="mkn" style="color:inherit;font-size:14.5px">You should spend about 20 minutes on this task.</p><p style="line-height:1.65;font-size:15px">'+esc(t1.q)+'</p><img id="mkim" src="'+esc(t1.img)+'" alt="Task 1 chart"><p class="mkn">Write at least <b>150 words</b>. (Tap the picture to enlarge)</p></div><div class="mkcd"><textarea class="mkt" id="mkt1" placeholder="Write your Task 1 answer here…"></textarea><div class="mkn">Words: <b id="mkc1">0</b></div></div></div>'+
+ '<div class="mkw" id="mkw1"><div class="mkcd"><b>WRITING TASK 1</b><p class="mkn" style="color:inherit;font-size:14.5px">You should spend about 20 minutes on this task.</p><p style="line-height:1.65;font-size:15px">'+esc(t1.q)+'</p>'+(t1.img?'<img id="mkim" src="'+esc(t1.img)+'" alt="Task 1 chart">':'')+'<p class="mkn">Write at least <b>150 words</b>. (Tap the picture to enlarge)</p></div><div class="mkcd"><textarea class="mkt" id="mkt1" placeholder="Write your Task 1 answer here…"></textarea><div class="mkn">Words: <b id="mkc1">0</b></div></div></div>'+
  '<div class="mkw" id="mkw2" hidden><div class="mkcd"><b>WRITING TASK 2</b><p class="mkn" style="color:inherit;font-size:14.5px">You should spend about 40 minutes on this task.</p><p style="line-height:1.7;font-size:15.5px">'+esc(t2.q)+'</p><p class="mkn">Write at least <b>250 words</b>.</p></div><div class="mkcd"><textarea class="mkt" id="mkt2" placeholder="Write your Task 2 answer here…"></textarea><div class="mkn">Words: <b id="mkc2">0</b></div></div></div>');
  var a1=$('#mkt1'),a2=$('#mkt2');a1.value=S.w1||'';a2.value=S.w2||'';
  function wc(t,c){var n=(t.value.trim().match(/\S+/g)||[]).length;$(c).textContent=n;S.w1=a1.value;S.w2=a2.value}

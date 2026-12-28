@@ -298,3 +298,6 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 ## Dec 28 – Continue duplicates + Continue button on cards (im-v192)
 - PROG.list() dedupes by module+file(without query/reading/)+title; PROG.put removes same-test entries. PROG.has(file) gives the unfinished entry.
 - Reading single/full cards and Listening cards show "▶ Continue →" for an unfinished test and resume from saved answers (openResume).
+
+## Mock 16–27 (Dec 29)
+Listening: tools/make_mock_from_standalone.py N 14. Reading full-test-17..28 via tools/build_mock_reading.py PLAN (P1 from singles 127–144, P2 184,185,2,5,19,21,25,27,29,31,36,47, P3 79,6,8,14,15,16,18,41,50,62,66,78 — chosen by question ranges 1–13/14–26/27–40; 100+ pool has almost no Part 2/3). Writing Task 1 = "Coming soon" placeholders MOCK_W1[16..27]; Task 2 + cue cards picked unused; MOCKP1 added in speaking.html. sw v194.

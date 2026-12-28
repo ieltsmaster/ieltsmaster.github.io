@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>IELTS Listening – September 2026 Test 19</title>
+<style>
+:root{--primary:#2563eb;--success:#16a34a;--success-bg:#dcfce7;--danger:#dc2626;--danger-bg:#fee2e2;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-300:#cbd5e1;--gray-500:#64748b;--gray-700:#334155;--gray-900:#0f172a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#fff;color:var(--gray-900);line-height:1.45;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;padding:8px 12px;height:48px}
+.exit-btn{background:var(--gray-100);border:none;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--gray-700);cursor:pointer}
+.clear-top-btn{background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;color:#be123c;cursor:pointer;margin-left:6px}
+.timer{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+.timer .dot{width:8px;height:8px;background:#22c55e;border-radius:50%}
+.audio-bar{background:#f0f7ff;border-bottom:1px solid #dbeafe;padding:8px 12px;position:sticky;top:48px;z-index:90}
+.audio-row{display:flex;align-items:center;gap:8px}
+.part-label{font-weight:600;font-size:14px;white-space:nowrap}
+.play-btn{width:34px;height:34px;border-radius:50%;border:none;background:var(--primary);color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.time-display{font-size:12px;color:var(--gray-500);min-width:72px;white-space:nowrap}
+.progress-wrap{flex:1;height:5px;background:#bfdbfe;border-radius:3px;position:relative;cursor:pointer;min-width:40px}
+.progress-fill{height:100%;background:var(--primary);border-radius:3px;width:0%}
+.speed-btn{background:var(--gray-100);border:none;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600;cursor:pointer}
+.audio-load-row{margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.audio-load-row label{font-size:12px;color:var(--primary);font-weight:600;cursor:pointer;background:#eff6ff;padding:4px 10px;border-radius:6px;border:1px solid #bfdbfe}
+.audio-status{font-size:11px;color:var(--gray-500)}
+.split-wrap{display:flex;flex-direction:column;height:calc(100vh - 160px)}
+.split-top{overflow-y:auto;background:#fafafa;border-bottom:2px solid var(--gray-200);padding:12px 16px;font-size:13px;line-height:1.55;color:var(--gray-700);max-height:38vh;min-height:80px}
+.split-handle{height:14px;background:var(--gray-100);cursor:ns-resize;display:flex;align-items:center;justify-content:center;border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);user-select:none;flex-shrink:0}
+.split-handle::before{content:'';width:40px;height:4px;background:var(--gray-300);border-radius:2px}
+.split-bottom{flex:1;overflow-y:auto;padding:12px 16px 120px}
+.transcript-line{margin-bottom:5px;cursor:pointer;border-radius:4px;padding:4px 6px}
+.transcript-line:hover{background:#f1f5f9}
+.transcript-line.active-line{background:#dbeafe;outline:1px solid #93c5fd}
+.transcript-line.has-answer{background:#f0fdf4;border-left:3px solid #16a34a;padding:6px 8px;margin:6px 0}
+.answer-evidence{background:#bbf7d0;color:#14532d;border-radius:3px;padding:1px 2px}
+.answer-evidence strong{font-weight:800;text-decoration:underline}
+.q-evidence-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:10px;background:#16a34a;color:#fff;font-size:11px;font-weight:700;vertical-align:middle}
+.main{max-width:680px;margin:0 auto;padding:16px 16px 130px}
+.section-title{font-size:16px;font-weight:700;margin-bottom:4px}
+.section-meta{font-size:13px;color:var(--gray-500);margin-bottom:10px}
+.practice-badge{background:#eff6ff;color:var(--primary);font-size:11px;font-weight:600;padding:2px 8px;border-radius:12px}
+.instructions{font-size:14px;color:var(--gray-700);margin-bottom:14px;line-height:1.5}
+.instructions strong{color:var(--gray-900)}
+.notes-card{background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.notes-card .heading{font-weight:700;font-size:15px;margin-bottom:12px}
+.notes-card .subheading{font-weight:600;font-size:14px;margin:14px 0 8px;color:var(--gray-700)}
+.note-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:10px 0;font-size:14.5px;line-height:1.6}
+.q-box{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 5px;background:var(--gray-900);color:#fff;font-size:12px;font-weight:700;border-radius:4px;margin:0 3px}
+.blank{display:inline-block;border:1.5px solid var(--gray-300);border-radius:6px;padding:5px 10px;min-width:110px;max-width:170px;font-size:14px;outline:none;background:#fff}
+.blank:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.blank.correct{border-color:var(--success);background:var(--success-bg);color:#166534;font-weight:600}
+.blank.incorrect{border-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.correct-tag{display:inline-block;font-size:12px;color:var(--success);font-weight:600;margin-left:6px}
+.map-wrap{margin:12px 0;text-align:center}
+.map-wrap img{max-width:100%;height:auto;border:1px solid var(--gray-200);border-radius:8px}
+.map-q-row{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+.map-q-row .label{font-size:14px;min-width:90px}
+.letter-opts{display:flex;gap:6px;flex-wrap:wrap}
+.letter-btn{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--gray-300);background:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.letter-btn.selected{background:var(--primary);color:#fff;border-color:var(--primary)}
+.letter-btn.correct{background:var(--success);color:#fff;border-color:var(--success)}
+.letter-btn.wrong{background:var(--danger);color:#fff;border-color:var(--danger)}
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fff;border-top:1px solid var(--gray-200);padding:8px 10px 10px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.bottom-inner{display:flex;align-items:center;gap:6px;max-width:720px;margin:0 auto}
+.nav-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--gray-200);background:#fff;font-size:15px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.nav-btn:disabled{opacity:.3}
+.q-numbers{display:flex;flex-wrap:nowrap;gap:3px;flex:1;overflow-x:auto;padding:2px 0;-webkit-overflow-scrolling:touch}
+.q-num-btn{width:26px;height:26px;border-radius:6px;flex-shrink:0;border:1px solid var(--gray-200);background:#fff;font-size:10px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-700)}
+.q-num-btn.answered{background:var(--gray-700);color:#fff;border-color:var(--gray-700)}
+.q-num-btn.correct{background:var(--success);color:#fff;border-color:var(--success)}
+.q-num-btn.wrong{background:var(--danger);color:#fff;border-color:var(--danger)}
+.q-num-btn.current{outline:2px solid var(--primary);outline-offset:1px}
+.submit-btn{background:#16a34a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.results-page{display:none;max-width:680px;margin:0 auto;padding:22px 16px 40px;color:#111827}
+.results-page.show{display:block}
+.report-heading{font-size:20px;font-weight:750;padding:0 2px 16px;border-bottom:1px solid #e5e7eb;margin-bottom:18px}
+.report-summary{display:grid;grid-template-columns:174px 1fr;gap:18px;align-items:center;margin-bottom:22px}
+.band-circle{width:150px;height:150px;border-radius:50%;border:8px solid #e2e8f0;border-right-color:#2563eb;border-top-color:#2563eb;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#111827;margin:0}
+.band-circle small{font-size:13px;font-weight:500;color:#64748b}
+.report-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.report-pill{background:#eff6ff;color:#1d4ed8;border-radius:18px;padding:7px 13px;font-size:13px;font-weight:650}
+.report-pill.exam{background:#f1f5f9;color:#475569}
+.results-title{text-align:left;font-size:25px;font-weight:800;margin-bottom:7px}
+.results-sub{text-align:left;font-size:15px;color:#64748b;line-height:1.45;margin:0}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 22px;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;background:#fff}
+.stat-card{background:#fff;border-right:1px solid #e5e7eb;padding:17px 18px;text-align:left}
+.stat-card:last-child{border-right:0}
+.stat-card .val{font-size:25px;font-weight:800;color:#111827}
+.stat-card .lbl{font-size:14px;color:#64748b;margin-top:2px}
+.answer-review-title{font-size:22px;font-weight:800;margin:26px 0 12px}
+.results-actions-mid{display:flex;gap:10px;margin:0 0 16px}
+.results-actions-mid button{flex:1;padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:none}
+.btn-details{background:var(--primary);color:#fff}
+.btn-exit{background:var(--gray-100);color:var(--gray-700)}
+.btn-result{background:#0f172a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.review-tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding:6px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:17px}
+.review-tab{flex:1;white-space:nowrap;padding:12px 14px;border-radius:12px;border:0;font-size:14px;font-weight:700;background:transparent;color:#475569;cursor:pointer}
+.review-tab.active{background:#111827;color:#fff}
+.answer-item{background:#fff;border:1px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:8px}
+.answer-item.wrong-item{border-color:#fecaca;background:#fff5f5}
+.answer-item.skip-item{border-color:#fde68a;background:#fffbeb}
+.answer-item .q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.answer-item .num{font-weight:700;font-size:14px}
+.badge-correct{background:var(--success-bg);color:#166534;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.badge-wrong{background:var(--danger-bg);color:#991b1b;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.badge-skip{background:#fef3c7;color:#92400e;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.ans-row{display:flex;gap:8px;flex-wrap:wrap}
+.ans-box{flex:1;min-width:120px;background:var(--gray-50);border-radius:8px;padding:8px 10px}
+.ans-box .lbl{font-size:10px;color:var(--gray-500);text-transform:uppercase;font-weight:600;margin-bottom:2px}
+.ans-box .val{font-size:14px;font-weight:500}
+.ans-box.correct-ans{background:var(--success-bg)}
+.ans-box.wrong-ans{background:var(--danger-bg)}
+.review-banner{display:none;background:#fef3c7;color:#92400e;text-align:center;padding:8px;font-size:13px;font-weight:600;position:sticky;top:0;z-index:95}
+.review-banner.show{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.hidden{display:none!important}
+.part-panel{display:none}
+.part-panel.active{display:block}
+::highlight(learner-yellow){background-color:#fde047;color:inherit}
+.selection-menu{position:fixed;z-index:9999;display:flex;align-items:stretch;gap:0;padding:5px;background:#050505;border:1px solid #111;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.selection-menu.hidden{display:none!important}
+.selection-menu button{border:0;border-radius:5px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer;background:#050505;color:#fff}
+.selection-divider{width:1px;background:#737373;margin:3px 4px}
+.markable{user-select:text;-webkit-user-select:text}
+.no-hl{user-select:none;-webkit-user-select:none}
+@media(max-width:520px){.report-summary{grid-template-columns:118px 1fr;gap:12px}.band-circle{width:112px;height:112px;border-width:7px;font-size:29px}.results-title{font-size:21px}}
+.match-row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}.match-label{font-size:14px;min-width:100px}
+.drop-zone{border:1.5px dashed var(--gray-300);border-radius:8px;padding:8px 12px;min-width:150px;min-height:38px;font-size:13.5px;color:var(--gray-500);display:flex;align-items:center;gap:6px;cursor:pointer;background:#fafafa}
+.drop-zone.active-target{outline:2px solid var(--primary);background:#eff6ff}.drop-zone.has-value{border-style:solid;border-color:var(--primary);background:#eff6ff;color:var(--gray-900);font-weight:500}
+.drop-zone.correct{border-color:var(--success);background:var(--success-bg);color:#166534}.drop-zone.incorrect{border-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.options-pool{margin-top:14px;background:var(--gray-50);border-radius:12px;padding:12px;border:1px solid var(--gray-200)}.options-pool .hint{font-size:12px;color:var(--gray-500);margin-bottom:8px}
+.opt-chip{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--gray-200);border-radius:8px;padding:10px 14px;margin:5px 0;font-size:14px;cursor:grab;user-select:none;-webkit-user-select:none}
+.opt-chip:hover{border-color:var(--primary);background:#eff6ff}.opt-chip.picked{background:#dbeafe;border-color:var(--primary)}.opt-chip.used{opacity:.35;pointer-events:none}
+.ftable{width:100%;border-collapse:collapse;font-size:14px}.ftable th,.ftable td{border:1px solid #e2e8f0;padding:7px 8px;text-align:left;vertical-align:top}.ftable th{background:#f1f5f9;font-size:13px}.ftable .blank{min-width:64px!important;width:84px;font-size:14px;padding:5px 7px}.ftable .q-box{margin:0 3px}/* MCQ */
+.mcq-block { margin-bottom: 22px; }
+.mcq-q { font-size: 14.5px; font-weight: 500; margin-bottom: 10px; display: flex; gap: 8px; align-items: flex-start; }
+.mcq-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; margin: 4px 0; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.mcq-option:hover { background: var(--gray-50); }
+.mcq-option .letter {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--gray-300);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: var(--gray-500); flex-shrink: 0;
+}
+.mcq-option.selected .letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+.mcq-option.correct-opt { background: var(--success-bg); border-color: #86efac; }
+.mcq-option.correct-opt .letter { background: var(--success); border-color: var(--success); color: #fff; }
+.mcq-option.wrong-opt { background: var(--danger-bg); border-color: #fca5a5; }
+.mcq-option.wrong-opt .letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+.mcq-option .text { font-size: 14px; }
+.multi-block { margin-bottom: 24px; }
+.multi-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; margin: 4px 0; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.multi-option:hover { background: var(--gray-50); }
+.multi-option .check {
+  width: 22px; height: 22px; border-radius: 5px; border: 2px solid var(--gray-300);
+  display: flex; align-items: center; justify-content: center; font-size: 12px;
+  flex-shrink: 0; color: transparent;
+}
+.multi-option.selected .check { background: var(--primary); border-color: var(--primary); color: #fff; }
+.multi-option.correct-opt { background: var(--success-bg); border-color: #86efac; }
+.multi-option.correct-opt .check { background: var(--success); border-color: var(--success); color: #fff; }
+.multi-option.wrong-opt { background: var(--danger-bg); border-color: #fca5a5; }
+.multi-option.wrong-opt .check { background: var(--danger); border-color: var(--danger); color: #fff; }
+/* mock mode */
+.audio-load-row label{display:none!important}.audio-row{display:none!important}#audioStatus{font-weight:700}#mkStartAudio{display:none;margin:6px auto;background:#2563EB;color:#fff;border:0;border-radius:12px;padding:10px 20px;font-size:15px;font-weight:700}.audio-load-row{justify-content:center}
+/* computer screens: full width, bigger text */
+@media (min-width:900px){html{zoom:1.3}.topbar,.audio-bar{max-width:none}}
+@media (min-width:1500px){html{zoom:1.55}}
+
+/*BLANKFIX*/.note-line{display:block!important;font-size:18px;line-height:2.25!important}.q-box{display:inline-flex!important;align-items:center;justify-content:center;background:#fff!important;color:#111!important;border:1.8px solid #111!important;border-radius:8px;min-width:1.75em;height:1.55em;padding:0 .35em;font-size:.82em!important;font-weight:800;line-height:1;margin:0 .35em 0 0;vertical-align:middle;box-sizing:border-box}.note-line .q-box::after,.ftable .q-box::after,.mcq-q .q-box::after,.lgrid .q-box::after,.match-label .q-box::after{content:"."}.blank,.ftable .blank,.note-line .blank{width:7.5em!important;min-width:7.5em!important;max-width:7.5em!important;height:1.9em!important;font-size:1em!important;font-weight:700;box-sizing:border-box;vertical-align:middle;padding:2px 8px;margin:0 .2em;border:1.5px solid #98a2b3;border-radius:5px;background:#fff;overflow:hidden;white-space:nowrap}</style>
+</head>
+<body>
+<div class="review-banner" id="reviewBanner">Detailed Report · Green sentences = answers · Click line to play audio</div>
+<div class="topbar" id="topbar">
+  <div style="display:flex;align-items:center"><span style="font-weight:800;font-size:13px;opacity:.9">MOCK · Listening</span></div>
+  <div class="timer"><span class="dot"></span> <span id="timerText">32:00</span></div>
+  <div style="width:60px"></div>
+</div>
+<div class="audio-bar" id="audioBar">
+  <div class="audio-row">
+    <span class="part-label" id="audioPartLabel">Part 1:</span>
+    <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+    <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+    <div class="progress-wrap" id="progressWrap" onclick="seekAudio(event)"><div class="progress-fill" id="progressFill"></div></div>
+    <button class="speed-btn" id="speedBtn" onclick="cycleSpeed()">1x</button>
+  </div>
+  <div class="audio-load-row" id="audioLoadRow">
+    <label>📁 Load Audio File<input type="file" accept="audio/*,.mp3" id="audioFileInput" style="display:none" onchange="loadAudioFile(this)"></label>
+    <span class="audio-status" id="audioStatus">Loading audio…</span>
+  </div>
+  <button id="mkStartAudio" type="button">▶ Start audio</button><audio id="audio" preload="auto"></audio>
+</div>
+
+<div id="testArea">
+<div class="main" id="testMain">
+
+<div class="part-panel active" id="part1">
+<div class="section-title">Questions 1–10</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Complete the form below.<br>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</div><div class="notes-card markable"><div class="heading">Foxton Bay Resort</div><div class="note-line">Near a beach, which is beautiful and <span class="q-box">1</span><input class="blank" data-q="1" type="text" autocomplete="off" spellcheck="false">.</div><div class="subheading">Amenities:</div><div class="note-line">• A swimming pool, which can be <span class="q-box">2</span><input class="blank" data-q="2" type="text" autocomplete="off" spellcheck="false"> so swimmers feel comfortable.</div><div class="note-line">• Tennis courts.</div><div class="note-line">• <span class="q-box">3</span><input class="blank" data-q="3" type="text" autocomplete="off" spellcheck="false"> hire services.</div><div class="subheading">Accommodation:</div><div class="note-line">Self-catering cottages with:</div><div class="note-line">• Two bedrooms.</div><div class="note-line">• A kitchen with facilities such as <span class="q-box">4</span><input class="blank" data-q="4" type="text" autocomplete="off" spellcheck="false">.</div><div class="note-line">• A living room with TV and a collection of family <span class="q-box">5</span><input class="blank" data-q="5" type="text" autocomplete="off" spellcheck="false">.</div><div class="note-line">A welcome pack includes <span class="q-box">6</span><input class="blank" data-q="6" type="text" autocomplete="off" spellcheck="false">, tea and other beverages.</div><div class="subheading">Other Information:</div><div class="note-line">• Takes <span class="q-box">7</span><input class="blank" data-q="7" type="text" autocomplete="off" spellcheck="false"> minutes to drive to the nearest town.</div><div class="note-line">• A <span class="q-box">8</span><input class="blank" data-q="8" type="text" autocomplete="off" spellcheck="false"> is a five-minute drive from the holiday park.</div><div class="note-line">• The nearest town has:</div><div class="note-line">&nbsp;&nbsp;&nbsp;&nbsp;○ Good restaurants by the harbour.</div><div class="note-line">&nbsp;&nbsp;&nbsp;&nbsp;○ Amusement parks and a <span class="q-box">9</span><input class="blank" data-q="9" type="text" autocomplete="off" spellcheck="false">.</div><div class="subheading">Cost</div><div class="note-line">For the week beginning 22 August: £<span class="q-box">10</span><input class="blank" data-q="10" type="text" autocomplete="off" spellcheck="false"></div></div>
+</div>
+
+<div class="part-panel" id="part2">
+<div class="section-title">Questions 11–13</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Complete the summary below.<br>Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</div><div class="notes-card markable"><div class="heading">Charity Art Sale</div><div class="note-line">The paintings will be displayed in the Star Gallery and in a nearby <span class="q-box">11</span><input class="blank" data-q="11" type="text" autocomplete="off" spellcheck="false">.</div><div class="note-line">The sale of pictures will begin at <span class="q-box">12</span><input class="blank" data-q="12" type="text" autocomplete="off" spellcheck="false"> on Thursday, and there will be refreshments beforehand.</div><div class="note-line">The money raised will all be used to help the <span class="q-box">13</span><input class="blank" data-q="13" type="text" autocomplete="off" spellcheck="false"> children in New Zealand and other countries.</div></div><div class="section-title" style="margin-top:24px">Questions 14–20</div><div class="instructions markable">Complete the notes below.<br>Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</div><div class="notes-card markable"><div class="heading">Artists</div><div class="subheading">Don Studley</div><div class="note-line">• Personal information: daughter is recovering from a problem with her back; self-taught artist.</div><div class="note-line">• Type of painting: pictures of the <span class="q-box">14</span><input class="blank" data-q="14" type="text" autocomplete="off" spellcheck="false"> of New Zealand.</div><div class="subheading">James Chang</div><div class="note-line">• Personal information: originally from Taiwan; had a number of <span class="q-box">15</span><input class="blank" data-q="15" type="text" autocomplete="off" spellcheck="false"> there.</div><div class="note-line">• Type of painting: <span class="q-box">16</span><input class="blank" data-q="16" type="text" autocomplete="off" spellcheck="false"> paintings; strong colours.</div><div class="subheading">Natalie Stevens</div><div class="note-line">• Personal information: has shown pictures in many countries; is an artist and a website <span class="q-box">17</span><input class="blank" data-q="17" type="text" autocomplete="off" spellcheck="false">.</div><div class="note-line">• Type of painting: soft colours, various media; mainly does <span class="q-box">18</span><input class="blank" data-q="18" type="text" autocomplete="off" spellcheck="false">.</div><div class="subheading">Christine Shin</div><div class="note-line">• Personal information: Korean; lived in New Zealand for <span class="q-box">19</span><input class="blank" data-q="19" type="text" autocomplete="off" spellcheck="false">.</div><div class="note-line">• Type of painting: watercolours of New Zealand landscapes; paintings are based on <span class="q-box">20</span><input class="blank" data-q="20" type="text" autocomplete="off" spellcheck="false">.</div></div>
+</div>
+
+<div class="part-panel" id="part3">
+<div class="section-title">Questions 21–25</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Choose the correct letter, <strong>A, B or C</strong>.</div><div class="mcq-block" data-q="21"><div class="mcq-q"><span class="q-box">21</span> Why is Beth unconvinced that allergies are linked to vitamin D deficiency?</div><label class="mcq-option" onclick="selectMCQ(this,21,'A')"><span class="letter">A</span><span class="text">Because people stopped taking cod liver oil in the 1950s.</span></label><label class="mcq-option" onclick="selectMCQ(this,21,'B')"><span class="letter">B</span><span class="text">Because allergies have increased in all countries.</span></label><label class="mcq-option" onclick="selectMCQ(this,21,'C')"><span class="letter">C</span><span class="text">Because the evidence only applies to Britain.</span></label></div><div class="mcq-block" data-q="22"><div class="mcq-q"><span class="q-box">22</span> Eliot explains that rising CO2 levels</div><label class="mcq-option" onclick="selectMCQ(this,22,'A')"><span class="letter">A</span><span class="text">have less impact than milder winters.</span></label><label class="mcq-option" onclick="selectMCQ(this,22,'B')"><span class="letter">B</span><span class="text">reduce the amount of pollen produced.</span></label><label class="mcq-option" onclick="selectMCQ(this,22,'C')"><span class="letter">C</span><span class="text">lead to more pollen being produced.</span></label></div><div class="mcq-block" data-q="23"><div class="mcq-q"><span class="q-box">23</span> What does Beth say about seasonal changes?</div><label class="mcq-option" onclick="selectMCQ(this,23,'A')"><span class="letter">A</span><span class="text">Spring does not come earlier every year.</span></label><label class="mcq-option" onclick="selectMCQ(this,23,'B')"><span class="letter">B</span><span class="text">Spring always comes earlier now.</span></label><label class="mcq-option" onclick="selectMCQ(this,23,'C')"><span class="letter">C</span><span class="text">Spring comes later every year.</span></label></div><div class="mcq-block" data-q="24"><div class="mcq-q"><span class="q-box">24</span> What point is made about the plant ragweed?</div><label class="mcq-option" onclick="selectMCQ(this,24,'A')"><span class="letter">A</span><span class="text">It is spreading to new areas due to climate change.</span></label><label class="mcq-option" onclick="selectMCQ(this,24,'B')"><span class="letter">B</span><span class="text">It is the most widespread allergen globally.</span></label><label class="mcq-option" onclick="selectMCQ(this,24,'C')"><span class="letter">C</span><span class="text">It is less allergenic than tree pollen.</span></label></div><div class="mcq-block" data-q="25"><div class="mcq-q"><span class="q-box">25</span> Why is tree pollen a more serious problem in cities?</div><label class="mcq-option" onclick="selectMCQ(this,25,'A')"><span class="letter">A</span><span class="text">Because more trees are planted in cities.</span></label><label class="mcq-option" onclick="selectMCQ(this,25,'B')"><span class="letter">B</span><span class="text">Because pollen is not absorbed and stays in the air.</span></label><label class="mcq-option" onclick="selectMCQ(this,25,'C')"><span class="letter">C</span><span class="text">Because there are more allergy sufferers in cities.</span></label></div><div class="section-title" style="margin-top:24px">Questions 26–30</div><div class="instructions markable">What comment is made about the seasonal changes in pollen in each of the following European countries?<br>Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–G</strong>, next to Questions 26–30.</div><div class="match-block" data-block="m1"><div class="match-area"><div class="match-row markable"><span class="match-label"><span class="q-box">26</span> Austria</span><div class="drop-zone" data-q="26" onclick="selectDrop(26)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">27</span> France</span><div class="drop-zone" data-q="27" onclick="selectDrop(27)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">28</span> The Netherlands</span><div class="drop-zone" data-q="28" onclick="selectDrop(28)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">29</span> Switzerland</span><div class="drop-zone" data-q="29" onclick="selectDrop(29)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">30</span> UK</span><div class="drop-zone" data-q="30" onclick="selectDrop(30)">Drop answer here</div></div></div><div class="options-pool"><div class="hint">Tap an option first, then tap a blank above — or drag an option into a blank</div><div class="opt-chip" data-val="A" draggable="true" onclick="pickChip(this,'A')">A. Greatest change recorded for oak pollen</div><div class="opt-chip" data-val="B" draggable="true" onclick="pickChip(this,'B')">B. Changes identified for two pollen types only</div><div class="opt-chip" data-val="C" draggable="true" onclick="pickChip(this,'C')">C. A longer season for grass pollen</div><div class="opt-chip" data-val="D" draggable="true" onclick="pickChip(this,'D')">D. Earlier start dates for all pollen types</div><div class="opt-chip" data-val="E" draggable="true" onclick="pickChip(this,'E')">E. Significant change in start date of birch pollen</div><div class="opt-chip" data-val="F" draggable="true" onclick="pickChip(this,'F')">F. Little difference in start dates</div><div class="opt-chip" data-val="G" draggable="true" onclick="pickChip(this,'G')">G. Information only available for birch pollen</div></div></div>
+</div>
+
+<div class="part-panel" id="part4">
+<div class="section-title">Questions 31–40</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Complete the following sentences.<br>Write <strong>ONE WORD ONLY</strong> for each answer.</div><div class="notes-card markable"><div class="heading">Research on Laughter</div><div class="subheading">Background of the research</div><div class="note-line">31. The course aimed to study the <span class="q-box">31</span><input class="blank" data-q="31" type="text" autocomplete="off" spellcheck="false"> used in the survey of laughter.</div><div class="note-line">Expenders laughed more often than their audiences.</div><div class="note-line">32. Everyday comments can cause more laughter than a <span class="q-box">32</span><input class="blank" data-q="32" type="text" autocomplete="off" spellcheck="false">.</div><div class="note-line">33. It was reported that <span class="q-box">33</span><input class="blank" data-q="33" type="text" autocomplete="off" spellcheck="false"> tend to laugh more frequently.</div><div class="note-line">34. The students were asked to keep a <span class="q-box">34</span><input class="blank" data-q="34" type="text" autocomplete="off" spellcheck="false"> on the occasions they laughed.</div><div class="note-line">35. Laughter also functions as a <span class="q-box">35</span><input class="blank" data-q="35" type="text" autocomplete="off" spellcheck="false"> to others.</div><div class="subheading">General observations</div><div class="note-line">• If one person laughs, others around tend to laugh as well.</div><div class="note-line">36. Laughter is likely to happen at the <span class="q-box">36</span><input class="blank" data-q="36" type="text" autocomplete="off" spellcheck="false"> of sentences or phrases.</div><div class="note-line">• It shows that various parts of the brain get involved in speech.</div><div class="note-line">37. It suggests that laughter depends on <span class="q-box">37</span><input class="blank" data-q="37" type="text" autocomplete="off" spellcheck="false">.</div><div class="subheading">Medical benefits of laughter</div><div class="note-line">• Temporarily raises blood pressure.</div><div class="note-line">38. Increases the levels of some chemicals linked with <span class="q-box">38</span><input class="blank" data-q="38" type="text" autocomplete="off" spellcheck="false">.</div><div class="note-line">39. Its best application is to reduce the feeling of <span class="q-box">39</span><input class="blank" data-q="39" type="text" autocomplete="off" spellcheck="false">.</div><div class="note-line">• Patients viewing comedies require less medication than others watching dramatic films.</div><div class="note-line">40. The prefrontal cortex of the brain produces a kind of <span class="q-box">40</span><input class="blank" data-q="40" type="text" autocomplete="off" spellcheck="false">.</div></div>
+</div>
+
+</div></div>
+
+<div class="bottom-bar" id="bottomBar">
+  <div class="bottom-inner">
+    <button class="nav-btn" id="prevBtn" onclick="changePart(-1)">←</button>
+    <button class="nav-btn" id="nextBtn" onclick="changePart(1)">→</button>
+    <div class="q-numbers" id="qNumbers"></div>
+    <button class="submit-btn" id="submitBtn" onclick="mockSubmit()">Submit ✈</button>
+    <button class="btn-result hidden" id="resultBtn" onclick="backToResults()">Result</button>
+  </div>
+</div>
+
+<div class="results-page" id="resultsPage">
+  <div class="report-heading">September 2026 Test 19 · Listening Report</div>
+  <div class="report-summary">
+    <div><div class="band-circle"><span id="bandVal">0.0</span><small>Band score</small></div></div>
+    <div>
+      <div class="report-pills"><span class="report-pill">Listening</span><span class="report-pill exam">Full test</span></div>
+      <div class="results-title">Test complete</div>
+      <div class="results-sub" id="resultsSub">Review your answers below.</div>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="val" id="statCorrect">0 / 40</div><div class="lbl">Correct</div></div>
+    <div class="stat-card"><div class="val" id="statAccuracy">0%</div><div class="lbl">Accuracy</div></div>
+    <div class="stat-card"><div class="val" id="statTime">0 min</div><div class="lbl">Time</div></div>
+  </div>
+  <div class="answer-review-title">Answer review</div>
+  <div class="results-actions-mid">
+    <button class="btn-details" onclick="showDetailedReport()">Detailed Report</button>
+    <button class="btn-exit" onclick="location.reload()">Listening Home</button>
+  </div>
+  <div class="review-tabs">
+    <button class="review-tab active" onclick="filterReview('all',this)">All 40</button>
+    <button class="review-tab" onclick="filterReview('correct',this)">Correct <span id="tabCorrect">0</span></button>
+    <button class="review-tab" onclick="filterReview('wrong',this)">Wrong <span id="tabWrong">0</span></button>
+    <button class="review-tab" onclick="filterReview('skip',this)">Skipped <span id="tabSkip">0</span></button>
+  </div>
+  <div id="answerList"></div>
+</div>
+
+<div id="selectionMenu" class="selection-menu hidden">
+  <button id="hlBtn" type="button">Highlight</button>
+  <div class="selection-divider"></div>
+  <button id="rmBtn" type="button">Remove</button>
+</div>
+
+<script>
+const ANSWERS={
+  1:["safe"],
+  2:["heated"],
+  3:["bicycle", "bicycles", "bike", "bikes"],
+  4:["microwave"],
+  5:["games"],
+  6:["milk"],
+  7:["40", "forty"],
+  8:["supermarket"],
+  9:["cinema"],
+  10:["915", "nine hundred and fifteen", "nine hundred fifteen"],
+  11:["cafe", "café", "the cafe"],
+  12:["7:30 pm", "7:30pm", "7.30 pm", "7.30", "7:30", "seven thirty", "seven-thirty", "half past seven", "19:30"],
+  13:["disabled"],
+  14:["birds"],
+  15:["exhibitions", "art exhibitions", "exhibition"],
+  16:["abstract"],
+  17:["designer"],
+  18:["portraits"],
+  19:["two years", "2 years", "2"],
+  20:["photographs", "photos", "photographs"],
+  21:["C"],
+  22:["C"],
+  23:["A"],
+  24:["A"],
+  25:["B"],
+  26:["G"],
+  27:["B"],
+  28:["A"],
+  29:["D"],
+  30:["C"],
+  31:["methodology"],
+  32:["joke"],
+  33:["females", "women"],
+  34:["diary"],
+  35:["signal"],
+  36:["end"],
+  37:["emotion"],
+  38:["stress"],
+  39:["pain"],
+  40:["hormone"]
+};
+const TRANSCRIPTS = {"1": [{"t": 0, "html": "Part 1 – Booking a Family Holiday at Foxton Bay Resort"}, {"t": 6.34, "html": "Part one."}, {"t": 6.78, "html": "You will hear a person phoning a holiday resort to inquire about booking a family holiday."}, {"t": 11.14, "html": "First, you will have some time to look at questions one to ten."}, {"t": 64.18, "html": "Now listen carefully and answer questions one to ten."}, {"t": 71.02, "html": "Hello."}, {"t": 74.56, "html": "I'm looking to book a holiday for my family."}, {"t": 77.2, "html": "Do you have any recommendations?"}, {"t": 78.94, "html": "Absolutely."}, {"t": 84.38, "html": "We have a wonderful holiday resort called Foxton Bay that is perfect for families."}, {"t": 86.6, "html": "Is it close to the beach?"}, {"t": 89.4, "html": "We love spending time by the sea."}, {"t": 92.66, "html": "Yes, it's located near a beautiful beach."}, {"t": 97.32, "html": "They have professional lifeguards who provide peace of mind for visitors."}, {"t": 100.08, "html": "<span class='answer-evidence'>It's indeed a <strong>safe</strong> place to visit.</span> <span class='q-evidence-tag'>Q1</span>"}, {"t": 102.22, "html": "That sounds perfect."}, {"t": 105.18, "html": "What other facilities does the resort offer?"}, {"t": 114.86, "html": "<span class='answer-evidence'>Along with the beach, we have a swimming pool that can be <strong>heated</strong> for a more comfortable swimming experience, especially during cooler climates or colder seasons.</span> <span class='q-evidence-tag'>Q2</span>"}, {"t": 116.8, "html": "That's wonderful."}, {"t": 119.44, "html": "Are there any other activities we can enjoy?"}, {"t": 121.16, "html": "Absolutely."}, {"t": 124.72, "html": "We also have tennis courts for our guests to enjoy."}, {"t": 129.64, "html": "<span class='answer-evidence'>Additionally, we offer <strong>bicycle</strong> rentals for convenient transportation.</span> <span class='q-evidence-tag'>Q3</span>"}, {"t": 135.52, "html": "There are some fabulous cycling lanes near our center where you can take in the beautiful scenery."}, {"t": 137.56, "html": "That's fantastic."}, {"t": 140.48, "html": "What are the accommodation options like?"}, {"t": 147.9, "html": "<span class='answer-evidence'>We offer self-catering cottages with two bedrooms, each equipped with a fully equipped kitchen, including a <strong>microwave</strong>.</span> <span class='q-evidence-tag'>Q4</span>"}, {"t": 151.46, "html": "You can prepare any dishes you like during your stay."}, {"t": 153.4, "html": "That's wonderful."}, {"t": 156.4, "html": "Are there any other amenities available?"}, {"t": 162.88, "html": "Yes, we also have a cozy living room with a TV offering numerous channels for your entertainment."}, {"t": 167.84, "html": "<span class='answer-evidence'>Additionally, we provide a selection of family <strong>games</strong> that cater to different ages.</span> <span class='q-evidence-tag'>Q5</span>"}, {"t": 170.38, "html": "That's exactly what we need."}, {"t": 173.62, "html": "Will there be any provisions when we arrive?"}, {"t": 175.14, "html": "Certainly."}, {"t": 182.02, "html": "<span class='answer-evidence'>When you arrive, we'll greet you with a welcome pack of beverages, including <strong>milk</strong>, tea, and other drinks.</span> <span class='q-evidence-tag'>Q6</span>"}, {"t": 183.92, "html": "That's a nice touch."}, {"t": 188.14, "html": "Are there any attractions or nearby towns that we can explore?"}, {"t": 189.88, "html": "Absolutely."}, {"t": 194.9, "html": "There are several nearby towns with various attractions that you can explore."}, {"t": 199.96, "html": "<span class='answer-evidence'>The closest town is just a <strong>forty</strong> minutes drive away, making it easily accessible.</span> <span class='q-evidence-tag'>Q7</span>"}, {"t": 203.88, "html": "Is there a store nearby where we can buy groceries if needed?"}, {"t": 210.42, "html": "<span class='answer-evidence'>Yes, there's a <strong>supermarket</strong> conveniently located just a five-minute drive from the holiday park.</span> <span class='q-evidence-tag'>Q8</span>"}, {"t": 212.02, "html": "It's perfect for our guests, especially if they want to have a barbecue party or need to stock up on essentials."}, {"t": 217.28, "html": "That's very convenient."}, {"t": 219.6, "html": "What about dining options?"}, {"t": 221.84, "html": "Are there any restaurants nearby?"}, {"t": 224.42, "html": "The nearest town has a fantastic selection of restaurants situated by the harbor."}, {"t": 229.54, "html": "You'll find a variety of cuisines to choose from, and you can enjoy delicious food while taking in the beautiful sea view."}, {"t": 236.6, "html": "That sounds lovely, but we don't want to travel too far for dinner."}, {"t": 240.84, "html": "Is there anything closer?"}, {"t": 242.92, "html": "Actually, this town also has large amusement parks that are perfect for families with children."}, {"t": 249.1, "html": "<span class='answer-evidence'>Additionally, there is a <strong>cinema</strong> if you're looking for entertainment options nearby.</span> <span class='q-evidence-tag'>Q9</span>"}, {"t": 254.14, "html": "That's fantastic."}, {"t": 256.18, "html": "What are the prices like for a week's stay?"}, {"t": 258.92, "html": "The regular price for a week's stay is nine hundred and forty-five pounds."}, {"t": 264.0, "html": "<span class='answer-evidence'>However, for the week beginning August twenty-second, we are currently offering a discount, bringing the price down to <strong>nine hundred and fifteen</strong> pounds.</span> <span class='q-evidence-tag'>Q10</span>"}, {"t": 272.74, "html": "And if you choose to stay one week later, the price will be even lower at eight hundred and forty-five pounds."}, {"t": 279.36, "html": "That's a great deal."}, {"t": 281.34, "html": "We'll take the week beginning August twenty-second then."}, {"t": 284.86, "html": "We need to be back before the new school term starts."}, {"t": 288.3, "html": "How do we proceed with the booking?"}, {"t": 290.8, "html": "Wonderful."}, {"t": 292.38, "html": "I'll take your details and process the booking for you."}, {"t": 297.68, "html": "That is the end of part one."}, {"t": 300.02, "html": "You now have one minute to check your answers to part one."}], "2": [{"t": 365.88, "html": "Part 2 – Charity Art Sale Radio Talk"}, {"t": 368.18, "html": "Now turns to part two."}, {"t": 370.6, "html": "You will hear a talk on New Zealand radio about an art sale which is being held to raise money for charity."}, {"t": 375.42, "html": "First, you have some time to look at questions eleven to thirteen on page ten."}, {"t": 395.82, "html": "Now listen carefully and answer questions eleven to thirteen."}, {"t": 403.02, "html": "One of the most anticipated art events in Christchurch is the charity art sale organized this year by Neil Curtis."}, {"t": 410.8, "html": "Neil, tell us all about it."}, {"t": 413.62, "html": "Well, Diane, this looks like being the biggest art sale yet."}, {"t": 417.44, "html": "And the best thing about it is that the money raised will all go to charity."}, {"t": 422.56, "html": "So what you probably want to know first is where it is."}, {"t": 426.1, "html": "Well, the pictures will be on view all this week, most of them at the Star Gallery in the shopping mall."}, {"t": 432.02, "html": "<span class='answer-evidence'>But we have so many pictures this year that we're also showing some in the <strong>cafe</strong> next door.</span> <span class='q-evidence-tag'>Q11</span>"}, {"t": 437.98, "html": "So do drop in and see them any day between nine and five."}, {"t": 442.82, "html": "<span class='answer-evidence'>Now, if you're interested in buying rather than just looking, and we hope a lot of you will be, the actual sale will take place on Thursday evening, with sales starting at <strong>seven-thirty</strong>.</span> <span class='q-evidence-tag'>Q12</span>"}, {"t": 454.12, "html": "Refreshments will be available before the sale, starting at six-thirty."}, {"t": 458.72, "html": "We've got about fifty works by local artists showing a huge range of styles and media, and in a minute, I'll tell you about some of them."}, {"t": 468.46, "html": "You're probably also interested in what's going to happen to your money once you've handed it over."}, {"t": 473.98, "html": "<span class='answer-evidence'>Well, all proceeds will go to support children who are <strong>disabled</strong>, both here in New Zealand and also in other countries.</span> <span class='q-evidence-tag'>Q13</span>"}, {"t": 480.76, "html": "So you can find an original painting, support local talent, and help these children all at the same time."}, {"t": 490.44, "html": "Before you hear the rest of the talk, you have some time to look at questions fourteen to twenty on page eleven."}, {"t": 532.62, "html": "Now listen and answer questions fourteen to twenty."}, {"t": 535.86, "html": "Now, let me tell you a bit about some of the artists who have kindly agreed to donate their pictures to the charity art sale."}, {"t": 546.88, "html": "One of them is Don Studley, who has a special interest in the art sale because his five-year-old daughter was born with a serious back problem."}, {"t": 555.5, "html": "After an operation earlier this year, she's now doing fine, but Don says he wants to offer something to help other less fortunate children."}, {"t": 564.14, "html": "Don is totally self-taught and says he's passionate about painting."}, {"t": 569.02, "html": "<span class='answer-evidence'>His paintings depict some of our New Zealand <strong>birds</strong> in their natural habitats.</span> <span class='q-evidence-tag'>Q14</span>"}, {"t": 574.74, "html": "One relative newcomer to New Zealand is James Chang, who came here from Taiwan nine years ago at the age of fifty-six."}, {"t": 578.62, "html": "Mr."}, {"t": 583.9, "html": "<span class='answer-evidence'>Chang had thirteen <strong>exhibitions</strong> in Taiwan before he came to live here in Christchurch, so he's a well-established artist and art has been a lifelong passion for him.</span> <span class='q-evidence-tag'>Q15</span>"}, {"t": 595.94, "html": "His paintings are certainly worth looking at."}, {"t": 598.74, "html": "<span class='answer-evidence'>If you like <strong>abstract</strong> pictures with strong color schemes, you'll love them.</span> <span class='q-evidence-tag'>Q16</span>"}, {"t": 604.34, "html": "Natalie Stevens was born in New Zealand, but has exhibited in China, Australia, and Spain."}, {"t": 611.54, "html": "<span class='answer-evidence'>As well as being an artist, she's a website <strong>designer</strong>.</span> <span class='q-evidence-tag'>Q17</span>"}, {"t": 615.14, "html": "She believes art should be universal, and her paintings use soft colors and a mixture of media."}, {"t": 621.84, "html": "<span class='answer-evidence'>Most of her pictures are <strong>portraits</strong>, so watch out, some of them may even be friends of yours.</span> <span class='q-evidence-tag'>Q18</span>"}, {"t": 628.0, "html": "And then we have Christine Shin from Korea."}, {"t": 631.5, "html": "<span class='answer-evidence'>Christine only started to learn English <strong>two years</strong> ago when she arrived in New Zealand, but she's been painting professionally for over ten years, and she sure knows how to communicate strong messages through the universal language of art.</span> <span class='q-evidence-tag'>Q19</span>"}, {"t": 645.62, "html": "<span class='answer-evidence'>She usually works from <strong>photographs</strong> and paints delicate watercolors, which combine traditional Asian influences with New Zealand landscapes, giving a very special view of our local scenery.</span> <span class='q-evidence-tag'>Q20</span>"}, {"t": 658.72, "html": "Well, that's all I have time to tell you now."}, {"t": 667.08, "html": "But as well as these four, there are many other artists whose work will be on sale."}, {"t": 669.4, "html": "So do come along on Thursday."}, {"t": 670.72, "html": "We accept checks, credit cards, or cash."}, {"t": 673.62, "html": "And remember, even if you don't buy a picture, you can always make a donation."}, {"t": 679.28, "html": "That is the end of part two."}, {"t": 681.32, "html": "You now have half a minute to check your answers."}], "3": [{"t": 717.46, "html": "Part 3 – Discussion on Climate Change and Allergies"}, {"t": 720.56, "html": "Part three."}, {"t": 721.1, "html": "You will hear two students discussing their project on the relationship between climate change and allergies."}, {"t": 726.34, "html": "First, you have some time to look at questions twenty-one to twenty-five."}, {"t": 755.0, "html": "Now listen carefully and answer questions twenty-one to twenty-five."}, {"t": 762.4, "html": "Have you had a chance to look at the information for our project yet, Beth?"}, {"t": 766.7, "html": "I've had a look at most of the stuff on the relationship between climate change and allergies, and the role played by pollen from flowering plants and trees."}, {"t": 772.5, "html": "Yeah."}, {"t": 778.68, "html": "Me too."}, {"t": 783.86, "html": "The main message is that seasonal allergies seem to be getting worse."}, {"t": 790.16, "html": "In just the last twenty years, the amount of pollen that's produced by the flowers on birch trees has tripled, and one in four people suffers from either hay fever or asthma, which is triggered by pollen."}, {"t": 791.5, "html": "I read something about allergy sufferers being more likely to have a vitamin D deficiency because we no longer take cod liver oil as a vitamin supplement like many people used to do in the nineteen fifties in Britain."}, {"t": 798.82, "html": "And since then, allergies have quadrupled in most European countries."}, {"t": 804.92, "html": "<span class='answer-evidence'>But it was <strong>only in Britain</strong> that cod liver oil was so popular, so that argument doesn't really make sense.</span> <span class='q-evidence-tag'>Q21</span>"}, {"t": 814.24, "html": "No, it doesn't seem that relevant."}, {"t": 818.16, "html": "What seems to be happening now is that an increasing number of people are getting their first attack in their forties and fifties."}, {"t": 828.16, "html": "Hmm."}, {"t": 830.16, "html": "That must be because of the link with climate change causing rising temperatures."}, {"t": 841.48, "html": "But CO2 levels are seriously affecting pollen counts too."}, {"t": 845.82, "html": "As much as milder winters."}, {"t": 849.14, "html": "Definitely."}, {"t": 852.2, "html": "<span class='answer-evidence'>CO2 helps stimulate plant growth, and several recent studies have shown that when plants are exposed to more CO2, they <strong>produce more pollen</strong>.</span> <span class='q-evidence-tag'>Q22</span>"}, {"t": 858.02, "html": "Really?"}, {"t": 860.76, "html": "So people might experience more severe allergic symptoms in future?"}, {"t": 866.12, "html": "That's right."}, {"t": 866.98, "html": "Hmm."}, {"t": 870.84, "html": "And another factor is that the pollen season is changing."}, {"t": 877.04, "html": "Yes."}, {"t": 879.04, "html": "Scientists are predicting spring will come five weeks earlier by twenty one thirty."}, {"t": 884.66, "html": "<span class='answer-evidence'>That's in the long term, but that <strong>doesn't mean that spring will come earlier every year</strong>.</span> <span class='q-evidence-tag'>Q23</span>"}, {"t": 887.46, "html": "Look at last winter."}, {"t": 889.64, "html": "That was really cold until March, and the pollen season was delayed."}, {"t": 894.86, "html": "Whereas this year, spring came earlier and lasted longer."}, {"t": 898.04, "html": "Right."}, {"t": 905.52, "html": "And another thing we should mention is ragweed."}, {"t": 912.56, "html": "<span class='answer-evidence'>As an example of a plant species <strong>moving into new areas</strong> as a result of climate change?</span> <span class='q-evidence-tag'>Q24</span>"}, {"t": 916.36, "html": "Yes."}, {"t": 919.98, "html": "In the US, it's already the major allergen affecting millions of people in August and September."}, {"t": 922.06, "html": "But we're starting to see it grow in Europe for the first time, which is really worrying because it's so allergenic."}, {"t": 926.92, "html": "<span class='answer-evidence'>The problem with tree pollen is also worse in cities because there are so many hard surfaces around and the pollen <strong>doesn't get absorbed</strong> so much, just stays in the air.</span> <span class='q-evidence-tag'>Q25</span>"}, {"t": 932.08, "html": "Yeah."}, {"t": 937.24, "html": "Wasn't the pollen shown to be three times higher in one city?"}, {"t": 946.22, "html": "I think so."}, {"t": 948.98, "html": "So because of this, many cities have started to ban the planting of certain types of trees."}, {"t": 952.78, "html": "Before you hear the rest of the discussion, you have some time to look at questions twenty-six to thirty on page six."}, {"t": 979.1, "html": "Now listen and answer questions twenty-six to thirty."}, {"t": 982.5, "html": "So shall we look at the different data tables for seasonal changes for pollen in Europe?"}, {"t": 991.8, "html": "Okay."}, {"t": 992.16, "html": "But I think we should just focus on the trees and plants which we have the most data for."}, {"t": 999.82, "html": "So that's oak trees and birch trees and grass."}, {"t": 1003.42, "html": "Yes."}, {"t": 1004.12, "html": "That makes it more manageable."}, {"t": 1005.92, "html": "Shall we go through the data for each country in detail and pick out anything interesting?"}, {"t": 1012.54, "html": "All right."}, {"t": 1013.9, "html": "So, uh, starting with Austria."}, {"t": 1015.7, "html": "<span class='answer-evidence'>Well, here we've <strong>only got data for birch pollen</strong>.</span> <span class='q-evidence-tag'>Q26</span>"}, {"t": 1020.46, "html": "I wonder why there's no data for oak or grass."}, {"t": 1024.68, "html": "Hmm."}, {"t": 1025.54, "html": "It would be interesting to compare with neighboring countries."}, {"t": 1028.78, "html": "True."}, {"t": 1029.14, "html": "The picture in France is unusual."}, {"t": 1031.96, "html": "Yes."}, {"t": 1032.32, "html": "<span class='answer-evidence'>The pollen season starts earlier for <strong>both oak and birch</strong>, but it doesn't start any earlier for grass.</span> <span class='q-evidence-tag'>Q27</span>"}, {"t": 1039.9, "html": "I wonder why that is."}, {"t": 1043.14, "html": "In the Netherlands, we've got complete data for all three plants."}, {"t": 1047.1, "html": "So what does it show?"}, {"t": 1048.9, "html": "Hmm."}, {"t": 1049.88, "html": "<span class='answer-evidence'>Grass and birch pollen are only starting a few days earlier, but <strong>oak pollen is starting much</strong> earlier, eighteen days, in fact.</span> <span class='q-evidence-tag'>Q28</span>"}, {"t": 1059.08, "html": "Hmm."}, {"t": 1059.44, "html": "That's unusual."}, {"t": 1060.88, "html": "There's not such a big difference in other countries."}, {"t": 1064.6, "html": "No."}, {"t": 1064.96, "html": "Switzerland's an interesting case."}, {"t": 1066.96, "html": "<span class='answer-evidence'>The pollen season starts here earlier than in the past for <strong>oak, birch, and grass</strong>.</span> <span class='q-evidence-tag'>Q29</span>"}, {"t": 1073.26, "html": "Yeah."}, {"t": 1073.62, "html": "From twenty-one days to fourteen days earlier."}, {"t": 1076.52, "html": "Yeah."}, {"t": 1076.88, "html": "The UK shows a different picture again."}, {"t": 1079.94, "html": "Yeah."}, {"t": 1080.3, "html": "<span class='answer-evidence'>Here, the problem is that wet summers have extended the <strong>grass pollen season</strong> from five weeks to eight weeks, which is bad news for allergy sufferers.</span> <span class='q-evidence-tag'>Q30</span>"}, {"t": 1091.36, "html": "Right."}, {"t": 1091.72, "html": "Well, I think we should have another..."}, {"t": 1094.6, "html": "That is the end of section three."}, {"t": 1100.9, "html": "You now have half a minute to check your answers."}], "4": [{"t": 1139.1, "html": "Part 4 – Psychology Lecture: Laughter"}, {"t": 1140.72, "html": "Section four."}, {"t": 1145.22, "html": "You will hear a psychology lecture on the topic of laughter."}, {"t": 1145.86, "html": "First, you have some time to look at questions thirty-one to forty."}, {"t": 1199.48, "html": "Now listen carefully and answer questions thirty-one to forty."}, {"t": 1206.74, "html": "Today I'm going to talk about something I hope you will find amusing because the topic is laughter."}, {"t": 1213.5, "html": "Despite its prominence in daily life, there has been little research on laughter."}, {"t": 1218.88, "html": "<span class='answer-evidence'>So after I became interested in this subject, I started off by having three of my psychology students conduct an observational survey as a component of the course which was designed to focus on the <strong>methodology</strong> used in this field.</span> <span class='q-evidence-tag'>Q31</span>"}, {"t": 1234.58, "html": "The students and I observed twelve hundred people laughing spontaneously in their day-to-day worlds, from the university library to the city streets."}, {"t": 1244.58, "html": "Whenever we heard laughter, we noted down information about the exchange."}, {"t": 1250.16, "html": "As to our findings, well, we usually think of laughter coming from an audience after something funny has been said by a single speaker."}, {"t": 1259.68, "html": "But contrary to our expectations, the speakers we observed laughed about fifty percent more often than their audiences."}, {"t": 1268.56, "html": "<span class='answer-evidence'>Our observations also showed that simple everyday comments like, \"Where have you been?\" are far more likely to precede laughter than a <strong>joke</strong> is.</span> <span class='q-evidence-tag'>Q32</span>"}, {"t": 1278.56, "html": "In fact, only ten to twenty percent of the laughter episodes we witnessed followed anything actually funny."}, {"t": 1286.54, "html": "The gender difference in laughter is also striking."}, {"t": 1289.98, "html": "<span class='answer-evidence'>In our twelve hundred case studies, we found that while everyone laughed a lot, <strong>females</strong> laugh one hundred and twenty-six percent more often than their male counterparts.</span> <span class='q-evidence-tag'>Q33</span>"}, {"t": 1301.44, "html": "But men seem to be the main instigators of humor across cultures."}, {"t": 1307.0, "html": "<span class='answer-evidence'>I also had students in my classes note down in a <strong>diary</strong> instances when they themselves laughed.</span> <span class='q-evidence-tag'>Q34</span>"}, {"t": 1314.0, "html": "When they analyzed the results, they found that laughter for them was thirty times more frequent in social situations than when they are alone."}, {"t": 1323.26, "html": "<span class='answer-evidence'>This suggests that laughter is a <strong>signal</strong> we send to others.</span> <span class='q-evidence-tag'>Q35</span>"}, {"t": 1327.96, "html": "Now, moving on from this research to some more general observations, what do we know about the phenomenon of laughter and its psychological features?"}, {"t": 1338.4, "html": "Oftentimes, if one person laughs, those around that person will also laugh even if they didn't hear or see what caused the laughter."}, {"t": 1347.96, "html": "Consider the extraordinary outbreak of laughter at one boarding school some years ago."}, {"t": 1354.6, "html": "The symptoms appeared when three students started laughing and couldn't stop."}, {"t": 1359.78, "html": "The symptoms rapidly spread, eventually affecting ninety-five students and forcing the school to close until the laughing stopped."}, {"t": 1368.54, "html": "Quite an amazing tale, I think you'll agree."}, {"t": 1372.26, "html": "What part of the brain controls laughter?"}, {"t": 1375.1, "html": "<span class='answer-evidence'>Well, when a speaker laughs, the laugh usually occurs at the <strong>end</strong> of sentences or phrases rather than being randomly scattered through the sentence.</span> <span class='q-evidence-tag'>Q36</span>"}, {"t": 1384.64, "html": "<span class='answer-evidence'>This suggests that different regions of the brain are involved in speech, which is largely based on cognition and laughter, which is based on <strong>emotion</strong>.</span> <span class='q-evidence-tag'>Q37</span>"}, {"t": 1399.54, "html": "The physiological effects of laughter are incompletely documented, and their medical benefits are even less certain."}, {"t": 1407.4, "html": "But it is known that in many people laughter does, at least temporarily, raise blood pressure."}, {"t": 1413.56, "html": "Results of other studies have proved less definite."}, {"t": 1417.0, "html": "<span class='answer-evidence'>At least one study reported that comedy and laughter increased the levels of certain chemicals in the urine that were known to be associated with <strong>stress</strong>.</span> <span class='q-evidence-tag'>Q38</span>"}, {"t": 1426.84, "html": "On the other hand, other research in the US reported that laughter reduced these same chemical levels, which indicated the exact opposite effect."}, {"t": 1437.3, "html": "So it is far from certain what the effects of laughter are on these particular chemicals, and thus the ultimate effects of laughter in this regard."}, {"t": 1447.66, "html": "<span class='answer-evidence'>However, one of laughter's most promising applications, which has been rather extensively noted experimentally, is the reduction of the extent to which we feel <strong>pain</strong>.</span> <span class='q-evidence-tag'>Q39</span>"}, {"t": 1458.92, "html": "One American university study found that this was tolerated better by subjects who laughed at the films of certain comedians than by other subjects who did not watch the films."}, {"t": 1470.96, "html": "In another American study, patients who had undergone surgery and then watched comedy films requested fewer aspirin and tranquilizers than others who had viewed serious dramatic films."}, {"t": 1484.4, "html": "<span class='answer-evidence'>And science has long understood that laughter causes the prefrontal cortex of the brain to release a certain <strong>hormone</strong> which makes the person feel happy, although the exact mechanism is not completely understood, nor is its effect.</span> <span class='q-evidence-tag'>Q40</span>"}, {"t": 1500.72, "html": "Is laughter universal among humans?"}, {"t": 1506.52, "html": "That is the end of section four."}, {"t": 1509.36, "html": "You now have half a minute to check your answers."}]};
+
+function getBand(s){if(s>=39)return 9;if(s>=37)return 8.5;if(s>=35)return 8;if(s>=32)return 7.5;if(s>=30)return 7;if(s>=26)return 6.5;if(s>=23)return 6;if(s>=18)return 5.5;if(s>=16)return 5;if(s>=13)return 4.5;if(s>=10)return 4;if(s>=8)return 3.5;if(s>=6)return 3;if(s>=4)return 2.5;return 0}
+
+let currentPart=1, timeLeft=32*60, timerInt=null, startTime=Date.now();
+let isReview=false, userAns={}, results=null;
+let speeds=[1,1.25,1.5,0.75], speedIdx=0, audioReady=false;
+let listeningHighlightRanges=[];
+/* ---- MOCK TEST MODE ---- */
+const MOCK=true;
+const MOCK_AUDIO_BASE='../../audio/'+(new URLSearchParams(location.search).get('a')||'Test 19');
+function loadMockAudio(a){
+  const exts=['.mp3','.m4a','.wav','.ogg'];let i=0;
+  const tryNext=()=>{
+    if(i>=exts.length){document.getElementById('audioStatus').textContent='Audio file not found. Ask the admin to upload it to the audio folder.';return}
+    a.src=encodeURI(MOCK_AUDIO_BASE+exts[i++]);a.load();
+  };
+  a.onerror=()=>{tryNext()};
+  tryNext();
+}
+function mockSubmit(){if(confirm('Submit the Listening test now? You cannot come back to it.'))submitTest(true)}
+function __mockResumeInit(){}
+/* mock resume: progress reporting + restore */
+setInterval(function(){try{if(window.__subm)return;var au=document.getElementById('audio');updateAnswered();parent.postMessage({imaster:'mockprog',mod:'listening',ans:JSON.parse(JSON.stringify(userAns)),left:timeLeft,at:au&&au.currentTime||0},'*')}catch(e){}},3000);
+window.addEventListener('message',function(e){var d=e.data;if(!d||d.imaster!=='mockrestore'||window.__restored)return;window.__restored=1;
+ try{var ans=d.ans||{};var esc=function(x){return String(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var clickBy=function(k,v){var re=new RegExp("\\(\\s*(?:this\\s*,\\s*)?['\"]?"+esc(k)+"['\"]?\\s*,\\s*['\"]"+esc(v)+"['\"]");var hit=false;document.querySelectorAll('[onclick]').forEach(function(el){if(!hit&&re.test(el.getAttribute('onclick'))){el.click();hit=true}});return hit};
+ Object.keys(ans).forEach(function(k){var v=ans[k];
+  var b=document.querySelector('.blank[data-q="'+k+'"]');
+  if(b){b.value=v;b.dispatchEvent(new Event('input',{bubbles:true}));return}
+  if(Array.isArray(v)){v.forEach(function(x){clickBy(k,x)});return}
+  var lb=document.querySelector('.letter-opts[data-q="'+k+'"] .letter-btn[data-val="'+v+'"]');
+  if(lb){lb.click();return}
+  if(clickBy(k,v))return;
+  var zone=document.querySelector('.drop-zone[data-q="'+k+'"]');var pl=zone&&zone.closest('.match-block')||document;var chip=pl.querySelector('.opt-chip[data-val="'+v+'"]');
+  if(chip&&zone){chip.click();zone.click()}});
+ updateAnswered();
+ if(typeof d.left==='number')timeLeft=d.left;
+ var au=document.getElementById('audio');var at=d.at||0;
+ if(au&&at>0){var setAt=function(){try{au.currentTime=at}catch(x){}};if(au.readyState>=1)setAt();else au.addEventListener('loadedmetadata',setAt,{once:true})}
+ }catch(x){}});
+
+
+function listeningPaintMarks(){
+  if(!CSS.highlights)return;
+  const hl=new Highlight();
+  listeningHighlightRanges.forEach(r=>{try{hl.add(r)}catch(e){}});
+  CSS.highlights.set('learner-yellow',hl);
+}
+
+function initHighlightUI(){
+  const menu=document.getElementById('selectionMenu');
+  function showMenuBelow(){
+    const sel=window.getSelection();
+    if(!sel||sel.isCollapsed||!sel.toString().trim()){menu.classList.add('hidden');return}
+    const node=sel.anchorNode; if(!node)return;
+    const el=node.nodeType===3?node.parentElement:node;
+    if(el.closest('.no-hl')||el.closest('.letter-btn')||el.closest('.blank')){menu.classList.add('hidden');return}
+    if(!el.closest('.markable')&&!el.closest('.transcript-line')){menu.classList.add('hidden');return}
+    const rect=sel.getRangeAt(0).getBoundingClientRect();
+    let top=rect.bottom+38, left=Math.min(window.innerWidth-160,Math.max(8,rect.left+rect.width/2-70));
+    if(top+50>window.innerHeight) top=rect.top-48;
+    menu.style.left=left+'px'; menu.style.top=top+'px'; menu.classList.remove('hidden');
+  }
+  document.addEventListener('mouseup',()=>setTimeout(showMenuBelow,10));
+  document.addEventListener('touchend',()=>setTimeout(showMenuBelow,50));
+  document.getElementById('hlBtn').onclick=()=>{
+    const sel=window.getSelection(); if(!sel||sel.isCollapsed)return;
+    try{listeningHighlightRanges.push(sel.getRangeAt(0).cloneRange()); listeningPaintMarks()}catch(e){}
+    sel.removeAllRanges(); menu.classList.add('hidden');
+  };
+  document.getElementById('rmBtn').onclick=()=>{
+    const sel=window.getSelection(); if(!sel||sel.isCollapsed){menu.classList.add('hidden');return}
+    const selected=sel.toString();
+    listeningHighlightRanges=listeningHighlightRanges.filter(r=>r.toString()!==selected);
+    listeningPaintMarks(); sel.removeAllRanges(); menu.classList.add('hidden');
+  };
+  document.addEventListener('scroll',()=>menu.classList.add('hidden'),true);
+}
+
+function init(){
+  buildQNumbers();
+  document.querySelectorAll('.blank').forEach(inp=>inp.addEventListener('input',updateAnswered));
+  const a=document.getElementById('audio');
+  a.addEventListener('timeupdate',()=>{updateProgress();syncTranscriptHighlight()});
+  a.addEventListener('loadedmetadata',onAudioReady);
+  a.addEventListener('canplay',onAudioReady);
+  loadMockAudio(a);
+  startTimer(); goPart(1); initHighlightUI();
+}
+function onAudioReady(){
+  const a=document.getElementById('audio');
+  if(a.duration&&!isNaN(a.duration)){
+    audioReady=true;
+    const st=document.getElementById('audioStatus');st.textContent='🔊 Audio is playing';
+    if(!window.__autoPlayed){window.__autoPlayed=1;
+      a.addEventListener('pause',()=>{if(!a.ended&&!window.__subm){a.play().catch(()=>{})}});
+      a.addEventListener('ended',()=>{st.textContent='Audio finished'});
+      a.play().catch(()=>{st.textContent='Tap to start the audio';const b=document.getElementById('mkStartAudio');b.style.display='block';b.onclick=()=>{a.play().then(()=>{b.style.display='none';st.textContent='🔊 Audio is playing'}).catch(()=>{})}});
+    }
+    document.getElementById('timeDisplay').textContent=`0:00 / ${fmt(a.duration)}`;
+  }
+}
+function loadAudioFile(input){
+  const file=input.files[0]; if(!file)return;
+  const a=document.getElementById('audio');
+  a.src=URL.createObjectURL(file); a.load();
+  document.getElementById('audioStatus').textContent='Loading: '+file.name;
+  a.oncanplay=()=>{audioReady=true; document.getElementById('audioStatus').textContent='Audio ready ✓ ('+file.name+')'; document.getElementById('timeDisplay').textContent=`0:00 / ${fmt(a.duration)}`};
+}
+function buildQNumbers(){
+  const wrap=document.getElementById('qNumbers'); wrap.innerHTML='';
+  const ranges={1:[1,10],2:[11,20],3:[21,30],4:[31,40]};
+  const [from,to]=ranges[currentPart];
+  for(let i=from;i<=to;i++){
+    const b=document.createElement('button');
+    b.className='q-num-btn'; b.textContent=i; b.dataset.q=i; b.onclick=()=>jumpQ(i); wrap.appendChild(b);
+  }
+  updateAnswered();
+}
+function startTimer(){
+  timerInt=setInterval(()=>{
+    timeLeft--;
+    const m=Math.floor(timeLeft/60),s=timeLeft%60;
+    document.getElementById('timerText').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(timeLeft<=0){clearInterval(timerInt);submitTest(true)}
+  },1000);
+}
+function togglePlay(){
+  const a=document.getElementById('audio');
+  if(!audioReady){alert('Please load the audio file first.');return}
+  const btn=document.getElementById('playBtn');
+  if(a.paused){a.play();btn.textContent='❚❚'}else{a.pause();btn.textContent='▶'}
+}
+function updateProgress(){
+  const a=document.getElementById('audio'); if(!a.duration)return;
+  document.getElementById('progressFill').style.width=(a.currentTime/a.duration*100)+'%';
+  document.getElementById('timeDisplay').textContent=`${fmt(a.currentTime)} / ${fmt(a.duration)}`;
+}
+function seekAudio(e){
+  const a=document.getElementById('audio'); if(!a.duration)return;
+  const rect=e.currentTarget.getBoundingClientRect();
+  a.currentTime=((e.clientX-rect.left)/rect.width)*a.duration;
+}
+function cycleSpeed(){speedIdx=(speedIdx+1)%speeds.length;document.getElementById('audio').playbackRate=speeds[speedIdx];document.getElementById('speedBtn').textContent=speeds[speedIdx]+'x'}
+function fmt(s){if(!s||isNaN(s))return '0:00';return `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`}
+
+function goPart(n){
+  currentPart=n;
+  document.querySelectorAll('.part-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('part'+n).classList.add('active');
+  document.getElementById('audioPartLabel').textContent='Part '+n+':';
+  document.getElementById('prevBtn').disabled=n===1;
+  document.getElementById('nextBtn').disabled=n===4;
+  buildQNumbers();
+  const top=document.getElementById('splitTranscript');
+  if(top) top.innerHTML=formatTranscript(n);
+  if(typeof listeningPaintMarks==='function') requestAnimationFrame(()=>listeningPaintMarks());
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function changePart(d){const n=currentPart+d;if(n>=1&&n<=4)goPart(n)}
+function jumpQ(q){
+  let p=1;if(q>=11&&q<=20)p=2;else if(q>=21&&q<=30)p=3;else if(q>=31)p=4;
+  goPart(p);
+  document.querySelectorAll('.q-num-btn').forEach(b=>b.classList.remove('current'));
+  const btn=document.querySelector(`.q-num-btn[data-q="${q}"]`); if(btn)btn.classList.add('current');
+  const el=document.querySelector(`[data-q="${q}"]`); if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function selectLetter(q,val,btn){
+  if(isReview)return;
+  document.querySelectorAll(`.letter-opts[data-q="${q}"] .letter-btn`).forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected'); userAns[q]=val; updateAnswered();
+}
+let pickedChip=null,pickedPool=null;
+function pickChip(chip,val){
+  if(isReview)return;
+  document.querySelectorAll('.opt-chip').forEach(c=>c.classList.remove('picked'));
+  chip.classList.add('picked');pickedChip=val;pickedPool=chip.closest('.match-block');
+}
+function selectDrop(q){
+  if(isReview)return;
+  const zone=document.querySelector('.drop-zone[data-q="'+q+'"]');
+  const pool=zone.closest('.match-block');
+  if(!pickedChip||pickedPool!==pool){
+    if(zone.classList.contains('has-value')){
+      const old=zone.dataset.val;
+      zone.textContent='Drop answer here';zone.classList.remove('has-value');delete zone.dataset.val;delete userAns[q];
+      pool.querySelectorAll('.opt-chip').forEach(c=>{if(c.dataset.val===old)c.classList.remove('used')});
+      updateAnswered();
+    }
+    return;
+  }
+  if(zone.dataset.val){pool.querySelectorAll('.opt-chip').forEach(c=>{if(c.dataset.val===zone.dataset.val)c.classList.remove('used')})}
+  const chip=pool.querySelector('.opt-chip[data-val="'+pickedChip+'"]');
+  zone.textContent=chip.textContent;zone.classList.add('has-value');zone.dataset.val=pickedChip;userAns[q]=pickedChip;
+  pool.querySelectorAll('.opt-chip').forEach(c=>{c.classList.remove('picked');if(c.dataset.val===pickedChip)c.classList.add('used')});
+  pickedChip=null;pickedPool=null;updateAnswered();
+}
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.opt-chip');if(!c||isReview||c.classList.contains('used')){if(c)e.preventDefault();return}pickChip(c,c.dataset.val);try{e.dataTransfer.setData('text/plain',c.dataset.val);e.dataTransfer.effectAllowed='move'}catch(x){}});
+document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('.drop-zone');if(z&&!isReview){e.preventDefault();z.classList.add('active-target')}});
+document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('.drop-zone');if(z)z.classList.remove('active-target')});
+document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('.drop-zone');if(!z||isReview)return;e.preventDefault();z.classList.remove('active-target');if(pickedChip)selectDrop(parseInt(z.dataset.q))});
+
+const GMAP={};
+function selectMCQ(el,q,val){
+  if(isReview)return;
+  el.closest('.mcq-block').querySelectorAll('.mcq-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');userAns[q]=val;updateAnswered();
+}
+function toggleMulti(el,group,val){
+  if(isReview)return;
+  const block=el.closest('.multi-block');
+  if(el.classList.contains('selected'))el.classList.remove('selected');
+  else{if(block.querySelectorAll('.multi-option.selected').length>=2)return;el.classList.add('selected')}
+  const vals=Array.from(block.querySelectorAll('.multi-option.selected')).map(o=>o.querySelector('.text').textContent.trim()[0]).sort();
+  userAns[group]=vals;updateAnswered();
+}
+function updateAnswered(){
+  document.querySelectorAll('.blank').forEach(inp=>{
+    if(inp.value.trim())userAns[inp.dataset.q]=inp.value.trim(); else delete userAns[inp.dataset.q];
+  });
+  document.querySelectorAll('.q-num-btn').forEach(btn=>{
+    const q=parseInt(btn.dataset.q);let a;
+    const g=GMAP[q];if(g){a=!!(userAns[g]&&userAns[g].length>0)}else a=!!userAns[q];
+    btn.classList.toggle('answered',a&&!isReview);
+  });
+}
+function normalize(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'').trim()}
+function isCorrect(q,val){const key=ANSWERS[q];if(!key)return false;return key.some(k=>normalize(k)===normalize(val||''))}
+
+function submitTest(auto=false){
+  updateAnswered(); clearInterval(timerInt);
+  document.getElementById('audio').pause(); document.getElementById('playBtn').textContent='▶';
+  let total=0,wrong=0,skip=0; const detail={};
+  for(let q=1;q<=40;q++){
+    if(GMAP[q])continue;
+    const u=userAns[q]; const ok=isCorrect(q,u||'');
+    const skipped=!u||!String(u).trim();
+    detail[q]={user:u||'',correct:ok,key:ANSWERS[q],skip:skipped};
+    if(skipped)skip++; else if(ok)total++; else wrong++;
+  }
+  [].forEach(([g,q1,q2])=>{
+    const u=userAns[g]||[]; const k=ANSWERS[g]; let got=0;
+    k.forEach(c=>{if(u.includes(c))got++});
+    total+=got; const skipped=u.length===0;
+    if(skipped)skip+=2; else wrong+=(2-got);
+    detail[g]={user:u,correct:got===2,key:k,marks:got,skip:skipped};
+    detail[q1]={user:u.join(', ')||'',correct:u.includes(k[0]),key:k,skip:skipped};
+    detail[q2]={user:u.join(', ')||'',correct:u.includes(k[1]),key:k,skip:skipped};
+  });
+  results={total,wrong,skip,detail};
+  if(MOCK){
+    window.__subm=true;
+    const byPart={1:0,2:0,3:0,4:0};
+    for(let q=1;q<=40;q++){if(detail[q]&&detail[q].correct&&!detail[q].skip)byPart[q<=10?1:q<=20?2:q<=30?3:4]++}
+    try{const au=document.getElementById('audio');au.pause();au.removeAttribute('src');au.load()}catch(e){}
+    document.body.innerHTML='<div style="padding:40px 20px;text-align:center;font-family:system-ui;color:#334155">Saving your answers…</div>';
+    try{parent.postMessage({imaster:'mockmod',mod:'listening',total,wrong,skip,byPart,band:getBand(total),detail,elapsed:Math.floor((Date.now()-startTime)/1000)},'*')}catch(e){}
+    return;
+  }
+  const elapsedSec=Math.max(0,Math.floor((Date.now()-startTime)/1000));
+  const elapsed=elapsedSec<60?`${elapsedSec} sec`:`${Math.floor(elapsedSec/60)} min ${String(elapsedSec%60).padStart(2,'0')} sec`;
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('bottomBar').classList.add('hidden');
+  document.getElementById('audioBar').classList.add('hidden');
+  document.getElementById('topbar').style.display='none';
+  document.getElementById('bandVal').textContent=getBand(total).toFixed(1);
+  document.getElementById('resultsSub').textContent=total===40?'Excellent work!':'Review your answers below.';
+  document.getElementById('statCorrect').textContent=total+' / 40';
+  document.getElementById('statAccuracy').textContent=Math.round(total/40*100)+'%';
+  document.getElementById('statTime').textContent=elapsed;
+  document.getElementById('tabCorrect').textContent=total;
+  document.getElementById('tabWrong').textContent=wrong;
+  document.getElementById('tabSkip').textContent=skip;
+  renderAnswerList('all');
+  document.getElementById('resultsPage').classList.add('show');
+  window.scrollTo({top:0});
+}
+function filterReview(mode,btn){
+  document.querySelectorAll('.review-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active'); renderAnswerList(mode);
+}
+function renderAnswerList(mode){
+  const list=document.getElementById('answerList'); let html='';
+  for(let q=1;q<=40;q++){
+    const d=results.detail[q]; if(!d)continue;
+    if(mode==='correct'&&!d.correct)continue;
+    if(mode==='wrong'&&(d.correct||d.skip))continue;
+    if(mode==='skip'&&!d.skip)continue;
+    const badge=d.skip?'<span class="badge-skip">Skipped</span>':d.correct?'<span class="badge-correct">✓ Correct</span>':'<span class="badge-wrong">✕ Wrong</span>';
+    const cls=d.skip?'skip-item':d.correct?'':'wrong-item';
+    const keyStr=Array.isArray(d.key)?d.key.join(' / '):d.key;
+    html+=`<div class="answer-item ${cls}"><div class="q-header"><span class="num">Question ${q}</span>${badge}</div>
+      <div class="ans-row"><div class="ans-box ${d.correct?'correct-ans':(d.skip?'':'wrong-ans')}"><div class="lbl">Your answer</div><div class="val">${d.user||'—'}</div></div>
+      <div class="ans-box correct-ans"><div class="lbl">Correct answer</div><div class="val">${keyStr}</div></div></div></div>`;
+  }
+  list.innerHTML=html||'<p style="text-align:center;color:#64748b;padding:20px">No items</p>';
+}
+function formatTranscript(part){
+  const lines=TRANSCRIPTS[String(part)]||[];let out='',open=false,cnt=0;
+  const close=()=>{if(open){out+='</p>';open=false;cnt=0}};
+  lines.forEach((L,i)=>{
+    const plain=L.html.replace(/<[^>]+>/g,'').trim();
+    if(/^Part \d\s*[–-]/.test(plain)){close();out+='<div class="tr-head">'+L.html+'</div>';return}
+    const nxt=lines[i+1],len=plain.length;
+    const spk=/^[A-Z][A-Za-z ]{1,18}:\s/.test(plain);
+    const nar=/^(Narrator|Now listen|Now turn|Before you|You now have|You will hear|You have some time|That is the end|Section \d|First you have)/i.test(plain);
+    if(!open||spk||nar&&cnt>0){close();out+='<p class="tr-p">';open=true}
+    const has=L.html.includes('answer-evidence');
+    out+='<span class="transcript-line markable'+(has?' has-answer':'')+'" data-start="'+L.t+'" onclick="playFromLine(this)">'+L.html+'</span> ';
+    cnt++;
+    const gap=nxt?(nxt.t-L.t):0,exp=len*0.085+1.2;
+    if(cnt>=4||nar||(nxt&&gap>exp+3))close();
+  });
+  close();return out;
+}
+function playFromLine(el){
+  const a=document.getElementById('audio'); if(!audioReady)return;
+  a.currentTime=parseFloat(el.dataset.start)||0; a.play();
+  document.getElementById('playBtn').textContent='❚❚';
+  document.querySelectorAll('.transcript-line').forEach(l=>l.classList.remove('active-line'));
+  el.classList.add('active-line'); el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function syncTranscriptHighlight(){
+  const a=document.getElementById('audio');
+  const lines=document.querySelectorAll('#splitTranscript .transcript-line');
+  if(!lines.length)return;
+  let active=null;
+  lines.forEach(l=>{if(a.currentTime+0.25>=(parseFloat(l.dataset.start)||0))active=l});
+  lines.forEach(l=>l.classList.remove('active-line'));
+  if(active)active.classList.add('active-line');
+}
+setInterval(()=>{try{const a=document.getElementById('audio');if(a&&!a.paused)syncTranscriptHighlight()}catch(e){}},120);
+function clearAttempt(){
+  if(!confirm('Clear all answers and highlights and restart?'))return;
+  location.reload();
+}
+function backToResults(){
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('bottomBar').classList.add('hidden');
+  document.getElementById('audioBar').classList.add('hidden');
+  document.getElementById('topbar').style.display='none';
+  document.getElementById('reviewBanner').classList.remove('show');
+  document.getElementById('resultBtn').classList.add('hidden');
+  document.getElementById('resultsPage').classList.add('show');
+  window.scrollTo({top:0});
+}
+function showDetailedReport(){
+  isReview=true;
+  document.getElementById('resultsPage').classList.remove('show');
+  document.getElementById('testArea').classList.remove('hidden');
+  document.getElementById('bottomBar').classList.remove('hidden');
+  document.getElementById('audioBar').classList.remove('hidden');
+  document.getElementById('topbar').style.display='flex';
+  document.getElementById('reviewBanner').classList.add('show');
+  document.getElementById('submitBtn').classList.add('hidden');
+  document.getElementById('resultBtn').classList.remove('hidden');
+  document.getElementById('clearBtn').style.display='none';
+  document.getElementById('audioLoadRow').classList.add('hidden');
+
+  const main=document.getElementById('testMain');
+  if(!document.getElementById('splitWrap')){
+    const wrap=document.createElement('div');
+    wrap.className='split-wrap'; wrap.id='splitWrap';
+    wrap.innerHTML=`<div class="split-top" id="splitTranscript">${formatTranscript(1)}</div>
+      <div class="split-handle" id="splitHandle"></div>
+      <div class="split-bottom" id="splitBottom"></div>`;
+    const bottom=wrap.querySelector('#splitBottom');
+    while(main.firstChild) bottom.appendChild(main.firstChild);
+    main.appendChild(wrap);
+    main.style.padding='0'; main.style.maxWidth='100%';
+    const handle=document.getElementById('splitHandle');
+    const topEl=document.getElementById('splitTranscript');
+    let dragging=false;
+    handle.addEventListener('mousedown',()=>dragging=true);
+    handle.addEventListener('touchstart',()=>dragging=true,{passive:true});
+    window.addEventListener('mousemove',e=>{
+      if(!dragging)return;
+      const rect=wrap.getBoundingClientRect();
+      let h=e.clientY-rect.top; h=Math.max(60,Math.min(h,rect.height-120));
+      topEl.style.maxHeight=h+'px'; topEl.style.height=h+'px';
+    });
+    window.addEventListener('touchmove',e=>{
+      if(!dragging)return;
+      const rect=wrap.getBoundingClientRect();
+      let h=e.touches[0].clientY-rect.top; h=Math.max(60,Math.min(h,rect.height-120));
+      topEl.style.maxHeight=h+'px'; topEl.style.height=h+'px';
+    },{passive:true});
+    window.addEventListener('mouseup',()=>dragging=false);
+    window.addEventListener('touchend',()=>dragging=false);
+  } else {
+    document.getElementById('splitTranscript').innerHTML=formatTranscript(1);
+  }
+  listeningPaintMarks();
+  document.querySelectorAll('.blank').forEach(i=>i.disabled=true);
+  document.querySelectorAll('.letter-btn').forEach(b=>b.style.pointerEvents='none');
+  document.querySelectorAll('.blank').forEach(inp=>{
+    const q=inp.dataset.q; const d=results.detail[q]; if(!d)return;
+    inp.value=d.user||'';
+    if(d.correct)inp.classList.add('correct');
+    else{inp.classList.add('incorrect'); const tag=document.createElement('span'); tag.className='correct-tag'; tag.textContent='✓ '+d.key[0]; inp.parentNode.insertBefore(tag,inp.nextSibling)}
+  });
+  [].forEach(q=>{
+    const d=results.detail[q]; if(!d)return;
+    document.querySelectorAll(`.letter-opts[data-q="${q}"] .letter-btn`).forEach(btn=>{
+      if(btn.dataset.val===d.key[0]) btn.classList.add('correct');
+      if(d.user&&btn.dataset.val===d.user){btn.classList.add('selected'); if(!d.correct)btn.classList.add('wrong')}
+    });
+  });
+  document.querySelectorAll('.drop-zone').forEach(zone=>{
+    const q=zone.dataset.q; const d=results.detail[q]; if(!d)return;
+    const pool=zone.closest('.match-block');
+    if(d.user){const ch=pool.querySelector('.opt-chip[data-val="'+d.user+'"]');zone.textContent=ch?ch.textContent:d.user;zone.classList.add('has-value')}
+    zone.classList.add(d.correct?'correct':'incorrect');
+    if(!d.correct){const kc=pool.querySelector('.opt-chip[data-val="'+d.key[0]+'"]');const tag=document.createElement('span');tag.className='correct-tag';tag.textContent='✓ '+(kc?kc.textContent:d.key[0]);zone.parentNode.appendChild(tag)}
+  });
+  document.querySelectorAll('.opt-chip').forEach(c=>{c.style.pointerEvents='none';c.setAttribute('draggable','false')});
+  document.querySelectorAll('.mcq-block').forEach(blk=>{
+    const q=blk.dataset.q; const d=results.detail[q]; if(!d)return;
+    blk.querySelectorAll('.mcq-option').forEach(o=>{
+      const L=o.querySelector('.letter').textContent.trim();
+      if(L===d.key[0])o.classList.add('correct-opt');
+      if(d.user===L){o.classList.add('selected'); if(!d.correct)o.classList.add('wrong-opt')}
+      o.style.pointerEvents='none';
+    });
+  });
+  document.querySelectorAll('.multi-block').forEach(blk=>{
+    const d=results.detail[blk.dataset.group]; if(!d)return;
+    const us=new Set(d.user||[]), cs=new Set(d.key);
+    blk.querySelectorAll('.multi-option').forEach(o=>{
+      const L=o.querySelector('.text').textContent.trim()[0];
+      if(cs.has(L))o.classList.add('correct-opt');
+      if(us.has(L)){o.classList.add('selected'); if(!cs.has(L))o.classList.add('wrong-opt')}
+      o.style.pointerEvents='none';
+    });
+  });
+  document.querySelectorAll('.q-num-btn').forEach(btn=>{
+    const q=parseInt(btn.dataset.q); btn.classList.remove('answered');
+    const d=results.detail[q];
+    if(d){if(d.correct)btn.classList.add('correct'); else if(!d.skip)btn.classList.add('wrong')}
+  });
+  goPart(1);
+  requestAnimationFrame(()=>listeningPaintMarks());
+}
+init();
+</script>
+<!--GRIDFIX--><style>
+.lgrid{width:100%;table-layout:fixed;border-collapse:collapse;margin:10px 0 6px;font-size:15px}
+.lgrid th{background:#f1f5f9;color:#334155;font-weight:700;font-size:14px;padding:8px 2px;border:1px solid #e2e8f0;text-align:center}
+.lgrid td{border:1px solid #e2e8f0;padding:6px 2px;text-align:center;vertical-align:middle}
+.lgrid td.rl,.lgrid th:first-child{width:34%}.lgrid td.rl{text-align:left;padding:8px 8px;font-weight:500;font-size:14px;word-break:break-word}@media(max-width:480px){.lgrid .rcc{width:16px;height:16px;border-width:1.5px}.lgrid td.rl,.lgrid th:first-child{width:28%}.lgrid td.rl{padding:6px 5px;font-size:13px}}
+.lgrid td.rl .q-box{margin-right:6px}
+.lgrid td.rc{cursor:pointer}.lgrid td.rc:hover .rcc{border-color:#2563eb}
+.lgrid .rcc{display:inline-block;width:24px;height:24px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;vertical-align:middle;box-sizing:border-box}
+.lgrid td.sel .rcc{border-color:#2563eb;background:radial-gradient(#2563eb 0 45%,#fff 50%)}
+.lgrid td.ok .rcc{border-color:#16a34a;background:radial-gradient(#16a34a 0 45%,#dcfce7 50%)}
+.lgrid td.bad .rcc{border-color:#dc2626;background:radial-gradient(#dc2626 0 45%,#fee2e2 50%)}
+.lgrid td.ok{background:#f0fdf4}.lgrid td.bad{background:#fef2f2}
+.lgwrap{overflow-x:auto}
+.lgsrc{display:none!important}
+</style><script>
+(function(){
+function build(){
+ var rows=[].slice.call(document.querySelectorAll('.map-q-row'));if(!rows.length)return;
+ var done=new Set();
+ rows.forEach(function(r){
+  if(done.has(r)||r.classList.contains('lgsrc'))return;
+  var grp=[r],n=r.nextElementSibling;
+  while(n&&n.classList.contains('map-q-row')){grp.push(n);n=n.nextElementSibling}
+  grp.forEach(function(x){done.add(x)});
+  var letters=[].slice.call(grp[0].querySelectorAll('.letter-btn')).map(function(b){return b.dataset.val});
+  var t=document.createElement('table');t.className='lgrid';
+  var h='<thead><tr><th></th>'+letters.map(function(L){return '<th>'+L+'</th>'}).join('')+'</tr></thead><tbody>';
+  grp.forEach(function(x){
+   var q=x.querySelector('.letter-opts').dataset.q;
+   h+='<tr data-q="'+q+'"><td class="rl">'+x.querySelector('.label').innerHTML+'</td>'+letters.map(function(L){return '<td class="rc" data-val="'+L+'"><span class="rcc"></span></td>'}).join('')+'</tr>';
+  });
+  t.innerHTML=h+'</tbody>';
+  var w=document.createElement('div');w.className='lgwrap';w.appendChild(t);
+  grp[0].parentNode.insertBefore(w,grp[0]);
+  grp.forEach(function(x){x.classList.add('lgsrc')});
+  [].slice.call(t.querySelectorAll('tr[data-q]')).forEach(function(tr){
+   var q=tr.dataset.q,src=document.querySelector('.letter-opts[data-q="'+q+'"]');
+   function sync(){[].slice.call(tr.querySelectorAll('td.rc')).forEach(function(td){
+     var b=src.querySelector('.letter-btn[data-val="'+td.dataset.val+'"]');
+     td.classList.toggle('sel',b.classList.contains('selected')&&!b.classList.contains('correct')&&!b.classList.contains('wrong'));
+     td.classList.toggle('ok',b.classList.contains('correct'));td.classList.toggle('bad',b.classList.contains('wrong'))})}
+   [].slice.call(tr.querySelectorAll('td.rc')).forEach(function(td){td.onclick=function(){
+     var b=src.querySelector('.letter-btn[data-val="'+td.dataset.val+'"]');if(b)b.click();sync()}});
+   new MutationObserver(sync).observe(src,{subtree:true,attributes:true,attributeFilter:['class']});sync();
+  });
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script><!--DESKTOPFIX--><style>
+@media(min-width:900px){
+ body{font-size:18px}
+ .topbar{height:60px;padding:8px 28px}.exit-btn{font-size:16px;padding:9px 18px}.clear-top-btn{font-size:15px;padding:9px 16px}.timer{font-size:19px}
+ .audio-bar{top:60px;padding:12px 28px}.audio-bar *{font-size:inherit}.part-label{font-size:18px}
+ .main{max-width:1500px;padding:28px 4vw 150px}
+ .section-title{font-size:26px;margin-bottom:10px}.practice-badge{font-size:14px;padding:5px 12px}
+ .instructions{font-size:19px;line-height:1.6}
+ .notes-card{padding:26px 30px}.notes-card .heading{font-size:23px}.notes-card .subheading,.subheading{font-size:19px!important}
+ .note-line,.ftable td,.mcq-q,.lgrid td.rl{font-size:clamp(19px,1.35vw,28px)!important}.note-line{line-height:2.2!important}
+ .mcq-q{font-size:20px}.mcq-option{font-size:19px;padding:14px 16px;margin:6px 0}.mcq-option .letter{width:34px;height:34px;font-size:16px}
+ .multi-option,.multi-block .mcq-q{font-size:19px}
+ .match-label{font-size:19px}.drop-zone{font-size:17px;min-height:48px;padding:12px 16px}.opt-chip{font-size:18px;padding:13px 16px}.options-pool .hint{font-size:15px}
+ .ftable{font-size:18px}.ftable th{font-size:17px}.ftable th,.ftable td{padding:12px 14px}
+ .lgrid{font-size:19px}.lgrid th{font-size:18px;padding:12px 4px}.lgrid td.rl{font-size:19px;padding:12px 14px}.lgrid .rcc{width:30px;height:30px}
+ .map-wrap img{max-width:900px;display:block;margin:0 auto}
+ .map-q-row .label{font-size:19px}.letter-btn{width:46px;height:46px;font-size:18px}
+ .bottom-bar{padding:12px 24px 14px}.bottom-inner{max-width:1500px}
+ .q-num-btn{width:44px;height:44px;font-size:16px;border-radius:8px}.submit-btn{font-size:18px;padding:12px 28px}
+ .split-top{font-size:17px;padding:16px 28px}.split-bottom{padding:18px 28px 140px}
+ .results-page{max-width:1200px;font-size:18px}
+ #stOv .w{max-width:820px}#stOv h1{font-size:32px}#stOv .sub,#stOv .note{font-size:17px}#stOv input.nm{font-size:19px;padding:14px 16px}#stOv .mode{font-size:17px}#stOv .go{font-size:20px;padding:16px}
+}
+</style><!--QGROUPFIX--><style>
+.qgrp{white-space:nowrap;display:inline-block}
+.qgrp:focus-within .q-box{border-color:#2563eb!important;background:#eff6ff!important;box-shadow:0 0 0 3px rgba(37,99,235,.22)}
+.qgrp .blank:focus{border-color:#2563eb!important;box-shadow:0 0 0 3px rgba(37,99,235,.18);outline:none}
+.q-num-btn.answered{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}
+.q-num-btn.correct{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}
+.q-num-btn.wrong{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}
+.blank.correct,.ftable .blank.correct,.note-line .blank.correct{border-color:#16a34a!important;background:#ecfdf5!important;color:#166534!important}
+.blank.incorrect,.ftable .blank.incorrect,.note-line .blank.incorrect{border-color:#dc2626!important;background:#fef2f2!important;color:#991b1b!important}
+.qgrp:has(.blank.correct) .q-box{border-color:#16a34a!important;background:#ecfdf5!important;color:#166534!important}
+.qgrp:has(.blank.incorrect) .q-box{border-color:#dc2626!important;background:#fef2f2!important;color:#991b1b!important}
+</style><script>
+(function(){function w(){document.querySelectorAll('.q-box').forEach(function(b){
+ var n=b.nextElementSibling;if(n&&n.tagName==='INPUT'&&n.classList.contains('blank')&&!b.parentNode.classList.contains('qgrp')){
+  var s=document.createElement('span');s.className='qgrp';b.parentNode.insertBefore(s,b);s.appendChild(b);s.appendChild(n)}})}
+function rv(){if(typeof buildQNumbers!=='function'||buildQNumbers.__rv)return;var o=buildQNumbers;
+ buildQNumbers=function(){var r=o.apply(this,arguments);try{if(typeof results!=='undefined'&&results&&results.detail){document.querySelectorAll('.q-num-btn').forEach(function(b){var d=results.detail[parseInt(b.dataset.q)];b.classList.remove('answered');if(d){if(d.correct)b.classList.add('correct');else if(!d.skip)b.classList.add('wrong')}})}}catch(e){}return r};buildQNumbers.__rv=1}
+function go(){w();rv()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+</script><!--BOLDFIX--><style>
+.instructions{font-size:18px!important;line-height:1.55!important;color:#111!important;font-weight:500}
+.instructions strong,.instructions b,.note-line strong,.note-line b,.mcq-q strong,.mcq-q b,.ftable strong,.ftable b,.match-label strong,.match-label b,.multi-block strong,.notes-card strong,.notes-card b,.section-title strong{font-weight:800!important;color:#000!important;-webkit-text-stroke:.25px #000;text-shadow:none!important;opacity:1!important}
+.notes-card .heading,.notes-card .subheading,.subheading{color:#000!important;font-weight:800!important}
+.mcq-q{font-size:18px!important;line-height:1.5!important;color:#111!important;font-weight:600!important;align-items:flex-start}
+.mcq-option,.mcq-option .text,.multi-option,.multi-option .text{font-size:17.5px!important;color:#111!important}
+.match-label,.ftable td,.ftable th{font-size:17.5px!important;color:#111!important}
+.ftable th{font-weight:800!important;color:#000!important}
+.note-line,.lgrid td.rl{color:#111!important}
+.q-box{min-width:2.1em!important;height:1.85em!important;font-size:16px!important;border-radius:7px!important;padding:0 .4em!important;flex-shrink:0;line-height:1!important;font-weight:800!important;margin-top:0!important}
+.mcq-q .q-box,.match-label .q-box,.lgrid .q-box,.ftable .q-box{margin-right:.4em!important}
+.mcq-q .q-box{margin-top:.12em!important}
+.lgrid .q-box,.match-label .q-box,.ftable .q-box{font-size:14px!important;min-width:1.9em!important;height:1.6em!important}
+@media(min-width:900px){.instructions{font-size:clamp(20px,1.4vw,28px)!important}.mcq-q{font-size:clamp(20px,1.4vw,28px)!important}.mcq-option,.mcq-option .text,.multi-option,.multi-option .text,.match-label,.ftable td,.ftable th{font-size:clamp(19px,1.35vw,27px)!important}.q-box{font-size:clamp(17px,1.2vw,24px)!important}}
+</style><!--LAYOUTFIX--><style>
+.multi-block .mcq-q{display:block!important}
+.multi-block .mcq-q .q-box{display:inline-flex!important;margin:0 8px 6px 0!important;vertical-align:middle}
+.multi-block .mq-t{display:block;width:100%;margin-top:4px;line-height:1.5}
+</style><script>
+(function(){function go(){document.querySelectorAll('.match-block').forEach(function(b){
+ var z=b.querySelectorAll('.drop-zone').length,c=b.querySelectorAll('.opt-chip');
+ if(z>c.length){b.setAttribute('data-reuse','1');
+  var fix=function(){c.forEach(function(x){if(x.classList.contains('used'))x.classList.remove('used')})};
+  var mo=new MutationObserver(fix);c.forEach(function(x){mo.observe(x,{attributes:true,attributeFilter:['class']})});fix();
+  var h=b.querySelector('.hint');if(h&&!h.dataset.r){h.dataset.r=1;h.textContent+=' (you can use an option more than once)'}}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+</script><!--SCRIPTFIX--><style>
+.tr-p{margin:0 0 14px;line-height:1.85}
+.tr-head{font-weight:800;margin:18px 0 8px;color:#0f172a}
+.transcript-line{display:inline!important;margin:0!important;padding:1px 2px!important;border-radius:5px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:none;outline:none!important;border:0!important;transition:background .15s}
+.transcript-line:hover{background:#f1f5f9}
+.transcript-line.active-line{background:#dbeafe!important;outline:none!important}
+.transcript-line.has-answer{background:none!important;border:0!important;padding:1px 2px!important;margin:0!important}
+.transcript-line.has-answer.active-line{background:#dbeafe!important}
+.answer-evidence{background:#bbf7d0;color:#14532d;border-radius:4px;padding:1px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.answer-evidence strong{background:#4ade80;color:#052e16;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;border-radius:3px;padding:0 2px}
+.q-evidence-tag{display:inline-block;margin:0 4px;padding:2px 9px;border-radius:999px;background:#16a34a;color:#fff;font-size:12px;font-weight:800;vertical-align:middle;line-height:1.3}
+</style></body>
+</html>

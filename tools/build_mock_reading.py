@@ -3,7 +3,7 @@
 usage: python3 tools/build_mock_reading.py   (run from repo root)"""
 import json,re,os
 R='www/reading/'
-PLAN={12:(89,90,63),13:(58,87,76),14:(83,77,60),15:(85,69,67),16:(91,52,81)}
+PLAN={12:(89,90,63),13:(58,87,76),14:(83,77,60),15:(85,69,67),16:(91,52,81),17:(127,184,79),18:(129,185,6),19:(130,2,8),20:(131,5,14),21:(135,19,15),22:(138,21,16),23:(139,25,18),24:(140,27,41),25:(141,29,50),26:(142,31,62),27:(143,36,66),28:(144,47,78)}
 def load(f):
     s=open(R+f,encoding='utf-8').read();i=s.index('const TESTS = ')+14;j=s.index('let current',i)
     return json.loads(s[i:j].strip().rstrip(';')),s,i,j

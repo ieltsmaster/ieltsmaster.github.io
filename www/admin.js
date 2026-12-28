@@ -172,9 +172,9 @@ function cGate(cb,kind){
 
 function mockRows(c){
  var C=window.IMCfg||{};
- var paid=C.mockPaid||[2,3,4,5,6,7,8,9,10,11,12,13,14,15],price=Object.assign({},C.mockPrice||{}),hid=(C.hidden||[]).slice(),ao=(C.adminOnly||[]).slice();
+ var paid=C.mockPaid||[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27],price=Object.assign({},C.mockPrice||{}),hid=(C.hidden||[]).slice(),ao=(C.adminOnly||[]).slice();
  function draw(){
-  c.innerHTML='<div class="cd">'+[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(function(n){var pd=paid.indexOf(n)>=0,hd=hid.indexOf('mock:'+n)>=0;
+  c.innerHTML='<div class="cd">'+[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27].map(function(n){var pd=paid.indexOf(n)>=0,hd=hid.indexOf('mock:'+n)>=0;
    return '<div class="adrow" style="gap:8px;flex-wrap:wrap"><div class="nm" style="min-width:90px"><b>Mock Test '+(n<10?'0':'')+n+'</b></div><button type="button" class="adbtn '+(pd?'r':'p')+'" data-pd="'+n+'" style="padding:7px 10px">'+(pd?'💰 পেইড':'✅ ফ্রি')+'</button>'+(pd?'<input class="ki" data-pr="'+n+'" type="number" min="0" style="width:90px" value="'+(price[n]!=null?price[n]:200)+'"><span class="adn" style="margin:0">৳</span>':'')+'<button type="button" class="adbtn '+(hd?'g':'p')+'" data-hd="'+n+'" style="padding:7px 10px">'+(hd?'🙈 লুকানো':'👁 দেখা যাচ্ছে')+'</button><button type="button" class="adbtn '+(ao.indexOf('mock:'+n)>=0?'r':'p')+'" data-ad="'+n+'" style="padding:7px 10px">'+(ao.indexOf('mock:'+n)>=0?'🛡️ Admin পারমিশন ON':'🛡️ Admin পারমিশন OFF')+'</button></div>'}).join('')+
    '</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button type="button" class="adbtn p" id="mfa">সব ফ্রি</button><button type="button" class="adbtn r" id="mpa">সব পেইড (১ম ফ্রি)</button><button type="button" class="adbtn p" id="msh">সব দেখান</button><button type="button" class="adbtn g" id="mhd">সব লুকান</button></div><button type="button" class="adbtn p" id="mvs" style="width:100%">সেভ করুন</button>';
   $$('[data-pd]',c).forEach(function(b){b.onclick=function(){var n=+b.dataset.pd,i=paid.indexOf(n);if(i>=0)paid.splice(i,1);else paid.push(n);draw()}});
@@ -183,7 +183,7 @@ function mockRows(c){
   $$('[data-pr]',c).forEach(function(b){b.oninput=function(){price[+b.dataset.pr]=Math.max(0,+b.value||0)}});
   $('#mfa',c).onclick=function(){paid=[];draw()};$('#mpa',c).onclick=function(){paid=[2,3,4,5,6,7,8,9,10];draw()};
   $('#msh',c).onclick=function(){hid=hid.filter(function(k){return k.indexOf('mock:')!==0});draw()};
-  $('#mhd',c).onclick=function(){hid=hid.filter(function(k){return k.indexOf('mock:')!==0}).concat([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(function(n){return 'mock:'+n}));draw()};
+  $('#mhd',c).onclick=function(){hid=hid.filter(function(k){return k.indexOf('mock:')!==0}).concat([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27].map(function(n){return 'mock:'+n}));draw()};
   $('#mvs',c).onclick=function(){if(!guard())return;saveCfg({mockPaid:paid,mockPrice:price,hidden:hid,adminOnly:ao},'সেভ হয়েছে');log('mock pricing')}}
  draw()}
 function mockAdmin(cb){
@@ -198,7 +198,7 @@ function mockAdmin(cb){
   db.collection('users').where('email','==',em).get().then(function(q){if(q.empty){box.textContent='এই ইমেইলে কোনো ইউজার নেই';return}
    var u=q.docs[0],ref=u.ref.collection('mockbuy');
    function draw(){return ref.get().then(function(m){var own={};m.docs.forEach(function(d){own[d.id]=d.data()||{}});
-    box.innerHTML='<div class="adn" style="margin:0 0 6px"><b>'+esc(u.data().name||em)+'</b> ('+esc(em)+')</div>'+[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(function(n){var o=own[n];return '<div class="adrow"><div class="nm"><b>Mock Test '+(n<10?'0':'')+n+'</b><span>'+(o?'✅ আনলক আছে'+(o.via==='admin'?' (আপনি দিয়েছেন)':''):'🔒 আনলক নেই')+'</span></div><button type="button" class="adbtn '+(o?'r':'p')+'" data-mg="'+n+'">'+(o?'বাতিল':'আনলক দিন')+'</button></div>'}).join('');
+    box.innerHTML='<div class="adn" style="margin:0 0 6px"><b>'+esc(u.data().name||em)+'</b> ('+esc(em)+')</div>'+[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27].map(function(n){var o=own[n];return '<div class="adrow"><div class="nm"><b>Mock Test '+(n<10?'0':'')+n+'</b><span>'+(o?'✅ আনলক আছে'+(o.via==='admin'?' (আপনি দিয়েছেন)':''):'🔒 আনলক নেই')+'</span></div><button type="button" class="adbtn '+(o?'r':'p')+'" data-mg="'+n+'">'+(o?'বাতিল':'আনলক দিন')+'</button></div>'}).join('');
     $$('[data-mg]',box).forEach(function(bt){bt.onclick=function(){if(!guard())return;var n=+bt.dataset.mg,d=ref.doc(String(n));bt.disabled=true;(own[n]?d.delete():d.set({n:n,ts:Date.now(),via:'admin'})).then(function(){log((own[n]?'mock revoke ':'mock grant ')+em+' #'+n);H.toast(own[n]?'বাতিল হয়েছে':'আনলক হয়েছে');draw()}).catch(function(e){bt.disabled=false;H.toast(e.message)})}})})}
    return draw()}).catch(function(e){box.textContent='ত্রুটি: '+e.message})};
  $('#mus',cb).onclick=function(){var em=$('#mue',cb).value.trim().toLowerCase(),box=$('#mur',cb);if(!em)return;box.textContent='খুঁজছি…';
@@ -284,7 +284,7 @@ function permAdmin(cb){
  var pb=$('#pb',cb);
  function show(){var k=PERM_SEL;pb.innerHTML='<div class="adn">লোড হচ্ছে…</div>';
   if(k==='rfull')return cTests(pb,'full');if(k==='rsingle')return cTests(pb,'single');
-  if(k==='g_mw'&&PM!=='prime'){var L2=[];for(var n2=1;n2<=15;n2++)L2.push({f:'wm:'+n2,t:'Mock Writing '+n2,s:'wm:'+n2});return cKeys(pb,'',[{h:'Mock Writing',items:L2}],false)}
+  if(k==='g_mw'&&PM!=='prime'){var L2=[];for(var n2=1;n2<=27;n2++)L2.push({f:'wm:'+n2,t:'Mock Writing '+n2,s:'wm:'+n2});return cKeys(pb,'',[{h:'Mock Writing',items:L2}],false)}
   if(k==='g_lis'&&PM!=='prime'){var L=[];for(var n=1;n<=27;n++)L.push({f:'lis:'+n,t:'Listening Test '+n,s:'lis:'+n});(window.RAT_NS||[101,102]).forEach(function(n){L.push({f:'lis:'+n,t:(window.ratName?ratName(n):'Recent Actual '+n),s:'lis:'+n})});(window.VOL_NS||[]).forEach(function(n){L.push({f:'lis:'+n,t:(window.volName?volName(n):'Vol '+n),s:'lis:'+n})});for(var n=201;n<=310;n++)L.push({f:'lis:'+n,t:'Practice Test '+(n-200)+' · '+(window.actName?actName(n):''),s:'lis:'+n});return cKeys(pb,'',[{h:'Listening টেস্ট',items:L}],false)}
   return cGate(pb,k)}
  $$('#pk button',cb).forEach(function(b){b.onclick=function(){PERM_SEL=b.dataset.q;permAdmin(cb)}});
