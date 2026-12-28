@@ -224,3 +224,10 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 - New Listening collection card "IELTS Vol Academic Listening Tests" (ltab 'vol'): site numbers 401–454 in order Vol1T2…Vol9T9 (names in app.js `VOLS`/`volName`, `VOL_NS`). Order on Listening home: Practice, Vol, Recent Actual, Mock (last). Built by `python3 tools/build_vol.py /tmp/l54 401` from user's wrapper files; cards `vol-N.jpg` via make_listening_cards.py. Admin lists include them (locked by default, unlock in Admin).
 - Checker PASS 40/40 for all 54. Fixed 416 Q37 answer 'problem- solving' (+ alternatives). Audio is remote (engnovatemedia), untestable from sandbox.
 - Reading: 198 Sleep Study (hunter-gatherers, 2nd version), 199 Petrol Power, 200 Multitasking Debate. Checker PASS, evidence verbatim, answers checked vs passage.
+
+## Dec 28 evening – user-confirmed answers + tab swap
+- "Multi-tasking and the brain" (47): heading questions are sections B–G (A is the intro). Key now B iv, C iii, D vi, E v, F i, G vii (user confirmed D=vi, E=v; F/G/B/C by passage — ask user to verify). Labels changed to Section B–G.
+- "Ensuring our future food supply" Q6 = NOT GIVEN (explanation ans fixed). "Barcode" Q6 = speed (question text no longer shows the answer). Barcode Q11 still unresolved (site TRUE vs NG explanation).
+- Placebos Q24 = "color" (reading = passage wording only). Rule: Reading accepts passage wording only; Listening accepts both spellings.
+- Nav: Practice now before Learn, done by CSS `order` in designs/plan-v1/learn.dc.html (base CSS, no JS overlay; indexes/ORDER unchanged) + landing.js nav array.
+- tools/fix_dec28.py = the answer patches. sw im-v188.
