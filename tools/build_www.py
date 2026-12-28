@@ -260,5 +260,16 @@ html=translate(html)
 for a,b in [('--bg:#F4F6FB;','--bg:#FFF8F2;'),('--pr:#2563EB;--pt:#fff;--pl:#E8F0FF;--ln:#E3E8F2;--lc:#0F766E;--lb:#DDF5F1;--rc:#2563EB;--rb:#E3EDFF;--wc:#B45309;--wb:#FDF0D5;--sc:#BE185D;--sb:#FCE4F0','--pr:#F26A12;--pt:#fff;--pl:#FFE9D8;--ln:#F1E6DC;--lc:#EA580C;--lb:#FFE5D1;--rc:#2563EB;--rb:#E3EDFF;--wc:#16A06E;--wb:#DDF5E8;--sc:#7C4DFF;--sb:#EDE5FF'),('--pr:#5B8CFF;--pt:#0B1220;--pl:#1B2748','--pr:#FF8A3D;--pt:#0B1220;--pl:#3A2414')]:
     html=html.replace(a,b)
 html=html.replace('</svg>History</div>','</svg>My Results</div>')
+
+# inline the overlay scripts so the new design can never fail to load separately
+for _f in ('art.js','skin.js','sections.js','extras.js'):
+    _tag='<script src="%s?v=%s"></script>'%(_f,VER) if False else None
+import re as _r2
+for _f in ('art.js','skin.js','sections.js','extras.js'):
+    _m=_r2.search(r'<script src="%s\?v=[^"]*"></script>'%_r2.escape(_f),html)
+    if _m:
+        _c=open('www/'+_f,encoding='utf-8').read()
+        assert '</script' not in _c.lower(),_f
+        html=html[:_m.start()]+'<script>'+_c+'</script>'+html[_m.end():]
 open('www/index.html','w').write(html)
 print(len(html))
