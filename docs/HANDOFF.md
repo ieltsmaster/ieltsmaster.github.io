@@ -291,3 +291,6 @@ Publish `firestore.rules`; rebuild APK; upload mock audio; refresh site twice af
 ## Dec 28 – old-design-after-background guard (im-v190)
 - app.js resume IIFE: watchdog every 1.5s: if Home visible but no #skhero → run skin again (IMSkinRun), else cover + fresh reload (max 2 per 5 min). fresh() no longer exposes the old page after 15 s: keeps cover, retries every 4 s, shows "tap to continue offline" button.
 - Pages already stale in memory (loaded before v190) cannot self-heal; need one manual refresh / new APK. APK bundles local files, so its version check can never see a newer site: rebuild APK.
+
+## Dec 28 – cover-on-hide (im-v191)
+- The page is covered (logo on cream) the moment it goes hidden/pagehide/freeze (unless a test iframe is open or long text is being typed), so the frozen old frame is never shown on return. Short return (<15s) uncovers at once; long return keeps cover and reloads a fresh copy.
