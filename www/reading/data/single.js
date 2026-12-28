@@ -200,4 +200,7 @@ window.SINGLE_TESTS = [
   { n: 198, t: "Sleep Study on Modern-Day Hunter-Gatherers Dispels Popular Notions", d: "28 Dec 2026", free: true },
   { n: 199, t: "Petrol Power: an Eco-revolution?", d: "28 Dec 2026", free: true },
   { n: 200, t: "Multitasking Debate", d: "28 Dec 2026", free: true },
+  { n: 201, t: "The Sunlight Soap Story", d: "28 Dec 2026", free: true },
+  { n: 202, t: "Studies in the History of Art and Visual Culture", d: "28 Dec 2026", free: true },
+  { n: 203, t: "Pluto Seen Up Close for the First Time", d: "28 Dec 2026", free: true },
 ];
