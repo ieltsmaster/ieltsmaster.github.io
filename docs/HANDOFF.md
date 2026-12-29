@@ -344,3 +344,5 @@ window.LPARTS in app.js = {n:[P1..P4]} for listening pages 1–27, 101–136, 40
 window.LDATES in app.js (n 401–484 -> "Mon YYYY"), matched by part topics against ieltsactualtests.com monthly lists (weak matches; unmatched inherit previous). Recent Exam list grouped by month, newest first, month headers (.lmh). Not real exam dates. sw v198.
 
 ## Dec 29 – Reading update: 145 (Pyramid of Cestius, fuller passage) and 197 (Role of Mothers in Origins of Music) replaced by user's updated files; new singles 237–244 (facial expressions, detective stories, capsaicin, Persuasion, Flavour, Mother Tongue, Sight, Thomas Young). sw v199.
+
+## Dec 29 – boot cover: build_www.py injects #imboot (logo only) at body start; removed when #skhero exists (max 6 s), so no old/base design shows during load or after resume-reload. sw v200. Cestius 145: Q7 FALSE/Q8 brick confirmed against passage text.

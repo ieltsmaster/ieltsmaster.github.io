@@ -271,5 +271,10 @@ for _f in ('art.js','skin.js','sections.js','extras.js'):
         _c=open('www/'+_f,encoding='utf-8').read()
         assert '</script' not in _c.lower(),_f
         html=html[:_m.start()]+'<script>'+_c+'</script>'+html[_m.end():]
+# boot cover: nothing but the logo is visible until the new skin has been applied (no old/base design flash)
+BOOT='<div id="imboot" style="position:fixed;inset:0;z-index:2147483646;background:#FFF8F2;display:flex;align-items:center;justify-content:center"><img src="icons/logo-mark.png" alt="" style="width:84px;height:84px;object-fit:contain"></div>'
+BOOTJS='<script>(function(){var t0=Date.now();function done(){var b=document.getElementById("imboot");if(b)b.remove()}function chk(){if(document.getElementById("skhero")||Date.now()-t0>6000)return done();setTimeout(chk,40)}chk()})()</script>'
+html=html.replace('<body>','<body>'+BOOT,1)
+html=html.replace('</body>',BOOTJS+'</body>',1)
 open('www/index.html','w').write(html)
 print(len(html))
