@@ -339,3 +339,6 @@ Listening: tools/make_mock_from_standalone.py N 14. Reading full-test-17..28 via
 
 ## Dec 29 – Listening part names + search
 window.LPARTS in app.js = {n:[P1..P4]} for listening pages 1–27, 101–136, 401–484 (names derived from forms/transcripts by script+review, may need manual fixes). Listening collection lists show names on cards + search box (#lq) filtering by test or part name. Practice Listening (201–310, listening/active/*, different page format with TD data) has NO part names yet. sw v197.
+
+## Dec 29 – Recent Exam month (approximate)
+window.LDATES in app.js (n 401–484 -> "Mon YYYY"), matched by part topics against ieltsactualtests.com monthly lists (weak matches; unmatched inherit previous). Recent Exam list grouped by month, newest first, month headers (.lmh). Not real exam dates. sw v198.
