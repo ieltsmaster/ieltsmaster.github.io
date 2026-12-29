@@ -351,3 +351,8 @@ window.LDATES in app.js (n 401–484 -> "Mon YYYY"), matched by part topics agai
 www/index.html now ships the FINAL new-design markup of #app (designs/baked-app.html, captured by tools/bake.py after the skin ran), so first paint is the new design; overlay scripts remain but are idempotent no-ops on baked DOM. **After ANY change to designs/*, skin.js, sections.js, extras.js, art.js: run `python3 tools/bake.py` (not build_www.py alone; NOBAKE=1 disables).** Old blue base kept only in designs/plan-v1 as source. Backup branch: backup-before-rebuild. sw v201.
 
 ## Dec 29 – agent.js ensure(): CSS injected independent of #s-agent (bake had frozen an empty #s-agent so agent CSS was never added). sw v202.
+
+## 2026-12-29 listening explanations + script clicks
+- All listening pages (not active/): `<script>/*NOPLAY*/` before `</body>` (tools/patch_noplay.py; active/* get it inside TPL JSON): clicking a transcript line only highlights it (no audio jump, no auto-follow); also renders `window.LEXP` explanation boxes (`.lx`) under paragraphs with Q tags.
+- `tools/add_lexp.py <txt>` injects `window.LEXP` (Bangla explanations) — Vol1 T1..T10 → site 455,401,456,402,457,403,458,459,460,461. New listening builds must re-run patch_noplay.py.
+- Reading 104 Elephant Communication: Q40 answer fixed A→C, evidence + explanations of Q39/Q40 rewritten.
