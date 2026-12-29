@@ -545,8 +545,11 @@ function fbHTML(j,essay){
 function rSpeaking(){
  if(gl(['f:speaking']))return;
  var s=$('#s-speaking');
+ function build(){
  s.innerHTML='<div class="tb"><button class="ib" data-back type="button" aria-label="Back" style="width:38px;height:38px">'+BACKSVG+'</button><b>Speaking · AI examiner</b></div><iframe id="spf" src="data/speaking.html" allow="microphone; autoplay" style="display:block;width:100%;max-width:520px;margin:0 auto;border:0;height:calc(100dvh/var(--z,1) - 150px)"></iframe>';
  wireBack(s);
+ }
+ if(window.IMVoice){s.innerHTML='<div class="tb"><button class="ib" data-back type="button" aria-label="Back" style="width:38px;height:38px">'+BACKSVG+'</button><b>Speaking · AI examiner</b></div>';wireBack(s);IMVoice.pick('prac',{list:IMVoice.PRAC,title:'Choose your examiner',sub:'Pick the voice of your Speaking examiner. Tap ▶ to hear it, then start.',cta:'Start practice',onDone:build,onCancel:function(){var b=$('[data-back]',s);if(b)b.click()}})}else build();
 }
 
 /* ---------- Learn ---------- */
@@ -653,6 +656,7 @@ function rLesson(k,i){
 /* ---------- Spelling Master (new design) ---------- */
 var SPV={mode:'cards',i:0,filter:'all'};
 function speak(t){
+ if(window.IMVoice&&IMVoice.enabled()&&String(t).trim().split(/\s+/).length>2){IMVoice.speak(t,{kind:'prac'},function(){});return}
  try{if(window.IELTSNativeTTS){window.IELTSNativeTTS.speak({text:t,lang:'en-GB',rate:.85}).catch(function(){});return}}catch(e){}
  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch(e){}
 }

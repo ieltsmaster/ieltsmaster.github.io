@@ -127,13 +127,20 @@ let voices=[],curBtn=null;
 function loadV(){try{voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){voices=[]}}
 if(window.speechSynthesis){try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}}
 function pickV(){return voices.find(v=>/en-GB/i.test(v.lang)&&/female|google|samantha|serena|kate/i.test(v.name))||voices.find(v=>/en-US/i.test(v.lang)&&/google|samantha|aria|jenny/i.test(v.name))||voices.find(v=>/en-(US|GB)/i.test(v.lang))||voices[0]}
-function stopAll(){try{const n=NATV_IS()?NATV_TTS():null;if(n)n.stop()}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.mic.on').forEach(b=>b.classList.remove('on'));curBtn=null}
+function stopAll(){try{parent.IMVoice&&parent.IMVoice.stop()}catch(e){}try{const n=NATV_IS()?NATV_TTS():null;if(n)n.stop()}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.mic.on').forEach(b=>b.classList.remove('on'));curBtn=null}
 function clean(s){return s.replace(/\([^)]*[\u0980-\u09FF][^)]*\)/g,' ').replace(/[\u0980-\u09FF]+/g,' ').replace(/^\s*(•|\d+\s*[.)])\s*/,'').replace(/\[|\]/g,' ').replace(/\s*\/\s*/g,' or ').replace(/[“”]/g,'"').replace(/\s[–—-]\s*$/,'').replace(/\s+/g,' ').trim()}
 function speak(text,btn){
   const nt=NATV_IS()?NATV_TTS():null;
   if(!nt&&!window.speechSynthesis){alert('এই ব্রাউজারে ভয়েস সাপোর্ট নেই। Chrome বা Edge ব্যবহার করো।');return}
   if(btn&&curBtn===btn&&btn.classList.contains('on')){stopAll();return}
   stopAll();const t=clean(text);if(!t)return;
+  let PV=null;try{PV=parent.IMVoice}catch(e){}
+  if(PV&&PV.enabled()&&t.split(/\s+/).length>2){
+    curBtn=btn;if(btn)btn.classList.add('on');
+    const fin=()=>{if(curBtn===btn){if(btn)btn.classList.remove('on');curBtn=null}};
+    PV.say(t,{kind:'prac'}).then(fin,()=>{fin();speakOld(t,btn,nt)});return}
+  speakOld(t,btn,nt)}
+function speakOld(t,btn,nt){
   if(nt){
     curBtn=btn;if(btn)btn.classList.add('on');
     const fin=()=>{if(curBtn===btn){if(btn)btn.classList.remove('on');curBtn=null}};

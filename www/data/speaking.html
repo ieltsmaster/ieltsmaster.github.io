@@ -379,18 +379,20 @@ function askNext(){
  msgs.push({role:'user',content:'[SKIP] I want to skip this question.'});add('you','আপনি','[স্কিপ করলেন]');turn()}
 function retryQ(){if(!mode||busy||!lastQ)return;stopSpeak();stopL();pendingNext=pendingNext;speak(lastQ,gen)}
 const GCACHE=new Map();
+function VNAME(){try{if(ISMOCK)return 'Iapetus';const V=parent.IMVoice;if(V)return V.get('prac')}catch(e){}return 'Sulafat'}
 async function gemAudio(t){
- if(GCACHE.has(t))return GCACHE.get(t);
- const body={contents:[{parts:[{text:'Say this as a friendly, clear British IELTS examiner, at a calm natural pace: '+t}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Kore'}}}}};
+ const VN=VNAME(),CK=VN+'|'+t;
+ if(GCACHE.has(CK))return GCACHE.get(CK);
+ const body={contents:[{parts:[{text:'Say this as a friendly, clear British IELTS examiner, at a calm natural pace: '+t}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VN}}}}};
  const tmo=new Promise((_,rej)=>setTimeout(()=>rej(new Error('tts timeout')),9000));
  const r=await Promise.race([P().fetch('models/gemini-2.5-flash-preview-tts:generateContent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}),tmo]);
  const j=await r.json();const p=(((j.candidates||[])[0]||{}).content||{}).parts||[];const d=(p.find(x=>x.inlineData)||{}).inlineData;
  if(!d||!d.data)throw new Error('no audio');
  const bin=atob(d.data),n=bin.length>>1,f=new Float32Array(n);
  for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v&32768)v-=65536;f[i]=v/32768}
- if(GCACHE.size>40)GCACHE.clear();GCACHE.set(t,f);return f}
+ if(GCACHE.size>40)GCACHE.clear();GCACHE.set(CK,f);return f}
 async function gemVoice(t,done,fail){
- const my=++GTOK;window.mkGender&&mkGender('f');
+ const my=++GTOK;
  try{
   const f=await gemAudio(t);if(my!==GTOK)return;
   GCTX=GCTX||new (window.AudioContext||window.webkitAudioContext)();if(GCTX.state==='suspended')await GCTX.resume();
@@ -398,7 +400,7 @@ async function gemVoice(t,done,fail){
   const s=GCTX.createBufferSource();s.buffer=b;s.connect(GCTX.destination);GSRC=s;s.onended=()=>{if(GSRC===s){GSRC=null;done&&done()}};s.start()
  }catch(e){if(my===GTOK)fail&&fail()}}
 function voice(t,done){
- let ok=false;try{ok=((parent.IMCfg||{}).ttsGemini===true)&&(!!(P().on&&P().on())||!!KEY)}catch(e){}
+ let ok=false;try{ok=((parent.IMCfg||{}).ttsGemini!==false)&&(!!(P().on&&P().on())||!!KEY)}catch(e){}
  if(ok&&t&&t.length<900&&(window.GFAIL||0)<2){gemVoice(t,done,()=>{window.GFAIL=(window.GFAIL||0)+1;voiceOld(t,done)});return}
  voiceOld(t,done)}
 function voiceOld(t,done){
@@ -547,7 +549,7 @@ if(ISMOCK){
  const cache={};
  function wide(){return ISMOCK&&matchMedia('(min-width:820px)').matches}
  function load(g,k){const key=g+k;return cache[key]||(cache[key]=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=SRC[g][k].u}))}
- async function setImg(){const k=wide()?'wide':'sq';let g=gen,im=await load(g,k);if(!im&&g==='m'){g='f';im=await load(g,k)}if(!im)return;img=im;img._p=SRC[g][k];if(!FRok){cv.width=im.naturalWidth;cv.height=im.naturalHeight}draw(0,0)}
+ async function setImg(){const k=wide()?'wide':'sq';try{const vi=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='../v/'+VNAME()+'.jpg'});if(vi){img=vi;img._p=SRC.f[k];cv.width=vi.naturalWidth;cv.height=vi.naturalHeight;draw(0,0);return}}catch(e){}let g=gen,im=await load(g,k);if(!im&&g==='m'){g='f';im=await load(g,k)}if(!im)return;img=im;img._p=SRC[g][k];if(!FRok){cv.width=im.naturalWidth;cv.height=im.naturalHeight}draw(0,0)}
  load('m','sq').then(i=>{window.mkMale=!!i});
  /* ---- real-photo frame engine (img/ex/*.jpg aligned frames; falls back to single photo) ---- */
  let FR=null,FRok=false,FIM={},cur=null,curT=0,idleI=0;

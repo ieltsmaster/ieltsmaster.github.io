@@ -11,6 +11,10 @@ var BRIDGE='https://ieltsmaster.github.io/google-bridge.html';
 window.IM_AI_PROXY='https://ielts-ai.sagarpaulsagar07.workers.dev';/* paste the Cloudflare Worker URL here (see worker/README-bn.md) */
 window.IMAI={on:function(){return !!window.IM_AI_PROXY},
  fetch:function(path,init){init=init||{};init.headers=init.headers||{};
+  /* own-key mode (agent settings): use the user's own Gemini keys directly, with automatic failover; no daily limit */
+  var _ks=[];try{_ks=JSON.parse(g('im_gkeys')||'[]')}catch(e){}if(g('ielts_gkey')&&_ks.indexOf(g('ielts_gkey'))<0)_ks.unshift(g('ielts_gkey'));
+  if(g('im_ai_own')==='1'&&_ks.length){return (function tryK(i){var h={};for(var q in init.headers)h[q]=init.headers[q];h['x-goog-api-key']=_ks[i];delete h.authorization;var ni={};for(var z in init)ni[z]=init[z];ni.headers=h;
+   return fetch('https://generativelanguage.googleapis.com/v1beta/'+path,ni).then(function(r){if((r.status===429||r.status===403||r.status===401||r.status===400&&false)&&i+1<_ks.length)return tryK(i+1);return r})})(0)}
   var C=window.IMCfg||{};if(C.aiOn===false)return Promise.resolve(new Response(JSON.stringify({error:{message:'AI is switched off right now. Try again later.'}}),{status:503}));
   if(!/tts/.test(path)&&C.aiLimit>0&&!window.__mockRun&&!(window.IMSync&&IMSync.viewer&&IMSync.viewer())&&window.IMSync&&IMSync.aiToday&&IMSync.aiToday()>=C.aiLimit&&!(window.IMUser&&IMUser.prime&&IMUser.prime.until>Date.now()))return Promise.resolve(new Response(JSON.stringify({error:{message:'The daily AI usage limit ('+C.aiLimit+' uses) is over. Try again tomorrow or get Prime.'}}),{status:429}));
   if(/generateContent/.test(path)&&!/tts/.test(path)&&window.IMSync&&IMSync.aiUse)IMSync.aiUse();
