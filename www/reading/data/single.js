@@ -236,4 +236,12 @@ window.SINGLE_TESTS = [
   { n: 234, t: "Tasmania’s Museum of Old and New Art", d: "29 Dec 2026", free: true },
   { n: 235, t: "Antarctic Research", d: "29 Dec 2026", free: true },
   { n: 236, t: "The media literacy of children", d: "29 Dec 2026", free: true },
+  { n: 237, t: "The purpose of facial expressions", d: "29 Dec 2026", free: true },
+  { n: 238, t: "The rise and fall of detective stories", d: "29 Dec 2026", free: true },
+  { n: 239, t: "The role of capsaicin", d: "29 Dec 2026", free: true },
+  { n: 240, t: "The Secrets of Persuasion", d: "29 Dec 2026", free: true },
+  { n: 241, t: "The Sense of Flavour", d: "29 Dec 2026", free: true },
+  { n: 242, t: "The Significant Role of Mother Tongue in Education", d: "29 Dec 2026", free: true },
+  { n: 243, t: "The Strange World of Sight", d: "29 Dec 2026", free: true },
+  { n: 244, t: "Thomas Young - The Last True Know-it-all", d: "29 Dec 2026", free: true },
 ];

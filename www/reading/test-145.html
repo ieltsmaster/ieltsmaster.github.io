@@ -438,6 +438,7 @@ body.dark .predator-drop.filled{background:#173548}
 }
 </style>
 <style id="imPre">html,body{background:#fff!important}body:not(.im-started)>*:not(#imStart){visibility:hidden!important}</style>
+<style>.ans-hl[data-bad]{background:#fecaca !important}.ans-hl-badge[data-bad]{background:#dc2626 !important}</style>
 </head>
 <body>
 <header id="topbar" class="topbar">
@@ -586,265 +587,263 @@ body.dark .predator-drop.filled{background:#173548}
  Only THIS block (the TESTS data) changes between tests. Everything else in the file is the engine and MUST NOT be edited.
  See READING_MESSAGE.txt for the full rules. The separate block window.EXPLAIN_DATA (just before the theme script) holds the optional 💡 explanations.
  ============================================================================= */
-const TESTS = [ {
- "id": "pdf-pyramid-of-cestius",
- "source": "Recent Exam Test",
- "title": "The Pyramid of Cestius",
- "durationMinutes": 60,
- "passage": [
-  "A 2000-year-old pyramid in the city of Rome has been restored by archaeologists.",
-  "Though Rome draws tourists from around the world to its many impressive sites, one notable monument there has never attracted nearly as much interest: The Pyramid of Cestius. But why would there be a pyramid in Italy? After the Roman conquest of Egypt in 30 B.C., Egyptian architectural style became the fashion in Rome. Though obelisks and other monuments inspired by Egypt's great pyramids sprung up around the city, only two actual pyramids are known to have been built. The only one left standing, the Pyramid of Cestius, was designed as the burial pyramid for a Roman politician named Caius Cestius, who ordered that the building work be completed within a period of 330 days. Construction took place at some point between 18 B.C. and 12 B.C.",
-  "Cestius' pyramid had a layer of white Carrara marble on the outside and was constructed from brick held together by cement on the inside. One of the things that strikes you when you look at the pyramid is how steep it is, making its shape quite unlike that of typical Egyptian pyramids. This difference could have resulted from inaccurate information sent back to Rome by soldiers who saw the pyramids in person in Egypt. Alternatively, Roman builders could have drawn inspiration from the pyramids in Nubia, a region in present-day northern Sudan and southern Egypt.",
-  "At the time of its construction, a strict Roman law prohibited tombs within the city, so the Pyramid of Cestius would have stood in countryside. Rome grew enormously over the next two centuries, and by the 3rd century A.D., the pyramid would have been surrounded by buildings. We also know that in the 3rd century A.D., the Pyramid of Cestius was hidden behind a high wall on the orders of Emperor Aurelian; this likely helped it survive through the centuries, even as other ancient monuments disappeared. By the Middle Ages, the pyramid was covered in vegetation and dirt, and a popular myth suggested that it might be the tomb of Romulus or Remus, the legendary founders of Rome. Cestius' actual tomb and an inscription identifying the pyramid were not rediscovered until the 1660s, when the pyramid underwent restoration. During excavations, workers cleared away trees and plants and found two marble bases in front of the pyramid, as well as fragments of bronze statues that once stood on either side. However, they did not find the urn containing Cestius' remains, but they did discover a tunnel, suggesting that robbers might have looted the tomb long ago. Though some features no longer exist, at least the pyramid itself has survived.",
-  "Today, the Pyramid of Cestius stands near a busy intersection, making it easy for tourists and residents to overlook its full height of 119 feet. Across the intersection is Pirámide station, located on Line B of the Rome Metro. In 2011, Japanese entrepreneur Yuzo Yagi, president of Yagi Tsusho Ltd, announced his intention to fund a major renovation of the Pyramid of Cestius. He described it as \"an act of gratitude\" to Italy, a country that contributed to his company's success. Work began shortly after he signed an agreement with the Special Superintendency for the Archaeological Heritage of Rome, and thanks to his 2-million-euro donation, the project was completed ahead of schedule.",
-  "As archaeologist Leonardo Guarnieri explained, officials now conduct tours of the newly renovated pyramid twice a month by reservation. Visitors can walk through a narrow corridor to reach the burial chamber, where they can admire frescoes, including four images of the winged Roman goddess Victoria, as well as vases used for rituals and purification. Some frescoes have disappeared over time, but historical records confirm their existence. Only one issue remains after the restoration: the white exterior of the Pyramid of Cestius needs to be cleaned regularly due to urban pollution. A team of free-climbers will handle the task to avoid placing scaffolding around the newly restored monument."
- ],
- "questions": [
-  {
-   "number": 1,
-   "text": "The Pyramid of Cestius has always been one of Rome's most popular tourist attractions.",
-   "options": [
-    {
-     "letter": "TRUE",
-     "text": "TRUE"
-    },
-    {
-     "letter": "FALSE",
-     "text": "FALSE"
-    },
-    {
-     "letter": "NOT GIVEN",
-     "text": "NOT GIVEN"
-    }
-   ],
-   "type": "tfng",
-   "answer": "FALSE",
-   "ngNote": false,
-   "evidence": "one notable monument there has never attracted nearly as much interest: The Pyramid of Cestius."
-  },
-  {
-   "number": 2,
-   "text": "The construction of the Pyramid was completed before Cestius' death.",
-   "options": [
-    {
-     "letter": "TRUE",
-     "text": "TRUE"
-    },
-    {
-     "letter": "FALSE",
-     "text": "FALSE"
-    },
-    {
-     "letter": "NOT GIVEN",
-     "text": "NOT GIVEN"
-    }
-   ],
-   "type": "tfng",
-   "answer": "NOT GIVEN",
-   "ngNote": true,
-   "evidence": null
-  },
-  {
-   "number": 3,
-   "text": "In the Middle Ages, people thought an original founder of Rome was buried in the Pyramid of Cestius.",
-   "options": [
-    {
-     "letter": "TRUE",
-     "text": "TRUE"
-    },
-    {
-     "letter": "FALSE",
-     "text": "FALSE"
-    },
-    {
-     "letter": "NOT GIVEN",
-     "text": "NOT GIVEN"
-    }
-   ],
-   "type": "tfng",
-   "answer": "TRUE",
-   "ngNote": false,
-   "evidence": "a popular myth suggested that it might be the tomb of Romulus or Remus, the legendary founders of Rome."
-  },
-  {
-   "number": 4,
-   "text": "Today the height of the Pyramid is something that tourists and residents immediately notice.",
-   "options": [
-    {
-     "letter": "TRUE",
-     "text": "TRUE"
-    },
-    {
-     "letter": "FALSE",
-     "text": "FALSE"
-    },
-    {
-     "letter": "NOT GIVEN",
-     "text": "NOT GIVEN"
-    }
-   ],
-   "type": "tfng",
-   "answer": "FALSE",
-   "ngNote": false,
-   "evidence": "making it easy for tourists and residents to overlook its full height of 119 feet."
-  },
-  {
-   "number": 5,
-   "text": "Japanese businessman Yuzo Yagi was an admirer of both Italian and Egyptian architecture.",
-   "options": [
-    {
-     "letter": "TRUE",
-     "text": "TRUE"
-    },
-    {
-     "letter": "FALSE",
-     "text": "FALSE"
-    },
-    {
-     "letter": "NOT GIVEN",
-     "text": "NOT GIVEN"
-    }
-   ],
-   "type": "tfng",
-   "answer": "NOT GIVEN",
-   "ngNote": true,
-   "evidence": null
-  },
-  {
-   "number": 6,
-   "text": "The restoration of the Pyramid of Cestius, which was funded by Yuzo Yagi, finished earlier than expected.",
-   "options": [
-    {
-     "letter": "TRUE",
-     "text": "TRUE"
-    },
-    {
-     "letter": "FALSE",
-     "text": "FALSE"
-    },
-    {
-     "letter": "NOT GIVEN",
-     "text": "NOT GIVEN"
-    }
-   ],
-   "type": "tfng",
-   "answer": "TRUE",
-   "ngNote": false,
-   "evidence": "the project was completed ahead of schedule."
-  },
-  {
-   "number": 7,
-   "text": "Most of the original frescoes inside Cestius' tomb have survived to this day.",
-   "options": [
-    {
-     "letter": "TRUE",
-     "text": "TRUE"
-    },
-    {
-     "letter": "FALSE",
-     "text": "FALSE"
-    },
-    {
-     "letter": "NOT GIVEN",
-     "text": "NOT GIVEN"
-    }
-   ],
-   "type": "tfng",
-   "answer": "NOT GIVEN",
-   "ngNote": true,
-   "evidence": null
-  },
-  {
-   "number": 8,
-   "text": "It was made from __________ marble and cement.",
-   "options": [],
-   "type": "completion",
-   "answer": "white",
-   "ngNote": false,
-   "evidence": "had a layer of white Carrara marble",
-   "acceptedAnswers": [
-    "white",
-    "Carrara"
-   ]
-  },
-  {
-   "number": 9,
-   "text": "Its __________ is different from the pyramids found in Egypt.",
-   "options": [],
-   "type": "completion",
-   "answer": "shape",
-   "ngNote": false,
-   "evidence": "making its shape quite unlike that of typical Egyptian pyramids."
-  },
-  {
-   "number": 10,
-   "text": "It was originally built in the __________ as tombs in the city were forbidden.",
-   "options": [],
-   "type": "completion",
-   "answer": "countryside",
-   "ngNote": false,
-   "evidence": "a strict Roman law prohibited tombs within the city, so the Pyramid of Cestius would have stood in countryside."
-  },
-  {
-   "number": 11,
-   "text": "In the 1660s, some broken __________ were found next to it.",
-   "options": [],
-   "type": "completion",
-   "answer": "statues",
-   "ngNote": false,
-   "evidence": "fragments of bronze statues that once stood on either side."
-  },
-  {
-   "number": 12,
-   "text": "The __________ inside the tomb suggests that robbers had been there.",
-   "options": [],
-   "type": "completion",
-   "answer": "tunnel",
-   "ngNote": false,
-   "evidence": "did discover a tunnel, suggesting that robbers might have looted the tomb long ago."
-  },
-  {
-   "number": 13,
-   "text": "Climbers are helping to remove signs of __________.",
-   "options": [],
-   "type": "completion",
-   "answer": "pollution",
-   "ngNote": false,
-   "evidence": "needs to be cleaned regularly due to urban pollution.",
-   "acceptedAnswers": [
-    "pollution",
-    "urban pollution"
-   ]
-  }
- ],
- "groups": [
-  {
-   "start": 1,
-   "end": 7,
-   "title": "Questions 1–7",
-   "questionType": "true_false_not_given",
-   "instructionSource": "source-pdf",
-   "instruction": "Do the following statements agree with the information given in the reading passage? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this."
-  },
-  {
-   "start": 8,
-   "end": 13,
-   "title": "Questions 8–13",
-   "questionType": "note_completion",
-   "instructionSource": "source-pdf",
-   "instruction": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
-   "summaryTitle": "History of the Pyramid of Cestius",
-   "summaryTitleStyle": "center-bold",
-   "summaryBoldPhrases": [
-    "Construction of Cestius' pyramid",
-    "Restoration of Cestius' pyramid in the 1660s",
-    "Restoration of Cestius' pyramid today"
-   ],
-   "summaryText": "Construction of Cestius' pyramid\n• It was made from {{8}} marble and cement.\n• Its {{9}} is different from the pyramids found in Egypt.\n• It was originally built in the {{10}} as tombs in the city were forbidden.\n• Emperor Aurelian ordered that a wall be built around it.\nRestoration of Cestius' pyramid in the 1660s\n• In the 1660s, some broken {{11}} were found next to it.\n• The {{12}} inside the tomb suggests that robbers had been there.\n• The frescoes show mythological scenes and images of vases.\nRestoration of Cestius' pyramid today\n• A Japanese businessman paid for its restoration.\n• Climbers are helping to remove signs of {{13}}."
-  }
- ]
-}
+const TESTS = [
+ {
+  "id": "pdf-the-pyramid-of-cestius",
+  "source": "Recent Exam Test",
+  "title": "The Pyramid of Cestius",
+  "durationMinutes": 60,
+  "passage": [
+   "A 2000-year-old pyramid in the city of Rome has been restored by archaeologists.",
+   "Though Rome draws tourists from around the world to its many impressive sites, one notable monument there has never attracted nearly as much interest: The Pyramid of Cestius. But why would there be a pyramid in Italy? After the Roman conquest of Egypt in 30 B.C, Egyptian architectural style became the fashion in Rome.",
+   "Though obelisks and other monuments inspired by Egypt's great pyramids sprung up around the city, only two actual pyramids are known to have been built. The only one left standing, the pyramid of Cestius, was designed as the burial pyramid for a Roman politician named Caius Cestius, who ordered that the building work be completed within a period of 330 days.",
+   "Construction took place at some point between 18 B.C. and 12 B.C. Cestius pyramid had a layer of white Carrara marble on the outside, and was constructed from brick held together by a basic kind of cement on the inside. One of the things that strikes you when you look at the pyramid is how steep it is, so that the shape of Cestius' pyramid is quite unlike that of typical Egyptian ones. This is a difference that could have been the result of inaccurate information sent back to Rome by soldiers who saw the pyramids in person in Egypt. Alternatively, Roman builders could have drawn inspiration from the pyramids in Nubia, a region located in what is today northern Sudan and southern Egypt.",
+   "At the time of its construction, since there was a strict Roman law prohibiting the placement of tombs within the city itself, the pyramid of Cestius would have stood in the countryside. Rome grew enormously during the next two centuries, and by the 3rd century A.D., the pyramid would have been surrounded by buildings. We also know that in the 3rd century A.D., the pyramid of Cestius was hidden behind a high wall on the orders of Emperor Aurelian; this probably helped it survive throughout the centuries to come, even as other ancient monuments disappeared.",
+   "By the Middle Ages, the pyramid was covered in vegetation and thick dirt, and popular myth had developed that it might be a tomb for one of the twin brothers Romulus and Remus, who were regarded as the men who had established the city of Rome. Cestius' actual tomb within the pyramid and the inscription identifying the pyramid as his, weren't rediscovered until the 1660's when the pyramid underwent restoration. During excavations, when trees and plants were cleared away, two marble bases were found in front of the pyramid, as well as fragments of bronze statues that had once stood on them on either side of the pyramid. The people employed to excavate the pyramid did not find the urn that would have contained Cestius' remains, but they did come across a tunnel. It was quite possible, therefore, that robbers had at some earlier time removed the contents of the tomb. But while some of the features of Cestius' tomb no longer exist, at least the pyramid itself has survived.",
+   "Today, the foundations of Cestius pyramid rest below street level near an intersection with heavy traffic, so that passing tourists and residents could easily fail to notice its full height of 119 feet. Across the intersection is the piramide station, located on line B of the Rome Metro. In 2011, the Japanese clothing company entrepreneur Yuzo Yagi, president of Yagi Tsusho Ltd, announced his intention to help the Italian government pay for an ambitious renovation of the pyramid of Cestius. 'It's an act of gratitude', he later told journalists. \"Our company has grown thanks to Italy.\" Work began at the site shortly after Yagi signed an official agreement with the Special Superintendency for the Archaeological Heritage of Rome, and was completed ahead of schedule thanks to his 2-million-euro contribution.",
+   "As archaeologist Leonardo Guarnieri explained to journalists, officials are now conducting tours of the newly renovated pyramid twice a month by reservation. Visitors who take advantage of the tour can make their way through a narrow corridor in order to enter the burial chamber itself. It is within these walls that they can admire the frescoes: watercolour paintings typical of the time. In the chamber, it is possible to make out four frescoes of the winged Roman goddess of war, Victoria, a figure from Roman legend, as well as of a series of vases, the type that would have been used for special rituals and purification purposes. We know from the writings of earlier visitors that there used to be more here, but the majority have disappeared over time.",
+   "Only one problem remains now that the restoration is complete. The white exterior of the pyramid of Cestius will have to be cleaned every few months to remove the layer of urban pollution. A team of free-climbers will be employed to do the job, in order to avoid placing builder's scaffolding around the newly welcoming monument."
+  ],
+  "questions": [
+   {
+    "number": 1,
+    "text": "The pyramid of Cestius has always been one of Rome's most popular tourist attractions.",
+    "options": [
+     {
+      "letter": "TRUE",
+      "text": "TRUE"
+     },
+     {
+      "letter": "FALSE",
+      "text": "FALSE"
+     },
+     {
+      "letter": "NOT GIVEN",
+      "text": "NOT GIVEN"
+     }
+    ],
+    "type": "tfng",
+    "answer": "FALSE",
+    "ngNote": false,
+    "evidence": "one notable monument there has never attracted nearly as much interest: The Pyramid of Cestius."
+   },
+   {
+    "number": 2,
+    "text": "The construction of the pyramid was completed before Cestius' death.",
+    "options": [
+     {
+      "letter": "TRUE",
+      "text": "TRUE"
+     },
+     {
+      "letter": "FALSE",
+      "text": "FALSE"
+     },
+     {
+      "letter": "NOT GIVEN",
+      "text": "NOT GIVEN"
+     }
+    ],
+    "type": "tfng",
+    "answer": "NOT GIVEN",
+    "ngNote": true,
+    "evidence": null
+   },
+   {
+    "number": 3,
+    "text": "In the Middle Ages, people thought an original founder of Rome was buried in the pyramid of Cestius.",
+    "options": [
+     {
+      "letter": "TRUE",
+      "text": "TRUE"
+     },
+     {
+      "letter": "FALSE",
+      "text": "FALSE"
+     },
+     {
+      "letter": "NOT GIVEN",
+      "text": "NOT GIVEN"
+     }
+    ],
+    "type": "tfng",
+    "answer": "TRUE",
+    "ngNote": false,
+    "evidence": "popular myth had developed that it might be a tomb for one of the twin brothers Romulus and Remus, who were regarded as the men who had established the city of Rome."
+   },
+   {
+    "number": 4,
+    "text": "Today the height of the pyramid is something that tourists and residents immediately notice.",
+    "options": [
+     {
+      "letter": "TRUE",
+      "text": "TRUE"
+     },
+     {
+      "letter": "FALSE",
+      "text": "FALSE"
+     },
+     {
+      "letter": "NOT GIVEN",
+      "text": "NOT GIVEN"
+     }
+    ],
+    "type": "tfng",
+    "answer": "FALSE",
+    "ngNote": false,
+    "evidence": "passing tourists and residents could easily fail to notice its full height of 119 feet."
+   },
+   {
+    "number": 5,
+    "text": "Japanese businessman Yuzo Yagi was an admirer of both Italian and Egyptian architecture.",
+    "options": [
+     {
+      "letter": "TRUE",
+      "text": "TRUE"
+     },
+     {
+      "letter": "FALSE",
+      "text": "FALSE"
+     },
+     {
+      "letter": "NOT GIVEN",
+      "text": "NOT GIVEN"
+     }
+    ],
+    "type": "tfng",
+    "answer": "NOT GIVEN",
+    "ngNote": true,
+    "evidence": null
+   },
+   {
+    "number": 6,
+    "text": "The restoration of the pyramid of Cestius, which was funded by Yuzo Yagi, finished earlier than expected.",
+    "options": [
+     {
+      "letter": "TRUE",
+      "text": "TRUE"
+     },
+     {
+      "letter": "FALSE",
+      "text": "FALSE"
+     },
+     {
+      "letter": "NOT GIVEN",
+      "text": "NOT GIVEN"
+     }
+    ],
+    "type": "tfng",
+    "answer": "TRUE",
+    "ngNote": false,
+    "evidence": "was completed ahead of schedule thanks to his 2-million-euro contribution."
+   },
+   {
+    "number": 7,
+    "text": "Most of the original frescoes inside Cestius' tomb have survived to this day.",
+    "options": [
+     {
+      "letter": "TRUE",
+      "text": "TRUE"
+     },
+     {
+      "letter": "FALSE",
+      "text": "FALSE"
+     },
+     {
+      "letter": "NOT GIVEN",
+      "text": "NOT GIVEN"
+     }
+    ],
+    "type": "tfng",
+    "answer": "FALSE",
+    "ngNote": false,
+    "evidence": "We know from the writings of earlier visitors that there used to be more here, but the majority have disappeared over time."
+   },
+   {
+    "number": 8,
+    "text": "It was made from .................. , marble and cement",
+    "options": [],
+    "type": "completion",
+    "answer": "brick",
+    "ngNote": false,
+    "evidence": "was constructed from brick held together by a basic kind of cement on the inside."
+   },
+   {
+    "number": 9,
+    "text": "Its .................. is different to the pyramids found in Egypt",
+    "options": [],
+    "type": "completion",
+    "answer": "shape",
+    "ngNote": false,
+    "evidence": "so that the shape of Cestius' pyramid is quite unlike that of typical Egyptian ones."
+   },
+   {
+    "number": 10,
+    "text": "It was originally built in the .................. as building tombs in the city was forbidden",
+    "options": [],
+    "type": "completion",
+    "answer": "countryside",
+    "ngNote": false,
+    "evidence": "the pyramid of Cestius would have stood in the countryside."
+   },
+   {
+    "number": 11,
+    "text": "In the 1660s, some broken .................. were found next to it",
+    "options": [],
+    "type": "completion",
+    "answer": "statues",
+    "ngNote": false,
+    "evidence": "as well as fragments of bronze statues that had once stood on them on either side of the pyramid."
+   },
+   {
+    "number": 12,
+    "text": "The .................. inside the tomb suggests that robbers had been there",
+    "options": [],
+    "type": "completion",
+    "answer": "tunnel",
+    "ngNote": false,
+    "evidence": "but they did come across a tunnel."
+   },
+   {
+    "number": 13,
+    "text": "Climbers are helping to get rid of signs of ..................",
+    "options": [],
+    "type": "completion",
+    "answer": "pollution",
+    "ngNote": false,
+    "evidence": "will have to be cleaned every few months to remove the layer of urban pollution."
+   }
+  ],
+  "groups": [
+   {
+    "start": 1,
+    "end": 7,
+    "title": "Questions 1–7",
+    "questionType": "true_false_not_given",
+    "instructionSource": "source-pdf",
+    "instruction": "Do the following statements agree with the information given in Reading Passage 1? In boxes 1–7 on your answer sheet,\nwrite TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this"
+   },
+   {
+    "start": 8,
+    "end": 13,
+    "title": "Questions 8–13",
+    "questionType": "note_completion",
+    "instructionSource": "source-pdf",
+    "instruction": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer. Write your answers in boxes 8–13 on your answer sheet.",
+    "summaryTitle": "History of the pyramid of Cestius",
+    "summaryTitleStyle": "center-bold",
+    "summaryText": "Construction of Cestius' pyramid\n• It was made from {{8}} , marble and cement\n• Its {{9}} is different to the pyramids found in Egypt\n• It was originally built in the {{10}} as building tombs in the city was forbidden\n• Emperor Aurelian ordered that a wall had to be built around it.\n\nRestoration of Cestius' pyramid in the 1660s\n• In the 1660s, some broken {{11}} were found next to it\n• The {{12}} inside the tomb suggests that robbers had been there\n• The frescoes show mythological scenes, and images of vases\n\nRestoration of Cestius pyramid today\n• A Japanese businessman paid for its restoration\n• Climbers are helping to get rid of signs of {{13}}",
+    "summaryBoldPhrases": [
+     "History of the pyramid of Cestius",
+     "Construction of Cestius' pyramid",
+     "Restoration of Cestius' pyramid in the 1660s",
+     "Restoration of Cestius pyramid today"
+    ]
+   }
+  ]
+ }
 ];
+
 let current = null, timerId = null, seconds = 3600, undo = [], pendingTestId = null, selectedMinutes = null;
 let savedSelection = null;
 
@@ -1109,7 +1108,7 @@ function applyAnswerHighlights(){
   let html=$("#passage").innerHTML;
   // strip previous answer highlights (keep user marks)
   html=html.replace(/<span class="ans-hl"[^>]*>([\s\S]*?)<\/span>/g,'$1');
-  html=html.replace(/<span class="ans-hl-badge">[\d\s]+<\/span>/g,'');
+  html=html.replace(/<span class="ans-hl-badge"[^>]*>[\d\s]+<\/span>/g,'');
   html=html.replace(/<div class="ng-notes"[^>]*>[\s\S]*?<\/div>/g,'');
   const items=[];
   const ngList=[];
@@ -1196,8 +1195,9 @@ function applyAnswerHighlights(){
   groups.forEach(g=>{
     g.nums.sort((a,b)=>a-b);
     const matched=html.slice(g.idx,g.end);
-    const badges=g.nums.map(n=>`<span class="ans-hl-badge">${n}</span>`).join('');
-    const wrapped=`<span class="ans-hl" data-ans-q="${g.nums.join(',')}">${matched}</span>${badges}`;
+    const bad=g.nums.some(n=>!window.reviewData?.items?.[n]?.ok)?' data-bad="1"':'';
+    const badges=g.nums.map(n=>`<span class="ans-hl-badge"${bad}>${n}</span>`).join('');
+    const wrapped=`<span class="ans-hl" data-ans-q="${g.nums.join(',')}"${bad}>${matched}</span>${badges}`;
     html=html.slice(0,g.idx)+wrapped+html.slice(g.end);
   });
   if(ngList.length){
@@ -1754,7 +1754,7 @@ function showMenu() {
   // Always open BELOW the selected text. The menu is fixed to the viewport,
   // so page/pane scrolling cannot move it away from the selection.
   menu.style.left=Math.min(Math.max(8,r.left),Math.max(8,window.innerWidth-menu.offsetWidth-8))+"px";
-  menu.style.top=(r.bottom+38)+"px";
+  menu.style.top=(r.bottom+8)+"px";
 }
 
 document.addEventListener("selectionchange",()=>{
@@ -1917,7 +1917,7 @@ function initDashboard(){
 updateRecentCount();
 renderLibrary();
 show("#testView");
-chooseTestTime("pdf-pyramid-of-cestius");
+chooseTestTime("pdf-the-pyramid-of-cestius");
 </script>
 
 <!-- IELTS Learn With SKP: Help -->
@@ -2409,84 +2409,84 @@ body.dark .dnd-slot.filled{background:#0f3a3a;border-color:#2dd4bf}
 </style>
 <script>
 /* Optional 💡 explanations: key = question number. Fields: ans, question, explanation (Bengali), tip. Delete this whole block if there are none. */
-window.EXPLAIN_DATA={
+window.EXPLAIN_DATA = {
  "1": {
   "ans": "FALSE",
-  "question": "Cestius-এর পিরামিড কি সবসময় রোমের অন্যতম জনপ্রিয় দর্শনীয় স্থান ছিল?",
-  "explanation": "📍 কোথায়: ২য় অনুচ্ছেদ\n📝 Passage বলছে: \"one notable monument there has never attracted nearly as much interest: The Pyramid of Cestius.\"\n✅ কেন এই উত্তর: বলা হয়েছে এই স্থাপনা অন্যগুলোর মতো আগ্রহ কখনোই টানেনি।",
-  "tip": "never attracted nearly as much interest ≠ most popular"
+  "question": "পিরামিডটি কি সবসময় রোমের অন্যতম জনপ্রিয় পর্যটন আকর্ষণ?",
+  "explanation": "Rome-এ সারা বিশ্বের tourist অনেক বিখ্যাত জায়গা দেখতে আসে। কিন্তু Pyramid of Cestius কখনোই সেগুলোর মতো আগ্রহ টানতে পারেনি। অর্থাৎ এটি সবসময় সবচেয়ে জনপ্রিয় ছিল, কথাটি ভুল। তাই FALSE।",
+  "tip": "always থাকলে ভালো করে যাচাই করুন।"
  },
  "2": {
   "ans": "NOT GIVEN",
-  "question": "Cestius মারা যাওয়ার আগেই কি পিরামিডের নির্মাণ শেষ হয়েছিল?",
-  "explanation": "📍 কোথায়: ২য় অনুচ্ছেদ\n📝 Passage বলছে: \"who ordered that the building work be completed within a period of 330 days.\"\n✅ কেন এই উত্তর: ৩৩০ দিনে কাজ শেষ করার নির্দেশের কথা আছে, কিন্তু তিনি কবে মারা যান তা বলা হয়নি।",
-  "tip": "সময়সীমা থাকলেও মৃত্যুর তারিখ ছাড়া তুলনা করা যায় না"
+  "question": "Cestius-এর মৃত্যুর আগেই কি নির্মাণ শেষ হয়েছিল?",
+  "explanation": "Caius Cestius নির্দেশ দিয়েছিলেন, pyramid-এর কাজ 330 দিনের মধ্যে শেষ করতে হবে। কিন্তু তিনি কবে মারা যান, বা কাজটি তাঁর মৃত্যুর আগে না পরে শেষ হয়, তা কোথাও বলা নেই। তাই NOT GIVEN।",
+  "tip": "সময়সীমা থেকে মৃত্যুর সময় জানা যায় না।"
  },
  "3": {
   "ans": "TRUE",
-  "question": "মধ্যযুগে কি মানুষ ভাবত রোমের কোনো প্রতিষ্ঠাতা এখানে সমাহিত?",
-  "explanation": "📍 কোথায়: ৪র্থ অনুচ্ছেদ\n📝 Passage বলছে: \"a popular myth suggested that it might be the tomb of Romulus or Remus, the legendary founders of Rome.\"\n✅ কেন এই উত্তর: জনপ্রিয় ধারণা ছিল এটি Romulus বা Remus-এর সমাধি, যাঁরা রোমের প্রতিষ্ঠাতা।",
-  "tip": "tomb of Romulus or Remus = original founder buried"
+  "question": "মধ্যযুগে মানুষ কি ভাবত রোমের একজন প্রতিষ্ঠাতা এখানে সমাহিত?",
+  "explanation": "Middle Ages-এ pyramid-টি গাছপালা আর মাটিতে ঢেকে ছিল। তখন লোককথা ছড়ায় যে এটি Romulus বা Remus-এর সমাধি হতে পারে। এই দুই যমজ ভাইকে Rome শহরের প্রতিষ্ঠাতা মনে করা হতো। তাই TRUE।",
+  "tip": "নামের পরিচয়টুকু পড়ে নিন।"
  },
  "4": {
   "ans": "FALSE",
-  "question": "আজ কি পর্যটক ও বাসিন্দারা সাথে সাথে পিরামিডের উচ্চতা লক্ষ্য করেন?",
-  "explanation": "📍 কোথায়: ৫ম অনুচ্ছেদ\n📝 Passage বলছে: \"making it easy for tourists and residents to overlook its full height of 119 feet.\"\n✅ কেন এই উত্তর: ব্যস্ত মোড়ের কাছে বলে উচ্চতা সহজেই চোখ এড়িয়ে যায়।",
-  "tip": "overlook ≠ immediately notice"
+  "question": "আজ পর্যটক ও বাসিন্দারা কি সঙ্গে সঙ্গে এর উচ্চতা লক্ষ্য করেন?",
+  "explanation": "আজ pyramid-এর ভিত্তি রাস্তার level-এর নিচে, পাশে ব্যস্ত intersection। তাই পথচারী tourist ও বাসিন্দারা সহজেই এর পুরো 119 feet উচ্চতা খেয়াল না করতে পারেন। statement-টি উল্টো, তাই FALSE।",
+  "tip": "not notice আর notice-এর অর্থ উল্টো।"
  },
  "5": {
   "ans": "NOT GIVEN",
-  "question": "Yuzo Yagi কি ইতালীয় ও মিশরীয় দুই স্থাপত্যেরই ভক্ত ছিলেন?",
-  "explanation": "📍 কোথায়: ৫ম অনুচ্ছেদ\n📝 Passage বলছে: \"He described it as \"an act of gratitude\" to Italy, a country that contributed to his company's success.\"\n✅ কেন এই উত্তর: তিনি ইতালির প্রতি কৃতজ্ঞতা থেকে অর্থ দেন। স্থাপত্যপ্রেমের কোনো কথা নেই।",
-  "tip": "gratitude ≠ admiration for architecture"
+  "question": "Yagi কি ইতালীয় ও মিশরীয় স্থাপত্যের অনুরাগী ছিলেন?",
+  "explanation": "Yuzo Yagi জানান, Italy-র কারণে তাঁর company বড় হয়েছে, তাই কৃতজ্ঞতা থেকে তিনি সাহায্য করছেন। Italian বা Egyptian architecture-এর প্রতি তাঁর অনুরাগের কথা কোথাও নেই। তাই NOT GIVEN।",
+  "tip": "কৃতজ্ঞতা থেকে অনুরাগ ধরে নেবেন না।"
  },
  "6": {
   "ans": "TRUE",
-  "question": "Yagi-র অর্থে করা সংস্কার কি প্রত্যাশার আগেই শেষ হয়?",
-  "explanation": "📍 কোথায়: ৫ম অনুচ্ছেদ\n📝 Passage বলছে: \"the project was completed ahead of schedule.\"\n✅ কেন এই উত্তর: প্রকল্পটি নির্ধারিত সময়ের আগেই শেষ হয়।",
-  "tip": "ahead of schedule = earlier than expected"
+  "question": "Yagi-র অর্থায়নে সংস্কার কি প্রত্যাশার আগেই শেষ হয়?",
+  "explanation": "Yagi সংস্কারের জন্য 2 million euro দেন। তাঁর এই অর্থের কল্যাণে কাজ নির্ধারিত সময়ের আগেই শেষ হয়ে যায়। অর্থায়ন ও আগে শেষ হওয়া, দুটোই মেলে, তাই TRUE।",
+  "tip": "বিবৃতির সব অংশ মিলিয়ে নিন।"
  },
  "7": {
-  "ans": "NOT GIVEN",
+  "ans": "FALSE",
   "question": "সমাধির বেশিরভাগ মূল fresco কি আজও টিকে আছে?",
-  "explanation": "📍 কোথায়: শেষ অনুচ্ছেদ\n📝 Passage বলছে: \"Some frescoes have disappeared over time, but historical records confirm their existence.\"\n✅ কেন এই উত্তর: কিছু fresco হারিয়ে গেছে বলা হয়েছে, কিন্তু কত অংশ হারিয়েছে বা টিকে আছে তা নেই।",
-  "tip": "some disappeared থেকে most নির্ধারণ করা যায় না"
+  "explanation": "সমাধি কক্ষে এখনো Victoria দেবী ও vase-এর কিছু fresco দেখা যায়। কিন্তু আগের দর্শনার্থীদের লেখা থেকে জানা যায়, আরও অনেক ছিল এবং বেশিরভাগই হারিয়ে গেছে। তাই FALSE।",
+  "tip": "most কার সাথে বসেছে দেখুন।"
  },
  "8": {
-  "ans": "white",
-  "question": "কোন রঙের (বা ধরনের) মার্বেল ব্যবহার হয়?",
-  "explanation": "📍 কোথায়: ৩য় অনুচ্ছেদ\n📝 Passage বলছে: \"had a layer of white Carrara marble\"\n✅ কেন এই উত্তর: বাইরে সাদা Carrara মার্বেলের স্তর ছিল। এক শব্দে white অথবা Carrara।",
-  "tip": "layer of ... marble"
+  "ans": "brick",
+  "question": "মার্বেল ও সিমেন্ট ছাড়া আর কী দিয়ে এটি তৈরি?",
+  "explanation": "pyramid-এর বাইরের দিকে ছিল সাদা Carrara marble, আর ভেতরে cement দিয়ে জোড়া brick। note-এ marble ও cement দেওয়া আছে, তাই বাকি উপাদান brick।",
+  "tip": "তালিকায় কোনটি বাদ পড়েছে দেখুন।"
  },
  "9": {
   "ans": "shape",
-  "question": "মিশরের পিরামিড থেকে এর কী আলাদা?",
-  "explanation": "📍 কোথায়: ৩য় অনুচ্ছেদ\n📝 Passage বলছে: \"making its shape quite unlike that of typical Egyptian pyramids.\"\n✅ কেন এই উত্তর: খাড়া হওয়ায় এর আকৃতি মিশরীয় পিরামিডের মতো নয়।",
-  "tip": "unlike = different"
+  "question": "মিশরীয় পিরামিডের চেয়ে এর কী আলাদা?",
+  "explanation": "এই pyramid চোখে পড়ার মতো খাড়া। ফলে এর আকৃতি সাধারণ Egyptian pyramid থেকে বেশ আলাদা। note-এ কী আলাদা তা চাওয়া হয়েছে, তাই উত্তর shape।",
+  "tip": "ভিন্নতা কীসে, সেটি খুঁজুন।"
  },
  "10": {
   "ans": "countryside",
-  "question": "শহরে কবর নিষিদ্ধ বলে এটি কোথায় বানানো হয়?",
-  "explanation": "📍 কোথায়: ৪র্থ অনুচ্ছেদ\n📝 Passage বলছে: \"a strict Roman law prohibited tombs within the city, so the Pyramid of Cestius would have stood in countryside.\"\n✅ কেন এই উত্তর: আইনের কারণে এটি তখন গ্রামাঞ্চলে ছিল।",
-  "tip": "prohibited = forbidden"
+  "question": "শহরে সমাধি নিষিদ্ধ থাকায় এটি কোথায় তৈরি হয়েছিল?",
+  "explanation": "Roman আইনে শহরের ভেতরে tomb বানানো কঠোরভাবে নিষিদ্ধ ছিল। তাই নির্মাণের সময় pyramid-টি ছিল countryside-এ। পরে শহর বড় হয়ে একে ঘিরে ফেলে।",
+  "tip": "তখনকার অবস্থান আর পরের অবস্থান আলাদা।"
  },
  "11": {
   "ans": "statues",
-  "question": "এর পাশে কিসের ভাঙা অংশ পাওয়া যায়?",
-  "explanation": "📍 কোথায়: ৪র্থ অনুচ্ছেদ\n📝 Passage বলছে: \"fragments of bronze statues that once stood on either side.\"\n✅ কেন এই উত্তর: ব্রোঞ্জের মূর্তির টুকরো পাওয়া যায়। marble base ভাঙা বলা হয়নি।",
-  "tip": "fragments = broken pieces"
+  "question": "১৬৬০-এর দশকে পাশে কী ভাঙা জিনিস পাওয়া যায়?",
+  "explanation": "1660-এর দশকে গাছপালা পরিষ্কার করলে pyramid-এর সামনে দুটি marble base পাওয়া যায়। সাথে পাওয়া যায় সেগুলোর ওপর দাঁড়িয়ে থাকা bronze statue-র ভাঙা টুকরো। তাই ভাঙা জিনিসটি হলো statues।",
+  "tip": "broken বিশেষণটি কার সাথে যায় দেখুন।"
  },
  "12": {
   "ans": "tunnel",
-  "question": "সমাধির ভেতরে কী দেখে বোঝা যায় ডাকাত ঢুকেছিল?",
-  "explanation": "📍 কোথায়: ৪র্থ অনুচ্ছেদ\n📝 Passage বলছে: \"did discover a tunnel, suggesting that robbers might have looted the tomb long ago.\"\n✅ কেন এই উত্তর: একটি সুড়ঙ্গ থেকে ধারণা হয় ডাকাতরা লুট করেছিল।",
-  "tip": "looted = robbers had been there"
+  "question": "কী দেখে বোঝা যায় ডাকাত ঢুকেছিল?",
+  "explanation": "খননকারীরা Cestius-এর দেহভস্মের urn খুঁজে পাননি, কিন্তু একটি tunnel দেখতে পান। এ থেকেই ধারণা হয়, আগে কোনো এক সময় ডাকাত ঢুকে সমাধির জিনিস নিয়ে গিয়েছিল। তাই tunnel।",
+  "tip": "প্রমাণ আর সিদ্ধান্ত পাশাপাশি থাকে।"
  },
  "13": {
   "ans": "pollution",
-  "question": "আরোহীরা কিসের চিহ্ন পরিষ্কার করেন?",
-  "explanation": "📍 কোথায়: শেষ অনুচ্ছেদ\n📝 Passage বলছে: \"needs to be cleaned regularly due to urban pollution.\"\n✅ কেন এই উত্তর: শহুরে দূষণের কারণে সাদা বাইরের অংশ নিয়মিত পরিষ্কার করতে হয়।",
-  "tip": "cleaned due to pollution = remove signs of pollution"
+  "question": "আরোহীরা কীসের চিহ্ন দূর করতে সাহায্য করেন?",
+  "explanation": "সংস্কারের পর সাদা বাইরের অংশে শহরের দূষণের আস্তর জমবে। কয়েক মাস পরপর free-climber-রা তা পরিষ্কার করবেন, যাতে scaffolding লাগাতে না হয়। ONE WORD হিসেবে উত্তর pollution।",
+  "tip": "শব্দসীমা মানুন।"
  }
 };
 </script>

@@ -438,6 +438,7 @@ body.dark .predator-drop.filled{background:#173548}
 }
 </style>
 <style id="imPre">html,body{background:#fff!important}body:not(.im-started)>*:not(#imStart){visibility:hidden!important}</style>
+<style>.ans-hl[data-bad]{background:#fecaca !important}.ans-hl-badge[data-bad]{background:#dc2626 !important}</style>
 </head>
 <body>
 <header id="topbar" class="topbar">
@@ -586,540 +587,514 @@ body.dark .predator-drop.filled{background:#173548}
  Only THIS block (the TESTS data) changes between tests. Everything else in the file is the engine and MUST NOT be edited.
  See READING_MESSAGE.txt for the full rules. The separate block window.EXPLAIN_DATA (just before the theme script) holds the optional 💡 explanations.
  ============================================================================= */
-const TESTS = [ {
- "id": "pdf-origin-of-music",
- "source": "Recent Exam Test",
- "title": "The Role of Mothers in the Origins of Music",
- "durationMinutes": 60,
- "leadItalic": true,
- "passage": [
-  "A leading researcher has proposed that the key to understanding the origin of music is in the playful language used between mother and child.",
-  "A In a recent lecture Richard Parncutt, a professor of systematic musicology at the University of Graz, Austria, discussed the idea that music originated from 'motherese' - the playful voices mothers adopt when speaking to infants and toddlers. According to the theory, evolutionary growth in human brain size between one and two million years ago led to earlier births, more fragile infants, and a vital need for stronger bonds between mothers and their newborns. According to Parncutt, 'motherese' arose as a way to strengthen this maternal bond and to help infants survive. 'If babies were born earlier, it is clear they would need better care in order to survive... this would involve the baby communicating its state and needs more clearly to the mother,' he says. Parncutt adds that this makes it very likely that motherese developed as an evolutionary adaptation, and that there is a large body of contemporary empirical evidence supporting the musical characteristics of motherese.",
-  "B Although it might appear amusing - or even nonsensical - at first glance, 'motherese' is actually a complex and refined form of communication. It contains structural musical elements such as rhythm and melody, and codes that babies and mothers understand. It also contains cross-cultural similarities with regard to the physical gestures and movements it incorporates - an important consideration when examining the origin of music. 'The sonic-gestural vocabulary conveys to both mother and infant information about the present physical and emotional condition of each, along with the current nature of interaction between them,' states Parncutt. 'Here, emotions such as surprise and disappointment are learned for the first time in a social and musical context. It is about survival in that it motivates the mother to care for the infant and gives her information about the infant's needs.' For example, mothers can understand when their babies are tired or hungry. Motherese also helps infants to acquire language.",
-  "C Parncutt explains that a fetus begins hearing nearly four months before birth, as it regularly hears its mother's voice, heartbeat, and digestive sounds - all of which provide information about its mother's emotional state. After birth, the baby recognises these sound patterns and its mother's correlating mood. Gary McPherson, head of the University of Melbourne's School of Music, reiterates the importance of this prenatal association, saying that music is the very first form of intelligence to reveal itself - even before birth.",
-  "D However, there are several competing theories about the origins of music. Parncutt developed a grading system to assess these theories, the objective being to measure their validity against a set of criteria which he called 'universal aspects of music'. Some theories suggest music originated as a form of sexual selection, similar to a peacock's tail, used to attract mates. Others propose it evolved to enhance social cohesion and cooperation within larger groups, or that it was a byproduct of other evolutionary adaptations with no specific survival purpose of its own. Parncutt's system graded each theory based on its ability to explain music's emotional power, its presence in all known cultures, and its apparent lack of a direct survival function compared to language.",
-  "E When evaluated against these criteria, Parncutt argues that the motherese theory provides the most comprehensive explanation. It accounts for the deep emotional connection inherent in music by linking it to the primal bond between mother and child. Furthermore, because caregiving for infants is a human universal, the theory naturally explains why music is found in all cultures around the world. The playful, non-utilitarian nature of motherese also mirrors the aesthetic and seemingly non-functional aspects of music itself, addressing the question of why music exists beyond strict survival needs."
- ],
- "questions": [
-  {
-   "number": 1,
-   "text": "Paragraph A",
-   "options": [
-    [
-     "A",
-     "A universal explanation for music's nature"
+const TESTS = [
+ {
+  "id": "pdf-the-role-of-mothers-in-the-origins-of-music",
+  "source": "Recent Exam Test",
+  "title": "The Role of Mothers in the Origins of Music",
+  "durationMinutes": 60,
+  "passage": [
+   "A leading researcher has proposed that the key to understanding the origin of music is in the playful language used between mother and child.",
+   "A In a recent lecture Richard Parncutt, a professor of systematic musicology at the University of Graz, Austria, discussed the idea that music originated from 'motherese' - the playful voices mothers adopt when speaking to infants and toddlers. According to the theory, evolutionary growth in human brain size between one and two million years ago led to earlier births, more fragile infants, and a vital need for stronger bonds between mothers and their newborns. According to Parncutt, 'motherese' arose as a way to strengthen this maternal bond and to help infants survive. 'If babies were born earlier, it is clear they would need better care in order to survive... this would involve the baby communicating its state and needs more clearly to the mother,' he says. Parncutt adds that this makes it very likely that motherese developed as an evolutionary adaptation, and that there is a large body of contemporary empirical evidence supporting the musical characteristics of motherese.",
+   "B Although it might appear amusing - or even nonsensical - at first glance, 'motherese' is actually a complex and refined form of communication. It contains structural musical elements such as rhythm and melody, and codes that babies and mothers understand. It also contains cross-cultural similarities with regard to the physical gestures and movements it incorporates - an important consideration when examining the origin of music. 'The sonic-gestural vocabulary conveys to both mother and infant information about the present physical and emotional condition of each, along with the current nature of interaction between them,' states Parncutt. 'Here, emotions such as surprise and disappointment are learned for the first time in a social and musical context. It is about survival in that it motivates the mother to care for the infant and gives her information about the infant's needs.' For example, mothers can understand when their babies are tired or hungry. Motherese also helps infants to acquire language.",
+   "C Parncutt explains that a fetus begins hearing nearly four months before birth, as it regularly hears its mother's voice, heartbeat, and digestive sounds - all of which provide information about its mother's emotional state. After birth, the baby recognises these sound patterns and its mother's correlating mood. Gary McPherson, head of the University of Melbourne's School of Music, reiterates the importance of this prenatal association, saying that music is the very first form of intelligence to reveal itself - even before birth.",
+   "D However, there are several competing theories about the origins of music. Parncutt developed a grading system to assess these theories, the objective being to measure their validity against a set of criteria which he called 'universal aspects of music'. Some theories suggest music originated as a form of sexual selection, similar to a peacock's tail, used to attract mates. Others propose it evolved to enhance social cohesion and cooperation within larger groups, or that it was a byproduct of other evolutionary adaptations with no specific survival purpose of its own. Parncutt's system graded each theory based on its ability to explain music’s emotional power, its presence in all known cultures, and its apparent lack of a direct survival function compared to language.",
+   "E When evaluated against these criteria, Parncutt argues that the motherese theory provides the most comprehensive explanation. It accounts for the deep emotional connection inherent in music by linking it to the primal bond between mother and child. Furthermore, because caregiving for infants is a human universal, the theory naturally explains why music is found in all cultures around the world. The playful, non-utilitarian nature of motherese also mirrors the aesthetic and seemingly non-functional aspects of music itself, addressing the question of why music exists beyond strict survival needs."
+  ],
+  "questions": [
+   {
+    "number": 1,
+    "text": "Paragraph A →",
+    "options": [
+     [
+      "i",
+      "A universal explanation for music's nature"
+     ],
+     [
+      "ii",
+      "The first sounds a baby hears"
+     ],
+     [
+      "iii",
+      "A biological change that created a need"
+     ],
+     [
+      "iv",
+      "Comparing the motherese theory to other ideas"
+     ],
+     [
+      "v",
+      "A sophisticated form of musical communication"
+     ],
+     [
+      "vi",
+      "A system for evaluating different theories"
+     ],
+     [
+      "vii",
+      "The role of fathers in infant development"
+     ],
+     [
+      "viii",
+      "The initial proposal of a maternal source for music"
+     ],
+     [
+      "ix",
+      "Music as a tool for social cooperation"
+     ]
     ],
-    [
-     "B",
-     "The first sounds a baby hears"
+    "type": "matching_headings",
+    "answer": "viii",
+    "ngNote": false,
+    "evidence": "discussed the idea that music originated from 'motherese'"
+   },
+   {
+    "number": 2,
+    "text": "Paragraph B →",
+    "options": [
+     [
+      "i",
+      "A universal explanation for music's nature"
+     ],
+     [
+      "ii",
+      "The first sounds a baby hears"
+     ],
+     [
+      "iii",
+      "A biological change that created a need"
+     ],
+     [
+      "iv",
+      "Comparing the motherese theory to other ideas"
+     ],
+     [
+      "v",
+      "A sophisticated form of musical communication"
+     ],
+     [
+      "vi",
+      "A system for evaluating different theories"
+     ],
+     [
+      "vii",
+      "The role of fathers in infant development"
+     ],
+     [
+      "viii",
+      "The initial proposal of a maternal source for music"
+     ],
+     [
+      "ix",
+      "Music as a tool for social cooperation"
+     ]
     ],
-    [
-     "C",
-     "A biological change that created a need"
+    "type": "matching_headings",
+    "answer": "v",
+    "ngNote": false,
+    "evidence": "'motherese' is actually a complex and refined form of communication."
+   },
+   {
+    "number": 3,
+    "text": "Paragraph C →",
+    "options": [
+     [
+      "i",
+      "A universal explanation for music's nature"
+     ],
+     [
+      "ii",
+      "The first sounds a baby hears"
+     ],
+     [
+      "iii",
+      "A biological change that created a need"
+     ],
+     [
+      "iv",
+      "Comparing the motherese theory to other ideas"
+     ],
+     [
+      "v",
+      "A sophisticated form of musical communication"
+     ],
+     [
+      "vi",
+      "A system for evaluating different theories"
+     ],
+     [
+      "vii",
+      "The role of fathers in infant development"
+     ],
+     [
+      "viii",
+      "The initial proposal of a maternal source for music"
+     ],
+     [
+      "ix",
+      "Music as a tool for social cooperation"
+     ]
     ],
-    [
-     "D",
-     "Comparing the motherese theory to other ideas"
+    "type": "matching_headings",
+    "answer": "ii",
+    "ngNote": false,
+    "evidence": "a fetus begins hearing nearly four months before birth"
+   },
+   {
+    "number": 4,
+    "text": "Paragraph D →",
+    "options": [
+     [
+      "i",
+      "A universal explanation for music's nature"
+     ],
+     [
+      "ii",
+      "The first sounds a baby hears"
+     ],
+     [
+      "iii",
+      "A biological change that created a need"
+     ],
+     [
+      "iv",
+      "Comparing the motherese theory to other ideas"
+     ],
+     [
+      "v",
+      "A sophisticated form of musical communication"
+     ],
+     [
+      "vi",
+      "A system for evaluating different theories"
+     ],
+     [
+      "vii",
+      "The role of fathers in infant development"
+     ],
+     [
+      "viii",
+      "The initial proposal of a maternal source for music"
+     ],
+     [
+      "ix",
+      "Music as a tool for social cooperation"
+     ]
     ],
-    [
-     "E",
-     "A sophisticated form of musical communication"
+    "type": "matching_headings",
+    "answer": "vi",
+    "ngNote": false,
+    "evidence": "Parncutt developed a grading system to assess these theories"
+   },
+   {
+    "number": 5,
+    "text": "Paragraph E →",
+    "options": [
+     [
+      "i",
+      "A universal explanation for music's nature"
+     ],
+     [
+      "ii",
+      "The first sounds a baby hears"
+     ],
+     [
+      "iii",
+      "A biological change that created a need"
+     ],
+     [
+      "iv",
+      "Comparing the motherese theory to other ideas"
+     ],
+     [
+      "v",
+      "A sophisticated form of musical communication"
+     ],
+     [
+      "vi",
+      "A system for evaluating different theories"
+     ],
+     [
+      "vii",
+      "The role of fathers in infant development"
+     ],
+     [
+      "viii",
+      "The initial proposal of a maternal source for music"
+     ],
+     [
+      "ix",
+      "Music as a tool for social cooperation"
+     ]
     ],
-    [
-     "F",
-     "A system for evaluating different theories"
+    "type": "matching_headings",
+    "answer": "i",
+    "ngNote": false,
+    "evidence": "Parncutt argues that the motherese theory provides the most comprehensive explanation."
+   },
+   {
+    "number": 6,
+    "text": "Parncutt suggests that the growth of the human brain resulted in babies being born ..................",
+    "options": [],
+    "type": "completion",
+    "answer": "earlier",
+    "ngNote": false,
+    "evidence": "led to earlier births"
+   },
+   {
+    "number": 7,
+    "text": "Motherese is considered a type of evolutionary ..................",
+    "options": [],
+    "type": "completion",
+    "answer": "adaptation",
+    "ngNote": false,
+    "evidence": "motherese developed as an evolutionary adaptation"
+   },
+   {
+    "number": 8,
+    "text": "According to Gary McPherson, musical intelligence is present even ..................",
+    "options": [],
+    "type": "completion",
+    "answer": "before birth",
+    "ngNote": false,
+    "evidence": "music is the very first form of intelligence to reveal itself - even before birth."
+   },
+   {
+    "number": 9,
+    "text": "Summary gap 9",
+    "options": [
+     {
+      "letter": "A",
+      "text": "emotional"
+     },
+     {
+      "letter": "B",
+      "text": "social cohesion"
+     },
+     {
+      "letter": "C",
+      "text": "sexual selection"
+     },
+     {
+      "letter": "D",
+      "text": "survival function"
+     },
+     {
+      "letter": "E",
+      "text": "aesthetic"
+     },
+     {
+      "letter": "F",
+      "text": "universal"
+     },
+     {
+      "letter": "G",
+      "text": "prenatal"
+     },
+     {
+      "letter": "H",
+      "text": "rhythmic"
+     }
     ],
-    [
-     "G",
-     "The role of fathers in infant development"
+    "type": "completion",
+    "answer": "C",
+    "ngNote": false,
+    "evidence": "music originated as a form of sexual selection"
+   },
+   {
+    "number": 10,
+    "text": "Summary gap 10",
+    "options": [
+     {
+      "letter": "A",
+      "text": "emotional"
+     },
+     {
+      "letter": "B",
+      "text": "social cohesion"
+     },
+     {
+      "letter": "C",
+      "text": "sexual selection"
+     },
+     {
+      "letter": "D",
+      "text": "survival function"
+     },
+     {
+      "letter": "E",
+      "text": "aesthetic"
+     },
+     {
+      "letter": "F",
+      "text": "universal"
+     },
+     {
+      "letter": "G",
+      "text": "prenatal"
+     },
+     {
+      "letter": "H",
+      "text": "rhythmic"
+     }
     ],
-    [
-     "H",
-     "The initial proposal of a maternal source for music"
+    "type": "completion",
+    "answer": "B",
+    "ngNote": false,
+    "evidence": "it evolved to enhance social cohesion and cooperation within larger groups"
+   },
+   {
+    "number": 11,
+    "text": "Summary gap 11",
+    "options": [
+     {
+      "letter": "A",
+      "text": "emotional"
+     },
+     {
+      "letter": "B",
+      "text": "social cohesion"
+     },
+     {
+      "letter": "C",
+      "text": "sexual selection"
+     },
+     {
+      "letter": "D",
+      "text": "survival function"
+     },
+     {
+      "letter": "E",
+      "text": "aesthetic"
+     },
+     {
+      "letter": "F",
+      "text": "universal"
+     },
+     {
+      "letter": "G",
+      "text": "prenatal"
+     },
+     {
+      "letter": "H",
+      "text": "rhythmic"
+     }
     ],
-    [
-     "I",
-     "Music as a tool for social cooperation"
-    ]
-   ],
-   "type": "matching_headings",
-   "answer": "H",
-   "ngNote": false,
-   "evidence": "In a recent lecture Richard Parncutt, a professor of systematic musicology at the University of Graz, Austria, discussed the idea that music originated from 'motherese' - the playful voices mothers adopt when speaking to infants and toddlers."
-  },
-  {
-   "number": 2,
-   "text": "Paragraph B",
-   "options": [
-    [
-     "A",
-     "A universal explanation for music's nature"
+    "type": "completion",
+    "answer": "A",
+    "ngNote": false,
+    "evidence": "It accounts for the deep emotional connection inherent in music"
+   },
+   {
+    "number": 12,
+    "text": "Summary gap 12",
+    "options": [
+     {
+      "letter": "A",
+      "text": "emotional"
+     },
+     {
+      "letter": "B",
+      "text": "social cohesion"
+     },
+     {
+      "letter": "C",
+      "text": "sexual selection"
+     },
+     {
+      "letter": "D",
+      "text": "survival function"
+     },
+     {
+      "letter": "E",
+      "text": "aesthetic"
+     },
+     {
+      "letter": "F",
+      "text": "universal"
+     },
+     {
+      "letter": "G",
+      "text": "prenatal"
+     },
+     {
+      "letter": "H",
+      "text": "rhythmic"
+     }
     ],
-    [
-     "B",
-     "The first sounds a baby hears"
+    "type": "completion",
+    "answer": "E",
+    "ngNote": false,
+    "evidence": "mirrors the aesthetic and seemingly non-functional aspects of music itself"
+   }
+  ],
+  "groups": [
+   {
+    "start": 1,
+    "end": 5,
+    "title": "Questions 1–5",
+    "questionType": "matching_headings",
+    "instructionSource": "source-pdf",
+    "instruction": "Reading Passage 2 has five paragraphs, A–E. Choose the correct heading for each paragraph from the list of headings below. Write the correct number, i–ix, in boxes 1–5 on your answer sheet."
+   },
+   {
+    "start": 6,
+    "end": 8,
+    "title": "Questions 6–8",
+    "questionType": "sentence_completion",
+    "instructionSource": "source-pdf",
+    "instruction": "Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer. Write your answers in boxes 6–8 on your answer sheet."
+   },
+   {
+    "start": 9,
+    "end": 12,
+    "title": "Questions 9–12",
+    "questionType": "summary_completion",
+    "instructionSource": "source-pdf",
+    "instruction": "Complete the summary using the list of words, A–H, below. Write the correct letter, A–H, in boxes 9–12 on your answer sheet.",
+    "summaryTitle": "Parncutt’s Evaluation of Competing Theories",
+    "summaryTitleStyle": "center-bold",
+    "renderMode": "numbered_tokens",
+    "options": [
+     {
+      "letter": "A",
+      "text": "emotional"
+     },
+     {
+      "letter": "B",
+      "text": "social cohesion"
+     },
+     {
+      "letter": "C",
+      "text": "sexual selection"
+     },
+     {
+      "letter": "D",
+      "text": "survival function"
+     },
+     {
+      "letter": "E",
+      "text": "aesthetic"
+     },
+     {
+      "letter": "F",
+      "text": "universal"
+     },
+     {
+      "letter": "G",
+      "text": "prenatal"
+     },
+     {
+      "letter": "H",
+      "text": "rhythmic"
+     }
     ],
-    [
-     "C",
-     "A biological change that created a need"
-    ],
-    [
-     "D",
-     "Comparing the motherese theory to other ideas"
-    ],
-    [
-     "E",
-     "A sophisticated form of musical communication"
-    ],
-    [
-     "F",
-     "A system for evaluating different theories"
-    ],
-    [
-     "G",
-     "The role of fathers in infant development"
-    ],
-    [
-     "H",
-     "The initial proposal of a maternal source for music"
-    ],
-    [
-     "I",
-     "Music as a tool for social cooperation"
-    ]
-   ],
-   "type": "matching_headings",
-   "answer": "E",
-   "ngNote": false,
-   "evidence": "Although it might appear amusing - or even nonsensical - at first glance, 'motherese' is actually a complex and refined form of communication."
-  },
-  {
-   "number": 3,
-   "text": "Paragraph C",
-   "options": [
-    [
-     "A",
-     "A universal explanation for music's nature"
-    ],
-    [
-     "B",
-     "The first sounds a baby hears"
-    ],
-    [
-     "C",
-     "A biological change that created a need"
-    ],
-    [
-     "D",
-     "Comparing the motherese theory to other ideas"
-    ],
-    [
-     "E",
-     "A sophisticated form of musical communication"
-    ],
-    [
-     "F",
-     "A system for evaluating different theories"
-    ],
-    [
-     "G",
-     "The role of fathers in infant development"
-    ],
-    [
-     "H",
-     "The initial proposal of a maternal source for music"
-    ],
-    [
-     "I",
-     "Music as a tool for social cooperation"
-    ]
-   ],
-   "type": "matching_headings",
-   "answer": "B",
-   "ngNote": false,
-   "evidence": "Parncutt explains that a fetus begins hearing nearly four months before birth, as it regularly hears its mother's voice, heartbeat, and digestive sounds - all of which provide information about its mother's emotional state."
-  },
-  {
-   "number": 4,
-   "text": "Paragraph D",
-   "options": [
-    [
-     "A",
-     "A universal explanation for music's nature"
-    ],
-    [
-     "B",
-     "The first sounds a baby hears"
-    ],
-    [
-     "C",
-     "A biological change that created a need"
-    ],
-    [
-     "D",
-     "Comparing the motherese theory to other ideas"
-    ],
-    [
-     "E",
-     "A sophisticated form of musical communication"
-    ],
-    [
-     "F",
-     "A system for evaluating different theories"
-    ],
-    [
-     "G",
-     "The role of fathers in infant development"
-    ],
-    [
-     "H",
-     "The initial proposal of a maternal source for music"
-    ],
-    [
-     "I",
-     "Music as a tool for social cooperation"
-    ]
-   ],
-   "type": "matching_headings",
-   "answer": "F",
-   "ngNote": false,
-   "evidence": "Parncutt developed a grading system to assess these theories, the objective being to measure their validity against a set of criteria which he called 'universal aspects of music'."
-  },
-  {
-   "number": 5,
-   "text": "Paragraph E",
-   "options": [
-    [
-     "A",
-     "A universal explanation for music's nature"
-    ],
-    [
-     "B",
-     "The first sounds a baby hears"
-    ],
-    [
-     "C",
-     "A biological change that created a need"
-    ],
-    [
-     "D",
-     "Comparing the motherese theory to other ideas"
-    ],
-    [
-     "E",
-     "A sophisticated form of musical communication"
-    ],
-    [
-     "F",
-     "A system for evaluating different theories"
-    ],
-    [
-     "G",
-     "The role of fathers in infant development"
-    ],
-    [
-     "H",
-     "The initial proposal of a maternal source for music"
-    ],
-    [
-     "I",
-     "Music as a tool for social cooperation"
-    ]
-   ],
-   "type": "matching_headings",
-   "answer": "A",
-   "ngNote": false,
-   "evidence": "Furthermore, because caregiving for infants is a human universal, the theory naturally explains why music is found in all cultures around the world."
-  },
-  {
-   "acceptedAnswers": [
-    "earlier"
-   ],
-   "number": 6,
-   "text": "6. ____________",
-   "options": [],
-   "type": "completion",
-   "answer": "earlier",
-   "ngNote": false,
-   "evidence": "According to the theory, evolutionary growth in human brain size between one and two million years ago led to earlier births, more fragile infants, and a vital need for stronger bonds between mothers and their newborns."
-  },
-  {
-   "number": 7,
-   "text": "7. ____________",
-   "options": [],
-   "type": "completion",
-   "answer": "adaptation",
-   "ngNote": false,
-   "evidence": "Parncutt adds that this makes it very likely that motherese developed as an evolutionary adaptation, and that there is a large body of contemporary empirical evidence supporting the musical characteristics of motherese."
-  },
-  {
-   "acceptedAnswers": [
-    "before birth"
-   ],
-   "number": 8,
-   "text": "8. ____________",
-   "options": [],
-   "type": "completion",
-   "answer": "before birth",
-   "ngNote": false,
-   "evidence": "Gary McPherson, head of the University of Melbourne's School of Music, reiterates the importance of this prenatal association, saying that music is the very first form of intelligence to reveal itself - even before birth."
-  },
-  {
-   "number": 9,
-   "text": "9. ____________",
-   "options": [
-    {
-     "letter": "A",
-     "text": "emotional"
-    },
-    {
-     "letter": "B",
-     "text": "social cohesion"
-    },
-    {
-     "letter": "C",
-     "text": "sexual selection"
-    },
-    {
-     "letter": "D",
-     "text": "survival function"
-    },
-    {
-     "letter": "E",
-     "text": "aesthetic"
-    },
-    {
-     "letter": "F",
-     "text": "rhythmic"
-    },
-    {
-     "letter": "G",
-     "text": "prenatal"
-    },
-    {
-     "letter": "H",
-     "text": "universal"
-    },
-    {
-     "letter": "I",
-     "text": "communicative"
-    }
-   ],
-   "type": "completion",
-   "answer": "C",
-   "ngNote": false,
-   "evidence": "Some theories suggest music originated as a form of sexual selection, similar to a peacock's tail, used to attract mates."
-  },
-  {
-   "number": 10,
-   "text": "10. ____________",
-   "options": [
-    {
-     "letter": "A",
-     "text": "emotional"
-    },
-    {
-     "letter": "B",
-     "text": "social cohesion"
-    },
-    {
-     "letter": "C",
-     "text": "sexual selection"
-    },
-    {
-     "letter": "D",
-     "text": "survival function"
-    },
-    {
-     "letter": "E",
-     "text": "aesthetic"
-    },
-    {
-     "letter": "F",
-     "text": "rhythmic"
-    },
-    {
-     "letter": "G",
-     "text": "prenatal"
-    },
-    {
-     "letter": "H",
-     "text": "universal"
-    },
-    {
-     "letter": "I",
-     "text": "communicative"
-    }
-   ],
-   "type": "completion",
-   "answer": "B",
-   "ngNote": false,
-   "evidence": "Others propose it evolved to enhance social cohesion and cooperation within larger groups, or that it was a byproduct of other evolutionary adaptations with no specific survival purpose of its own."
-  },
-  {
-   "number": 11,
-   "text": "11. ____________",
-   "options": [
-    {
-     "letter": "A",
-     "text": "emotional"
-    },
-    {
-     "letter": "B",
-     "text": "social cohesion"
-    },
-    {
-     "letter": "C",
-     "text": "sexual selection"
-    },
-    {
-     "letter": "D",
-     "text": "survival function"
-    },
-    {
-     "letter": "E",
-     "text": "aesthetic"
-    },
-    {
-     "letter": "F",
-     "text": "rhythmic"
-    },
-    {
-     "letter": "G",
-     "text": "prenatal"
-    },
-    {
-     "letter": "H",
-     "text": "universal"
-    },
-    {
-     "letter": "I",
-     "text": "communicative"
-    }
-   ],
-   "type": "completion",
-   "answer": "A",
-   "ngNote": false,
-   "evidence": "It accounts for the deep emotional connection inherent in music by linking it to the primal bond between mother and child."
-  },
-  {
-   "number": 12,
-   "text": "12. ____________",
-   "options": [
-    {
-     "letter": "A",
-     "text": "emotional"
-    },
-    {
-     "letter": "B",
-     "text": "social cohesion"
-    },
-    {
-     "letter": "C",
-     "text": "sexual selection"
-    },
-    {
-     "letter": "D",
-     "text": "survival function"
-    },
-    {
-     "letter": "E",
-     "text": "aesthetic"
-    },
-    {
-     "letter": "F",
-     "text": "rhythmic"
-    },
-    {
-     "letter": "G",
-     "text": "prenatal"
-    },
-    {
-     "letter": "H",
-     "text": "universal"
-    },
-    {
-     "letter": "I",
-     "text": "communicative"
-    }
-   ],
-   "type": "completion",
-   "answer": "E",
-   "ngNote": false,
-   "evidence": "The playful, non-utilitarian nature of motherese also mirrors the aesthetic and seemingly non-functional aspects of music itself, addressing the question of why music exists beyond strict survival needs."
-  }
- ],
- "groups": [
-  {
-   "start": 1,
-   "end": 5,
-   "title": "Questions 1–5",
-   "questionType": "matching_headings",
-   "instructionSource": "source-pdf",
-   "instruction": "Reading Passage 2 has five paragraphs, A–E. Choose the correct heading for each paragraph from the list of headings below. Write the correct number, i–ix, in boxes 1–5 on your answer sheet."
-  },
-  {
-   "start": 6,
-   "end": 8,
-   "title": "Questions 6–8",
-   "questionType": "sentence_completion",
-   "instructionSource": "source-pdf",
-   "instruction": "Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
-   "summaryText": "Parncutt suggests that the growth of the human brain resulted in babies being born {{6}}.\nMotherese is considered a type of evolutionary {{7}}.\nAccording to Gary McPherson, musical intelligence is present even {{8}}.",
-   "renderMode": "numbered_tokens"
-  },
-  {
-   "start": 9,
-   "end": 12,
-   "title": "Questions 9–12",
-   "questionType": "summary_completion",
-   "instructionSource": "source-pdf",
-   "instruction": "Complete the notes using the list of words, A–I, below.",
-   "options": [
-    {
-     "letter": "A",
-     "text": "emotional"
-    },
-    {
-     "letter": "B",
-     "text": "social cohesion"
-    },
-    {
-     "letter": "C",
-     "text": "sexual selection"
-    },
-    {
-     "letter": "D",
-     "text": "survival function"
-    },
-    {
-     "letter": "E",
-     "text": "aesthetic"
-    },
-    {
-     "letter": "F",
-     "text": "rhythmic"
-    },
-    {
-     "letter": "G",
-     "text": "prenatal"
-    },
-    {
-     "letter": "H",
-     "text": "universal"
-    },
-    {
-     "letter": "I",
-     "text": "communicative"
-    }
-   ],
-   "summaryTitle": "Parncutt's Evaluation of Competing Theories",
-   "summaryTitleStyle": "center-bold",
-   "summaryText": "Parncutt created a grading system to assess different theories of music's origin based on universal aspects of music. Some competing theories propose that music functioned as a mechanism for {{9}}, or that it was useful for building {{10}} within communities. Parncutt's own theory, centred on motherese, received a high grade because it explains music's {{11}} connection and its presence across all cultures. It also aligns with music's {{12}} quality, which resembles the playful interaction between a mother and her infant.",
-   "renderMode": "numbered_tokens"
-  }
- ]
-} ];
+    "summaryText": "Parncutt created a grading system to assess different theories of music’s origin based on universal aspects of music. Some competing theories propose that music functioned as a mechanism for {{9}} , or that it was useful for building {{10}} within communities. Parncutt’s own theory, centred on motherese, received a high grade because it explains music’s {{11}} connection and its presence across all cultures. It also aligns with music’s {{12}} quality, which resembles the playful interaction between a mother and her infant."
+   }
+  ]
+ }
+];
+
 let current = null, timerId = null, seconds = 3600, undo = [], pendingTestId = null, selectedMinutes = null;
 let savedSelection = null;
 
@@ -1384,7 +1359,7 @@ function applyAnswerHighlights(){
   let html=$("#passage").innerHTML;
   // strip previous answer highlights (keep user marks)
   html=html.replace(/<span class="ans-hl"[^>]*>([\s\S]*?)<\/span>/g,'$1');
-  html=html.replace(/<span class="ans-hl-badge">[\d\s]+<\/span>/g,'');
+  html=html.replace(/<span class="ans-hl-badge"[^>]*>[\d\s]+<\/span>/g,'');
   html=html.replace(/<div class="ng-notes"[^>]*>[\s\S]*?<\/div>/g,'');
   const items=[];
   const ngList=[];
@@ -1471,8 +1446,9 @@ function applyAnswerHighlights(){
   groups.forEach(g=>{
     g.nums.sort((a,b)=>a-b);
     const matched=html.slice(g.idx,g.end);
-    const badges=g.nums.map(n=>`<span class="ans-hl-badge">${n}</span>`).join('');
-    const wrapped=`<span class="ans-hl" data-ans-q="${g.nums.join(',')}">${matched}</span>${badges}`;
+    const bad=g.nums.some(n=>!window.reviewData?.items?.[n]?.ok)?' data-bad="1"':'';
+    const badges=g.nums.map(n=>`<span class="ans-hl-badge"${bad}>${n}</span>`).join('');
+    const wrapped=`<span class="ans-hl" data-ans-q="${g.nums.join(',')}"${bad}>${matched}</span>${badges}`;
     html=html.slice(0,g.idx)+wrapped+html.slice(g.end);
   });
   if(ngList.length){
@@ -2029,7 +2005,7 @@ function showMenu() {
   // Always open BELOW the selected text. The menu is fixed to the viewport,
   // so page/pane scrolling cannot move it away from the selection.
   menu.style.left=Math.min(Math.max(8,r.left),Math.max(8,window.innerWidth-menu.offsetWidth-8))+"px";
-  menu.style.top=(r.bottom+38)+"px";
+  menu.style.top=(r.bottom+8)+"px";
 }
 
 document.addEventListener("selectionchange",()=>{
@@ -2192,7 +2168,7 @@ function initDashboard(){
 updateRecentCount();
 renderLibrary();
 show("#testView");
-chooseTestTime("pdf-origin-of-music");
+chooseTestTime("pdf-the-role-of-mothers-in-the-origins-of-music");
 </script>
 
 <!-- IELTS Learn With SKP: Help -->
@@ -2684,78 +2660,78 @@ body.dark .dnd-slot.filled{background:#0f3a3a;border-color:#2dd4bf}
 </style>
 <script>
 /* Optional 💡 explanations: key = question number. Fields: ans, question, explanation (Bengali), tip. Delete this whole block if there are none. */
-window.EXPLAIN_DATA={
+window.EXPLAIN_DATA = {
  "1": {
-  "ans": "H",
-  "question": "Paragraph A-এর সঠিক heading কোনটি?",
-  "explanation": "Paragraph A-তে Professor Richard Parncutt প্রথম ধারণাটি তুলে ধরেন: music এসেছে mother-এর ‘motherese’ থেকে। অর্থাৎ music-এর maternal source-এর প্রস্তাব। তাই সঠিক উত্তর H।",
-  "tip": "maternal = mother সম্পর্কিত"
+  "ans": "viii",
+  "question": "অনুচ্ছেদ A-এর সঠিক heading কোনটি?",
+  "explanation": "Parncutt একটি lecture-এ প্রস্তাব করেন যে music এসেছে 'motherese' থেকে। এরপর তিনি ব্যাখ্যা করেন, আগে জন্মানো দুর্বল শিশুদের জন্য মায়ের সাথে শক্ত বন্ধন দরকার ছিল। পুরো অনুচ্ছেদটি মাতৃসূত্রের প্রাথমিক প্রস্তাবটি তুলে ধরে, তাই viii।",
+  "tip": "পুরো অনুচ্ছেদের মূল ভাব নিন, একটি তথ্য নয়।"
  },
  "2": {
-  "ans": "E",
-  "question": "Paragraph B-এর সঠিক heading কোনটি?",
-  "explanation": "Paragraph B-তে দেখানো হয়েছে motherese শুনতে মজার হলেও এতে rhythm, melody আর code আছে। এটি এক sophisticated musical communication। তাই সঠিক উত্তর E।",
-  "tip": "complex and refined = sophisticated"
+  "ans": "v",
+  "question": "অনুচ্ছেদ B-এর সঠিক heading কোনটি?",
+  "explanation": "প্রথম দেখায় motherese মজার বা অর্থহীন মনে হতে পারে। কিন্তু এতে rhythm, melody, gesture ও নানা code আছে, যা মা ও শিশু বোঝে। অর্থাৎ এটি সংগীতধর্মী এক পরিশীলিত যোগাযোগ। তাই v।",
+  "tip": "প্রথম বাক্যেই মূল ভাব থাকে।"
  },
  "3": {
-  "ans": "B",
-  "question": "Paragraph C-এর সঠিক heading কোনটি?",
-  "explanation": "Paragraph C-তে fetus জন্মের আগেই mother-এর voice, heartbeat আর digestive sound শোনে। এগুলোই baby-র শোনা প্রথম sound। তাই সঠিক উত্তর B।",
-  "tip": "before birth = first sounds"
+  "ans": "ii",
+  "question": "অনুচ্ছেদ C-এর সঠিক heading কোনটি?",
+  "explanation": "জন্মের প্রায় চার মাস আগে থেকে fetus শুনতে শুরু করে। সে মায়ের কণ্ঠ, heartbeat ও হজমের শব্দ শোনে এবং জন্মের পর সেগুলো চিনতে পারে। অনুচ্ছেদটি শিশুর শোনা প্রথম শব্দ নিয়ে, তাই ii।",
+  "tip": "জন্মের আগের কথা মানে প্রথম শব্দ।"
  },
  "4": {
-  "ans": "F",
-  "question": "Paragraph D-এর সঠিক heading কোনটি?",
-  "explanation": "Paragraph D-তে নানা theory যাচাই করার জন্য Parncutt-এর grading system-এর কথা আছে। তাই সঠিক উত্তর F।",
-  "tip": "I ফাঁদ: cooperation একটি theory মাত্র"
+  "ans": "vi",
+  "question": "অনুচ্ছেদ D-এর সঠিক heading কোনটি?",
+  "explanation": "music-এর উৎস নিয়ে অনেক প্রতিদ্বন্দ্বী theory আছে। সেগুলো যাচাই করতে Parncutt একটি grading system তৈরি করেন এবং কোন কোন criteria-তে বিচার হবে তা ঠিক করেন। অর্থাৎ বিষয়টি মূল্যায়ন পদ্ধতি, তাই vi।",
+  "tip": "system শব্দটি খেয়াল করুন।"
  },
  "5": {
-  "ans": "A",
-  "question": "Paragraph E-এর সঠিক heading কোনটি?",
-  "explanation": "Paragraph E-তে motherese theory দিয়ে music-এর emotional, universal আর aesthetic বৈশিষ্ট্য ব্যাখ্যা করা হয়েছে। তাই সঠিক উত্তর A।",
-  "tip": "universal = সব culture-এ"
+  "ans": "i",
+  "question": "অনুচ্ছেদ E-এর সঠিক heading কোনটি?",
+  "explanation": "Parncutt-এর মতে motherese theory সবচেয়ে পূর্ণাঙ্গ ব্যাখ্যা দেয়। এটি music-এর আবেগ, সব culture-এ উপস্থিতি আর টিকে থাকার বাইরের নান্দনিক দিক বুঝিয়ে দেয়। অর্থাৎ music-এর প্রকৃতির সার্বিক ব্যাখ্যা, তাই i।",
+  "tip": "সব দিক একসাথে ব্যাখ্যা মানে universal explanation।"
  },
  "6": {
   "ans": "earlier",
-  "question": "Brain বড় হওয়ায় baby কখন জন্মাত?",
-  "explanation": "মানুষের brain size বাড়ার ফলে birth আগে হতে থাকে, তাই baby-রা earlier জন্মায়। তাই সঠিক উত্তর earlier।",
-  "tip": "born ___ = earlier births"
+  "question": "brain বড় হওয়ায় শিশুরা কেমন করে জন্মায়?",
+  "explanation": "theory অনুযায়ী, মানুষের brain-এর আকার বাড়ার ফলে শিশুদের জন্ম আগেভাগে হতে থাকে। ফলে তারা ছিল বেশি দুর্বল ও যত্ননির্ভর। being born-এর পরে তাই earlier বসবে।",
+  "tip": "বাক্যের ব্যাকরণ মিলিয়ে নিন।"
  },
  "7": {
   "ans": "adaptation",
-  "question": "Motherese কোন ধরনের evolutionary জিনিস?",
-  "explanation": "Parncutt-এর মতে motherese তৈরি হয়েছে evolutionary adaptation হিসেবে। তাই সঠিক উত্তর adaptation।",
-  "tip": "evolutionary-র পরের noun"
+  "question": "motherese কী ধরনের বিবর্তনগত বিষয়?",
+  "explanation": "শিশু আগে জন্মালে তার অবস্থা ও প্রয়োজন মাকে স্পষ্ট করে জানানো দরকার। Parncutt মনে করেন, তাই motherese খুব সম্ভবত বিবর্তনগত মানিয়ে নেওয়া হিসেবে গড়ে ওঠে। উত্তর adaptation।",
+  "tip": "evolutionary-র পরের noun নিন।"
  },
  "8": {
   "ans": "before birth",
-  "question": "McPherson-এর মতে musical intelligence কখন থেকেই থাকে?",
-  "explanation": "McPherson বলেন music হলো প্রথম intelligence, যা জন্মের আগেই প্রকাশ পায়। তাই সঠিক উত্তর before birth।",
-  "tip": "even ___ = before birth"
+  "question": "McPherson-এর মতে কখন থেকে musical intelligence থাকে?",
+  "explanation": "Gary McPherson জন্মের আগের অভিজ্ঞতার গুরুত্বে জোর দেন। তাঁর মতে music হলো সবার আগে প্রকাশ পাওয়া intelligence, এমনকি জন্মেরও আগে। তাই উত্তর before birth।",
+  "tip": "even-এর পরের অংশটি দেখুন।"
  },
  "9": {
   "ans": "C",
-  "question": "কিছু theory অনুযায়ী music কিসের mechanism?",
-  "explanation": "একটি theory বলে music ময়ূরের লেজের মতো mate আকর্ষণের উপায়, অর্থাৎ sexual selection। তাই সঠিক উত্তর C।",
-  "tip": "attract mates = sexual selection"
+  "question": "music কী হিসেবে কাজ করত?",
+  "explanation": "কিছু theory বলে, music তৈরি হয়েছিল সঙ্গী আকর্ষণের জন্য, অনেকটা peacock-এর লেজের মতো। এই প্রক্রিয়ার নাম sexual selection। তাই উত্তর C।",
+  "tip": "অনুচ্ছেদের উপমা থেকে ধারণা নিন।"
  },
  "10": {
   "ans": "B",
-  "question": "Community-তে music কী গড়তে সাহায্য করে?",
-  "explanation": "আরেকটি theory অনুযায়ী বড় group-এ social cohesion আর cooperation বাড়াতে music এসেছে। তাই সঠিক উত্তর B।",
-  "tip": "within communities = larger groups"
+  "question": "community-তে কী গড়তে সাহায্য করত?",
+  "explanation": "অন্য কিছু theory-তে বলা হয়, music বড় দলের ভেতরে ঐক্য ও সহযোগিতা বাড়াতে বিবর্তিত হয়েছে। community-র ভেতরে গড়ে ওঠা এই ঐক্য হলো social cohesion। তাই B।",
+  "tip": "communities মানে দলীয় বন্ধন।"
  },
  "11": {
   "ans": "A",
-  "question": "Parncutt-এর theory music-এর কোন connection ব্যাখ্যা করে?",
-  "explanation": "Mother আর child-এর বন্ধনের মাধ্যমে theory-টি music-এর emotional connection ব্যাখ্যা করে। তাই সঠিক উত্তর A।",
-  "tip": "connection-এর আগের adjective"
+  "question": "motherese তত্ত্ব কোন সংযোগ ব্যাখ্যা করে?",
+  "explanation": "motherese theory music-এর গভীর আবেগের ব্যাখ্যা দেয় মা ও শিশুর আদিম বন্ধনের সাথে যুক্ত করে। তাই music-এর কোন ধরনের সংযোগ, সেখানে emotional বসবে, অর্থাৎ A।",
+  "tip": "connection-এর আগের বিশেষণটি খুঁজুন।"
  },
  "12": {
   "ans": "E",
-  "question": "Motherese-এর playful ভাব music-এর কোন quality-র সাথে মেলে?",
-  "explanation": "Motherese-এর playful, non-utilitarian স্বভাব music-এর aesthetic দিকের প্রতিফলন। তাই সঠিক উত্তর E।",
-  "tip": "aligns with = mirrors"
+  "question": "music-এর কোন গুণের সাথে মেলে?",
+  "explanation": "motherese খেলাচ্ছলে করা হয়, এর সরাসরি কোনো কাজের উদ্দেশ্য নেই বলে মনে হয়। music-এর নান্দনিক দিকটিও এমন। তাই গুণটি aesthetic, অর্থাৎ E।",
+  "tip": "an-এর পরে স্বরধ্বনি দিয়ে শুরু শব্দ বসে।"
  }
 };
 </script>
