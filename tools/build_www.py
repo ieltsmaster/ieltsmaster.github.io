@@ -271,6 +271,11 @@ for _f in ('art.js','skin.js','sections.js','extras.js'):
         _c=open('www/'+_f,encoding='utf-8').read()
         assert '</script' not in _c.lower(),_f
         html=html[:_m.start()]+'<script>'+_c+'</script>'+html[_m.end():]
+# baked new design: static markup of #app captured after the skin ran (tools/bake.py); NOBAKE=1 disables
+if os.path.exists('designs/baked-app.html') and not os.environ.get('NOBAKE'):
+    _o=html.index('<div class="app" id="app">')+len('<div class="app" id="app">');_e=html.index('<div id="viewer"')
+    _end=html.rindex('</div>',_o,_e)
+    html=html[:_o]+open('designs/baked-app.html',encoding='utf-8').read()+html[_end:]
 # boot cover: nothing but the logo is visible until the new skin has been applied (no old/base design flash)
 BOOT='<div id="imboot" style="position:fixed;inset:0;z-index:2147483646;background:#FFF8F2;display:flex;align-items:center;justify-content:center"><img src="icons/logo-mark.png" alt="" style="width:84px;height:84px;object-fit:contain"></div>'
 BOOTJS='<script>(function(){var t0=Date.now();function done(){var b=document.getElementById("imboot");if(b)b.remove()}function chk(){if(document.getElementById("skhero")||Date.now()-t0>6000)return done();setTimeout(chk,40)}chk()})()</script>'
