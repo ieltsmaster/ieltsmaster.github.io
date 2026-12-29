@@ -349,3 +349,5 @@ window.LDATES in app.js (n 401–484 -> "Mon YYYY"), matched by part topics agai
 
 ## Dec 29 – Baked design
 www/index.html now ships the FINAL new-design markup of #app (designs/baked-app.html, captured by tools/bake.py after the skin ran), so first paint is the new design; overlay scripts remain but are idempotent no-ops on baked DOM. **After ANY change to designs/*, skin.js, sections.js, extras.js, art.js: run `python3 tools/bake.py` (not build_www.py alone; NOBAKE=1 disables).** Old blue base kept only in designs/plan-v1 as source. Backup branch: backup-before-rebuild. sw v201.
+
+## Dec 29 – agent.js ensure(): CSS injected independent of #s-agent (bake had frozen an empty #s-agent so agent CSS was never added). sw v202.

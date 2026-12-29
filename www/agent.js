@@ -96,8 +96,8 @@ var I={menu:ic('<path d="M4 7h16M4 12h16M4 17h12"/>'),pen:ic('<path d="M11 4H4a2
  bot:ic('<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>')};
 
 function ensure(){
+  if(!document.getElementById('agcss')){var st=document.createElement('style');st.id='agcss';st.textContent=CSS;document.head.appendChild(st)}
   if($('#s-agent'))return;
-  var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
   var sec=document.createElement('section');sec.className='scr';sec.id='s-agent';sec.hidden=true;
   var nav=$('nav');nav.parentNode.insertBefore(sec,nav);
 }
