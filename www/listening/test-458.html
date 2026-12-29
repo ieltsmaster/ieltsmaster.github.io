@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>IELTS Listening – IELTS Vol 1 Academic Listening Test 7</title>
+<style>
+:root{--primary:#2563eb;--success:#16a34a;--success-bg:#dcfce7;--danger:#dc2626;--danger-bg:#fee2e2;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-300:#cbd5e1;--gray-500:#64748b;--gray-700:#334155;--gray-900:#0f172a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#fff;color:var(--gray-900);line-height:1.45;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;padding:8px 12px;height:48px}
+.exit-btn{background:var(--gray-100);border:none;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--gray-700);cursor:pointer}
+.clear-top-btn{background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;color:#be123c;cursor:pointer;margin-left:6px}
+.timer{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+.timer .dot{width:8px;height:8px;background:#22c55e;border-radius:50%}
+.audio-bar{background:#f0f7ff;border-bottom:1px solid #dbeafe;padding:8px 12px;position:sticky;top:48px;z-index:90}
+.audio-row{display:flex;align-items:center;gap:8px}
+.part-label{font-weight:600;font-size:14px;white-space:nowrap}
+.play-btn{width:34px;height:34px;border-radius:50%;border:none;background:var(--primary);color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.time-display{font-size:12px;color:var(--gray-500);min-width:72px;white-space:nowrap}
+.progress-wrap{flex:1;height:5px;background:#bfdbfe;border-radius:3px;position:relative;cursor:pointer;min-width:40px}
+.progress-fill{height:100%;background:var(--primary);border-radius:3px;width:0%}
+.speed-btn{background:var(--gray-100);border:none;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600;cursor:pointer}
+.audio-load-row{margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.audio-load-row label{font-size:12px;color:var(--primary);font-weight:600;cursor:pointer;background:#eff6ff;padding:4px 10px;border-radius:6px;border:1px solid #bfdbfe}
+.audio-status{font-size:11px;color:var(--gray-500)}
+.split-wrap{display:flex;flex-direction:column;height:calc(100vh - 160px)}
+.split-top{overflow-y:auto;background:#fafafa;border-bottom:2px solid var(--gray-200);padding:12px 16px;font-size:13px;line-height:1.55;color:var(--gray-700);max-height:38vh;min-height:80px}
+.split-handle{height:14px;background:var(--gray-100);cursor:ns-resize;display:flex;align-items:center;justify-content:center;border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);user-select:none;flex-shrink:0}
+.split-handle::before{content:'';width:40px;height:4px;background:var(--gray-300);border-radius:2px}
+.split-bottom{flex:1;overflow-y:auto;padding:12px 16px 120px}
+.transcript-line{margin-bottom:5px;cursor:pointer;border-radius:4px;padding:4px 6px}
+.transcript-line:hover{background:#f1f5f9}
+.transcript-line.active-line{background:#dbeafe;outline:1px solid #93c5fd}
+.transcript-line.has-answer{background:#f0fdf4;border-left:3px solid #16a34a;padding:6px 8px;margin:6px 0}
+.answer-evidence{background:#bbf7d0;color:#14532d;border-radius:3px;padding:1px 2px}
+.answer-evidence strong{font-weight:800;text-decoration:underline}
+.q-evidence-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:10px;background:#16a34a;color:#fff;font-size:11px;font-weight:700;vertical-align:middle}
+.main{max-width:680px;margin:0 auto;padding:16px 16px 130px}
+.section-title{font-size:16px;font-weight:700;margin-bottom:4px}
+.section-meta{font-size:13px;color:var(--gray-500);margin-bottom:10px}
+.practice-badge{background:#eff6ff;color:var(--primary);font-size:11px;font-weight:600;padding:2px 8px;border-radius:12px}
+.instructions{font-size:14px;color:var(--gray-700);margin-bottom:14px;line-height:1.5}
+.instructions strong{color:var(--gray-900)}
+.notes-card{background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.notes-card .heading{font-weight:700;font-size:15px;margin-bottom:12px}
+.notes-card .subheading{font-weight:600;font-size:14px;margin:14px 0 8px;color:var(--gray-700)}
+.note-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:10px 0;font-size:14.5px;line-height:1.6}
+.q-box{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 5px;background:var(--gray-900);color:#fff;font-size:12px;font-weight:700;border-radius:4px;margin:0 3px}
+.blank{display:inline-block;border:1.5px solid var(--gray-300);border-radius:6px;padding:5px 10px;min-width:110px;max-width:170px;font-size:14px;outline:none;background:#fff}
+.blank:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.blank.correct{border-color:var(--success);background:var(--success-bg);color:#166534;font-weight:600}
+.blank.incorrect{border-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.correct-tag{display:inline-block;font-size:12px;color:var(--success);font-weight:600;margin-left:6px}
+.map-wrap{margin:12px 0;text-align:center}
+.map-wrap img{max-width:100%;height:auto;border:1px solid var(--gray-200);border-radius:8px}
+.map-q-row{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+.map-q-row .label{font-size:14px;min-width:90px}
+.letter-opts{display:flex;gap:6px;flex-wrap:wrap}
+.letter-btn{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--gray-300);background:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.letter-btn.selected{background:var(--primary);color:#fff;border-color:var(--primary)}
+.letter-btn.correct{background:var(--success);color:#fff;border-color:var(--success)}
+.letter-btn.wrong{background:var(--danger);color:#fff;border-color:var(--danger)}
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fff;border-top:1px solid var(--gray-200);padding:8px 10px 10px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.bottom-inner{display:flex;align-items:center;gap:6px;max-width:720px;margin:0 auto}
+.nav-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--gray-200);background:#fff;font-size:15px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.nav-btn:disabled{opacity:.3}
+.q-numbers{display:flex;flex-wrap:nowrap;gap:3px;flex:1;overflow-x:auto;padding:2px 0;-webkit-overflow-scrolling:touch}
+.q-num-btn{width:26px;height:26px;border-radius:6px;flex-shrink:0;border:1px solid var(--gray-200);background:#fff;font-size:10px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-700)}
+.q-num-btn.answered{background:var(--gray-700);color:#fff;border-color:var(--gray-700)}
+.q-num-btn.correct{background:var(--success);color:#fff;border-color:var(--success)}
+.q-num-btn.wrong{background:var(--danger);color:#fff;border-color:var(--danger)}
+.q-num-btn.current{outline:2px solid var(--primary);outline-offset:1px}
+.submit-btn{background:#16a34a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.results-page{display:none;max-width:680px;margin:0 auto;padding:22px 16px 40px;color:#111827}
+.results-page.show{display:block}
+.report-heading{font-size:20px;font-weight:750;padding:0 2px 16px;border-bottom:1px solid #e5e7eb;margin-bottom:18px}
+.report-summary{display:grid;grid-template-columns:174px 1fr;gap:18px;align-items:center;margin-bottom:22px}
+.band-circle{width:150px;height:150px;border-radius:50%;border:8px solid #e2e8f0;border-right-color:#2563eb;border-top-color:#2563eb;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#111827;margin:0}
+.band-circle small{font-size:13px;font-weight:500;color:#64748b}
+.report-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.report-pill{background:#eff6ff;color:#1d4ed8;border-radius:18px;padding:7px 13px;font-size:13px;font-weight:650}
+.report-pill.exam{background:#f1f5f9;color:#475569}
+.results-title{text-align:left;font-size:25px;font-weight:800;margin-bottom:7px}
+.results-sub{text-align:left;font-size:15px;color:#64748b;line-height:1.45;margin:0}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 22px;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;background:#fff}
+.stat-card{background:#fff;border-right:1px solid #e5e7eb;padding:17px 18px;text-align:left}
+.stat-card:last-child{border-right:0}
+.stat-card .val{font-size:25px;font-weight:800;color:#111827}
+.stat-card .lbl{font-size:14px;color:#64748b;margin-top:2px}
+.answer-review-title{font-size:22px;font-weight:800;margin:26px 0 12px}
+.results-actions-mid{display:flex;gap:10px;margin:0 0 16px}
+.results-actions-mid button{flex:1;padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:none}
+.btn-details{background:var(--primary);color:#fff}
+.btn-exit{background:var(--gray-100);color:var(--gray-700)}
+.btn-result{background:#0f172a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.review-tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding:6px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:17px}
+.review-tab{flex:1;white-space:nowrap;padding:12px 14px;border-radius:12px;border:0;font-size:14px;font-weight:700;background:transparent;color:#475569;cursor:pointer}
+.review-tab.active{background:#111827;color:#fff}
+.answer-item{background:#fff;border:1px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:8px}
+.answer-item.wrong-item{border-color:#fecaca;background:#fff5f5}
+.answer-item.skip-item{border-color:#fde68a;background:#fffbeb}
+.answer-item .q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.answer-item .num{font-weight:700;font-size:14px}
+.badge-correct{background:var(--success-bg);color:#166534;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.badge-wrong{background:var(--danger-bg);color:#991b1b;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.badge-skip{background:#fef3c7;color:#92400e;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.ans-row{display:flex;gap:8px;flex-wrap:wrap}
+.ans-box{flex:1;min-width:120px;background:var(--gray-50);border-radius:8px;padding:8px 10px}
+.ans-box .lbl{font-size:10px;color:var(--gray-500);text-transform:uppercase;font-weight:600;margin-bottom:2px}
+.ans-box .val{font-size:14px;font-weight:500}
+.ans-box.correct-ans{background:var(--success-bg)}
+.ans-box.wrong-ans{background:var(--danger-bg)}
+.review-banner{display:none;background:#fef3c7;color:#92400e;text-align:center;padding:8px;font-size:13px;font-weight:600;position:sticky;top:0;z-index:95}
+.review-banner.show{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.hidden{display:none!important}
+.part-panel{display:none}
+.part-panel.active{display:block}
+::highlight(learner-yellow){background-color:#fde047;color:inherit}
+.selection-menu{position:fixed;z-index:9999;display:flex;align-items:stretch;gap:0;padding:5px;background:#050505;border:1px solid #111;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.selection-menu.hidden{display:none!important}
+.selection-menu button{border:0;border-radius:5px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer;background:#050505;color:#fff}
+.selection-divider{width:1px;background:#737373;margin:3px 4px}
+.markable{user-select:text;-webkit-user-select:text}
+.no-hl{user-select:none;-webkit-user-select:none}
+@media(max-width:520px){.report-summary{grid-template-columns:118px 1fr;gap:12px}.band-circle{width:112px;height:112px;border-width:7px;font-size:29px}.results-title{font-size:21px}}
+.match-row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}.match-label{font-size:14px;min-width:100px}
+.drop-zone{border:1.5px dashed var(--gray-300);border-radius:8px;padding:8px 12px;min-width:150px;min-height:38px;font-size:13.5px;color:var(--gray-500);display:flex;align-items:center;gap:6px;cursor:pointer;background:#fafafa}
+.drop-zone.active-target{outline:2px solid var(--primary);background:#eff6ff}.drop-zone.has-value{border-style:solid;border-color:var(--primary);background:#eff6ff;color:var(--gray-900);font-weight:500}
+.drop-zone.correct{border-color:var(--success);background:var(--success-bg);color:#166534}.drop-zone.incorrect{border-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.options-pool{margin-top:14px;background:var(--gray-50);border-radius:12px;padding:12px;border:1px solid var(--gray-200)}.options-pool .hint{font-size:12px;color:var(--gray-500);margin-bottom:8px}
+.opt-chip{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--gray-200);border-radius:8px;padding:10px 14px;margin:5px 0;font-size:14px;cursor:grab;user-select:none;-webkit-user-select:none}
+.opt-chip:hover{border-color:var(--primary);background:#eff6ff}.opt-chip.picked{background:#dbeafe;border-color:var(--primary)}.opt-chip.used{opacity:.35;pointer-events:none}
+.ftable{width:100%;border-collapse:collapse;font-size:14px}.ftable th,.ftable td{border:1px solid #e2e8f0;padding:7px 8px;text-align:left;vertical-align:top}.ftable th{background:#f1f5f9;font-size:13px}.ftable .blank{min-width:64px!important;width:84px;font-size:14px;padding:5px 7px}.ftable .q-box{margin:0 3px}/* MCQ */
+.mcq-block { margin-bottom: 22px; }
+.mcq-q { font-size: 14.5px; font-weight: 500; margin-bottom: 10px; display: flex; gap: 8px; align-items: flex-start; }
+.mcq-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; margin: 4px 0; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.mcq-option:hover { background: var(--gray-50); }
+.mcq-option .letter {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--gray-300);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: var(--gray-500); flex-shrink: 0;
+}
+.mcq-option.selected .letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+.mcq-option.correct-opt { background: var(--success-bg); border-color: #86efac; }
+.mcq-option.correct-opt .letter { background: var(--success); border-color: var(--success); color: #fff; }
+.mcq-option.wrong-opt { background: var(--danger-bg); border-color: #fca5a5; }
+.mcq-option.wrong-opt .letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+.mcq-option .text { font-size: 14px; }
+.multi-block { margin-bottom: 24px; }
+.multi-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; margin: 4px 0; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.multi-option:hover { background: var(--gray-50); }
+.multi-option .check {
+  width: 22px; height: 22px; border-radius: 5px; border: 2px solid var(--gray-300);
+  display: flex; align-items: center; justify-content: center; font-size: 12px;
+  flex-shrink: 0; color: transparent;
+}
+.multi-option.selected .check { background: var(--primary); border-color: var(--primary); color: #fff; }
+.multi-option.correct-opt { background: var(--success-bg); border-color: #86efac; }
+.multi-option.correct-opt .check { background: var(--success); border-color: var(--success); color: #fff; }
+.multi-option.wrong-opt { background: var(--danger-bg); border-color: #fca5a5; }
+.multi-option.wrong-opt .check { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+.audio-load-row label{display:none!important}#audioStatus{font-weight:700}
+#mkStartAudio{display:none;margin:6px auto;background:#2563EB;color:#fff;border:0;border-radius:12px;padding:10px 20px;font-size:15px;font-weight:700}
+body.exam .audio-row{display:none!important}body.exam .audio-load-row{justify-content:center}
+#stOv{position:fixed;inset:0;z-index:2000;background:#F4F7FB;overflow:auto;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#0F172A}
+#stOv .w{max-width:560px;margin:0 auto;padding:22px 16px 40px}
+#stOv .top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+#stOv .top button{border:0;background:#fff;border-radius:12px;padding:9px 13px;font-weight:700;box-shadow:0 1px 4px rgba(15,23,42,.1);cursor:pointer}
+#stOv h1{font-size:23px;margin:4px 0 2px}#stOv .sub{color:#64748B;font-size:14px;margin-bottom:16px}
+#stOv .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 6px rgba(15,23,42,.08);margin-bottom:14px}
+#stOv label.l{display:block;font-size:13px;font-weight:700;color:#475569;margin-bottom:6px}
+#stOv input.nm{width:100%;box-sizing:border-box;border:1.5px solid #CBD5E1;border-radius:12px;padding:12px 14px;font-size:16px}
+#stOv input.nm:focus{outline:none;border-color:#2563EB}
+#stOv .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#stOv .mode{border:2px solid #E2E8F0;border-radius:14px;padding:12px;cursor:pointer;background:#fff;text-align:left}
+#stOv .mode b{display:block;font-size:15px;margin-bottom:3px}#stOv .mode span{font-size:12.5px;color:#64748B;line-height:1.4;display:block}
+#stOv .mode.on{border-color:#2563EB;background:#EFF6FF}
+#stOv .qt{display:flex;gap:10px;padding:9px 0;border-top:1px solid #EEF2F7;font-size:14px}#stOv .qt:first-of-type{border-top:0}
+#stOv .qt i{font-style:normal;font-weight:800;color:#2563EB;min-width:84px}
+#stOv .go{width:100%;border:0;border-radius:14px;background:#2563EB;color:#fff;font-size:17px;font-weight:800;padding:15px;cursor:pointer}
+#stOv .note{font-size:12.5px;color:#64748B;margin:8px 2px 0;text-align:center}
+@media(min-width:900px){#stOv .w{zoom:1.25}}
+
+/*BLANKFIX*/.note-line{display:block!important;font-size:18px;line-height:2.25!important}.q-box{display:inline-flex!important;align-items:center;justify-content:center;background:#fff!important;color:#111!important;border:1.8px solid #111!important;border-radius:8px;min-width:1.75em;height:1.55em;padding:0 .35em;font-size:.82em!important;font-weight:800;line-height:1;margin:0 .35em 0 0;vertical-align:middle;box-sizing:border-box}.note-line .q-box::after,.ftable .q-box::after,.mcq-q .q-box::after,.lgrid .q-box::after,.match-label .q-box::after{content:"."}.blank,.ftable .blank,.note-line .blank{width:7.5em!important;min-width:7.5em!important;max-width:7.5em!important;height:1.9em!important;font-size:1em!important;font-weight:700;box-sizing:border-box;vertical-align:middle;padding:2px 8px;margin:0 .2em;border:1.5px solid #98a2b3;border-radius:5px;background:#fff;overflow:hidden;white-space:nowrap}</style>
+</head>
+<body>
+<div id="stOv"><div class="w">
+ <div class="top"><button type="button" onclick="exitToApp()">← Back</button></div>
+ <h1>IELTS Listening · Test 458</h1><div class="sub">40 questions · 4 parts · about 30 minutes of audio</div>
+ <div class="card"><label class="l" for="stName">Your name</label><input class="nm" id="stName" type="text" placeholder="Enter your name" autocomplete="name"></div>
+ <div class="card"><label class="l">Choose a mode</label><div class="modes">
+  <button type="button" class="mode on" id="mdP" onclick="pickMode('practice')"><b>🎧 Practice mode</b><span>No time limit. Audio player on top: play, pause, speed and click the bar to jump.</span></button>
+  <button type="button" class="mode" id="mdE" onclick="pickMode('exam')"><b>📝 Exam mode</b><span>32 minutes. Audio plays once, no pause or seek. Submits automatically when time ends.</span></button></div></div>
+ <div class="card"><label class="l">Question types in this test</label><div id="stTypes"></div></div>
+ <button type="button" class="go" onclick="beginTest()">Start</button>
+ <div class="note">Use headphones in a quiet place. Your answers are saved in My Results after you submit.</div>
+</div></div>
+<div class="review-banner" id="reviewBanner">Detailed Report · Green sentences = answers · Click line to play audio</div>
+<div class="topbar" id="topbar">
+  <div style="display:flex;align-items:center">
+    <button class="exit-btn" onclick="if(confirm('Exit test? Your answers will be lost.'))exitToApp()">← Exit</button>
+    <button class="clear-top-btn" id="clearBtn" onclick="clearAttempt()">Clear</button>
+  </div>
+  <div class="timer"><span class="dot"></span> <span id="timerText">60:00</span></div>
+  <div style="width:60px"></div>
+</div>
+<div class="audio-bar" id="audioBar">
+  <div class="audio-row">
+    <span class="part-label" id="audioPartLabel">Part 1:</span>
+    <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+    <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+    <div class="progress-wrap" id="progressWrap" onclick="seekAudio(event)"><div class="progress-fill" id="progressFill"></div></div>
+    <button class="speed-btn" id="speedBtn" onclick="cycleSpeed()">1x</button>
+  </div>
+  <div class="audio-load-row" id="audioLoadRow">
+    <label>📁 Load Audio File<input type="file" accept="audio/*,.mp3" id="audioFileInput" style="display:none" onchange="loadAudioFile(this)"></label>
+    <span class="audio-status" id="audioStatus">Loading audio…</span>
+  </div>
+  <button id="mkStartAudio" type="button">▶ Start audio</button><audio id="audio" preload="auto"></audio>
+</div>
+
+<div id="testArea">
+<div class="main" id="testMain">
+
+<div class="part-panel active" id="part1">
+<div class="section-title markable" style="margin-top:18px">Questions 1–10</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Complete the table below.<br>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</div><div class="notes-card markable"><div class="note-line">Rented Properties: Information About a House</div><div class="note-line">Available date: <span class="q-box">1</span><input class="blank" data-q="1" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">Prices:</div><div class="note-line">• Rent: $ <span class="q-box">2</span><input class="blank" data-q="2" type="text" autocomplete="off" spellcheck="false"> per month</div><div class="note-line">• Deposit: $1500</div><div class="note-line">• <span class="q-box">3</span><input class="blank" data-q="3" type="text" autocomplete="off" spellcheck="false"> : $15</div><div class="note-line">Facilities:</div><div class="note-line">• 3 bedrooms and 2 bathrooms</div><div class="note-line">• A remodelled <span class="q-box">4</span><input class="blank" data-q="4" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">• No <span class="q-box">5</span><input class="blank" data-q="5" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">• A <span class="q-box">6</span><input class="blank" data-q="6" type="text" autocomplete="off" spellcheck="false"> with a work area</div><div class="note-line">Utilities</div><div class="note-line">• The landlord will provide a landscaping service, but the tenants must <span class="q-box">7</span><input class="blank" data-q="7" type="text" autocomplete="off" spellcheck="false"> the grass</div><div class="note-line">• The tenants should pay $15 for rubbish and <span class="q-box">8</span><input class="blank" data-q="8" type="text" autocomplete="off" spellcheck="false"> service.</div><div class="note-line">• The tenants should pay for electricity, water and gas bills.</div><div class="note-line">Other information</div><div class="note-line">• There is no central air conditioning, but there is a <span class="q-box">9</span><input class="blank" data-q="9" type="text" autocomplete="off" spellcheck="false"> conditioning unit.</div><div class="note-line">• Name of landlord: Sam <span class="q-box">10</span><input class="blank" data-q="10" type="text" autocomplete="off" spellcheck="false"></div></div>
+</div>
+
+<div class="part-panel" id="part2">
+<div class="section-title markable" style="margin-top:18px">Questions 11–16</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Choose the correct letter, A, B or C.</div><div class="mcq-block markable" data-q="11"><div class="mcq-q"><span class="q-box">11</span> When does the riding in the park open?</div><label class="mcq-option" onclick="selectMCQ(this,11,'A')"><span class="letter">A</span><span class="text">9.00 am</span></label><label class="mcq-option" onclick="selectMCQ(this,11,'B')"><span class="letter">B</span><span class="text">9.30 am</span></label><label class="mcq-option" onclick="selectMCQ(this,11,'C')"><span class="letter">C</span><span class="text">10.00 am</span></label></div><div class="mcq-block markable" data-q="12"><div class="mcq-q"><span class="q-box">12</span> How much does a Family Fast Line Track ticket cost if you book online?</div><label class="mcq-option" onclick="selectMCQ(this,12,'A')"><span class="letter">A</span><span class="text">£78</span></label><label class="mcq-option" onclick="selectMCQ(this,12,'B')"><span class="letter">B</span><span class="text">£95</span></label><label class="mcq-option" onclick="selectMCQ(this,12,'C')"><span class="letter">C</span><span class="text">£113</span></label></div><div class="mcq-block markable" data-q="13"><div class="mcq-q"><span class="q-box">13</span> What is suggested when you plan to go to the lake in the park?</div><label class="mcq-option" onclick="selectMCQ(this,13,'A')"><span class="letter">A</span><span class="text">take a camera</span></label><label class="mcq-option" onclick="selectMCQ(this,13,'B')"><span class="letter">B</span><span class="text">go there in summer</span></label><label class="mcq-option" onclick="selectMCQ(this,13,'C')"><span class="letter">C</span><span class="text">take waterproof clothes</span></label></div><div class="mcq-block markable" data-q="14"><div class="mcq-q"><span class="q-box">14</span> What is special about the rollercoaster bike?</div><label class="mcq-option" onclick="selectMCQ(this,14,'A')"><span class="letter">A</span><span class="text">it uses special materials</span></label><label class="mcq-option" onclick="selectMCQ(this,14,'B')"><span class="letter">B</span><span class="text">it is the most exciting activity</span></label><label class="mcq-option" onclick="selectMCQ(this,14,'C')"><span class="letter">C</span><span class="text">it is designed for families</span></label></div><div class="mcq-block markable" data-q="15"><div class="mcq-q"><span class="q-box">15</span> What should they bring to the resort?</div><label class="mcq-option" onclick="selectMCQ(this,15,'A')"><span class="letter">A</span><span class="text">food for the picnic</span></label><label class="mcq-option" onclick="selectMCQ(this,15,'B')"><span class="letter">B</span><span class="text">cameras</span></label><label class="mcq-option" onclick="selectMCQ(this,15,'C')"><span class="letter">C</span><span class="text">bottled water</span></label></div><div class="mcq-block markable" data-q="16"><div class="mcq-q"><span class="q-box">16</span> What activity is recommended toward the end of a day trip?</div><label class="mcq-option" onclick="selectMCQ(this,16,'A')"><span class="letter">A</span><span class="text">watching fireworks</span></label><label class="mcq-option" onclick="selectMCQ(this,16,'B')"><span class="letter">B</span><span class="text">going fishing</span></label><label class="mcq-option" onclick="selectMCQ(this,16,'C')"><span class="letter">C</span><span class="text">joining the circus</span></label></div><div class="section-title markable" style="margin-top:18px">Questions 17–20</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">What comment is made about each of the following activities?<br>Choose <strong>FOUR</strong> answers from the box and write the correct letter, <strong>A-G</strong>.</div><div class="match-block markable" data-block="m1"><div class="options-pool"><div class="hint">Tap an option first, then tap a blank below — or drag an option into a blank</div><div class="opt-chip" data-val="A" draggable="true" onclick="pickChip(this,'A')">A. doesn&#x27;t have a long wait</div><div class="opt-chip" data-val="B" draggable="true" onclick="pickChip(this,'B')">B. is suitable for all families</div><div class="opt-chip" data-val="C" draggable="true" onclick="pickChip(this,'C')">C. is suitable for children</div><div class="opt-chip" data-val="D" draggable="true" onclick="pickChip(this,'D')">D. is suitable for young adults</div><div class="opt-chip" data-val="E" draggable="true" onclick="pickChip(this,'E')">E. is based on a real story</div><div class="opt-chip" data-val="F" draggable="true" onclick="pickChip(this,'F')">F. is the most frightening one</div><div class="opt-chip" data-val="G" draggable="true" onclick="pickChip(this,'G')">G. has a surprising ending</div></div><div class="match-area"><div class="match-row markable"><span class="match-label"><span class="q-box">17</span> Cowboy Show</span><div class="drop-zone" data-q="17" onclick="selectDrop(17)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">18</span> Driving School Ride</span><div class="drop-zone" data-q="18" onclick="selectDrop(18)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">19</span> Rollercoaster Jumping</span><div class="drop-zone" data-q="19" onclick="selectDrop(19)">Drop answer here</div></div><div class="match-row markable"><span class="match-label"><span class="q-box">20</span> Magic Show</span><div class="drop-zone" data-q="20" onclick="selectDrop(20)">Drop answer here</div></div></div></div>
+</div>
+
+<div class="part-panel" id="part3">
+<div class="section-title markable" style="margin-top:18px">Questions 21–22</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Choose <strong>TWO</strong> letters, <strong>A-E</strong>.</div><div class="multi-block markable" data-group="21-22" data-cap="2" data-n="2"><div class="mcq-q"><span class="q-box">21</span><span class="q-box">22</span><div class="mq-t">Which TWO aspects should people just graduating from secondary schools emphasise?</div></div><label class="multi-option" onclick="toggleMulti(this,'21-22','A')"><span class="check">✓</span><span class="text">A. degree of motivation</span></label><label class="multi-option" onclick="toggleMulti(this,'21-22','B')"><span class="check">✓</span><span class="text">B. practical experience</span></label><label class="multi-option" onclick="toggleMulti(this,'21-22','C')"><span class="check">✓</span><span class="text">C. eagerness to learn</span></label><label class="multi-option" onclick="toggleMulti(this,'21-22','D')"><span class="check">✓</span><span class="text">D. educational qualifications</span></label><label class="multi-option" onclick="toggleMulti(this,'21-22','E')"><span class="check">✓</span><span class="text">E. other areas of interests outside work</span></label></div><div class="section-title markable" style="margin-top:18px">Questions 23–24</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Choose <strong>TWO</strong> letters, <strong>A-E</strong>.</div><div class="multi-block markable" data-group="23-24" data-cap="2" data-n="2"><div class="mcq-q"><span class="q-box">23</span><span class="q-box">24</span><div class="mq-t">Which TWO of the following are mentioned about women returned to work after raising children?</div></div><label class="multi-option" onclick="toggleMulti(this,'23-24','A')"><span class="check">✓</span><span class="text">A. they have limited working time</span></label><label class="multi-option" onclick="toggleMulti(this,'23-24','B')"><span class="check">✓</span><span class="text">B. they are more expensive to retrain</span></label><label class="multi-option" onclick="toggleMulti(this,'23-24','C')"><span class="check">✓</span><span class="text">C. they are very mature</span></label><label class="multi-option" onclick="toggleMulti(this,'23-24','D')"><span class="check">✓</span><span class="text">D. they lack confidence</span></label><label class="multi-option" onclick="toggleMulti(this,'23-24','E')"><span class="check">✓</span><span class="text">E. they have difficulty in re-adjusting to work</span></label></div><div class="section-title markable" style="margin-top:18px">Questions 25–26</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Choose <strong>TWO</strong> letters, <strong>A-E</strong>.</div><div class="multi-block markable" data-group="25-26" data-cap="2" data-n="2"><div class="mcq-q"><span class="q-box">25</span><span class="q-box">26</span><div class="mq-t">Which TWO types of people do employers always avoid hiring?</div></div><label class="multi-option" onclick="toggleMulti(this,'25-26','A')"><span class="check">✓</span><span class="text">A. people who have worked for a rival company</span></label><label class="multi-option" onclick="toggleMulti(this,'25-26','B')"><span class="check">✓</span><span class="text">B. people who have worked for their previous company for a long time</span></label><label class="multi-option" onclick="toggleMulti(this,'25-26','C')"><span class="check">✓</span><span class="text">C. people who were sacked by a previous company</span></label><label class="multi-option" onclick="toggleMulti(this,'25-26','D')"><span class="check">✓</span><span class="text">D. people who have been unemployed for a long time</span></label><label class="multi-option" onclick="toggleMulti(this,'25-26','E')"><span class="check">✓</span><span class="text">E. people who quit their job because it was unsuitable</span></label></div><div class="section-title markable" style="margin-top:18px">Questions 27–29</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Choose <strong>THREE</strong> letters, <strong>A-G</strong>.</div><div class="multi-block markable" data-group="27-29" data-cap="3" data-n="3"><div class="mcq-q"><span class="q-box">27</span><span class="q-box">28</span><span class="q-box">29</span><div class="mq-t">Which THREE factors are mentioned as reasons why people avoid hiring retrenched workers?</div></div><label class="multi-option" onclick="toggleMulti(this,'27-29','A')"><span class="check">✓</span><span class="text">A. lack of experience relevant to new industries</span></label><label class="multi-option" onclick="toggleMulti(this,'27-29','B')"><span class="check">✓</span><span class="text">B. higher costs of employment</span></label><label class="multi-option" onclick="toggleMulti(this,'27-29','C')"><span class="check">✓</span><span class="text">C. comparatively old age</span></label><label class="multi-option" onclick="toggleMulti(this,'27-29','D')"><span class="check">✓</span><span class="text">D. lack of work experience</span></label><label class="multi-option" onclick="toggleMulti(this,'27-29','E')"><span class="check">✓</span><span class="text">E. the difficulty of retraining</span></label><label class="multi-option" onclick="toggleMulti(this,'27-29','F')"><span class="check">✓</span><span class="text">F. the reputation of the previous company</span></label><label class="multi-option" onclick="toggleMulti(this,'27-29','G')"><span class="check">✓</span><span class="text">G. previous skills which are useless</span></label></div><div class="section-title markable" style="margin-top:18px">Questions 30–30</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Complete the notes below.<br>Write <strong>ONE WORD ONLY</strong> for the answer.</div><div class="notes-card markable"><div class="note-line">Reasons for rejection during the application process</div><div class="note-line">• Unsuitable experience and skills</div><div class="note-line">• Applicants’ inappropriate <span class="q-box">30</span><input class="blank" data-q="30" type="text" autocomplete="off" spellcheck="false">  and appearance</div><div class="note-line">• Poor social skills</div></div>
+</div>
+
+<div class="part-panel" id="part4">
+<div class="section-title markable" style="margin-top:18px">Questions 31–37</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Complete the notes below.<br>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</div><div class="notes-card markable"><div class="note-line">Organic Farming</div><div class="note-line">Advantages</div><div class="note-line">• Organic farming is <span class="q-box">31</span><input class="blank" data-q="31" type="text" autocomplete="off" spellcheck="false"></div><div class="note-line">• It can boost the <span class="q-box">32</span><input class="blank" data-q="32" type="text" autocomplete="off" spellcheck="false">  of organic food products</div><div class="note-line">• It can save necessary <span class="q-box">33</span><input class="blank" data-q="33" type="text" autocomplete="off" spellcheck="false">  for producing pesticides and fertilisers</div><div class="note-line">Comparison with traditional farming</div><div class="note-line">• <span class="q-box">34</span><input class="blank" data-q="34" type="text" autocomplete="off" spellcheck="false">  , which double in number, may attack organic vegetables.</div><div class="note-line">• Production of organic vegetables such as tomatoes and <span class="q-box">35</span><input class="blank" data-q="35" type="text" autocomplete="off" spellcheck="false">  is 40% lower.</div><div class="note-line">• Winter weed production is <span class="q-box">36</span><input class="blank" data-q="36" type="text" autocomplete="off" spellcheck="false">  lower than it used to be.</div><div class="note-line">• Production of organic products for animals including organic <span class="q-box">37</span><input class="blank" data-q="37" type="text" autocomplete="off" spellcheck="false">  keeps the same.</div></div><div class="section-title markable" style="margin-top:18px">Questions 38–40</div><div class="section-meta"><span class="practice-badge">Practice this section only</span></div><div class="instructions markable">Choose the correct letter, A, B or C.</div><div class="mcq-block markable" data-q="38"><div class="mcq-q"><span class="q-box">38</span> What happened to organic farming in India?</div><label class="mcq-option" onclick="selectMCQ(this,38,'A')"><span class="letter">A</span><span class="text">Yields increased.</span></label><label class="mcq-option" onclick="selectMCQ(this,38,'B')"><span class="letter">B</span><span class="text">Farmers were reluctant to accept it.</span></label><label class="mcq-option" onclick="selectMCQ(this,38,'C')"><span class="letter">C</span><span class="text">Farmers could apply it successfully by following instructions.</span></label></div><div class="mcq-block markable" data-q="39"><div class="mcq-q"><span class="q-box">39</span> The conclusion in the international organic farming review focuses on</div><label class="mcq-option" onclick="selectMCQ(this,39,'A')"><span class="letter">A</span><span class="text">whether people are interested in organic farming.</span></label><label class="mcq-option" onclick="selectMCQ(this,39,'B')"><span class="letter">B</span><span class="text">comparing different methods of organic farming in different countries.</span></label><label class="mcq-option" onclick="selectMCQ(this,39,'C')"><span class="letter">C</span><span class="text">whether organic farming is beneficial to wildlife.</span></label></div><div class="mcq-block markable" data-q="40"><div class="mcq-q"><span class="q-box">40</span> According to the speaker, what is the main advantage of organic farming?</div><label class="mcq-option" onclick="selectMCQ(this,40,'A')"><span class="letter">A</span><span class="text">It depends on consumers.</span></label><label class="mcq-option" onclick="selectMCQ(this,40,'B')"><span class="letter">B</span><span class="text">It can produce food of more nutritional value.</span></label><label class="mcq-option" onclick="selectMCQ(this,40,'C')"><span class="letter">C</span><span class="text">It can protect the environment.</span></label></div>
+</div>
+
+</div></div>
+
+<div class="bottom-bar" id="bottomBar">
+  <div class="bottom-inner">
+    <button class="nav-btn" id="prevBtn" onclick="changePart(-1)">←</button>
+    <button class="nav-btn" id="nextBtn" onclick="changePart(1)">→</button>
+    <div class="q-numbers" id="qNumbers"></div>
+    <button class="submit-btn" id="submitBtn" onclick="submitTest()">Submit ✈</button>
+    <button class="btn-result hidden" id="resultBtn" onclick="backToResults()">Result</button>
+  </div>
+</div>
+
+<div class="results-page" id="resultsPage">
+  <div class="report-heading">IELTS Vol 1 Academic Listening Test 7 · Listening Report</div>
+  <div class="report-summary">
+    <div><div class="band-circle"><span id="bandVal">0.0</span><small>Band score</small></div></div>
+    <div>
+      <div class="report-pills"><span class="report-pill">Listening</span><span class="report-pill exam">Full test</span></div>
+      <div class="results-title">Test complete</div>
+      <div class="results-sub" id="resultsSub">Review your answers below.</div>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="val" id="statCorrect">0 / 40</div><div class="lbl">Correct</div></div>
+    <div class="stat-card"><div class="val" id="statAccuracy">0%</div><div class="lbl">Accuracy</div></div>
+    <div class="stat-card"><div class="val" id="statTime">0 min</div><div class="lbl">Time</div></div>
+  </div>
+  <div class="answer-review-title">Answer review</div>
+  <div class="results-actions-mid">
+    <button class="btn-details" onclick="showDetailedReport()">Detailed Report</button>
+    <button class="btn-exit" onclick="exitToApp()">⌂ Listening Home</button>
+  </div>
+  <div class="review-tabs">
+    <button class="review-tab active" onclick="filterReview('all',this)">All 40</button>
+    <button class="review-tab" onclick="filterReview('correct',this)">Correct <span id="tabCorrect">0</span></button>
+    <button class="review-tab" onclick="filterReview('wrong',this)">Wrong <span id="tabWrong">0</span></button>
+    <button class="review-tab" onclick="filterReview('skip',this)">Skipped <span id="tabSkip">0</span></button>
+  </div>
+  <div id="answerList"></div>
+</div>
+
+<div id="selectionMenu" class="selection-menu hidden">
+  <button id="hlBtn" type="button">Highlight</button>
+  <div class="selection-divider"></div>
+  <button id="rmBtn" type="button">Remove</button>
+</div>
+
+<script>
+const ANSWERS={
+  1:["5th of May", "5th May", "5 of May", "5 May", "May 5", "May 5th"],
+  2:["1700"],
+  3:["credit check", "credit cheque"],
+  4:["kitchen"],
+  5:["dishwasher"],
+  6:["garage"],
+  7:["water"],
+  8:["recycling"],
+  9:["window"],
+  10:["Dressler"],
+  11:["C"],
+  12:["B"],
+  13:["B"],
+  14:["A"],
+  15:["A"],
+  16:["A"],
+  17:["A"],
+  18:["C"],
+  19:["F"],
+  20:["G"],
+  "21-22":["A", "C"],
+  "23-24":["C", "E"],
+  "25-26":["C", "E"],
+  "27-29":["A", "C", "E"],
+  30:["clothes"],
+  31:["sustainable"],
+  32:["sales"],
+  33:["energy"],
+  34:["insects"],
+  35:["potatoes"],
+  36:["10%", "10 percent"],
+  37:["grass"],
+  38:["A"],
+  39:["C"],
+  40:["A"]
+};
+const TRANSCRIPTS = {"1": [{"t": 0, "html": "Part 1"}, {"t": 3.0, "html": "Part 1."}, {"t": 4.2, "html": "You will hear a student calling a landlord to rent a house."}, {"t": 8.8, "html": "First, you have some time to look at questions 1 to 6."}, {"t": 13.4, "html": "Now listen carefully and answer questions 1 to 6."}, {"t": 16.9, "html": "<span class='spk'>LANDLORD:</span> Hello."}, {"t": 18.1, "html": "<span class='spk'>STUDENT:</span> Oh, hello."}, {"t": 19.3, "html": "I wanted to inquire about the house you're going to let out."}, {"t": 23.9, "html": "Is it still available?"}, {"t": 25.4, "html": "<span class='spk'>LANDLORD:</span> Yes."}, {"t": 26.6, "html": "May I ask where you heard about it?"}, {"t": 29.7, "html": "Was it in an advert?"}, {"t": 31.6, "html": "<span class='spk'>STUDENT:</span> Right, it was."}, {"t": 33.2, "html": "<span class='spk'>LANDLORD:</span> Okay."}, {"t": 34.4, "html": "What do you want to know?"}, {"t": 36.7, "html": "<span class='spk'>STUDENT:</span> Well, I'm going to share the house with two friends."}, {"t": 40.9, "html": "We've been staying on campus, but we're going to graduate, so we need to find a house as soon as possible."}, {"t": 49.0, "html": "Anyway, could you tell me the exact date when you can move in?"}, {"t": 54.0, "html": "<span class='spk'>LANDLORD:</span> Well, the contract with my current tenant is due next week on May the third, and I need a day to clean and check the things in the house. <span class='answer-evidence'>So I think the house will be ready on the <strong>5th of May</strong>.</span> <span class='q-evidence-tag'>Q1</span> Is that okay?"}, {"t": 72.1, "html": "<span class='spk'>STUDENT:</span> Yes, that will be fine."}, {"t": 74.4, "html": "And what we're most concerned about is the rent."}, {"t": 77.8, "html": "We'd like something around $500 a month for each of us."}, {"t": 82.1, "html": "But we could go up to $600 if we have to."}, {"t": 86.3, "html": "But we can't go beyond that."}, {"t": 88.6, "html": "<span class='spk'>LANDLORD:</span> You are lucky. <span class='answer-evidence'>The rent will be $1,700 in total, which is within your budget.</span> <span class='q-evidence-tag'>Q2</span> You'll need to pay monthly to me by cash or credit card."}, {"t": 99.8, "html": "I don't mind."}, {"t": 101.0, "html": "And you'll have to pay me $1,500 as a deposit before you move in."}, {"t": 106.4, "html": "The deposit is as insurance in case you break something."}, {"t": 110.2, "html": "<span class='spk'>STUDENT:</span> Okay, that's reasonable."}, {"t": 111.7, "html": "<span class='spk'>LANDLORD:</span> Oh, I nearly forgot. <span class='answer-evidence'>One important thing is that you'll be required to provide a <strong>credit check</strong> to guarantee your ability to pay the rent every month. This will charge you $15.</span> <span class='q-evidence-tag'>Q3</span>"}, {"t": 124.8, "html": "<span class='spk'>STUDENT:</span> No problem."}, {"t": 126.0, "html": "How about the facilities?"}, {"t": 127.6, "html": "<span class='spk'>LANDLORD:</span> First, there are three bedrooms combined with two bathrooms. <span class='answer-evidence'>Then there is a shared <strong>kitchen</strong> which was refurbished several months ago.</span> <span class='q-evidence-tag'>Q4</span> By the way, do you cook yourselves?"}, {"t": 139.1, "html": "<span class='spk'>STUDENT:</span> Yeah."}, {"t": 140.3, "html": "We like cooking."}, {"t": 141.5, "html": "Do we have to buy our own cookers?"}, {"t": 144.6, "html": "<span class='spk'>LANDLORD:</span> <span class='answer-evidence'>Basic facilities for cooking are available, but if you want a <strong>dishwasher</strong>. I'm sorry. It needs to be added later.</span> <span class='q-evidence-tag'>Q5</span>"}, {"t": 153.0, "html": "<span class='spk'>STUDENT:</span> I think the basic facilities are enough for us."}, {"t": 156.9, "html": "Is there any place we can park?"}, {"t": 159.6, "html": "As one of my friends has a private car."}, {"t": 163.0, "html": "<span class='spk'>LANDLORD:</span> <span class='answer-evidence'>Yes, there is a <strong>garage</strong> which not only provides space for your car, but also has a special section where you can do some of your work.</span> <span class='q-evidence-tag'>Q6</span> It's very quiet for you to concentrate."}, {"t": 176.9, "html": "<span class='spk'>STUDENT:</span> It sounds so special."}, {"t": 178.8, "html": "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."}, {"t": 186.1, "html": "Now listen and answer questions 7 to 10."}, {"t": 189.2, "html": "<span class='spk'>LANDLORD:</span> There are some other utilities I have to tell you."}, {"t": 193.4, "html": "There is a garden in front of the house in which you will find some interesting plants and beautiful flowers."}, {"t": 201.1, "html": "<span class='spk'>STUDENT:</span> Do we have to take care of these plants and flowers?"}, {"t": 205.7, "html": "<span class='spk'>LANDLORD:</span> Well, you don't have to worry about that."}, {"t": 209.2, "html": "There will be a professional gardener to do the landscaping in the garden regularly. <span class='answer-evidence'>But you do need to help <strong>water</strong> the grass once a week.</span> <span class='q-evidence-tag'>Q7</span> Is this a problem for you?"}, {"t": 221.9, "html": "<span class='spk'>STUDENT:</span> Of course not."}, {"t": 223.4, "html": "We'd like to do that."}, {"t": 225.3, "html": "<span class='spk'>LANDLORD:</span> <span class='answer-evidence'>Another thing is, in this district, every household is arranged with a cleaner responsible for cleaning up the rubbish and <strong>recycling</strong>. </span><span class='answer-evidence'>But this service will cost you $15 every month.</span> <span class='q-evidence-tag'>Q8</span>"}, {"t": 237.6, "html": "<span class='spk'>STUDENT:</span> What other bills do we have to pay?"}, {"t": 241.1, "html": "<span class='spk'>LANDLORD:</span> Bills for electricity, water and gas will also be covered by yourselves."}, {"t": 246.1, "html": "<span class='spk'>STUDENT:</span> Okay."}, {"t": 247.3, "html": "One more question."}, {"t": 248.5, "html": "Is air conditioning available in the house?"}, {"t": 251.2, "html": "<span class='spk'>LANDLORD:</span> If you mean central air conditioning, I'm afraid there isn't at the moment. <span class='answer-evidence'>But each room has a conditioning unit which is installed on the <strong>window</strong>.</span> <span class='q-evidence-tag'>Q9</span>"}, {"t": 262.0, "html": "<span class='spk'>STUDENT:</span> That will be fine."}, {"t": 263.9, "html": "Anyway, I think it's a good place to live in."}, {"t": 267.7, "html": "Can we go and see the house, please?"}, {"t": 270.8, "html": "<span class='spk'>LANDLORD:</span> Yes, of course."}, {"t": 272.4, "html": "<span class='spk'>STUDENT:</span> May I have your name and phone number?"}, {"t": 275.8, "html": "<span class='spk'>LANDLORD:</span> Yes. <span class='answer-evidence'>I'm Sam <strong>Dressler</strong>. That's S-A-M D-R-E-S-S-L-E-R.</span> <span class='q-evidence-tag'>Q10</span>"}, {"t": 279.3, "html": "<span class='spk'>STUDENT:</span> Okay, Sam Dressler."}, {"t": 280.8, "html": "I've got that down."}, {"t": 282.4, "html": "<span class='spk'>LANDLORD:</span> And my phone number is 6753-4571."}, {"t": 285.0, "html": "<span class='spk'>STUDENT:</span> Thank you very much."}, {"t": 287.0, "html": "I'll contact you after discussing it with my two friends."}, {"t": 290.8, "html": "<span class='spk'>LANDLORD:</span> No problem."}, {"t": 292.0, "html": "Bye."}, {"t": 293.2, "html": "<span class='spk'>STUDENT:</span> Bye."}, {"t": 294.4, "html": "That is the end of part one."}, {"t": 297.1, "html": "You now have one minute to check your answers to part one."}], "2": [{"t": 0, "html": "Part 2"}, {"t": 3.0, "html": "Part 2."}, {"t": 4.2, "html": "You will hear an introduction to a theme park in Fun City."}, {"t": 8.8, "html": "First, you have some time to look at questions 11 to 16."}, {"t": 13.4, "html": "Now listen carefully and answer questions 11 to 16."}, {"t": 16.9, "html": "Welcome to our radio programme, Travel With Me."}, {"t": 20.0, "html": "Today, I'll recommend you a fantastic place."}, {"t": 22.7, "html": "It's the theme park in Fun City."}, {"t": 25.4, "html": "It has been awarded the most popular tourist attraction in the city."}, {"t": 30.0, "html": "So just follow me to find something interesting there."}, {"t": 33.4, "html": "The park opens at 9.30 every morning."}, {"t": 36.1, "html": "For the first activity, I definitely advise you shouldn't miss the riding in the park. <span class='answer-evidence'>The actual riding begins at 10 a.m., but I suggest you arrive a little earlier before the opening time.</span> <span class='q-evidence-tag'>Q11</span> Otherwise, there might be a long wait."}, {"t": 52.3, "html": "And how much you may ask, does an entrance ticket cost?"}, {"t": 56.5, "html": "Well, there are two types of tickets."}, {"t": 59.2, "html": "Basic Ticket and Family Fast Line Track Ticket."}, {"t": 62.3, "html": "You can either buy a ticket at the ticket office near the main entrance to the park or reserve from the official website in advance."}, {"t": 71.9, "html": "The latter is preferable as it always offers a discount."}, {"t": 75.7, "html": "For example, the original price for a basic ticket is £89."}, {"t": 80.0, "html": "But if you buy it online, it only costs £78. <span class='answer-evidence'>For the Family Fast Line Track ticket, you only have to pay £95 on the Internet instead of its original price £113.</span> <span class='q-evidence-tag'>Q12</span>"}, {"t": 92.7, "html": "Visiting the lake in the park is also a good choice."}, {"t": 96.9, "html": "There is a new refreshment room beside the lake and the latest thing it was only finished last month is the splash ride."}, {"t": 105.7, "html": "It is a new area and pretty exciting."}, {"t": 108.8, "html": "Forget about wearing waterproofs because you'll still get wet and don't take cameras either. <span class='answer-evidence'>As a result, I strongly advise that the best time to visit the lake is in the hottest season, in case you catch a cold.</span> <span class='q-evidence-tag'>Q13</span> Another activity you'll find exciting is riding the roller coaster bike."}, {"t": 128.4, "html": "I suggest families with children go for a try, as it's always favored by them. <span class='answer-evidence'>This roller coaster bike is different from the normal one in that it's made of wood, so it's lighter.</span> <span class='q-evidence-tag'>Q14</span> The person who designed it has won a special prize for innovation."}, {"t": 146.5, "html": "For those who are not interested in these exciting activities, there is a resort for you."}, {"t": 152.7, "html": "You can sit there talking, relaxing or taking photos. <span class='answer-evidence'>Please remember this section is for a picnic, so you have to prepare your own snacks.</span> <span class='q-evidence-tag'>Q15</span> But don't worry about drinks since free bottled water is available there."}, {"t": 167.3, "html": "Oh, one more thing is, it's better to take a picnic blanket to sit on."}, {"t": 173.0, "html": "After the picnic, if there is some time left, you can take part in some other interesting activities you like, such as watching the circus or going fishing. <span class='answer-evidence'>At the end of the one-day trip, there is a special event for you, the firework display.</span> <span class='q-evidence-tag'>Q16</span> You'll enjoy a spectacular show in the sky."}, {"t": 193.8, "html": "Everyone is cheering."}, {"t": 195.0, "html": "I think it's a must for you with a perfect ending of the day."}, {"t": 200.4, "html": "Before you hear the rest of the talk, you have some time to look at questions 17 to 20."}, {"t": 207.7, "html": "Now listen and answer questions 17 to 20."}, {"t": 210.8, "html": "Okay."}, {"t": 212.0, "html": "That was something about the most basic information."}, {"t": 215.1, "html": "And now here's some more practical information about four popular activities on the brochure of the theme park."}, {"t": 222.0, "html": "Because some people want to know whether they're worth trying."}, {"t": 225.8, "html": "Well, let's first look at the Cowboy show."}, {"t": 228.9, "html": "It's a dance show by a group of boys wearing cowboy boots and hats."}, {"t": 234.3, "html": "What they perform tells the stories of cowboys life. <span class='answer-evidence'>Rest assured that you don't need to queue for hours to get in.</span> <span class='q-evidence-tag'>Q17</span> So please come and enjoy it."}, {"t": 245.4, "html": "Then there is the driving school ride."}, {"t": 248.1, "html": "In this activity, you can try a variety of vehicles."}, {"t": 252.0, "html": "But please note that this one is only for those below 1.2 meters."}, {"t": 257.0, "html": "The staff will measure your height at the entrance. <span class='answer-evidence'>Parents can just have a rest on the chair and watch their kids playing.</span> <span class='q-evidence-tag'>Q18</span> You don't have to be worried about safety as everyone is guided by a coach throughout the process."}, {"t": 273.1, "html": "<span class='answer-evidence'>As to roller coaster jumping, it is the scariest activity as you will experience the vertical dropping.</span> <span class='q-evidence-tag'>Q19</span> So it might be a good choice for those who like extreme sports."}, {"t": 285.1, "html": "Of course, children are not allowed to join in."}, {"t": 288.5, "html": "The last one is the magic show."}, {"t": 291.2, "html": "I'm sure you'll be attracted by the charm of the magician."}, {"t": 295.4, "html": "You can hear the audience burst into applause throughout the show. <span class='answer-evidence'>Please promise me don't leave early, because just as horror stories won't tell you until the end, there is something unexpected waiting for you.</span> <span class='q-evidence-tag'>Q20</span> I'm sure you won't regret it."}, {"t": 311.6, "html": "Okay."}, {"t": 312.8, "html": "That's all I want to recommend to you today."}, {"t": 316.3, "html": "If you want to know about more fascinating tourist attractions."}, {"t": 320.1, "html": "Please wait for our program next week."}, {"t": 322.8, "html": "Bye."}, {"t": 324.0, "html": "That is the end of part two."}, {"t": 326.7, "html": "You now have 30 seconds to check your answers to part two."}], "3": [{"t": 0, "html": "Part 3"}, {"t": 3.0, "html": "Part 3."}, {"t": 4.2, "html": "You will hear a student discussing the job market and employer's hiring strategies with her tutor."}, {"t": 10.4, "html": "First, you have some time to look at questions 21 to 26."}, {"t": 15.0, "html": "Now listen carefully and answer questions 21 to 26."}, {"t": 18.4, "html": "<span class='spk'>TUTOR:</span> For today's session, we're going to look at the job market and employer's hiring strategies."}, {"t": 24.6, "html": "It mainly takes great people to generate and execute efficient strategies and ideas."}, {"t": 29.6, "html": "In fact, a company's growth is strongly supported by its human resources."}, {"t": 34.2, "html": "Therefore, we'll look at the determining factors for recruitment, the traits of a successful applicant, and the possible reasons for rejection."}, {"t": 42.3, "html": "First, let's take a look at the job market for students who have just graduated from secondary schools."}, {"t": 49.2, "html": "<span class='spk'>STUDENT:</span> So what should they focus on when applying for a job?"}, {"t": 53.8, "html": "Is education the most important factor in recruitment?"}, {"t": 56.9, "html": "<span class='spk'>TUTOR:</span> Well, actually, the degree is not that important."}, {"t": 60.4, "html": "It's not the only factor that personnel managers take into consideration."}, {"t": 64.6, "html": "Some employees with years of work experience still have a competitive edge over fresh graduates with a higher educational degree."}, {"t": 72.3, "html": "However, with neither an impressive educational background nor practical experience, secondary school graduates should stress that they have great enthusiasm for work."}, {"t": 80.7, "html": "Employees who are interested in their job often work hard and are willing to take more responsibilities."}, {"t": 87.3, "html": "<span class='spk'>STUDENT:</span> What else should they highlight during a job interview?"}, {"t": 91.1, "html": "<span class='spk'>TUTOR:</span> <span class='answer-evidence'>Well, it is wise for them to demonstrate that they possess valuable characteristics such as curiosity, willingness to learn new stuff and good interpersonal skills.</span> <span class='q-evidence-tag'>Q21</span>  <span class='q-evidence-tag'>Q22</span>Companies favor applicants who are easygoing and fit in quickly."}, {"t": 105.4, "html": "<span class='spk'>STUDENT:</span> Right."}, {"t": 106.6, "html": "But I guess things get harder for women to reenter the workforce and reconnect after raising children at home."}, {"t": 113.9, "html": "<span class='spk'>TUTOR:</span> Absolutely."}, {"t": 115.1, "html": "After taking an extended absence from work, women with young children have to strike a good balance between work and family."}, {"t": 123.1, "html": "Changes have to be made within the family to ensure they have sufficient working hours."}, {"t": 128.9, "html": "Apart from that, they are working with totally new colleagues in an unfamiliar workplace."}, {"t": 134.3, "html": "After even two or three years of absence, they face challenges of rusty or obsolete skills. <span class='answer-evidence'>Even though they are quite confident in themselves, they often find it hard to adapt to these changes.</span> <span class='q-evidence-tag'>Q23</span>  <span class='q-evidence-tag'>Q24</span>But on the other hand, many employers find these mature women valuable assets in the workplace."}, {"t": 153.9, "html": "They are excellent role models for younger employees as being quite motivated and with strong work ethic."}, {"t": 160.4, "html": "<span class='spk'>STUDENT:</span> Indeed, employers not only need qualified, but also flexible and well-trained employees."}, {"t": 165.4, "html": "Given the experience, perspectives and stability, these women are offered unique opportunities in today's workplace."}, {"t": 171.2, "html": "<span class='spk'>TUTOR:</span> Yes, exactly."}, {"t": 172.4, "html": "<span class='spk'>STUDENT:</span> So what kind of people do companies generally find unwelcoming?"}, {"t": 176.6, "html": "Will they consider candidates from a rival company?"}, {"t": 179.7, "html": "<span class='spk'>TUTOR:</span> Well, actually, hiring employees from a competing firm is not a taboo."}, {"t": 184.7, "html": "Highly skilled workers are always welcomed, no matter where they're from."}, {"t": 189.0, "html": "What concerns employers the most is how they left the previous company that they had worked for years."}, {"t": 195.9, "html": "If they have been fired, they must have done something wrong during the previous job."}, {"t": 201.6, "html": "<span class='spk'>STUDENT:</span> What about people who remain unemployed for a considerable period of time?"}, {"t": 206.6, "html": "<span class='spk'>TUTOR:</span> Well, this type of employee isn't at the bottom of the employment list."}, {"t": 212.0, "html": "The reason why they remain unemployed is the key. <span class='answer-evidence'>Most companies cast doubts on applicants who left the job simply because they didn't like the working hours or the work assigned.</span> <span class='q-evidence-tag'>Q25</span>  <span class='q-evidence-tag'>Q26</span>"}, {"t": 224.7, "html": "Before you hear the rest of the discussion, you have some time to look at questions 27 to 30."}, {"t": 232.0, "html": "Now listen and answer questions 27 to 30."}, {"t": 235.1, "html": "<span class='spk'>TUTOR:</span> Have you read any articles about worker retrenchment?"}, {"t": 238.6, "html": "<span class='spk'>STUDENT:</span> Yes."}, {"t": 239.8, "html": "Worker retrenchment on a massive scale is sometimes introduced as one of the short term measures to resuscitate the industry through the reduction of overhead costs."}, {"t": 249.8, "html": "Workers are also laid off as companies restructure and reform."}, {"t": 253.6, "html": "But what happens to these retrenched workers afterwards?"}, {"t": 256.7, "html": "Is it easy for them to find another job?"}, {"t": 260.2, "html": "<span class='spk'>TUTOR:</span> Well, generally companies are reluctant to hire them."}, {"t": 263.6, "html": "<span class='spk'>STUDENT:</span> Why is that?"}, {"t": 265.2, "html": "They must have plenty of work experience in the previous industry."}, {"t": 269.4, "html": "Isn't that a strength for them in the job market?"}, {"t": 273.2, "html": "<span class='spk'>TUTOR:</span> <span class='answer-evidence'>Actually, new industries are eager to hire experienced workers. But retrenched workers know nothing about other industries. And it also costs employers more to retrain them.</span> <span class='q-evidence-tag'>Q27</span>  <span class='q-evidence-tag'>Q28</span> <span class='q-evidence-tag'>Q29</span>They need training courses to acquire relevant skills and qualifications for a new career."}, {"t": 289.8, "html": "<span class='spk'>STUDENT:</span> Our government is providing public training programs to help them identify their current skills and acquire new skills to improve their career options."}, {"t": 299.0, "html": "Isn't that right?"}, {"t": 300.2, "html": "<span class='spk'>TUTOR:</span> Yes."}, {"t": 301.4, "html": "But retrenched workers are generally too old."}, {"t": 304.1, "html": "They are less motivated and energized at work."}, {"t": 307.2, "html": "Companies thus prefer younger employees to them."}, {"t": 309.9, "html": "They are also reluctant to adjust and are unwilling to be retrained."}, {"t": 314.5, "html": "<span class='spk'>STUDENT:</span> Do retrenched workers from companies with big names have an advantage over other job applicants?"}, {"t": 320.6, "html": "<span class='spk'>TUTOR:</span> No."}, {"t": 321.8, "html": "Employers today value skills more than where they're previously from."}, {"t": 325.7, "html": "<span class='spk'>STUDENT:</span> Right."}, {"t": 326.9, "html": "So what are the most common factors of rejection during application?"}, {"t": 331.1, "html": "<span class='spk'>TUTOR:</span> Applicants are rejected mainly for three reasons."}, {"t": 334.2, "html": "First, they have experience and skills that are irrelevant to the industry."}, {"t": 338.8, "html": "Even experienced workers may receive rejection letters. <span class='answer-evidence'>Wearing appropriate <strong>clothes</strong> and how they look during an interview are key to a successful interview.</span> <span class='q-evidence-tag'>Q30</span> No matter how good their presentation skills are, a shirt with stains or informal clothes like a pair of jeans only means the applicants aren't taking the interview seriously."}, {"t": 359.2, "html": "<span class='spk'>STUDENT:</span> Yes, during an interview, formal dress is key to a good start and will inevitably affect how people evaluate you later."}, {"t": 367.6, "html": "What's the third factor?"}, {"t": 369.2, "html": "Let me guess."}, {"t": 370.4, "html": "Is it interpersonal skills?"}, {"t": 371.9, "html": "<span class='spk'>TUTOR:</span> Yes."}, {"t": 373.1, "html": "Companies are eager to hire people who can work well with others and fit in quickly."}, {"t": 379.3, "html": "It's difficult to work in an environment full of conflicts."}, {"t": 383.1, "html": "Therefore, people who don't get along well with others are often rejected."}, {"t": 387.7, "html": "<span class='spk'>STUDENT:</span> I see."}, {"t": 388.9, "html": "That is the end of part three."}, {"t": 391.6, "html": "You now have 30 seconds to check your answers to part three."}], "4": [{"t": 0, "html": "Part 4"}, {"t": 3.0, "html": "Part 4."}, {"t": 4.2, "html": "You will hear part of a lecture on organic farming."}, {"t": 8.0, "html": "First, you have some time to look at questions 31 to 40."}, {"t": 12.7, "html": "Now listen carefully and answer questions 31 to 40."}, {"t": 16.1, "html": "Hi, everyone."}, {"t": 17.3, "html": "What I'm going to talk about today is organic farming."}, {"t": 21.2, "html": "Let's first look at what organic farming is."}, {"t": 24.2, "html": "It can be defined as one or more systems of production which don't use synthetic fertilizers, manmade pesticides, herbicides, antibiotics or livestock feed additives to grow crops and raise animals."}, {"t": 35.8, "html": "Virtually all organic farmers prefer to use renewable resources and recycling to give what conventional farmers might consider a waste back to the soil of Mother Nature. <span class='answer-evidence'>From this we can see organic farming is a <strong>sustainable</strong> production system, which is one of its advantages.</span> <span class='q-evidence-tag'>Q31</span> Organic farmers use numerous techniques to promote the quality of life of plants and animals within existing ecosystems and minimize pollution that occurs with all conventional farming practices. <span class='answer-evidence'>Another benefit is that with the increasing consumer demand for a healthier, more nutritionally balanced product, the <strong>sales</strong> of organically produced food are promoted.</span> <span class='q-evidence-tag'>Q32</span> According to the research, it has become the fastest growing sector of agriculture and has shown an annual increase of at least 20% during the last six years."}, {"t": 84.6, "html": "What's more, both chemical fertilizers and synthetic pesticides consume nonrenewable resources such as oil and coal. <span class='answer-evidence'>But the development of organic farming can lower the demand for these fertilizers and pesticides, so it is conducive to the conservation of essential <strong>energy</strong>.</span> <span class='q-evidence-tag'>Q33</span> At the same time, it also can reduce industrial pollution caused by the production of these chemical substances."}, {"t": 107.7, "html": "Organic farming differs greatly from the traditional one in a number of ways."}, {"t": 112.7, "html": "Let's discuss it from the perspective of agricultural biodiversity firstly."}, {"t": 116.6, "html": "For instance, earthworms are an important indicator of soil fertility."}, {"t": 120.4, "html": "Studies have shown that the density and species number of earthworms in organically managed soils are three times as high as those in conventional fields. <span class='answer-evidence'>Moreover, the biodiversity in organic farming can also be reflected in the number of <strong>insects</strong>, which is twice as many as those in traditional farms.</span> <span class='q-evidence-tag'>Q34</span> This might be highly related to the fact that organic vegetables are grown without any human made pesticides, making these vegetables more likely to be damaged."}, {"t": 150.0, "html": "The other main difference between organic and traditional farming lies in crop yields, one of the biggest concerns of organic farmers."}, {"t": 158.1, "html": "Organic farms, though possibly well adapted for certain local environments, produce less food per unit of land. <span class='answer-evidence'>For example, organic vegetables like tomatoes and <strong>potatoes</strong> yielded 40% less than conventional ones.</span> <span class='q-evidence-tag'>Q35</span> <span class='answer-evidence'>In addition, research has also found the number of weeds produced in winter is about 90% at present, which is decreased by <strong>10%</strong> than before.</span> <span class='q-evidence-tag'>Q36</span> However, lower crop yields in organic farming are still inevitable at the moment."}, {"t": 185.4, "html": "Anyway, organic farming is a new direction for agricultural development."}, {"t": 189.2, "html": "These days, a variety of organic products are cultivated not only for humans, but also for animals. <span class='answer-evidence'>For example, organic <strong>grass</strong> is commonly used in organic farms to feed cows.</span> <span class='q-evidence-tag'>Q37</span> Because of the nonuse of synthetic fertilizers or pesticides, it can protect cows from diseases brought by large scale breeding, thus ensuring the quality of raw milk."}, {"t": 211.6, "html": "But an interesting phenomenon is that its production has remained constant these years, which is quite unique compared with other types of crops."}, {"t": 220.4, "html": "Research on organic farming has covered various aspects and involved many countries."}, {"t": 225.0, "html": "According to one study, organic farming was proposed in India in the early 1960s when it was faced with acute shortages of food grains due to the ever increasing population and natural disasters."}, {"t": 237.7, "html": "Although it could not be applied successfully at first, as farmers had been familiar with conventional instructions, proponents of organic farming claimed that organic agriculture emphasized biodiversity and effective soil management could enhance the capacity to mitigate and even reverse the effects of climate change."}, {"t": 255.0, "html": "So India needed organic farming along with modern scientific agriculture. <span class='answer-evidence'>The study shows that in 2006, India became the country with the largest number of organic products and the production of crops kept growing year on year.</span> <span class='q-evidence-tag'>Q38</span>"}, {"t": 269.6, "html": "Another international review about organic farming presents in the first part that people today have become increasingly interested in organic food and this opinion is quite the same as that of other articles."}, {"t": 282.3, "html": "But what impressed me most was the volume of the investigation the author did in different countries."}, {"t": 288.9, "html": "He conducted a survey in 99 countries, of which 66 are convinced that organic farming is beneficial to animals, while eight hold the opposite opinion and the remaining 25 say it is inconclusive. <span class='answer-evidence'>Therefore, the last part of the review is mainly talking about whether organic farming brings positive effects to animals.</span> <span class='q-evidence-tag'>Q39</span>"}, {"t": 309.2, "html": "We can see there are different views about the advantages of organic farming."}, {"t": 314.2, "html": "Some may think it can provide more nutritious and healthier food."}, {"t": 318.5, "html": "Others may say it can protect the natural environment and benefit wildlife. <span class='answer-evidence'>However, as far as I'm concerned, it's you, the ones who buy organic products that will decide what they can bring to you because market demand determines everything.</span> <span class='q-evidence-tag'>Q40</span>"}, {"t": 334.2, "html": "Okay, that's all I want to say."}, {"t": 336.9, "html": "Now, let's open it up for discussion."}, {"t": 339.6, "html": "That is the end of part four."}, {"t": 342.3, "html": "You now have one minute to check your answers to part four."}]};
+
+function getBand(s){if(s>=39)return 9;if(s>=37)return 8.5;if(s>=35)return 8;if(s>=32)return 7.5;if(s>=30)return 7;if(s>=26)return 6.5;if(s>=23)return 6;if(s>=18)return 5.5;if(s>=16)return 5;if(s>=13)return 4.5;if(s>=10)return 4;if(s>=8)return 3.5;if(s>=6)return 3;if(s>=4)return 2.5;return 0}
+
+let currentPart=1, timeLeft=60*60, timerInt=null, startTime=Date.now();
+let isReview=false, userAns={}, results=null;
+let speeds=[1,1.25,1.5,0.75], speedIdx=0, audioReady=false;
+let listeningHighlightRanges=[];
+/* ---- STANDALONE LISTENING ---- */
+const AUDIO_URLS=["https://ielts-listening-audio.engnovatemedia.com/3284599-ielts-vol-1-academic-listening-test-7-part-1.mp3", "https://ielts-listening-audio.engnovatemedia.com/3284600-ielts-vol-1-academic-listening-test-7-part-2.mp3", "https://ielts-listening-audio.engnovatemedia.com/3284601-ielts-vol-1-academic-listening-test-7-part-3.mp3", "https://ielts-listening-audio.engnovatemedia.com/3284602-ielts-vol-1-academic-listening-test-7-part-4.mp3"];/*PERPART*//*REMOTEAUDIO*/
+let testMode='practice',candName='';
+function exitToApp(){try{parent.postMessage({imaster:'closeviewer'},'*')}catch(e){}}
+function loadAudio(a,part){
+  let tries=0;const st=document.getElementById('audioStatus');
+  a.onerror=()=>{if(tries++<2){setTimeout(()=>{a.src=AUDIO_URLS[part-1];a.load()},800)}else{st.textContent='Audio could not load. Check your internet and try again.'}};
+  a.src=AUDIO_URLS[part-1];a.load();
+}
+function typeOf(t){
+  t=t.replace(/\s+/g,' ');
+  if(/label the (map|plan)/i.test(t))return 'Map labelling';
+  if(/label the diagram/i.test(t))return 'Diagram labelling';
+  if(/choose (two|2)/i.test(t))return 'Multiple choice (choose two)';
+  if(/from the box|which .* does each|match/i.test(t))return 'Matching';
+  if(/A, B or C/i.test(t))return 'Multiple choice';
+  if(/table/i.test(t))return 'Table completion';
+  if(/form/i.test(t))return 'Form completion';
+  if(/flow/i.test(t))return 'Flow-chart completion';
+  if(/sentence/i.test(t))return 'Sentence completion';
+  if(/complete/i.test(t))return 'Note completion';
+  return t.split('.')[0].slice(0,40);
+}
+function buildTypes(){
+  const box=document.getElementById('stTypes');let h='';
+  [1,2,3,4].forEach(p=>{
+    const pn=document.getElementById('part'+p);if(!pn)return;
+    const seen=[];
+    pn.querySelectorAll('.section-title').forEach(t=>{
+      let ins=t.nextElementSibling;while(ins&&!(ins.classList&&ins.classList.contains('instructions')))ins=ins.nextElementSibling;
+      const ty=typeOf(ins?ins.textContent:'');
+      h+='<div class="qt"><i>Part '+p+'</i><span><b>'+t.textContent.replace('Questions','Q').trim()+'</b> — '+ty+'</span></div>';
+    });
+  });
+  box.innerHTML=h;
+}
+function pickMode(m){testMode=m;document.getElementById('mdP').classList.toggle('on',m==='practice');document.getElementById('mdE').classList.toggle('on',m==='exam')}
+function beginTest(){
+  const nm=document.getElementById('stName').value.trim();
+  if(!nm){document.getElementById('stName').focus();alert('Please enter your name');return}
+  candName=nm;try{localStorage.setItem('im_lis_name',nm)}catch(e){}
+  document.getElementById('stOv').style.display='none';
+  startTime=Date.now();
+  const a=document.getElementById('audio');
+  if(testMode==='exam'){
+    document.body.classList.add('exam');
+    timeLeft=32*60;document.getElementById('timerText').textContent='32:00';startTimer();
+    window.__examAudio=true;
+    a.addEventListener('pause',()=>{if(window.__examAudio&&!a.ended&&!window.__subm){a.play().catch(()=>{})}});
+    a.addEventListener('ended',()=>{if(window.__subm)return;if(window.__ap<4){const prev=currentPart===window.__ap;window.__ap++;audioReady=false;loadAudio(a,window.__ap);const go=()=>{a.removeEventListener('canplay',go);a.play().catch(()=>{})};a.addEventListener('canplay',go);document.getElementById('audioStatus').textContent='🔊 Audio is playing · Part '+window.__ap;if(prev)window.__goPartOrig(window.__ap)}else document.getElementById('audioStatus').textContent='Audio finished'});
+    document.getElementById('audioStatus').textContent='🔊 Audio is playing';
+    a.play().catch(()=>{document.getElementById('audioStatus').textContent='Tap to start the audio';const b=document.getElementById('mkStartAudio');b.style.display='block';b.onclick=()=>{a.play().then(()=>{b.style.display='none';document.getElementById('audioStatus').textContent='🔊 Audio is playing'}).catch(()=>{})}});
+    document.getElementById('playBtn').textContent='❚❚';
+  }else{
+    document.getElementById('timerText').textContent='Practice';
+  }
+}
+window.addEventListener('load',()=>{try{document.getElementById('stName').value=localStorage.getItem('im_lis_name')||''}catch(e){}buildTypes()});
+
+
+function listeningPaintMarks(){
+  if(!CSS.highlights)return;
+  const hl=new Highlight();
+  listeningHighlightRanges.forEach(r=>{try{hl.add(r)}catch(e){}});
+  CSS.highlights.set('learner-yellow',hl);
+}
+
+function initHighlightUI(){
+  const menu=document.getElementById('selectionMenu');
+  function showMenuBelow(){
+    const sel=window.getSelection();
+    if(!sel||sel.isCollapsed||!sel.toString().trim()){menu.classList.add('hidden');return}
+    const node=sel.anchorNode; if(!node)return;
+    const el=node.nodeType===3?node.parentElement:node;
+    if(el.closest('.no-hl')||el.closest('.letter-btn')||el.closest('.blank')){menu.classList.add('hidden');return}
+    if(!el.closest('.markable')&&!el.closest('.transcript-line')){menu.classList.add('hidden');return}
+    const rect=sel.getRangeAt(0).getBoundingClientRect();
+    let top=rect.bottom+38, left=Math.min(window.innerWidth-160,Math.max(8,rect.left+rect.width/2-70));
+    if(top+50>window.innerHeight) top=rect.top-48;
+    menu.style.left=left+'px'; menu.style.top=top+'px'; menu.classList.remove('hidden');
+  }
+  document.addEventListener('mouseup',()=>setTimeout(showMenuBelow,10));
+  document.addEventListener('touchend',()=>setTimeout(showMenuBelow,50));
+  document.getElementById('hlBtn').onclick=()=>{
+    const sel=window.getSelection(); if(!sel||sel.isCollapsed)return;
+    try{listeningHighlightRanges.push(sel.getRangeAt(0).cloneRange()); listeningPaintMarks()}catch(e){}
+    sel.removeAllRanges(); menu.classList.add('hidden');
+  };
+  document.getElementById('rmBtn').onclick=()=>{
+    const sel=window.getSelection(); if(!sel||sel.isCollapsed){menu.classList.add('hidden');return}
+    const selected=sel.toString();
+    listeningHighlightRanges=listeningHighlightRanges.filter(r=>r.toString()!==selected);
+    listeningPaintMarks(); sel.removeAllRanges(); menu.classList.add('hidden');
+  };
+  document.addEventListener('scroll',()=>menu.classList.add('hidden'),true);
+}
+
+function init(){
+  buildQNumbers();
+  document.querySelectorAll('.blank').forEach(inp=>inp.addEventListener('input',updateAnswered));
+  const a=document.getElementById('audio');
+  a.addEventListener('timeupdate',()=>{updateProgress();syncTranscriptHighlight()});
+  a.addEventListener('loadedmetadata',onAudioReady);
+  a.addEventListener('canplay',onAudioReady);
+  window.__ap=1; loadAudio(a,1); goPart(1); initHighlightUI();
+}
+function onAudioReady(){
+  const a=document.getElementById('audio');
+  if(a.duration&&!isNaN(a.duration)){
+    audioReady=true;
+    if(!window.__examAudio)document.getElementById('audioStatus').textContent='Audio ready ✓';
+    document.getElementById('timeDisplay').textContent=`0:00 / ${fmt(a.duration)}`;
+  }
+}
+function loadAudioFile(input){
+  const file=input.files[0]; if(!file)return;
+  const a=document.getElementById('audio');
+  a.src=URL.createObjectURL(file); a.load();
+  document.getElementById('audioStatus').textContent='Loading: '+file.name;
+  a.oncanplay=()=>{audioReady=true; document.getElementById('audioStatus').textContent='Audio ready ✓ ('+file.name+')'; document.getElementById('timeDisplay').textContent=`0:00 / ${fmt(a.duration)}`};
+}
+function buildQNumbers(){
+  const wrap=document.getElementById('qNumbers'); wrap.innerHTML='';
+  const ranges={1:[1,10],2:[11,20],3:[21,30],4:[31,40]};
+  const [from,to]=ranges[currentPart];
+  for(let i=from;i<=to;i++){
+    const b=document.createElement('button');
+    b.className='q-num-btn'; b.textContent=i; b.dataset.q=i; b.onclick=()=>jumpQ(i); wrap.appendChild(b);
+  }
+  updateAnswered();
+}
+function startTimer(){
+  timerInt=setInterval(()=>{
+    timeLeft--;
+    const m=Math.floor(timeLeft/60),s=timeLeft%60;
+    document.getElementById('timerText').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(timeLeft<=0){clearInterval(timerInt);submitTest(true)}
+  },1000);
+}
+function togglePlay(){
+  const a=document.getElementById('audio');
+  if(!audioReady){alert('Please load the audio file first.');return}
+  const btn=document.getElementById('playBtn');
+  if(a.paused){a.play();btn.textContent='❚❚'}else{a.pause();btn.textContent='▶'}
+}
+function updateProgress(){
+  const a=document.getElementById('audio'); if(!a.duration)return;
+  document.getElementById('progressFill').style.width=(a.currentTime/a.duration*100)+'%';
+  document.getElementById('timeDisplay').textContent=`${fmt(a.currentTime)} / ${fmt(a.duration)}`;
+}
+function seekAudio(e){
+  const a=document.getElementById('audio'); if(!a.duration)return;
+  const rect=e.currentTarget.getBoundingClientRect();
+  a.currentTime=((e.clientX-rect.left)/rect.width)*a.duration;
+}
+function cycleSpeed(){speedIdx=(speedIdx+1)%speeds.length;document.getElementById('audio').playbackRate=speeds[speedIdx];document.getElementById('speedBtn').textContent=speeds[speedIdx]+'x'}
+function fmt(s){if(!s||isNaN(s))return '0:00';return `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`}
+
+function goPart(n){
+  currentPart=n;
+  document.querySelectorAll('.part-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('part'+n).classList.add('active');
+  document.getElementById('audioPartLabel').textContent='Part '+n+':';
+  document.getElementById('prevBtn').disabled=n===1;
+  document.getElementById('nextBtn').disabled=n===4;
+  buildQNumbers();
+  const top=document.getElementById('splitTranscript');
+  if(top) top.innerHTML=formatTranscript(n);
+  if(typeof listeningPaintMarks==='function') requestAnimationFrame(()=>listeningPaintMarks());
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function changePart(d){const n=currentPart+d;if(n>=1&&n<=4)goPart(n)}
+function jumpQ(q){
+  let p=1;if(q>=11&&q<=20)p=2;else if(q>=21&&q<=30)p=3;else if(q>=31)p=4;
+  goPart(p);
+  document.querySelectorAll('.q-num-btn').forEach(b=>b.classList.remove('current'));
+  const btn=document.querySelector(`.q-num-btn[data-q="${q}"]`); if(btn)btn.classList.add('current');
+  const el=document.querySelector(`[data-q="${q}"]`); if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function selectLetter(q,val,btn){
+  if(isReview)return;
+  document.querySelectorAll(`.letter-opts[data-q="${q}"] .letter-btn`).forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected'); userAns[q]=val; updateAnswered();
+}
+let pickedChip=null,pickedPool=null;
+function pickChip(chip,val){
+  if(isReview)return;
+  document.querySelectorAll('.opt-chip').forEach(c=>c.classList.remove('picked'));
+  chip.classList.add('picked');pickedChip=val;pickedPool=chip.closest('.match-block');
+}
+function selectDrop(q){
+  if(isReview)return;
+  const zone=document.querySelector('.drop-zone[data-q="'+q+'"]');
+  const pool=zone.closest('.match-block');
+  if(!pickedChip||pickedPool!==pool){
+    if(zone.classList.contains('has-value')){
+      const old=zone.dataset.val;
+      zone.textContent='Drop answer here';zone.classList.remove('has-value');delete zone.dataset.val;delete userAns[q];
+      pool.querySelectorAll('.opt-chip').forEach(c=>{if(c.dataset.val===old)c.classList.remove('used')});
+      updateAnswered();
+    }
+    return;
+  }
+  if(zone.dataset.val){pool.querySelectorAll('.opt-chip').forEach(c=>{if(c.dataset.val===zone.dataset.val)c.classList.remove('used')})}
+  const chip=pool.querySelector('.opt-chip[data-val="'+pickedChip+'"]');
+  zone.textContent=chip.textContent;zone.classList.add('has-value');zone.dataset.val=pickedChip;userAns[q]=pickedChip;
+  pool.querySelectorAll('.opt-chip').forEach(c=>{c.classList.remove('picked');if(c.dataset.val===pickedChip)c.classList.add('used')});
+  pickedChip=null;pickedPool=null;updateAnswered();
+}
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.opt-chip');if(!c||isReview||c.classList.contains('used')){if(c)e.preventDefault();return}pickChip(c,c.dataset.val);try{e.dataTransfer.setData('text/plain',c.dataset.val);e.dataTransfer.effectAllowed='move'}catch(x){}});
+document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('.drop-zone');if(z&&!isReview){e.preventDefault();z.classList.add('active-target')}});
+document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('.drop-zone');if(z)z.classList.remove('active-target')});
+document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('.drop-zone');if(!z||isReview)return;e.preventDefault();z.classList.remove('active-target');if(pickedChip)selectDrop(parseInt(z.dataset.q))});
+
+const GMAP={"21": "21-22", "22": "21-22", "23": "23-24", "24": "23-24", "25": "25-26", "26": "25-26", "27": "27-29", "28": "27-29", "29": "27-29"};
+function selectMCQ(el,q,val){
+  if(isReview)return;
+  el.closest('.mcq-block').querySelectorAll('.mcq-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');userAns[q]=val;updateAnswered();
+}
+function toggleMulti(el,group,val){
+  if(isReview)return;
+  const block=el.closest('.multi-block');
+  if(el.classList.contains('selected'))el.classList.remove('selected');
+  else{if(block.querySelectorAll('.multi-option.selected').length>=(+block.dataset.cap||2))return;el.classList.add('selected')}
+  const vals=Array.from(block.querySelectorAll('.multi-option.selected')).map(o=>o.querySelector('.text').textContent.trim()[0]).sort();
+  userAns[group]=vals;updateAnswered();
+}
+function updateAnswered(){
+  document.querySelectorAll('.blank').forEach(inp=>{
+    if(inp.value.trim())userAns[inp.dataset.q]=inp.value.trim(); else delete userAns[inp.dataset.q];
+  });
+  document.querySelectorAll('.q-num-btn').forEach(btn=>{
+    const q=parseInt(btn.dataset.q);let a;
+    const g=GMAP[q];if(g){a=!!(userAns[g]&&userAns[g].length>0)}else a=!!userAns[q];
+    btn.classList.toggle('answered',a&&!isReview);
+  });
+}
+function normalize(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'').trim()}
+function isCorrect(q,val){const key=ANSWERS[q];if(!key)return false;return key.some(k=>normalize(k)===normalize(val||''))}
+
+function submitTest(auto=false){
+  if(!auto&&!confirm('Submit your answers now?'))return;
+  updateAnswered(); clearInterval(timerInt);
+  document.getElementById('audio').pause(); document.getElementById('playBtn').textContent='▶';
+  let total=0,wrong=0,skip=0; const detail={};
+  for(let q=1;q<=40;q++){
+    if(GMAP[q])continue;
+    const u=userAns[q]; const ok=isCorrect(q,u||'');
+    const skipped=!u||!String(u).trim();
+    detail[q]={user:u||'',correct:ok,key:ANSWERS[q],skip:skipped};
+    if(skipped)skip++; else if(ok)total++; else wrong++;
+  }
+  [["21-22", 21, 22], ["23-24", 23, 24], ["25-26", 25, 26], ["27-29", 27, 29]].forEach(([g,q1,q2])=>{
+    const u=userAns[g]||[]; const k=ANSWERS[g]; let got=0;
+    k.forEach(c=>{if(u.includes(c))got++});
+    total+=got; const skipped=u.length===0;
+    if(skipped)skip+=k.length; else wrong+=(k.length-got);
+    detail[g]={user:u,correct:got===k.length,key:k,marks:got,skip:skipped};
+    for(let qq=q1,ii=0;qq<=q2;qq++,ii++)detail[qq]={user:u.join(', ')||'',correct:u.includes(k[ii]),key:k,skip:skipped};
+  });
+  results={total,wrong,skip,detail};
+  window.__subm=true;window.__examAudio=false;document.body.classList.remove('exam');
+  try{const au=document.getElementById('audio');au.pause();document.getElementById('playBtn').textContent='▶'}catch(e){}
+  try{parent.postMessage({imaster:'result',mod:'Listening',title:'IELTS Vol 1 Academic Listening Test 7',band:getBand(total),correct:total,total:40,wrong:wrong,skip:skip,file:'listening/test-458.html',mode:testMode,name:candName},'*')}catch(e){}
+  const elapsedSec=Math.max(0,Math.floor((Date.now()-startTime)/1000));
+  const elapsed=elapsedSec<60?`${elapsedSec} sec`:`${Math.floor(elapsedSec/60)} min ${String(elapsedSec%60).padStart(2,'0')} sec`;
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('bottomBar').classList.add('hidden');
+  document.getElementById('audioBar').classList.add('hidden');
+  document.getElementById('topbar').style.display='none';
+  document.getElementById('bandVal').textContent=getBand(total).toFixed(1);
+  document.getElementById('resultsSub').textContent=(candName?candName+' · ':'')+(testMode==='exam'?'Exam mode · ':'Practice mode · ')+(total===40?'Excellent work!':'Review your answers below.');
+  document.getElementById('statCorrect').textContent=total+' / 40';
+  document.getElementById('statAccuracy').textContent=Math.round(total/40*100)+'%';
+  document.getElementById('statTime').textContent=elapsed;
+  document.getElementById('tabCorrect').textContent=total;
+  document.getElementById('tabWrong').textContent=wrong;
+  document.getElementById('tabSkip').textContent=skip;
+  renderAnswerList('all');
+  document.getElementById('resultsPage').classList.add('show');
+  window.scrollTo({top:0});
+}
+function filterReview(mode,btn){
+  document.querySelectorAll('.review-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active'); renderAnswerList(mode);
+}
+function renderAnswerList(mode){
+  const list=document.getElementById('answerList'); let html='';
+  for(let q=1;q<=40;q++){
+    const d=results.detail[q]; if(!d)continue;
+    if(mode==='correct'&&!d.correct)continue;
+    if(mode==='wrong'&&(d.correct||d.skip))continue;
+    if(mode==='skip'&&!d.skip)continue;
+    const badge=d.skip?'<span class="badge-skip">Skipped</span>':d.correct?'<span class="badge-correct">✓ Correct</span>':'<span class="badge-wrong">✕ Wrong</span>';
+    const cls=d.skip?'skip-item':d.correct?'':'wrong-item';
+    const keyStr=Array.isArray(d.key)?d.key.join(' / '):d.key;
+    html+=`<div class="answer-item ${cls}"><div class="q-header"><span class="num">Question ${q}</span>${badge}</div>
+      <div class="ans-row"><div class="ans-box ${d.correct?'correct-ans':(d.skip?'':'wrong-ans')}"><div class="lbl">Your answer</div><div class="val">${d.user||'—'}</div></div>
+      <div class="ans-box correct-ans"><div class="lbl">Correct answer</div><div class="val">${keyStr}</div></div></div></div>`;
+  }
+  list.innerHTML=html||'<p style="text-align:center;color:#64748b;padding:20px">No items</p>';
+}
+function formatTranscript(part){
+  const lines=TRANSCRIPTS[String(part)]||[];let out='',open=false,cnt=0;
+  const close=()=>{if(open){out+='</p>';open=false;cnt=0}};
+  lines.forEach((L,i)=>{
+    const plain=L.html.replace(/<[^>]+>/g,'').trim();
+    if(/^Part \d\s*[–-]/.test(plain)){close();out+='<div class="tr-head">'+L.html+'</div>';return}
+    const nxt=lines[i+1],len=plain.length;
+    const spk=/^[A-Z][A-Za-z ]{1,18}:\s/.test(plain);
+    const nar=/^(Narrator|Now listen|Now turn|Before you|You now have|You will hear|You have some time|That is the end|Section \d|First you have)/i.test(plain);
+    if(!open||spk||nar&&cnt>0){close();out+='<p class="tr-p">';open=true}
+    const has=L.html.includes('answer-evidence');
+    out+='<span class="transcript-line markable'+(has?' has-answer':'')+'" data-start="'+L.t+'" onclick="playFromLine(this)">'+L.html+'</span> ';
+    cnt++;
+    const gap=nxt?(nxt.t-L.t):0,exp=len*0.085+1.2;
+    if(cnt>=4||nar||(nxt&&gap>exp+3))close();
+  });
+  close();return out;
+}
+function playFromLine(el){
+  const a=document.getElementById('audio'); if(!audioReady)return;
+  a.currentTime=parseFloat(el.dataset.start)||0; a.play();
+  document.getElementById('playBtn').textContent='❚❚';
+  document.querySelectorAll('.transcript-line').forEach(l=>l.classList.remove('active-line'));
+  el.classList.add('active-line'); el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function syncTranscriptHighlight(){
+  const a=document.getElementById('audio');
+  const lines=document.querySelectorAll('#splitTranscript .transcript-line');
+  if(!lines.length)return;
+  let active=null;
+  lines.forEach(l=>{if(a.currentTime+0.25>=(parseFloat(l.dataset.start)||0))active=l});
+  lines.forEach(l=>l.classList.remove('active-line'));
+  if(active)active.classList.add('active-line');
+}
+setInterval(()=>{try{const a=document.getElementById('audio');if(a&&!a.paused)syncTranscriptHighlight()}catch(e){}},120);
+function clearAttempt(){
+  if(!confirm('Clear all answers and highlights and restart?'))return;
+  location.reload();
+}
+function backToResults(){
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('bottomBar').classList.add('hidden');
+  document.getElementById('audioBar').classList.add('hidden');
+  document.getElementById('topbar').style.display='none';
+  document.getElementById('reviewBanner').classList.remove('show');
+  document.getElementById('resultBtn').classList.add('hidden');
+  document.getElementById('resultsPage').classList.add('show');
+  window.scrollTo({top:0});
+}
+function showDetailedReport(){
+  isReview=true;
+  document.getElementById('resultsPage').classList.remove('show');
+  document.getElementById('testArea').classList.remove('hidden');
+  document.getElementById('bottomBar').classList.remove('hidden');
+  document.getElementById('audioBar').classList.remove('hidden');
+  document.getElementById('topbar').style.display='flex';
+  document.getElementById('reviewBanner').classList.add('show');
+  document.getElementById('submitBtn').classList.add('hidden');
+  document.getElementById('resultBtn').classList.remove('hidden');
+  document.getElementById('clearBtn').style.display='none';
+  document.getElementById('audioLoadRow').classList.add('hidden');
+
+  const main=document.getElementById('testMain');
+  if(!document.getElementById('splitWrap')){
+    const wrap=document.createElement('div');
+    wrap.className='split-wrap'; wrap.id='splitWrap';
+    wrap.innerHTML=`<div class="split-top" id="splitTranscript">${formatTranscript(1)}</div>
+      <div class="split-handle" id="splitHandle"></div>
+      <div class="split-bottom" id="splitBottom"></div>`;
+    const bottom=wrap.querySelector('#splitBottom');
+    while(main.firstChild) bottom.appendChild(main.firstChild);
+    main.appendChild(wrap);
+    main.style.padding='0'; main.style.maxWidth='100%';
+    const handle=document.getElementById('splitHandle');
+    const topEl=document.getElementById('splitTranscript');
+    let dragging=false;
+    handle.addEventListener('mousedown',()=>dragging=true);
+    handle.addEventListener('touchstart',()=>dragging=true,{passive:true});
+    window.addEventListener('mousemove',e=>{
+      if(!dragging)return;
+      const rect=wrap.getBoundingClientRect();
+      let h=e.clientY-rect.top; h=Math.max(60,Math.min(h,rect.height-120));
+      topEl.style.maxHeight=h+'px'; topEl.style.height=h+'px';
+    });
+    window.addEventListener('touchmove',e=>{
+      if(!dragging)return;
+      const rect=wrap.getBoundingClientRect();
+      let h=e.touches[0].clientY-rect.top; h=Math.max(60,Math.min(h,rect.height-120));
+      topEl.style.maxHeight=h+'px'; topEl.style.height=h+'px';
+    },{passive:true});
+    window.addEventListener('mouseup',()=>dragging=false);
+    window.addEventListener('touchend',()=>dragging=false);
+  } else {
+    document.getElementById('splitTranscript').innerHTML=formatTranscript(1);
+  }
+  listeningPaintMarks();
+  document.querySelectorAll('.blank').forEach(i=>i.disabled=true);
+  document.querySelectorAll('.letter-btn').forEach(b=>b.style.pointerEvents='none');
+  document.querySelectorAll('.blank').forEach(inp=>{
+    const q=inp.dataset.q; const d=results.detail[q]; if(!d)return;
+    inp.value=d.user||'';
+    if(d.correct)inp.classList.add('correct');
+    else{inp.classList.add('incorrect'); const tag=document.createElement('span'); tag.className='correct-tag'; tag.textContent='✓ '+d.key[0]; inp.parentNode.insertBefore(tag,inp.nextSibling)}
+  });
+  [].forEach(q=>{
+    const d=results.detail[q]; if(!d)return;
+    document.querySelectorAll(`.letter-opts[data-q="${q}"] .letter-btn`).forEach(btn=>{
+      if(btn.dataset.val===d.key[0]) btn.classList.add('correct');
+      if(d.user&&btn.dataset.val===d.user){btn.classList.add('selected'); if(!d.correct)btn.classList.add('wrong')}
+    });
+  });
+  document.querySelectorAll('.drop-zone').forEach(zone=>{
+    const q=zone.dataset.q; const d=results.detail[q]; if(!d)return;
+    const pool=zone.closest('.match-block');
+    if(d.user){const ch=pool.querySelector('.opt-chip[data-val="'+d.user+'"]');zone.textContent=ch?ch.textContent:d.user;zone.classList.add('has-value')}
+    zone.classList.add(d.correct?'correct':'incorrect');
+    if(!d.correct){const kc=pool.querySelector('.opt-chip[data-val="'+d.key[0]+'"]');const tag=document.createElement('span');tag.className='correct-tag';tag.textContent='✓ '+(kc?kc.textContent:d.key[0]);zone.parentNode.appendChild(tag)}
+  });
+  document.querySelectorAll('.opt-chip').forEach(c=>{c.style.pointerEvents='none';c.setAttribute('draggable','false')});
+  document.querySelectorAll('.mcq-block').forEach(blk=>{
+    const q=blk.dataset.q; const d=results.detail[q]; if(!d)return;
+    blk.querySelectorAll('.mcq-option').forEach(o=>{
+      const L=o.querySelector('.letter').textContent.trim();
+      if(L===d.key[0])o.classList.add('correct-opt');
+      if(d.user===L){o.classList.add('selected'); if(!d.correct)o.classList.add('wrong-opt')}
+      o.style.pointerEvents='none';
+    });
+  });
+  document.querySelectorAll('.multi-block').forEach(blk=>{
+    const d=results.detail[blk.dataset.group]; if(!d)return;
+    const us=new Set(d.user||[]), cs=new Set(d.key);
+    blk.querySelectorAll('.multi-option').forEach(o=>{
+      const L=o.querySelector('.text').textContent.trim()[0];
+      if(cs.has(L))o.classList.add('correct-opt');
+      if(us.has(L)){o.classList.add('selected'); if(!cs.has(L))o.classList.add('wrong-opt')}
+      o.style.pointerEvents='none';
+    });
+  });
+  document.querySelectorAll('.q-num-btn').forEach(btn=>{
+    const q=parseInt(btn.dataset.q); btn.classList.remove('answered');
+    const d=results.detail[q];
+    if(d){if(d.correct)btn.classList.add('correct'); else if(!d.skip)btn.classList.add('wrong')}
+  });
+  goPart(1);
+  requestAnimationFrame(()=>listeningPaintMarks());
+}
+init();
+</script>
+<script>/*PERPART*/
+(function(){window.__goPartOrig=goPart;window.goPart=function(n){window.__goPartOrig(n);if(window.__examAudio)return;
+ if(window.__ap!==n){window.__ap=n;const a=document.getElementById('audio');try{a.pause()}catch(e){}audioReady=false;
+  document.getElementById('playBtn').textContent='▶';document.getElementById('audioStatus').textContent='Loading audio…';loadAudio(a,n)}}})();
+</script><!--GRIDFIX--><style>
+.lgrid{width:100%;table-layout:fixed;border-collapse:collapse;margin:10px 0 6px;font-size:15px}
+.lgrid th{background:#f1f5f9;color:#334155;font-weight:700;font-size:14px;padding:8px 2px;border:1px solid #e2e8f0;text-align:center}
+.lgrid td{border:1px solid #e2e8f0;padding:6px 2px;text-align:center;vertical-align:middle}
+.lgrid td.rl,.lgrid th:first-child{width:34%}.lgrid td.rl{text-align:left;padding:8px 8px;font-weight:500;font-size:14px;word-break:break-word}@media(max-width:480px){.lgrid .rcc{width:16px;height:16px;border-width:1.5px}.lgrid td.rl,.lgrid th:first-child{width:28%}.lgrid td.rl{padding:6px 5px;font-size:13px}}
+.lgrid td.rl .q-box{margin-right:6px}
+.lgrid td.rc{cursor:pointer}.lgrid td.rc:hover .rcc{border-color:#2563eb}
+.lgrid .rcc{display:inline-block;width:24px;height:24px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;vertical-align:middle;box-sizing:border-box}
+.lgrid td.sel .rcc{border-color:#2563eb;background:radial-gradient(#2563eb 0 45%,#fff 50%)}
+.lgrid td.ok .rcc{border-color:#16a34a;background:radial-gradient(#16a34a 0 45%,#dcfce7 50%)}
+.lgrid td.bad .rcc{border-color:#dc2626;background:radial-gradient(#dc2626 0 45%,#fee2e2 50%)}
+.lgrid td.ok{background:#f0fdf4}.lgrid td.bad{background:#fef2f2}
+.lgwrap{overflow-x:auto}
+.lgsrc{display:none!important}
+</style><script>
+(function(){
+function build(){
+ var rows=[].slice.call(document.querySelectorAll('.map-q-row'));if(!rows.length)return;
+ var done=new Set();
+ rows.forEach(function(r){
+  if(done.has(r)||r.classList.contains('lgsrc'))return;
+  var grp=[r],n=r.nextElementSibling;
+  while(n&&n.classList.contains('map-q-row')){grp.push(n);n=n.nextElementSibling}
+  grp.forEach(function(x){done.add(x)});
+  var letters=[].slice.call(grp[0].querySelectorAll('.letter-btn')).map(function(b){return b.dataset.val});
+  var t=document.createElement('table');t.className='lgrid';
+  var h='<thead><tr><th></th>'+letters.map(function(L){return '<th>'+L+'</th>'}).join('')+'</tr></thead><tbody>';
+  grp.forEach(function(x){
+   var q=x.querySelector('.letter-opts').dataset.q;
+   h+='<tr data-q="'+q+'"><td class="rl">'+x.querySelector('.label').innerHTML+'</td>'+letters.map(function(L){return '<td class="rc" data-val="'+L+'"><span class="rcc"></span></td>'}).join('')+'</tr>';
+  });
+  t.innerHTML=h+'</tbody>';
+  var w=document.createElement('div');w.className='lgwrap';w.appendChild(t);
+  grp[0].parentNode.insertBefore(w,grp[0]);
+  grp.forEach(function(x){x.classList.add('lgsrc')});
+  [].slice.call(t.querySelectorAll('tr[data-q]')).forEach(function(tr){
+   var q=tr.dataset.q,src=document.querySelector('.letter-opts[data-q="'+q+'"]');
+   function sync(){[].slice.call(tr.querySelectorAll('td.rc')).forEach(function(td){
+     var b=src.querySelector('.letter-btn[data-val="'+td.dataset.val+'"]');
+     td.classList.toggle('sel',b.classList.contains('selected')&&!b.classList.contains('correct')&&!b.classList.contains('wrong'));
+     td.classList.toggle('ok',b.classList.contains('correct'));td.classList.toggle('bad',b.classList.contains('wrong'))})}
+   [].slice.call(tr.querySelectorAll('td.rc')).forEach(function(td){td.onclick=function(){
+     var b=src.querySelector('.letter-btn[data-val="'+td.dataset.val+'"]');if(b)b.click();sync()}});
+   new MutationObserver(sync).observe(src,{subtree:true,attributes:true,attributeFilter:['class']});sync();
+  });
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script><!--DESKTOPFIX--><style>
+@media(min-width:900px){
+ body{font-size:18px}
+ .topbar{height:60px;padding:8px 28px}.exit-btn{font-size:16px;padding:9px 18px}.clear-top-btn{font-size:15px;padding:9px 16px}.timer{font-size:19px}
+ .audio-bar{top:60px;padding:12px 28px}.audio-bar *{font-size:inherit}.part-label{font-size:18px}
+ .main{max-width:1500px;padding:28px 4vw 150px}
+ .section-title{font-size:26px;margin-bottom:10px}.practice-badge{font-size:14px;padding:5px 12px}
+ .instructions{font-size:19px;line-height:1.6}
+ .notes-card{padding:26px 30px}.notes-card .heading{font-size:23px}.notes-card .subheading,.subheading{font-size:19px!important}
+ .note-line,.ftable td,.mcq-q,.lgrid td.rl{font-size:clamp(19px,1.35vw,28px)!important}.note-line{line-height:2.2!important}
+ .mcq-q{font-size:20px}.mcq-option{font-size:19px;padding:14px 16px;margin:6px 0}.mcq-option .letter{width:34px;height:34px;font-size:16px}
+ .multi-option,.multi-block .mcq-q{font-size:19px}
+ .match-label{font-size:19px}.drop-zone{font-size:17px;min-height:48px;padding:12px 16px}.opt-chip{font-size:18px;padding:13px 16px}.options-pool .hint{font-size:15px}
+ .ftable{font-size:18px}.ftable th{font-size:17px}.ftable th,.ftable td{padding:12px 14px}
+ .lgrid{font-size:19px}.lgrid th{font-size:18px;padding:12px 4px}.lgrid td.rl{font-size:19px;padding:12px 14px}.lgrid .rcc{width:30px;height:30px}
+ .map-wrap img{max-width:900px;display:block;margin:0 auto}
+ .map-q-row .label{font-size:19px}.letter-btn{width:46px;height:46px;font-size:18px}
+ .bottom-bar{padding:12px 24px 14px}.bottom-inner{max-width:1500px}
+ .q-num-btn{width:44px;height:44px;font-size:16px;border-radius:8px}.submit-btn{font-size:18px;padding:12px 28px}
+ .split-top{font-size:17px;padding:16px 28px}.split-bottom{padding:18px 28px 140px}
+ .results-page{max-width:1200px;font-size:18px}
+ #stOv .w{max-width:820px}#stOv h1{font-size:32px}#stOv .sub,#stOv .note{font-size:17px}#stOv input.nm{font-size:19px;padding:14px 16px}#stOv .mode{font-size:17px}#stOv .go{font-size:20px;padding:16px}
+}
+</style><!--QGROUPFIX--><style>
+.qgrp{white-space:nowrap;display:inline-block}
+.qgrp:focus-within .q-box{border-color:#2563eb!important;background:#eff6ff!important;box-shadow:0 0 0 3px rgba(37,99,235,.22)}
+.qgrp .blank:focus{border-color:#2563eb!important;box-shadow:0 0 0 3px rgba(37,99,235,.18);outline:none}
+.q-num-btn.answered{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}
+.q-num-btn.correct{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}
+.q-num-btn.wrong{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}
+.blank.correct,.ftable .blank.correct,.note-line .blank.correct{border-color:#16a34a!important;background:#ecfdf5!important;color:#166534!important}
+.blank.incorrect,.ftable .blank.incorrect,.note-line .blank.incorrect{border-color:#dc2626!important;background:#fef2f2!important;color:#991b1b!important}
+.qgrp:has(.blank.correct) .q-box{border-color:#16a34a!important;background:#ecfdf5!important;color:#166534!important}
+.qgrp:has(.blank.incorrect) .q-box{border-color:#dc2626!important;background:#fef2f2!important;color:#991b1b!important}
+</style><script>
+(function(){function w(){document.querySelectorAll('.q-box').forEach(function(b){
+ var n=b.nextElementSibling;if(n&&n.tagName==='INPUT'&&n.classList.contains('blank')&&!b.parentNode.classList.contains('qgrp')){
+  var s=document.createElement('span');s.className='qgrp';b.parentNode.insertBefore(s,b);s.appendChild(b);s.appendChild(n)}})}
+function rv(){if(typeof buildQNumbers!=='function'||buildQNumbers.__rv)return;var o=buildQNumbers;
+ buildQNumbers=function(){var r=o.apply(this,arguments);try{if(typeof results!=='undefined'&&results&&results.detail){document.querySelectorAll('.q-num-btn').forEach(function(b){var d=results.detail[parseInt(b.dataset.q)];b.classList.remove('answered');if(d){if(d.correct)b.classList.add('correct');else if(!d.skip)b.classList.add('wrong')}})}}catch(e){}return r};buildQNumbers.__rv=1}
+function go(){w();rv()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+</script><!--BOLDFIX--><style>
+.instructions{font-size:18px!important;line-height:1.55!important;color:#111!important;font-weight:500}
+.instructions strong,.instructions b,.note-line strong,.note-line b,.mcq-q strong,.mcq-q b,.ftable strong,.ftable b,.match-label strong,.match-label b,.multi-block strong,.notes-card strong,.notes-card b,.section-title strong{font-weight:800!important;color:#000!important;-webkit-text-stroke:.25px #000;text-shadow:none!important;opacity:1!important}
+.notes-card .heading,.notes-card .subheading,.subheading{color:#000!important;font-weight:800!important}
+.mcq-q{font-size:18px!important;line-height:1.5!important;color:#111!important;font-weight:600!important;align-items:flex-start}
+.mcq-option,.mcq-option .text,.multi-option,.multi-option .text{font-size:17.5px!important;color:#111!important}
+.match-label,.ftable td,.ftable th{font-size:17.5px!important;color:#111!important}
+.ftable th{font-weight:800!important;color:#000!important}
+.note-line,.lgrid td.rl{color:#111!important}
+.q-box{min-width:2.1em!important;height:1.85em!important;font-size:16px!important;border-radius:7px!important;padding:0 .4em!important;flex-shrink:0;line-height:1!important;font-weight:800!important;margin-top:0!important}
+.mcq-q .q-box,.match-label .q-box,.lgrid .q-box,.ftable .q-box{margin-right:.4em!important}
+.mcq-q .q-box{margin-top:.12em!important}
+.lgrid .q-box,.match-label .q-box,.ftable .q-box{font-size:14px!important;min-width:1.9em!important;height:1.6em!important}
+@media(min-width:900px){.instructions{font-size:clamp(20px,1.4vw,28px)!important}.mcq-q{font-size:clamp(20px,1.4vw,28px)!important}.mcq-option,.mcq-option .text,.multi-option,.multi-option .text,.match-label,.ftable td,.ftable th{font-size:clamp(19px,1.35vw,27px)!important}.q-box{font-size:clamp(17px,1.2vw,24px)!important}}
+</style><!--LAYOUTFIX--><style>
+.multi-block .mcq-q{display:block!important}
+.multi-block .mcq-q .q-box{display:inline-flex!important;margin:0 8px 6px 0!important;vertical-align:middle}
+.multi-block .mq-t{display:block;width:100%;margin-top:4px;line-height:1.5}
+</style><script>
+(function(){function go(){document.querySelectorAll('.match-block').forEach(function(b){
+ var z=b.querySelectorAll('.drop-zone').length,c=b.querySelectorAll('.opt-chip');
+ if(z>c.length){b.setAttribute('data-reuse','1');
+  var fix=function(){c.forEach(function(x){if(x.classList.contains('used'))x.classList.remove('used')})};
+  var mo=new MutationObserver(fix);c.forEach(function(x){mo.observe(x,{attributes:true,attributeFilter:['class']})});fix();
+  var h=b.querySelector('.hint');if(h&&!h.dataset.r){h.dataset.r=1;h.textContent+=' (you can use an option more than once)'}}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+</script><!--SCRIPTFIX--><style>
+.tr-p{margin:0 0 14px;line-height:1.85}
+.tr-head{font-weight:800;margin:18px 0 8px;color:#0f172a}
+.transcript-line{display:inline!important;margin:0!important;padding:1px 2px!important;border-radius:5px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:none;outline:none!important;border:0!important;transition:background .15s}
+.transcript-line:hover{background:#f1f5f9}
+.transcript-line.active-line{background:#dbeafe!important;outline:none!important}
+.transcript-line.has-answer{background:none!important;border:0!important;padding:1px 2px!important;margin:0!important}
+.transcript-line.has-answer.active-line{background:#dbeafe!important}
+.answer-evidence{background:#bbf7d0;color:#14532d;border-radius:4px;padding:1px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.answer-evidence strong{background:#4ade80;color:#052e16;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;border-radius:3px;padding:0 2px}
+.q-evidence-tag{display:inline-block;margin:0 4px;padding:2px 9px;border-radius:999px;background:#16a34a;color:#fff;font-size:12px;font-weight:800;vertical-align:middle;line-height:1.3}
+</style><script>/*IM-RPT*/(function(){var F=location.pathname.split('/').slice(-2).join('/');var _s=window.submitTest;if(typeof _s!=='function')return;var rp=/[?&]report=([^&]+)/.exec(location.search);
+window.submitTest=function(){var r=_s.apply(this,arguments);if(!rp){try{parent.postMessage({imaster:'attempt',file:F,ua:JSON.parse(JSON.stringify(userAns)),sec:Math.max(0,Math.floor((Date.now()-startTime)/1000)),pm:testMode},'*')}catch(e){}}return r};
+if(rp)setTimeout(function(){try{var h=JSON.parse(localStorage.getItem('im_hist')||'[]').filter(function(x){return x.id===decodeURIComponent(rp[1])})[0];if(!h||!h.ua)return;userAns=h.ua;document.querySelectorAll('.blank').forEach(function(i){var v=h.ua[i.dataset.q];if(v!=null)i.value=v});testMode=h.pm||'practice';startTime=Date.now()-(h.sec||0)*1000;window.__rpt=1;var o=document.getElementById('stOv');if(o)o.style.display='none';window.submitTest();setTimeout(function(){try{parent.postMessage({imaster:'rptready'},'*')}catch(e){}},120)}catch(e){console.error(e)}},60)})();</script>
+<script>/*IM-RES*/(function(){if(!/[?&]resume=1/.test(location.search)||typeof beginTest!=='function')return;var F=location.pathname.split('/').slice(-2).join('/'),P;try{P=JSON.parse(localStorage.getItem('im_prog')||'[]').filter(function(e){return e.file===F})[0]}catch(e){}if(!P||!P.ua)return;
+try{var n=localStorage.getItem('im_lis_name'),i=document.getElementById('stName');if(n&&i)i.value=n}catch(e){}
+try{pickMode(P.pm==='exam'?'exam':'practice')}catch(e){}
+function esc(v){return String(v).replace(/"/g,'\\"')}
+function restore(){var ua=P.ua;Object.keys(ua).forEach(function(q){var v=ua[q];try{
+ if(Array.isArray(v)){v.forEach(function(c){var o=[].slice.call(document.querySelectorAll('.multi-block[data-group="'+q+'"] .multi-option')).filter(function(x){return (x.querySelector('.text')||x).textContent.trim()[0]===c})[0];if(o&&!o.classList.contains('selected'))o.click()});return}
+ var b=document.querySelector('input.blank[data-q="'+q+'"]');if(b){b.value=v;return}
+ var m=[].slice.call(document.querySelectorAll('.mcq-block[data-q="'+q+'"] .mcq-option')).filter(function(x){return (x.getAttribute('onclick')||'').indexOf("'"+v+"')")>0})[0];if(m){m.click();return}
+ var l=[].slice.call(document.querySelectorAll('.letter-opts[data-q="'+q+'"] .letter-btn')).filter(function(x){return x.textContent.trim()===v})[0];if(l){l.click();return}
+ var z=document.querySelector('.drop-zone[data-q="'+q+'"]');if(z){var c=z.closest('.match-block').querySelector('.opt-chip[data-val="'+v+'"]');if(c){pickChip(c,v);selectDrop(+q)}}}catch(e){}});
+ try{updateAnswered()}catch(e){}
+ startTime=Date.now()-(P.sec||0)*1000;
+ if(testMode==='exam'){timeLeft=Math.max(60,32*60-(P.sec||0));try{var a=document.getElementById('audio');window.__ap=P.part||1;audioReady=false;loadAudio(a,window.__ap);a.play().catch(function(){})}catch(e){}}
+ try{goPart(P.part||1)}catch(e){}}
+var _b=beginTest;window.beginTest=function(){_b.apply(this,arguments);var o=document.getElementById('stOv');if(o&&o.style.display==='none')setTimeout(restore,250)}})();</script>
+</body>
+</html>

@@ -356,3 +356,4 @@ for n,title in items:
 
 reg('book',[152,161,162]);reg('brain',[153,154,157]);reg('factory',[155]);reg('stage',[156]);reg('space',[158]);reg('forest',[159,164,166,167,170]);reg('sea',[160]);reg('city',[163,168,169]);reg('food',[165])
 reg('mammoth',[204,205]);reg('food',[206,207,209,213]);reg('brain',[208,212,217,218,221,229,230]);reg('sea',[210,223]);reg('mountain',[211,226,227]);reg('city',[214,215,231]);reg('stage',[216,222]);reg('factory',[219,225,224]);reg('forest',[220])
+reg('sea',[232]);reg('space',[233,235]);reg('city',[234]);reg('brain',[236])

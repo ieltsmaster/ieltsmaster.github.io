@@ -231,4 +231,9 @@ window.SINGLE_TESTS = [
   { n: 229, t: "MONA and Tourism in Hobart", d: "29 Dec 2026", free: true },
   { n: 230, t: "Psychology of New Product Adoption", d: "29 Dec 2026", free: true },
   { n: 231, t: "An early cultural tourist", d: "29 Dec 2026", free: true },
+  { n: 232, t: "In Deep Water", d: "29 Dec 2026", free: true },
+  { n: 233, t: "Detection of a meteorite Lake", d: "29 Dec 2026", free: true },
+  { n: 234, t: "Tasmania’s Museum of Old and New Art", d: "29 Dec 2026", free: true },
+  { n: 235, t: "Antarctic Research", d: "29 Dec 2026", free: true },
+  { n: 236, t: "The media literacy of children", d: "29 Dec 2026", free: true },
 ];
