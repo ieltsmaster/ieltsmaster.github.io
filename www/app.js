@@ -496,6 +496,7 @@ function rRecentList(){
  }).catch(function(e){toast(e.message)});
 }
 function r26css(){if(document.getElementById('r26css'))return;var st=document.createElement('style');st.id='r26css';st.textContent=
+'.r26s{position:relative;margin:4px 0 6px;display:flex;align-items:center;background:var(--cd,#fff);border:1.5px solid var(--ln,#F0D9C6);border-radius:16px;padding:0 14px;color:var(--pr,#F26A12)}.r26s input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15px;padding:13px 10px;color:var(--tx,#1B2440)}.r26fl{margin:14px 2px 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.6}.r26f{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;flex-wrap:nowrap}.r26f .chip{flex:none}'+
 '.r26m{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 12px;font-size:17px;font-weight:900}.r26m span{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--pl,#FFE9D6);color:var(--pr,#F26A12)}'+
 '.r26c{position:relative;display:flex;gap:14px;margin:0 0 14px;padding:14px;border-radius:20px;background:var(--cd,#fff);border:1px solid var(--ln,#F0D9C6);box-shadow:0 4px 14px rgba(242,106,18,.08)}'+
 '.r26d{flex:none;width:62px;border-radius:16px;background:linear-gradient(160deg,#FB923C,#EA580C);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;line-height:1.05}.r26d b{font-size:28px;font-weight:900}.r26d span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}'+
@@ -505,22 +506,38 @@ function r26css(){if(document.getElementById('r26css'))return;var st=document.cr
 var R26M=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function r26date(k){var p=k.split('-');return (+p[2])+' '+R26M[+p[1]-1]+' '+p[0]}
 function r26title(k,part,i){return r26date(k)+' · Part '+part+(i?' · Test '+(i+1):'')}
+var r26q='',r26f1='All',r26f2='All';
+function r26c1(q){q=q.toLowerCase();var t=[];if(/line (graph|chart)|\bline\b|graph/.test(q)&&!/bar/.test(q)||/line graph|line chart/.test(q))t.push('Line');if(/bar (chart|graph)|bar chart|bar graph|bar charts|\bbars?\b/.test(q))t.push('Bar');if(/pie/.test(q))t.push('Pie');if(/\btables?\b/.test(q))t.push('Table');if(t.length>1)return 'Mixed';if(t.length)return t[0];if(/\bmaps?\b|\bplans\b|\bplan\b|layout/.test(q))return 'Map';if(/diagram|process|stages|cycle|how .* (is|are) (made|produced)|steps/.test(q))return 'Process';return 'Other chart'}
+var R26T1=['Line','Bar','Pie','Table','Mixed','Map','Process','Other chart'];
 function rR26List(){
  if(gf('f:recent26'))return;r26css();
  var s=$('#s-sub');s.innerHTML='<div class="in">'+head('2026 Recent Writing','')+SKH+'</div>';wireBack(s);
  loadJS('rw26').then(function(D){
   var H=hist().filter(function(h){return h.mod==='Writing'&&/^S_/.test(h.wid||'')});
   function bd(key,pt,i){var b=H.filter(function(h){return h.wid==='S_'+key+'_'+pt+'_'+i&&h.band}).map(function(h){return h.band});return b.length?Math.max.apply(0,b):0}
-  var L=D.filter(function(d){return !ghide('r26:'+d.k)}),h='',mon='',cnt={},tot=0;
-  L.forEach(function(d){var m=d.k.slice(0,7);cnt[m]=(cnt[m]||0)+Math.max(d.p1.length,d.p2.length)});
-  L.forEach(function(d){var m=d.k.slice(0,7);if(m!==mon){mon=m;h+='<div class="r26m">'+R26M[+m.slice(5)-1]+' 2026<span>'+cnt[m]+' tests</span></div>'}
-   var n=Math.max(d.p1.length,d.p2.length),lk=glock('r26:'+d.k);
-   for(var i=0;i<n;i++){tot++;
+  var T2=['Agree / Disagree','Discuss both views','Advantages / Disadvantages','Problem / Solution','Positive / Negative','Two-part / Other'];
+  function chips(list,cur,att){return '<div class="chip'+(cur==='All'?' on':'')+'" data-'+att+'="All">All</div>'+list.map(function(c){return '<div class="chip'+(c===cur?' on':'')+'" data-'+att+'="'+esc(c)+'">'+esc(c)+'</div>'}).join('')}
+  s.innerHTML='<div class="in">'+head('2026 Recent Writing','<span id="r26n"></span>')+'<div class="r26s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="r26q" type="search" placeholder="Search Task 1 or Task 2 question…" value="'+esc(r26q)+'" autocomplete="off"></div><div class="r26fl">Task 1 · chart type</div><div class="chips r26f" id="r26a">'+chips(R26T1,r26f1,'a')+'</div><div class="r26fl">Task 2 · question type</div><div class="chips r26f" id="r26b2">'+chips(T2,r26f2,'b')+'</div><div id="r26l"></div></div>';wireBack(s);
+  function paint(){
+   var q=r26q.trim().toLowerCase(),L=D.filter(function(d){return !ghide('r26:'+d.k)}),h='',mon='',cnt={},tot=0,rows=[];
+   L.forEach(function(d){var n=Math.max(d.p1.length,d.p2.length);for(var i=0;i<n;i++){var a=d.p1[i],b=d.p2[i];
+    if(r26f1!=='All'&&!(a&&r26c1(a.q)===r26f1))continue;if(r26f2!=='All'&&!(b&&rcType(b)===r26f2))continue;
+    if(q&&!((a&&a.q.toLowerCase().indexOf(q)>=0)||(b&&b.toLowerCase().indexOf(q)>=0)||d.k.indexOf(q)>=0||(+d.k.slice(8)+' '+R26M[+d.k.slice(5,7)-1]).toLowerCase().indexOf(q)>=0))continue;
+    rows.push([d,i,n]);var m=d.k.slice(0,7);cnt[m]=(cnt[m]||0)+1}});
+   rows.forEach(function(r){var d=r[0],i=r[1],n=r[2],m=d.k.slice(0,7),lk=glock('r26:'+d.k);tot++;
+    if(m!==mon){mon=m;h+='<div class="r26m">'+R26M[+m.slice(5)-1]+' 2026<span>'+cnt[m]+' tests</span></div>'}
+    var a=d.p1[i],b=d.p2[i];
     h+='<div class="r26c"><div class="r26d"><b>'+(+d.k.slice(8))+'</b><span>'+R26M[+d.k.slice(5,7)-1].slice(0,3)+'</span></div><div class="r26x"><div class="r26t"><b>'+(+d.k.slice(8))+' '+R26M[+d.k.slice(5,7)-1]+' 2026</b>'+(n>1?'<small>Test '+(i+1)+'</small>':'')+(lk?'<em>'+lkt('r26:'+d.k)+'</em>':'')+'</div><div class="r26b">';
-    [['1',d.p1[i],'Task 1 · 20 min'],['2',d.p2[i],'Task 2 · 40 min']].forEach(function(p){var b=p[1]?bd(d.k,p[0],i):0;h+='<button type="button" class="'+(p[0]==='2'?'t2':'')+'" '+(p[1]?'data-k="'+d.k+'" data-p="'+p[0]+'" data-i="'+i+'"':'disabled')+'><b>Part '+p[0]+(b?' · '+b.toFixed(1):'')+'</b><i>'+(p[1]?p[2]:'Not available')+'</i></button>'});
-    h+='</div></div></div>'}});
-  s.innerHTML='<div class="in">'+head('2026 Recent Writing',bn(tot)+' tests · Part 1 + Part 2')+h+'</div>';wireBack(s);
-  $$('.r26b button[data-k]',s).forEach(function(b){b.onclick=function(){var k=b.dataset.k,p=b.dataset.p,i=+b.dataset.i;sub(function(){rR26Edit(k,p,i)},2)}});
+    [['1',a,a?r26c1(a.q)+' · 20 min':''],['2',b,b?rcType(b):'']].forEach(function(p){var bb=p[1]?bd(d.k,p[0],i):0;h+='<button type="button" class="'+(p[0]==='2'?'t2':'')+'" '+(p[1]?'data-k="'+d.k+'" data-p="'+p[0]+'" data-i="'+i+'"':'disabled')+'><b>Part '+p[0]+(bb?' · '+bb.toFixed(1):'')+'</b><i>'+(p[1]?esc(p[2]):'Not available')+'</i></button>'});
+    h+='</div></div></div>'});
+   $('#r26l',s).innerHTML=h||'<div class="note" style="text-align:center;padding:40px 10px">No test found. Try another word or filter.</div>';
+   $('#r26n',s).textContent=tot+' tests · Part 1 + Part 2';
+   $$('.r26b button[data-k]',s).forEach(function(b){b.onclick=function(){var k=b.dataset.k,p=b.dataset.p,i=+b.dataset.i;sub(function(){rR26Edit(k,p,i)},2)}});
+  }
+  $('#r26q',s).oninput=function(){r26q=this.value;paint()};
+  $$('#r26a .chip',s).forEach(function(c){c.onclick=function(){r26f1=c.dataset.a;$$('#r26a .chip',s).forEach(function(x){x.classList.toggle('on',x===c)});paint()}});
+  $$('#r26b2 .chip',s).forEach(function(c){c.onclick=function(){r26f2=c.dataset.b;$$('#r26b2 .chip',s).forEach(function(x){x.classList.toggle('on',x===c)});paint()}});
+  paint();
  }).catch(function(e){toast(e.message)});
 }
 function rR26Edit(key,part,i){
