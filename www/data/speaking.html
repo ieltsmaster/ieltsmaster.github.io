@@ -247,12 +247,12 @@ let KEY='';try{KEY=localStorage.getItem('ielts_gkey')||''}catch(e){}
 let FORCE=false,mockPart=1,LOCK=false,USERFIN=false;let mode=null,msgs=[],tr=[],rec=null,listening=false,buf='',sil=null,busy=false,over=false,phase='',tI=null,gen=0;
 const AION=(()=>{try{return !!(parent&&parent.IMAI&&parent.IMAI.on())}catch(e){return false}})();
 if(!KEY&&!AION)$('#setup').hidden=false;
-const BASE=`You are a professional, friendly British IELTS Speaking examiner running a live spoken session. Use natural spoken English only, no markdown. Reply ONLY with these labelled lines: "SAY:" (exactly what you speak aloud; 1-2 short sentences), optional "CARD:" (a Part 2 cue card: topic sentence, then 4 bullet points, all separated by " | "), optional "TIP:" (Bengali feedback, only if the mode asks for it). Ask one question at a time and follow up naturally on the candidate's answers like a real examiner. Never reveal scores during the test. Only when the WHOLE test is completely finished, say it clearly using the words "that is the end of the test". Between parts never say "that is the end"; say "Now we will move on to Part 2" (or Part 3) instead.`;
+const BASE=`You are a professional, friendly British IELTS Speaking examiner running a live spoken session. Use natural spoken English only, no markdown. Reply ONLY with these labelled lines: "SAY:" (exactly what you speak aloud; 1-2 short sentences), optional "CARD:" (a Part 2 cue card: topic sentence, then 4 bullet points, all separated by " | "), optional "TIP:" (Bengali feedback, only if the mode asks for it). Ask one question at a time and follow up naturally on the candidate's answers like a real examiner. Never reveal scores during the test. Never repeat greetings, never describe your own accent or voice, and never say words like British, clear, speaker or examiner style. Only when the WHOLE test is completely finished, say it clearly using the words "that is the end of the test". Between parts never say "that is the end"; say "Now we will move on to Part 2" (or Part 3) instead.`;
 const MODES={
-p1:["Part 1","Run Part 1 only. Greet briefly, ask the candidate's name, then ONLY the two topics given in the topic instruction below (never use home, studies or hobbies unless they are assigned), 3-4 fresh questions each. After about 8 questions, thank them and finish. No TIP."],
+p1:["Part 1","Run Part 1 only. FIRST TURN: SAY exactly one intro and nothing else: \"Welcome to your IELTS Speaking practice. We will start with Part 1, where I ask you some questions about yourself. First, could you tell me your full name, please?\" Never greet or introduce yourself again after that. Then ONLY the two topics given in the topic instruction below (never use home, studies or hobbies unless they are assigned), 3-4 fresh questions each. After about 8 questions, thank them and finish. No TIP."],
 p2:["Part 2","Run Part 2 only. First turn: output a CARD, and SAY: Here is your topic. You have one minute to prepare, then please speak for up to two minutes. After the long answer, ask one short rounding-off question, then finish after their reply. No TIP."],
 p3:["Part 3","Run Part 3 only: abstract discussion questions on one theme, one at a time, probing why/how and comparisons, following up on what the candidate says. Ask the assigned questions one by one, then finish. No TIP."],
-full:["Full Test","Run a complete test: Part 1 (about 6 questions on ONLY the two assigned topics), then Part 2 (give a CARD with the preparation instruction; after the long answer ask one rounding-off question), then Part 3 (the assigned Part 3 questions only), then finish. No TIP."]};
+full:["Full Test","Run a complete test. FIRST TURN: SAY exactly one intro and nothing else: \"Welcome to your IELTS Speaking test. We will start with Part 1, where I ask you some questions about yourself. First, could you tell me your full name, please?\" Never greet again. Part 1 (about 6 questions on ONLY the two assigned topics), then Part 2 (give a CARD with the preparation instruction; after the long answer ask one rounding-off question), then Part 3 (the assigned Part 3 questions only), then finish. No TIP."]};
 
 const P1=["hometown","home and accommodation","work","studies","daily routine","weather","food and cooking","shopping","friends","family","hobbies","sports and exercise","music","movies","reading","technology","social media","travel","transport","festivals and holidays","clothes","neighbours","health","sleep","birthdays","gifts","photography","art","museums","languages","handwriting","time management","mornings","parks and nature","pets","the internet","news","the environment","public transport","going out","teachers","memory","money","colours","weekends","cities vs countryside","jobs and ambitions","celebrations","indoor activities","getting up early"];
 const P2=["a person who helped you","a place you visited and enjoyed","a memorable event","an object you value","a skill you learned","a book or film you liked","a time you were late","a gift you gave or received","a piece of good advice","a busy day","a teacher you remember","a park or garden","an interesting conversation","a time you waited","a famous person you admire","a useful app or website","a trip by public transport","a family member you are close to","a time you helped someone","a place you want to visit","a house or flat you would like to live in","a hobby you enjoy","a restaurant you liked","a time you were very happy","a decision you made","a historical building","a piece of clothing","a sporting event","something you want to learn","a neighbour"];
@@ -348,6 +348,7 @@ async function turn(){
   const say=(txt0.match(/SAY:\s*([\s\S]*?)(?=\n\s*(?:CARD|TIP):|$)/)||[])[1]?.trim()||txt0.replace(/^(SAY|CARD|TIP):/gm,'').trim();
   const card=(txt0.match(/CARD:\s*([\s\S]*?)(?=\n\s*(?:SAY|TIP):|$)/)||[])[1]?.trim();
   const tip=(txt0.match(/TIP:\s*([\s\S]*?)(?=\n\s*(?:SAY|CARD):|$)/)||[])[1]?.trim();
+  st('এক্সামিনার প্রস্তুত হচ্ছেন…');await warm(say);if(g!==gen)return;
   if(tip)add('tip','💡 টিপস',tip);
   if(card){const parts=card.split('|').map(s=>s.trim());const d=add('card','📝 Cue Card','');const h=document.createElement('div');h.textContent=parts[0];const ul=document.createElement('ul');parts.slice(1).forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li)});d.appendChild(h);d.appendChild(ul);if(mode==='coach')CUR=null;phase='prepwait';if(ISMOCK)mockPart=2;$('#prep').hidden=false}
   window.mkExam&&mkExam(say,card);tr.push('Examiner: '+say+(card?' [cue card: '+card+']':''));addReplay(add('','Examiner',say),say);
@@ -373,9 +374,9 @@ function coachFB(txt,g){
  $('#rt').hidden=false;$('#nx').hidden=false;
  st('সঠিক উত্তরটা শুনুন। “আবার বলুন” চাপুন চেষ্টা করতে, অথবা “পরের প্রশ্ন”।');
  {const sp=mk&&any?fixed:co;if(sp)voice(sp,()=>{})} }
-function askNext(){
+async function askNext(){
  if(!mode||busy)return;stopSpeak();stopL();
- if(pendingNext){const q=pendingNext;pendingNext=null;lastQ=q;window.mkQ&&mkQ(q);tr.push('Teacher: '+q);addReplay(add('','Teacher',q),q);speak(q,gen);return}
+ if(pendingNext){const q=pendingNext;pendingNext=null;lastQ=q;busy=true;await warm(q);busy=false;window.mkQ&&mkQ(q);tr.push('Teacher: '+q);addReplay(add('','Teacher',q),q);speak(q,gen);return}
  msgs.push({role:'user',content:'[SKIP] I want to skip this question.'});add('you','আপনি','[স্কিপ করলেন]');turn()}
 function retryQ(){if(!mode||busy||!lastQ)return;stopSpeak();stopL();pendingNext=pendingNext;speak(lastQ,gen)}
 const GCACHE=new Map();
@@ -384,9 +385,11 @@ async function gemAudio(t){
  const VN=VNAME(),CK=VN+'|'+t;
  if(GCACHE.has(CK))return GCACHE.get(CK);
  let f=null;
- try{if(parent.IMVoice&&parent.IMVoice.pcm)f=await parent.IMVoice.pcm('Say this as a friendly, clear British IELTS examiner, at a calm natural pace: '+t,VN)}catch(e){f=null}
+ try{if(parent.IMVoice&&parent.IMVoice.pcm)f=await parent.IMVoice.pcm(t,VN)}catch(e){f=null}
  if(!f)throw new Error('no audio');
  if(GCACHE.size>40)GCACHE.clear();GCACHE.set(CK,f);return f}
+function aiOk(){try{return ((parent.IMCfg||{}).ttsGemini!==false)&&(!!(P().on&&P().on())||!!KEY)&&(window.GFAIL||0)<2}catch(e){return false}}
+async function warm(t){if(!t||t.length>=900||!aiOk())return;try{await Promise.race([gemAudio(t),new Promise(r=>setTimeout(r,9000))])}catch(e){}}
 async function gemVoice(t,done,fail){
  const my=++GTOK;
  try{

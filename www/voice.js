@@ -19,7 +19,11 @@ function enabled(){var C=window.IMCfg||{};if(C.ttsGemini===false)return false;tr
 
 /* ---- speech ---- */
 var ctx=null,src=null,tok=0,cache={};
-function pcm(b64){var bin=atob(b64),n=bin.length>>1,f=new Float32Array(n);for(var i=0;i<n;i++){var v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v&32768)v-=65536;f[i]=v/32768}return f}
+function pcm(b64){var bin=atob(b64),n=bin.length>>1,f=new Float32Array(n);for(var i=0;i<n;i++){var v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v&32768)v-=65536;f[i]=v/32768}
+  /* trim near-silent tail, soft fade in/out so there is no click or pop, add 120 ms of silence */
+  var e=n;while(e>2400&&Math.abs(f[e-1])<.004)e--;e=Math.min(n,e+1200);var o=new Float32Array(e+2880),fi=Math.min(360,e>>1),fo=Math.min(1440,e>>1);
+  for(i=0;i<e;i++){var g=1;if(i<fi)g=i/fi;else if(i>e-fo)g=(e-i)/fo;o[i]=f[i]*g}
+  return o}
 /* ---- model discovery (names change over time: read the list from the server, never hard-code) ---- */
 var MK=null;
 function verOf(n){var m=/gemini-(\d+(?:\.\d+)?)/.exec(n)||/(\d+(?:\.\d+)?)/.exec(n);return m?parseFloat(m[1]):0}
