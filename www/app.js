@@ -495,7 +495,13 @@ function rRecentList(){
   $$('.wcd',s).forEach(function(c){c.onclick=function(){var n=+c.dataset.n;sub(function(){rRecentEdit(n)},2)}});
  }).catch(function(e){toast(e.message)});
 }
-function r26css(){if(document.getElementById('r26css'))return;var st=document.createElement('style');st.id='r26css';st.textContent='.r26m{margin:20px 2px 8px;font-size:15px;font-weight:900;letter-spacing:.02em}.r26c{margin:0 0 12px;padding:14px;display:flex;flex-direction:column;gap:10px}.r26h{display:flex;align-items:center;gap:10px}.r26h b{font-size:17px}.r26h span{font-size:12.5px;opacity:.6;margin-right:auto}.r26r{display:flex;flex-direction:column;gap:6px}.r26r small{font-size:12px;font-weight:700;opacity:.6}.r26b{display:grid;grid-template-columns:1fr 1fr;gap:10px}.r26b .btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;font-weight:800;border-radius:14px}.r26b .btn i{font-style:normal;font-size:12px;font-weight:700;opacity:.7}.r26b .btn.dis{opacity:.4}';document.head.appendChild(st)}
+function r26css(){if(document.getElementById('r26css'))return;var st=document.createElement('style');st.id='r26css';st.textContent=
+'.r26m{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 12px;font-size:17px;font-weight:900}.r26m span{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--pl,#FFE9D6);color:var(--pr,#F26A12)}'+
+'.r26c{position:relative;display:flex;gap:14px;margin:0 0 14px;padding:14px;border-radius:20px;background:var(--cd,#fff);border:1px solid var(--ln,#F0D9C6);box-shadow:0 4px 14px rgba(242,106,18,.08)}'+
+'.r26d{flex:none;width:62px;border-radius:16px;background:linear-gradient(160deg,#FB923C,#EA580C);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;line-height:1.05}.r26d b{font-size:28px;font-weight:900}.r26d span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}'+
+'.r26x{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}.r26t{display:flex;align-items:center;gap:8px}.r26t b{font-size:16px}.r26t small{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--pl,#FFE9D6);color:var(--pr,#F26A12)}.r26t em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:#FEF3C7;color:#92400E}'+
+'.r26b{display:grid;grid-template-columns:1fr 1fr;gap:10px}.r26b button{border:0;border-radius:14px;padding:10px 8px;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;background:var(--pr,#F26A12);color:#fff;box-shadow:0 3px 8px rgba(242,106,18,.28)}.r26b button.t2{background:#fff;color:var(--pr,#F26A12);border:2px solid var(--pr,#F26A12);box-shadow:none}.r26b button b{font-size:14.5px;font-weight:900}.r26b button i{font-style:normal;font-size:11.5px;font-weight:700;opacity:.85}.r26b button:disabled{background:#F1F5F9;color:#94A3B8;border:0;box-shadow:none;cursor:default}'+
+'';document.head.appendChild(st)}
 var R26M=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function r26date(k){var p=k.split('-');return (+p[2])+' '+R26M[+p[1]-1]+' '+p[0]}
 function r26title(k,part,i){return r26date(k)+' · Part '+part+(i?' · Test '+(i+1):'')}
@@ -505,15 +511,15 @@ function rR26List(){
  loadJS('rw26').then(function(D){
   var H=hist().filter(function(h){return h.mod==='Writing'&&/^S_/.test(h.wid||'')});
   function bd(key,pt,i){var b=H.filter(function(h){return h.wid==='S_'+key+'_'+pt+'_'+i&&h.band}).map(function(h){return h.band});return b.length?Math.max.apply(0,b):0}
-  var L=D.filter(function(d){return !ghide('r26:'+d.k)}),h='',mon='';
-  L.forEach(function(d){var m=d.k.slice(0,7);if(m!==mon){mon=m;h+='<div class="sec r26m">'+R26M[+m.slice(5)-1]+' 2026</div>'}
+  var L=D.filter(function(d){return !ghide('r26:'+d.k)}),h='',mon='',cnt={},tot=0;
+  L.forEach(function(d){var m=d.k.slice(0,7);cnt[m]=(cnt[m]||0)+Math.max(d.p1.length,d.p2.length)});
+  L.forEach(function(d){var m=d.k.slice(0,7);if(m!==mon){mon=m;h+='<div class="r26m">'+R26M[+m.slice(5)-1]+' 2026<span>'+cnt[m]+' tests</span></div>'}
    var n=Math.max(d.p1.length,d.p2.length),lk=glock('r26:'+d.k);
-   h+='<div class="cd r26c"><div class="r26h"><b>'+(+d.k.slice(8))+' '+R26M[+d.k.slice(5,7)-1]+'</b><span>'+d.k.slice(8)+'/'+d.k.slice(5,7)+'/2026</span>'+(lk?'<em class="pm">'+lkt('r26:'+d.k)+'</em>':'')+'</div>';
-   for(var i=0;i<n;i++){h+='<div class="r26r">'+(n>1?'<small>Test '+(i+1)+'</small>':'')+'<div class="r26b">';
-    [['1',d.p1[i]],['2',d.p2[i]]].forEach(function(p){var b=p[1]?bd(d.k,p[0],i):0;h+='<button type="button" class="btn '+(p[1]?'o':'o dis')+'" '+(p[1]?'data-k="'+d.k+'" data-p="'+p[0]+'" data-i="'+i+'"':'disabled')+'>Part '+p[0]+(b?' · '+b.toFixed(1):'')+'<i>'+(p[1]?'Start ›':'—')+'</i></button>'});
-    h+='</div></div>'}
-   h+='</div>'});
-  s.innerHTML='<div class="in">'+head('2026 Recent Writing',bn(L.length)+' exam dates · Part 1 + Part 2')+h+'</div>';wireBack(s);
+   for(var i=0;i<n;i++){tot++;
+    h+='<div class="r26c"><div class="r26d"><b>'+(+d.k.slice(8))+'</b><span>'+R26M[+d.k.slice(5,7)-1].slice(0,3)+'</span></div><div class="r26x"><div class="r26t"><b>'+(+d.k.slice(8))+' '+R26M[+d.k.slice(5,7)-1]+' 2026</b>'+(n>1?'<small>Test '+(i+1)+'</small>':'')+(lk?'<em>'+lkt('r26:'+d.k)+'</em>':'')+'</div><div class="r26b">';
+    [['1',d.p1[i],'Task 1 · 20 min'],['2',d.p2[i],'Task 2 · 40 min']].forEach(function(p){var b=p[1]?bd(d.k,p[0],i):0;h+='<button type="button" class="'+(p[0]==='2'?'t2':'')+'" '+(p[1]?'data-k="'+d.k+'" data-p="'+p[0]+'" data-i="'+i+'"':'disabled')+'><b>Part '+p[0]+(b?' · '+b.toFixed(1):'')+'</b><i>'+(p[1]?p[2]:'Not available')+'</i></button>'});
+    h+='</div></div></div>'}});
+  s.innerHTML='<div class="in">'+head('2026 Recent Writing',bn(tot)+' tests · Part 1 + Part 2')+h+'</div>';wireBack(s);
   $$('.r26b button[data-k]',s).forEach(function(b){b.onclick=function(){var k=b.dataset.k,p=b.dataset.p,i=+b.dataset.i;sub(function(){rR26Edit(k,p,i)},2)}});
  }).catch(function(e){toast(e.message)});
 }
