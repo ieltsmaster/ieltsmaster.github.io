@@ -370,3 +370,7 @@ www/index.html now ships the FINAL new-design markup of #app (designs/baked-app.
 - UI: `rR26List` / `rR26Edit(key,part,i)` in app.js (copy of rRecentEdit without model answer). History wid `S_<key>_<part>_<i>`.
 - Admin: feature `f:recent26`, group `g_r26` (per date key `r26:<key>`).
 - Sources are not in the repo: to add a new month, extend rw26.js with the same shape.
+
+## v216 (Dec 30)
+- Writing cards: all 4 have progress (2026=310 tests, Recent Exam=100, Mock=27, Practice=96); "2026 Recent Writing Test" is first.
+- Reading 245-254 added from user's files (Carnegie, Grapefruit, Healthy buildings, Jethro Tull, Orientation of birds, Steam across the water, Internal body clock, Easter Island, Pixar, Translating) via import_reading.py; all PASS; single.js/meta/cards done.

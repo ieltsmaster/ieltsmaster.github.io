@@ -324,7 +324,8 @@ function rReadHome(){
 }
 function rWriteCards(){
  var s=$('#s-sub'),H=hist().filter(function(h){return h.mod==='Writing'}),u=function(re){var o={};H.forEach(function(h){if(re.test(h.wid||''))o[h.wid]=1});return Object.keys(o).length};
- var L=[{t:'Recent Exam Writing',s:'100 real exam questions with model answers and vocabulary',tot:100,done:u(/^R_/),fn:rRecentList},{t:'2026 Recent Writing Test',s:'Real exam Part 1 + Part 2, date by date (December first)',fn:rR26List},{t:'Mock Test Writing',s:'Task 1 + Task 2 of each Full Mock · unlocks after you finish that mock',fn:rMockWriting},{t:'Practice Writing',s:'Cambridge Task 1 and Task 2 questions with AI feedback',fn:rWritingHome}];
+ var ut=function(){var o={};H.forEach(function(h){var m=/^S_(.+)_[12]_(\d+)$/.exec(h.wid||'');if(m)o[m[1]+'_'+m[2]]=1});return Object.keys(o).length},um=function(){var o={};H.forEach(function(h){var m=/^[12]_M(\d+)$/.exec(h.wid||'');if(m)o[m[1]]=1});return Object.keys(o).length};
+ var L=[{t:'2026 Recent Writing Test',s:'Real exam Part 1 + Part 2, date by date (December first)',tot:310,done:ut(),fn:rR26List},{t:'Recent Exam Writing',s:'100 real exam questions with model answers and vocabulary',tot:100,done:u(/^R_/),fn:rRecentList},{t:'Mock Test Writing',s:'Task 1 + Task 2 of each Full Mock · unlocks after you finish that mock',tot:(window.MOCKS||[]).length||27,done:um(),fn:rMockWriting},{t:'Practice Writing',s:'Cambridge Task 1 and Task 2 questions with AI feedback',tot:96,done:u(/^[12]_\d+$/),fn:rWritingHome}];
  s.innerHTML='<div class="in wide">'+head('Writing','Choose a collection')+catCards('Writing',L)+'</div>';wireBack(s);
  $$('.lopen',s).forEach(function(b){b.onclick=function(){sub(L[+b.dataset.i].fn,2)}});
 }
