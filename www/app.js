@@ -324,7 +324,7 @@ function rReadHome(){
 }
 function rWriteCards(){
  var s=$('#s-sub'),H=hist().filter(function(h){return h.mod==='Writing'}),u=function(re){var o={};H.forEach(function(h){if(re.test(h.wid||''))o[h.wid]=1});return Object.keys(o).length};
- var L=[{t:'Recent Exam Writing',s:'100 real exam questions with model answers and vocabulary',tot:100,done:u(/^R_/),fn:rRecentList},{t:'Mock Test Writing',s:'Task 1 + Task 2 of each Full Mock · unlocks after you finish that mock',fn:rMockWriting},{t:'Practice Writing',s:'Cambridge Task 1 and Task 2 questions with AI feedback',fn:rWritingHome}];
+ var L=[{t:'Recent Exam Writing',s:'100 real exam questions with model answers and vocabulary',tot:100,done:u(/^R_/),fn:rRecentList},{t:'2026 Recent Writing Test',s:'Real exam Part 1 + Part 2, date by date (December first)',fn:rR26List},{t:'Mock Test Writing',s:'Task 1 + Task 2 of each Full Mock · unlocks after you finish that mock',fn:rMockWriting},{t:'Practice Writing',s:'Cambridge Task 1 and Task 2 questions with AI feedback',fn:rWritingHome}];
  s.innerHTML='<div class="in wide">'+head('Writing','Choose a collection')+catCards('Writing',L)+'</div>';wireBack(s);
  $$('.lopen',s).forEach(function(b){b.onclick=function(){sub(L[+b.dataset.i].fn,2)}});
 }
@@ -495,13 +495,35 @@ function rRecentList(){
   $$('.wcd',s).forEach(function(c){c.onclick=function(){var n=+c.dataset.n;sub(function(){rRecentEdit(n)},2)}});
  }).catch(function(e){toast(e.message)});
 }
-function rRecentEdit(n){
- if(gl(['f:recent','rw:'+n]))return;
- var s=$('#s-sub');s.innerHTML='<div class="in">'+head('Recent Exam Writing','')+SKH+'</div>';wireBack(s);
- loadJS('wr').then(function(D){
-  var e=D.filter(function(z){return z.n===n})[0];if(!e)return toast('Not found');
-  var k='2',x={n:e.n,ti:e.t,q:e.q,ty:rcType(e.q)},min=250,dk='wd_R_'+n,mins=40,sec=mins*60,run=false;clearInterval(wtimer);
-  s.innerHTML='<div class="in wr"><div class="wtop"><button class="ib" data-back type="button" aria-label="Back" style="width:38px;height:38px">'+BACKSVG+'</button><div class="wtn"><b>'+n+'. '+esc(e.t)+'</b><small>Task 2 · Recent exam</small></div><button class="btn o" id="wtm" type="button">⏱ '+mins+':00</button></div><div class="wsplit"><div class="cd sel wq"><div class="note" style="font-size:14.5px;color:var(--tx);line-height:1.6">'+esc(e.q)+'</div></div><div class="wed"><textarea class="ed" id="wt" placeholder="Write here…">'+esc(LS.get(dk,''))+'</textarea><div class="note wwc">Words: <b id="wc">0</b> / '+min+'+</div><button class="btn f" id="wgo" type="button">Get AI feedback</button><div id="wfb"></div><button class="btn o" id="wma" type="button" style="width:100%">Show Model Answer</button><div id="wmb" style="display:none"></div><div class="note">AI estimate, not an official IELTS score.</div></div></div></div>';
+function r26css(){if(document.getElementById('r26css'))return;var st=document.createElement('style');st.id='r26css';st.textContent='.r26m{margin:20px 2px 8px;font-size:15px;font-weight:900;letter-spacing:.02em}.r26c{margin:0 0 12px;padding:14px;display:flex;flex-direction:column;gap:10px}.r26h{display:flex;align-items:center;gap:10px}.r26h b{font-size:17px}.r26h span{font-size:12.5px;opacity:.6;margin-right:auto}.r26r{display:flex;flex-direction:column;gap:6px}.r26r small{font-size:12px;font-weight:700;opacity:.6}.r26b{display:grid;grid-template-columns:1fr 1fr;gap:10px}.r26b .btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;font-weight:800;border-radius:14px}.r26b .btn i{font-style:normal;font-size:12px;font-weight:700;opacity:.7}.r26b .btn.dis{opacity:.4}';document.head.appendChild(st)}
+var R26M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function r26date(k){var p=k.split('-');return (+p[2])+' '+R26M[+p[1]-1]+' '+p[0]}
+function r26title(k,part,i){return r26date(k)+' · Part '+part+(i?' · Test '+(i+1):'')}
+function rR26List(){
+ if(gf('f:recent26'))return;r26css();
+ var s=$('#s-sub');s.innerHTML='<div class="in">'+head('2026 Recent Writing','')+SKH+'</div>';wireBack(s);
+ loadJS('rw26').then(function(D){
+  var H=hist().filter(function(h){return h.mod==='Writing'&&/^S_/.test(h.wid||'')});
+  function bd(key,pt,i){var b=H.filter(function(h){return h.wid==='S_'+key+'_'+pt+'_'+i&&h.band}).map(function(h){return h.band});return b.length?Math.max.apply(0,b):0}
+  var L=D.filter(function(d){return !ghide('r26:'+d.k)}),h='',mon='';
+  L.forEach(function(d){var m=d.k.slice(0,7);if(m!==mon){mon=m;h+='<div class="sec r26m">'+R26M[+m.slice(5)-1]+' 2026</div>'}
+   var n=Math.max(d.p1.length,d.p2.length),lk=glock('r26:'+d.k);
+   h+='<div class="cd r26c"><div class="r26h"><b>'+(+d.k.slice(8))+' '+R26M[+d.k.slice(5,7)-1]+'</b><span>'+d.k.slice(8)+'/'+d.k.slice(5,7)+'/2026</span>'+(lk?'<em class="pm">'+lkt('r26:'+d.k)+'</em>':'')+'</div>';
+   for(var i=0;i<n;i++){h+='<div class="r26r">'+(n>1?'<small>Test '+(i+1)+'</small>':'')+'<div class="r26b">';
+    [['1',d.p1[i]],['2',d.p2[i]]].forEach(function(p){var b=p[1]?bd(d.k,p[0],i):0;h+='<button type="button" class="btn '+(p[1]?'o':'o dis')+'" '+(p[1]?'data-k="'+d.k+'" data-p="'+p[0]+'" data-i="'+i+'"':'disabled')+'>Part '+p[0]+(b?' · '+b.toFixed(1):'')+'<i>'+(p[1]?'Start ›':'—')+'</i></button>'});
+    h+='</div></div>'}
+   h+='</div>'});
+  s.innerHTML='<div class="in">'+head('2026 Recent Writing',bn(L.length)+' exam dates · Part 1 + Part 2')+h+'</div>';wireBack(s);
+  $$('.r26b button[data-k]',s).forEach(function(b){b.onclick=function(){var k=b.dataset.k,p=b.dataset.p,i=+b.dataset.i;sub(function(){rR26Edit(k,p,i)},2)}});
+ }).catch(function(e){toast(e.message)});
+}
+function rR26Edit(key,part,i){
+ if(gl(['f:recent26','r26:'+key]))return;
+ var s=$('#s-sub');s.innerHTML='<div class="in">'+head('2026 Recent Writing','')+SKH+'</div>';wireBack(s);
+ loadJS('rw26').then(function(D){
+  var de=D.filter(function(z){return z.k===key})[0],it=de&&(part==='1'?de.p1:de.p2)[i];if(!it)return toast('Not found');
+  var k=part,e={q:part==='1'?it.q:it},x={n:key,ti:r26title(key,part,i),q:e.q,img:part==='1'?it.img:'',ty:'Recent'},min=part==='1'?150:250,dk='wd_S_'+key+'_'+part+'_'+i,mins=part==='1'?20:40,sec=mins*60,run=false;clearInterval(wtimer);
+  s.innerHTML='<div class="in wr"><div class="wtop"><button class="ib" data-back type="button" aria-label="Back" style="width:38px;height:38px">'+BACKSVG+'</button><div class="wtn"><b>'+esc(r26date(key))+'</b><small>Part '+part+' · '+(part==='1'?'Task 1':'Task 2')+(((part==='1'?de.p1:de.p2).length>1)?' · Test '+(i+1):'')+'</small></div><button class="btn o" id="wtm" type="button">⏱ '+mins+':00</button></div><div class="wsplit"><div class="cd sel wq"><div class="note" style="font-size:14.5px;color:var(--tx);line-height:1.6">'+esc(e.q)+'</div>'+(x.img?'<img src="'+x.img+'" alt="chart" style="width:100%;margin-top:10px;border-radius:10px;background:#fff">':'')+'</div><div class="wed"><textarea class="ed" id="wt" placeholder="Write here…">'+esc(LS.get(dk,''))+'</textarea><div class="note wwc">Words: <b id="wc">0</b> / '+min+'+</div><button class="btn f" id="wgo" type="button">Get AI feedback</button><div id="wfb"></div><div class="note">AI estimate, not an official IELTS score.</div></div></div></div>';
   wireBack(s);
   var tb=$('#wtm',s),tx=$('#wt',s),go=$('#wgo',s);
   var wc=function(){var c=(tx.value.trim().match(/\S+/g)||[]).length;$('#wc',s).textContent=c;LS.set(dk,tx.value)};
@@ -513,16 +535,11 @@ function rRecentEdit(n){
    var crit1=k==='1'?'Task Achievement':'Task Response';
    (x.img?imgData(x.img):Promise.resolve(null)).then(function(img){
     return gem('You are a strict IELTS Writing Task '+k+' examiner. Question: "'+x.q+'"'+(img?' (the chart/diagram image is attached)':'')+'. Candidate answer:\n"""\n'+t.value+'\n"""\nReturn ONLY JSON: {"overall":number,"criteria":[{"name":"'+crit1+'","band":number,"note":"..."},{"name":"Coherence & Cohesion","band":number,"note":"..."},{"name":"Lexical Resource","band":number,"note":"..."},{"name":"Grammatical Range & Accuracy","band":number,"note":"..."}],"mistakes":[{"type":"Grammar|Spelling|Vocabulary|Punctuation|Cohesion","wrong":"exact words copied from the candidate answer","correct":"the corrected words","why":"one short Bengali sentence explaining the error"}],"strengths":["short Bengali point"],"weaknesses":["short Bengali point"],"model_answer":"the candidate\'s OWN answer rewritten","model_band":number}. List EVERY mistake in the candidate answer (spelling first, then grammar, vocabulary, punctuation, cohesion; up to 40), each as a SHORT span (the wrong word or smallest wrong phrase, 1-6 words) copied exactly, character for character, from the candidate answer; if the same mistake appears several times list each time. MODEL ANSWER RULES: model_answer must be the candidate\'s own essay improved, NOT a new essay: keep the same ideas, examples, arguments, paragraph order and opening/closing position; fix every grammar, spelling, punctuation and cohesion error; upgrade vocabulary and sentence structures; keep a similar length (add at most a little to reach the minimum words). Its quality must be one step above the candidate: model_band = 7.0 if overall <= 5.5, 7.5 if overall is 6.0, 8.0 if overall >= 6.5 (never below 7.0, never above 8.0); write it so a candidate at the given overall could realistically learn from it. Keep paragraphs separated by blank lines. Notes and why: 1-2 short sentences in simple Bengali with English terms kept. Bands in 0.5 steps.',img)}).then(function(r){
-    var j=jparse(r);addHist({mod:'Writing',title:'Writing Task '+k+' · '+x.ti,sub:'Writing Task '+k,band:j.overall,wid:'R_'+x.n,q:x.q,essay:t.value,fb:j,ts:Date.now()});
+    var j=jparse(r);addHist({mod:'Writing',title:'Writing Task '+k+' · '+x.ti,sub:'Writing Task '+k,band:j.overall,wid:'S_'+key+'_'+part+'_'+i,q:x.q,essay:t.value,fb:j,ts:Date.now()});
     $('#wfb',s).innerHTML=fbHTML(j,t.value);toast('Feedback saved to My Results');
    }).catch(function(e){toast(e.message)}).then(function(){b.disabled=false;b.textContent='Get AI feedback'});
   }
   go.onclick=function(){submit(false)};
-  $('#wma',s).onclick=function(){
-   var box=$('#wmb',s);if(box.style.display==='none'){
-    box.innerHTML='<div class="sec" style="margin-top:12px">Model Answer</div><div class="cd sel" style="font-size:14.5px;line-height:1.8">'+e.p.map(function(p){return '<p style="margin:0 0 12px">'+esc(p)+'</p>'}).join('')+'</div><div class="sec" style="margin-top:14px">Vocabulary ('+e.k.length+')</div><div class="cd sel">'+e.k.map(function(v){return '<div style="padding:7px 0;border-bottom:1px solid #EEF2F7;font-size:14px"><b>'+esc(v[0])+'</b> <span style="opacity:.5">—</span> '+esc(v[1])+(v[2]?'<div class="note" style="font-size:12px">'+esc(v[2])+'</div>':'')+'</div>'}).join('')+'</div>';
-    box.style.display='';this.textContent='Hide Model Answer'}else{box.style.display='none';this.textContent='Show Model Answer'}
-  };
  }).catch(function(er){toast(er.message)});
 }
 function fbHTML(j,essay){
@@ -788,7 +805,7 @@ function rHistory(){
  $$('[data-r]',box).forEach(function(b){b.onclick=function(){var id=b.dataset.r;var hh=all.filter(function(x){return x.id===id})[0];if(hh&&hh.mod==='Mock'){withMock(function(){IMMock.report(hh)});return}if(hh&&(hh.mod==='Reading'||hh.mod==='Listening')&&hh.file&&(hh.items||hh.ua)){openReport(hh.file,hh.title,hh.id);return}sub(function(){rDetail(id)},4)}});
  $$('[data-t]',box).forEach(function(b){b.onclick=function(){var h=all.filter(function(x){return x.id===b.dataset.t})[0];if(!h)return;
   if((h.mod==='Reading'||h.mod==='Listening')&&h.file)openTest(h.file,h.title);
-  else if(h.mod==='Writing'&&h.wid){var p=h.wid.split('_');if(p[0]==='R'){sub(function(){rRecentEdit(+p[1])},2);return}loadJS(p[0]==='1'?'w1':'w2').then(function(D){var nm=D[+p[1]]&&D[+p[1]].n;if(nm)sub(function(){rWritingEdit(nm,p[0])},2)})}
+  else if(h.mod==='Writing'&&h.wid){var p=h.wid.split('_');if(p[0]==='R'){sub(function(){rRecentEdit(+p[1])},2);return}if(p[0]==='S'){sub(function(){rR26Edit(p[1],p[2],+p[3])},2);return}loadJS(p[0]==='1'?'w1':'w2').then(function(D){var nm=D[+p[1]]&&D[+p[1]].n;if(nm)sub(function(){rWritingEdit(nm,p[0])},2)})}
   else if(h.mod==='Speaking')show('practice');else show('learn')}});
 }
 function rDetail(id,rec,adm){

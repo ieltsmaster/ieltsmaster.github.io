@@ -364,3 +364,9 @@ www/index.html now ships the FINAL new-design markup of #app (designs/baked-app.
 - speaking.html: TTS prompt no longer has the "British clear examiner" prefix (it was being spoken). `warm(text)` pre-fetches the audio BEFORE the examiner text is shown, so text and voice start together (mock too). Part 1/Full: one single intro on the first turn only.
 - voice.js `pcm()`: trims silent tail, soft fade in/out + 120 ms silence (removes the click/pop at the end).
 - agent.js: chat prompt = IELTS + app topics only (other topics -> "use Live"); Live screen redesigned (fixed full screen, photo centre, Call/Cancel before connecting, Mute/End after). Class `.lvb` (not `.ct`, which collides).
+
+## v212 (2026 Recent Writing Test)
+- New Practice → Writing card "2026 Recent Writing Test": `www/data/rw26.js` (`D_rw26`, 220 dates, newest first: {k:'2026-12-24',p1:[{q,img}],p2:[q]}), images `www/writing/img26/NNN.jpg` (242, from the user's Task 1 HTML; Task 2 text from the PDF). Month headings Dec→Jan. Per date, Test i = Part 1 + Part 2 buttons.
+- UI: `rR26List` / `rR26Edit(key,part,i)` in app.js (copy of rRecentEdit without model answer). History wid `S_<key>_<part>_<i>`.
+- Admin: feature `f:recent26`, group `g_r26` (per date key `r26:<key>`).
+- Sources are not in the repo: to add a new month, extend rw26.js with the same shape.

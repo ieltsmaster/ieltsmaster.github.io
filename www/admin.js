@@ -150,8 +150,8 @@ function act(u,k){
 /* ================= content ================= */
 var CK=[['w1','Writing Task 1',['n','ty','ti','q'],['নাম (যেমন Cambridge 21 Test 1)','ধরন (Bar chart…)','বিষয়','প্রশ্ন']],['w2','Writing Task 2',['n','ty','ti','q'],['নাম','ধরন (Opinion…)','বিষয়','প্রশ্ন']],['vocab','Vocabulary',['w','p','m','e'],['শব্দ','উচ্চারণ (বাংলায়)','অর্থ','উদাহরণ বাক্য']]];
 var ckind='tests';
-var GK=[['g_feat','⚙️ Features'],['g_para','Paraphrasing'],['g_rw','Recent Writing'],['g_wt','Writing টেস্ট'],['g_st','Structures'],['g_ig','Idea Generation'],['g_lis','Listening টেস্ট'],['g_mw','Mock Writing']];
-var FEAT=[['f:recent','📝 Recent Exam Writing'],['f:para','🔁 Paraphrasing (পুরো অংশ)'],['f:idea','💡 Writing Idea Generation (পুরো অংশ)'],['f:speaking','🎤 Speaking Practice'],['f:learnspeaking','🎓 Learn Speaking'],['f:struct','🧩 Sentence Structures (পুরো অংশ)'],['f:agent','🤖 AI Agent (চ্যাট/ভয়েস/ছবি)']];
+var GK=[['g_feat','⚙️ Features'],['g_para','Paraphrasing'],['g_rw','Recent Writing'],['g_r26','2026 Recent Writing'],['g_wt','Writing টেস্ট'],['g_st','Structures'],['g_ig','Idea Generation'],['g_lis','Listening টেস্ট'],['g_mw','Mock Writing']];
+var FEAT=[['f:recent','📝 Recent Exam Writing'],['f:recent26','📝 2026 Recent Writing Test'],['f:para','🔁 Paraphrasing (পুরো অংশ)'],['f:idea','💡 Writing Idea Generation (পুরো অংশ)'],['f:speaking','🎤 Speaking Practice'],['f:learnspeaking','🎓 Learn Speaking'],['f:struct','🧩 Sentence Structures (পুরো অংশ)'],['f:agent','🤖 AI Agent (চ্যাট/ভয়েস/ছবি)']];
 function cGate(cb,kind){
  var NOTE={g_ig:'প্রতিটা স্টেজ আলাদা করে ফ্রি / Prime / লুকান। যেমন প্রথম ৩টা স্টেজ ফ্রি, বাকি Prime। চাইলে নিচে স্টেজের ভেতরের প্রতিটা পার্টও আলাদা করা যায়।',g_feat:'পুরো ফিচার Prime বা লুকানো করুন। প্রতিটা প্রশ্ন/লেসন আলাদা করতে উপরের ট্যাব (Paraphrasing, Recent Writing, Writing টেস্ট, Structures) ব্যবহার করুন। Vocabulary ও Spelling সবসময় ফ্রি।',g_para:'প্রতিটা Paraphrasing লেসন আলাদা করে ফ্রি / Prime / লুকানো করুন। যেমন প্রথম কয়েকটা ফ্রি রেখে বাকি Prime।',g_rw:'প্রতিটা Recent Exam Writing প্রশ্ন আলাদা করে ফ্রি / Prime / লুকানো করুন।',g_wt:'প্রতিটা Writing টেস্ট (Cambridge) আলাদা করে ফ্রি / Prime / লুকানো করুন।',g_st:'Sentence Structures-এর প্রতিটা লেসন আলাদা করে ফ্রি / Prime / লুকানো করুন।'};
  function go(groups){cKeys(cb,NOTE[kind],groups,kind!=='g_feat')}
@@ -163,6 +163,7 @@ function cGate(cb,kind){
  if(kind==='g_ls')return lsAdmin(cb);
  if(kind==='g_lis')return lisAdmin(cb);
  if(kind==='g_mw')return lisAdmin(cb,'wm:','Mock Writing');
+ if(kind==='g_r26')return loadData('rw26').then(function(D){go([{h:'2026 Recent Writing (তারিখ অনুযায়ী)',items:D.map(function(x){return {f:'r26:'+x.k,t:x.k.slice(8)+'/'+x.k.slice(5,7)+'/2026 · Part 1 ('+x.p1.length+') + Part 2 ('+x.p2.length+')',s:'r26:'+x.k}})}])});
  if(kind==='g_rw')return loadData('wr').then(function(D){go([{h:'Recent Exam Writing',items:D.map(function(x){return {f:'rw:'+x.n,t:x.n+'. '+x.t,s:'rw:'+x.n}})}])});
  if(kind==='g_st')return Promise.all([loadData('s100'),loadData('b50'),loadData('ws')]).then(function(r){
   function tt(x,i){if(typeof x==='string'){var m=x.match(/\*\*([^*]+)\*\*/);return (i+1)+'. '+(m?m[1].replace(/^\d+\.\s*/,'').slice(0,70):'Lesson')}return (x.n?x.n+'. ':'')+(x.t||'Lesson '+(i+1))}
@@ -279,7 +280,7 @@ function rPerm(b){
 function rMockT(b){mockAdmin(b)}
 var PERM_SEL='rfull';
 function permAdmin(cb){
- var T=[['rfull','📖 Reading Full Passage'],['rsingle','📄 Reading Single Passage'],['g_rw','📝 Writing Recent Exam'],['g_wt','✍️ Writing Mock/Test'],['g_para','🔁 Paraphrasing'],['g_ig','💡 Idea Generation'],['g_st','🧩 Structures'],['g_ls','🎓 Learn Speaking'],['g_lis','🎧 Listening টেস্ট'],['g_feat','⚙️ পুরো Feature']];
+ var T=[['rfull','📖 Reading Full Passage'],['rsingle','📄 Reading Single Passage'],['g_rw','📝 Writing Recent Exam'],['g_r26','📝 2026 Recent Writing'],['g_wt','✍️ Writing Mock/Test'],['g_para','🔁 Paraphrasing'],['g_ig','💡 Idea Generation'],['g_st','🧩 Structures'],['g_ls','🎓 Learn Speaking'],['g_lis','🎧 Listening টেস্ট'],['g_feat','⚙️ পুরো Feature']];
  cb.innerHTML='<div class="adt" id="pk" style="flex-wrap:wrap">'+T.map(function(x){return '<button type="button" data-q="'+x[0]+'"'+(PERM_SEL===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div><div id="pb"></div>';
  var pb=$('#pb',cb);
  function show(){var k=PERM_SEL;pb.innerHTML='<div class="adn">লোড হচ্ছে…</div>';
