@@ -383,13 +383,9 @@ function VNAME(){try{if(ISMOCK)return 'Iapetus';const V=parent.IMVoice;if(V)retu
 async function gemAudio(t){
  const VN=VNAME(),CK=VN+'|'+t;
  if(GCACHE.has(CK))return GCACHE.get(CK);
- const body={contents:[{parts:[{text:'Say this as a friendly, clear British IELTS examiner, at a calm natural pace: '+t}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VN}}}}};
- const tmo=new Promise((_,rej)=>setTimeout(()=>rej(new Error('tts timeout')),9000));
- const r=await Promise.race([P().fetch('models/gemini-2.5-flash-preview-tts:generateContent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}),tmo]);
- const j=await r.json();const p=(((j.candidates||[])[0]||{}).content||{}).parts||[];const d=(p.find(x=>x.inlineData)||{}).inlineData;
- if(!d||!d.data)throw new Error('no audio');
- const bin=atob(d.data),n=bin.length>>1,f=new Float32Array(n);
- for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v&32768)v-=65536;f[i]=v/32768}
+ let f=null;
+ try{if(parent.IMVoice&&parent.IMVoice.pcm)f=await parent.IMVoice.pcm('Say this as a friendly, clear British IELTS examiner, at a calm natural pace: '+t,VN)}catch(e){f=null}
+ if(!f)throw new Error('no audio');
  if(GCACHE.size>40)GCACHE.clear();GCACHE.set(CK,f);return f}
 async function gemVoice(t,done,fail){
  const my=++GTOK;
@@ -397,7 +393,7 @@ async function gemVoice(t,done,fail){
   const f=await gemAudio(t);if(my!==GTOK)return;
   GCTX=GCTX||new (window.AudioContext||window.webkitAudioContext)();if(GCTX.state==='suspended')await GCTX.resume();
   const b=GCTX.createBuffer(1,f.length,24000);b.getChannelData(0).set(f);
-  const s=GCTX.createBufferSource();s.buffer=b;s.connect(GCTX.destination);GSRC=s;s.onended=()=>{if(GSRC===s){GSRC=null;done&&done()}};s.start()
+  const s=GCTX.createBufferSource();s.buffer=b;s.connect(GCTX.destination);GSRC=s;window.GFAIL=0;s.onended=()=>{if(GSRC===s){GSRC=null;done&&done()}};s.start()
  }catch(e){if(my===GTOK)fail&&fail()}}
 function voice(t,done){
  let ok=false;try{ok=((parent.IMCfg||{}).ttsGemini!==false)&&(!!(P().on&&P().on())||!!KEY)}catch(e){}

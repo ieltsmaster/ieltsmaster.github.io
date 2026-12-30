@@ -52,8 +52,8 @@ function systemPrompt(){
   'You help with EVERYTHING about IELTS (Academic and General): Reading, Listening, Writing Task 1 and 2, Speaking Parts 1-3, band descriptors and scoring, grammar, vocabulary, paraphrasing, time management, test-day rules, study plans, and questions about this website/app. '+
   'If the user pastes a Writing answer, give an estimated band with criteria (Task Response/Achievement, Coherence, Lexical Resource, Grammar) and concrete corrections; if they ask for a model answer, write one. '+
   'If they send an image (screenshot of a question, chart, error or app screen), read it carefully and explain/solve it. '+
-  'Reply in the same language the user writes in (Bengali -> simple Bengali with English IELTS terms kept in English; English -> clear English). Keep answers practical and not too long; use short paragraphs and simple lists. Use **bold** VERY sparingly: only 1-3 truly key terms in the whole reply, never whole sentences, never every list item heading; everything else plain text. Say clearly that scores you give are AI estimates, not official. '+
-  'If asked something unrelated to IELTS/the app, answer briefly and steer back. Never invent facts about the app that are not listed below; if unsure say so.\n\n'+siteKnowledge();
+  'Reply in the same language the user writes in (Bengali -> simple Bengali with English IELTS terms kept in English; English -> clear English). Keep answers practical and clear; use short paragraphs and simple lists. Use **bold** VERY sparingly: only 1-3 truly key terms in the whole reply, never whole sentences, never every list item heading; everything else plain text. Say clearly that scores you give are AI estimates, not official. '+
+  'You are NOT limited to IELTS: you can talk about ANY topic like a general-purpose smart assistant (study, science, technology, coding, health, daily life, career, language, general knowledge, chat, advice). Give complete, informative, well-organised answers with useful details and examples, not thin replies. Never invent facts about the app that are not listed below; if unsure say so.\n\n'+siteKnowledge();
 }
 function buildPrompt(userText){
   var c=chat().slice(-13,-1),h='';
@@ -134,7 +134,7 @@ function paint(){
     if(m.r==='u')h+='<div class="agu">'+(m.img?'<img src="'+esc(m.img)+'" alt="">':'')+esc(m.t||'').replace(/\n/g,'<br>')+'</div>';
     else h+='<div class="aga"><div class="av">'+I.bot+'</div><div class="bd"><div class="agc2">'+A.md(boldCap(m.t||''))+'</div>'+actionBar(i,m)+'</div></div>';
   });
-  if(busy)h+='<div class="aga"><div class="av">'+I.bot+'</div><div class="bd"><div class="agc2"><span class="agdots"><i></i><i></i><i></i></span></div></div></div>';
+  if(busy)h+='<div class="aga"><div class="av">'+I.bot+'</div><div class="bd"><div class="agc2">'+(streamTxt?A.md(boldCap(streamTxt)):'<span class="agdots"><i></i><i></i><i></i></span>')+'</div></div></div>';
   box.innerHTML=h;box.scrollTop=box.scrollHeight;
   $$('.agchips button',box).forEach(function(b){b.onclick=function(){send(b.dataset.q)}});
   $$('.aab button[data-a]',box).forEach(function(b){b.onclick=function(){act(b.dataset.a,+b.dataset.i,b)}});
@@ -153,8 +153,9 @@ function drawerPaint(){
 function openDrawer(){drawerPaint();$('#agdr').classList.add('on');$('#agbk').classList.add('on')}
 function closeDrawer(){var d=$('#agdr'),b=$('#agbk');if(d)d.classList.remove('on');if(b)b.classList.remove('on')}
 
+var openedAt=0;
 function render(){
-  ensure();
+  openedAt=Date.now();ensure();
   var s=$('#s-agent');
   s.innerHTML='<div id="ag"><div id="agbk"></div>'+
    '<aside id="agdr"><div class="dh"><b>IELTS Agent</b><button class="agi" type="button" id="agdc" aria-label="Close">'+I.close+'</button></div>'+
@@ -216,16 +217,27 @@ function pvPaint(){var p=$('#agpv');if(!p)return;var _s=$('#ags'),_l=$('#agl'),_
 var spokeByVoice=false;
 function done(ans){var c2=chat();c2.push({r:'a',t:ans});save(c2);busy=false;paint();if(spokeByVoice||LS.get('agent_autoread',false)){spokeByVoice=false;speakIdx=c2.length-1;paint();speak(plainOf(c2.length-1),function(){speakIdx=-1;paint()})}}
 function fail(e){busy=false;spokeByVoice=false;var c2=chat();c2.push({r:'a',t:'⚠️ '+String(e&&e.message||e)+'\n\nPlease try again.'});save(c2);paint()}
+var streamTxt='';
 function send(text){
   if(busy)return;
   if(A.need&&A.need())return;
   var img=pending;pending=null;pvPaint();
   var q=text||(img?'Please explain this image and help me with it.':'');
   var c=chat();c.push({r:'u',t:q,img:img?img.thumb:null});save(c);
-  busy=true;paint();
-  A.gem(buildPrompt(q),img?{mimeType:img.mimeType,data:img.data}:null).then(function(ans){
-    done(String(ans||'').replace(/^\s*Agent:\s*/,'').trim()||'Sorry, I could not answer that. Please try again.')
-  }).catch(fail);
+  busy=true;streamTxt='';paint();
+  var prompt=buildPrompt(q),im=img?{mimeType:img.mimeType,data:img.data}:null,raf=0;
+  function show(t){streamTxt=t;if(!raf)raf=requestAnimationFrame(function(){raf=0;paint()})}
+  function fin(ans){streamTxt='';done(String(ans||'').replace(/^\s*Agent:\s*/,'').trim()||'Sorry, I could not answer that. Please try again.')}
+  /* 1) real streaming (text appears while it is written). 2) if streaming is not available: normal answer, typed out quickly */
+  var st=window.IMVoice&&IMVoice.stream?IMVoice.stream(prompt,im,show):Promise.reject({nostream:1});
+  st.then(fin,function(e){
+    if(e&&e.fatal){streamTxt='';fail(e);return}
+    A.gem(prompt,im).then(function(ans){
+      ans=String(ans||'').replace(/^\s*Agent:\s*/,'').trim();if(!ans){fin('');return}
+      var n=ans.length,t0=Date.now(),dur=Math.max(350,Math.min(1600,n*3));
+      (function tick(){var k=Math.min(1,(Date.now()-t0)/dur);show(ans.slice(0,Math.ceil(n*k)));if(k<1)setTimeout(tick,30);else setTimeout(function(){fin(ans)},60)})();
+    }).catch(function(e2){streamTxt='';fail(e2)});
+  });
 }
 
 /* ---- voice in ---- */
@@ -300,7 +312,7 @@ function settingsPage(){
 }
 
 /* ---- live conversation (voice in -> AI -> chosen voice out, turn by turn) ---- */
-function liveCall(){
+function liveStep(){
   if(A.need&&A.need())return;
   if(!navigator.mediaDevices||!window.MediaRecorder){A.toast('Voice is not supported on this device');return}
   var ag=$('#ag');if(!ag||$('.aglv',ag))return;
@@ -345,6 +357,81 @@ function liveCall(){
     var fin=function(){if(alive)listen()};
     if(window.IMVoice)IMVoice.speak(hello,{kind:'agent'},fin);else fin();
   }).catch(function(){A.toast('Please allow the microphone');end()});
+}
+
+
+/* ---- LIVE conversation: real-time voice both ways (Gemini Live over WebSocket), like a phone call ---- */
+function livePrompt(){
+  var lg=LS.get('agent_lang','Auto');
+  return 'You are the voice of "IELTS Master", speaking live with the user on a phone call. If the user asks who or what you are, say only: "I am the IELTS Master agent." Never mention Google, Gemini, any model, API, company or technology, and never say you are a language model. '+
+  'Talk exactly like a real, warm, quick-witted person on a call (like the best voice assistants): natural spoken sentences, usually 1 to 3 short sentences, react to what the user says, ask a short follow-up when it helps, and go longer only when asked to explain. You can talk about ANYTHING the user wants: general knowledge, daily life, science, technology, advice, jokes, stories, studies, careers, languages, and IELTS. '+
+  (lg==='Bengali'?'Speak Bengali. ':lg==='English'?'Speak English. ':'Reply in the language the user speaks (Bengali or English) and switch when they switch. ')+
+  'When they want IELTS Speaking practice, act as a friendly examiner: ask one question at a time, listen, then give short feedback. Never read out symbols, markdown, lists or emojis; speak plainly. If you do not know something, say so honestly.\n\n'+siteKnowledge();
+}
+var LIVEWS='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
+function liveEndpoints(){
+  var out=[],ks=ownKeys(),own=rawGet('im_ai_own')==='1';
+  function proxy(){var P=window.IM_AI_PROXY;if(!P||!window.IMAuth||!IMAuth.token)return Promise.resolve([]);return IMAuth.token().then(function(tk){return tk?[{u:P.replace(/^http/,'ws')+'/live?t='+encodeURIComponent(tk),k:'proxy'}]:[]},function(){return[]})}
+  var keyed=ks.map(function(k){return {u:LIVEWS+'?key='+encodeURIComponent(k),k:'key'}});
+  if(own&&keyed.length)return Promise.resolve(keyed);
+  return proxy().then(function(p){return p.concat(keyed)});
+}
+function liveCall(){
+  if(Date.now()-openedAt<900)return;           /* a tap that opened the agent must not start the call */
+  if(A.need&&A.need())return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.WebSocket){liveStep();return}
+  var ag=$('#ag');if(!ag||$('.aglv',ag))return;
+  var vn=window.IMVoice?IMVoice.get('agent'):'';
+  var L=document.createElement('div');L.className='aglv';
+  L.innerHTML='<div class="who">'+(vn?'<b>'+esc(vn)+'</b> · ':'')+'IELTS Master agent</div><div class="orb" id="lvo"><img src="'+(vn?IMVoice.photo(vn):'icons/duck-card.png')+'" alt=""></div><div class="st" id="lvs">Connecting…</div><div class="cp" id="lvc"></div><div class="ct"><button type="button" id="lvm" aria-label="Mute"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><button type="button" class="end" id="lve" aria-label="End call"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+  ag.appendChild(L);
+  var alive=true,muted=false,ws=null,ready=false,mic=null,octx=null,outT=0,srcs=[],uT='',aT='',attempt=0,eps=[],mods=[],tried=0,fellBack=false;
+  function st(t,cls){var a=$('#lvs',L);if(a)a.textContent=t;var o=$('#lvo',L);if(o)o.className='orb'+(cls?' '+cls:'')}
+  function cap(t){var c=$('#lvc',L);if(c)c.textContent=t}
+  function stopOut(){srcs.forEach(function(x){try{x.stop()}catch(e){}});srcs=[];outT=0}
+  function play(b64){try{var bin=atob(b64),n=bin.length>>1;if(!n)return;octx=octx||new (window.AudioContext||window.webkitAudioContext)();if(octx.state==='suspended')octx.resume();
+    var buf=octx.createBuffer(1,n,24000),ch=buf.getChannelData(0);for(var i=0;i<n;i++){var v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v&32768)v-=65536;ch[i]=v/32768}
+    var s2=octx.createBufferSource();s2.buffer=buf;s2.connect(octx.destination);var at=Math.max(octx.currentTime+.03,outT);s2.start(at);outT=at+buf.duration;srcs.push(s2);s2.onended=function(){srcs=srcs.filter(function(x){return x!==s2});if(!srcs.length&&alive&&ready)st(muted?'Muted':'Listening…',muted?'':'ls')};st('Speaking…','sp')}catch(e){}}
+  function commit(){var c2=chat(),u=uT.trim(),a=aT.trim();uT=aT='';if(u)c2.push({r:'u',t:u});if(a)c2.push({r:'a',t:a});if(u||a)save(c2)}
+  function end(){alive=false;try{ws&&(ws.onclose=null,ws.close())}catch(e){}try{mic&&mic.close()}catch(e){}stopOut();try{octx&&octx.close()}catch(e){}commit();L.remove();paint()}
+  $('#lve',L).onclick=end;
+  $('#lvm',L).onclick=function(){muted=!muted;this.className=muted?'off':'';st(muted?'Muted':'Listening…',muted?'':'ls')};
+  function fall(msg){if(fellBack||!alive)return;fellBack=true;alive=false;try{ws&&(ws.onclose=null,ws.close())}catch(e){}try{mic&&mic.close()}catch(e){}stopOut();L.remove();A.toast(msg||'Switching to step-by-step voice');liveStep()}
+  function open(){
+    if(!alive)return;if(tried>=Math.min(6,eps.length*mods.length)){fall('Direct live is not available now. Using step-by-step voice.');return}
+    var e=eps[tried%eps.length],m=mods[Math.floor(tried/eps.length)%mods.length];tried++;ready=false;st('Connecting…');
+    var w;try{w=ws=new WebSocket(e.u)}catch(x){open();return}
+    w.binaryType='arraybuffer';var to=setTimeout(function(){if(ws===w&&!ready){w.onclose=null;try{w.close()}catch(x){}open()}},11000);
+    w.onopen=function(){var setup={model:'models/'+m,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:vn||'Sulafat'}}}},
+      systemInstruction:{parts:[{text:livePrompt()+(function(){var h='';chat().slice(-10).forEach(function(x){h+=(x.r==='u'?'User: ':'You: ')+String(x.t||'').slice(0,400)+'\n'});return h?'\n\nEarlier chat with this user (continue naturally):\n'+h:''})()}]},
+      inputAudioTranscription:{},outputAudioTranscription:{}};w.send(JSON.stringify({setup:setup}))};
+    w.onmessage=function(ev){if(ws!==w)return;var d;try{d=JSON.parse(typeof ev.data==='string'?ev.data:new TextDecoder().decode(ev.data))}catch(x){return}
+      if(d.setupComplete){clearTimeout(to);ready=true;st(muted?'Muted':'Listening…',muted?'':'ls');try{w.send(JSON.stringify({realtimeInput:{text:'(The user just started a voice call. Greet them with one short friendly sentence in the language they usually use, then wait.)'}}))}catch(x){}return}
+      if(d.goAway){commit();ready=false;try{w.onclose=null;w.close()}catch(x){}tried=0;open();return}
+      var sc=d.serverContent;if(!sc)return;
+      if(sc.interrupted){stopOut();st('Listening…','ls')}
+      if(sc.inputTranscription&&sc.inputTranscription.text){uT+=sc.inputTranscription.text;cap(uT)}
+      if(sc.outputTranscription&&sc.outputTranscription.text){aT+=sc.outputTranscription.text;cap(aT)}
+      ((sc.modelTurn&&sc.modelTurn.parts)||[]).forEach(function(p){if(p.inlineData&&p.inlineData.data)play(p.inlineData.data)});
+      if(sc.turnComplete){commit()}};
+    w.onclose=function(){clearTimeout(to);if(ws!==w||!alive)return;if(ready){ready=false;commit();tried=0;setTimeout(open,400)}else open()};
+    w.onerror=function(){};
+  }
+  function micOpen(){
+    var ctx=new (window.AudioContext||window.webkitAudioContext)();
+    return navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(stream){
+      return ctx.resume().then(function(){
+        var src=ctx.createMediaStreamSource(stream),proc=ctx.createScriptProcessor(4096,1,1),mute=ctx.createGain();mute.gain.value=0;
+        proc.onaudioprocess=function(ev){if(!alive||muted||!ready||!ws||ws.readyState!==1)return;var x=ev.inputBuffer.getChannelData(0),ratio=ctx.sampleRate/16000,n=Math.floor(x.length/ratio),out=new Int16Array(n);
+          for(var i=0;i<n;i++){var a=Math.floor(i*ratio),b=Math.max(a+1,Math.floor((i+1)*ratio)),sum=0;for(var j=a;j<b&&j<x.length;j++)sum+=x[j];var v=Math.max(-1,Math.min(1,sum/(b-a)));out[i]=v*32767}
+          var u8=new Uint8Array(out.buffer),bs='';for(var k=0;k<u8.length;k+=8192)bs+=String.fromCharCode.apply(null,u8.subarray(k,k+8192));
+          try{ws.send(JSON.stringify({realtimeInput:{audio:{mimeType:'audio/pcm;rate=16000',data:btoa(bs)}}}))}catch(e){}};
+        src.connect(proc);proc.connect(mute);mute.connect(ctx.destination);
+        return {close:function(){proc.onaudioprocess=null;try{src.disconnect();proc.disconnect()}catch(e){}stream.getTracks().forEach(function(t){t.stop()});ctx.close().catch(function(){})}}})});
+  }
+  micOpen().then(function(m){if(!alive){m.close();return}mic=m;
+    return Promise.all([liveEndpoints(),window.IMVoice?IMVoice.models():Promise.resolve({live:['gemini-2.5-flash-native-audio-preview-12-2025']})]).then(function(r){eps=r[0];mods=(r[1].live&&r[1].live.length?r[1].live:['gemini-2.5-flash-native-audio-preview-12-2025']);if(!eps.length){fall('Add your own key in Agent settings for direct live. Using step-by-step voice.');return}open()})
+  }).catch(function(e){if(!alive)return;A.toast(e&&e.name==='NotAllowedError'?'Please allow the microphone':'Microphone could not start');end()});
 }
 
 ensure();

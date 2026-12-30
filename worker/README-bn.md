@@ -22,3 +22,6 @@ Cloudflare → Worker → Settings → Variables and Secrets-এ Secret হি�
 Cloudflare → Worker → Settings → Variables and Secrets-এ Secret হিসেবে আরও key দিন: `GEMINI_API_KEY_2`, `GEMINI_API_KEY_3` … (সর্বোচ্চ `_8`)।
 (বা একটা Secret `GEMINI_API_KEYS`-এ কমা দিয়ে সব key)। আলাদা আলাদা Google অ্যাকাউন্টের key দিলে কোটা আলাদা হয়, তাই ভালো।
 কোড বদলালে `worker/gemini-proxy.js`-এর নতুন লেখা Worker-এ পেস্ট করে Deploy করতে হবে।
+
+## লাইভ কথা + স্ট্রিম উত্তর (নতুন)
+`worker/gemini-proxy.js`-এর নতুন কোডে লাইভ ভয়েসের WebSocket (`/live`) আর স্ট্রিমিং উত্তর যোগ হয়েছে। লাইভ কথা সবার জন্য চালু করতে এই নতুন কোড Worker-এ পেস্ট করে Deploy করুন। (Gemini key Worker-এই থাকে।)
