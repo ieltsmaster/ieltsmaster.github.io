@@ -85,10 +85,10 @@ function stream(prompt,img,onText){
       var gc={maxOutputTokens:6000};if(lvl)gc.thinkingConfig={thinkingLevel:lvl};
       return IMAI.fetch('models/'+list[i]+':streamGenerateContent?alt=sse',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:parts}],generationConfig:gc})}).then(function(r){
         if(!r.ok||!r.body||!r.body.getReader){return r.text().then(function(t){var msg=t.slice(0,200);
-          if(r.status===400&&/think|level/i.test(msg)&&lvl)return go(i,null);
+          if(r.status===400&&/think|level/i.test(msg)&&lvl)return go(i,lvl==='minimal'?'low':null);
           if(r.status===401||r.status===403&&/API key|login|unauthorized/i.test(msg)){var f=new Error(msg);f.fatal=1;lastErr=f;throw f}
           if(r.status===404&&/not allowed/i.test(msg)){var e=new Error('nostream');e.nostream=1;throw e}
-          lastErr=new Error(msg);return go(i+1,'low')})}
+          lastErr=new Error(msg);return go(i+1,'minimal')})}
         var rd=r.body.getReader(),dec=new TextDecoder(),buf='',full='',got=false;
         function pump(){return rd.read().then(function(o){
           if(o.value)buf+=dec.decode(o.value,{stream:true});
@@ -98,9 +98,9 @@ function stream(prompt,img,onText){
           if(o.done){if(!full)throw new Error('empty');return full}
           return pump()})}
         return pump();
-      },function(e){if(e&&(e.nostream||e.fatal))throw e;lastErr=e;return go(i+1,'low')});
+      },function(e){if(e&&(e.nostream||e.fatal))throw e;lastErr=e;return go(i+1,'minimal')});
     }
-    return go(0,'low');
+    return go(0,'minimal');
   });
 }
 
