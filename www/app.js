@@ -1021,7 +1021,7 @@ if('serviceWorker' in navigator&&navigator.serviceWorker.controller){var _rl=0;n
  /* is the running page older than the live site? */
  function check(cb){ver().then(function(v){var cur=window.IM_V||V0;if(v&&cur&&v!==cur&&!live()&&!typing()){fresh();cb&&cb(true)}else cb&&cb(false)}).catch(function(){cb&&cb(null)})}
  function back(){if(busy)return;var away=Date.now()-hid;if(away<15000){uncover();try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()})}catch(e){}return}
-  if(live()||typing()){uncover();return}busy=1;cover();if(away>=90000){fresh();return}
+  if(live()||typing()){uncover();return}busy=1;cover();if(away>=45000){fresh();return}
   var n=0;(function tryv(){check(function(r){if(r===null&&++n<8){setTimeout(tryv,1200);return}if(r!==true){busy=0;uncover()}})})()}
  /* also poll while the app is open and when the network comes back */
  setInterval(function(){if(!document.hidden)check()},60000);var hb=Date.now();setInterval(function(){var n=Date.now(),gap=n-hb;hb=n;if(gap>150000&&!document.hidden&&!live()&&!typing()&&!busy){busy=1;cover();fresh()}},4000);window.addEventListener('online',function(){check()});
@@ -1034,6 +1034,8 @@ if('serviceWorker' in navigator&&navigator.serviceWorker.controller){var _rl=0;n
  window.addEventListener('pagehide',function(){if(!live()&&!typing())cover()});
  document.addEventListener('freeze',function(){hid=hid||Date.now();if(!live()&&!typing())cover()});document.addEventListener('resume',function(){back()});window.addEventListener('focus',function(){if(hid&&Date.now()-hid>=15000)back()});
  window.addEventListener('pageshow',function(e){if(e.persisted){hid=hid||Date.now()-60000;back()}});
+ /* Android WebView often sends NO visibility event when the app returns from background. The first animation frame after resume runs before anything is painted, so a big gap between frames = "just came back": cover at once, then refresh/verify. */
+ var lf=Date.now();(function raf(){var n=Date.now(),g=n-lf;lf=n;if(g>6000&&!busy&&!live()&&!typing()){hid=n-g;cover();back()}requestAnimationFrame(raf)})();
 })();
 show('home',false);
 window.addEventListener('imauth',function(){show('home',false);});window.addEventListener('imsynced',function(){if(cur.id!=='sub'&&!inEdit())show(cur.id,false,cur.fn,cur.tab,true)});window.addEventListener('imcfg',function(){if(cur.fn===rReading||cur.id==='home')show(cur.id,false,cur.fn,cur.tab,true)});
