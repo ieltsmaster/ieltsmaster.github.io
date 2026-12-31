@@ -389,3 +389,7 @@ www/index.html now ships the FINAL new-design markup of #app (designs/baked-app.
 ## PENDING (user said: do later, keep in memory)
 - Evidence audit tests 1-20 again ONLINE (user wants proof from online answer keys, not only my reading), then 21-40, 41-60 ... (20 per batch). The first pass (by reading only) is already pushed (f01b153). The 4 online-check agents hit the usage limit; rerun after reset.
 - Open decisions: test 10 Q1-3 paragraph merge; test 13 Q3 FALSE?; 15 doc-less tests redo from docs?; full-test explanations; mock 16-27 Writing Task 1; watermark removal on 2026 writing images; Placebos Q24 / Ferret Q25 / Barcode Q11 answers.
+
+
+## Templates v2 (Dec 31)
+`docs/templates/*` rebuilt from the REAL site pages (test-245 reading shell, test-401 listening shell) — same design/engine. Reading: 2 samples (13 q, 7 q), Listening: 2 samples (40 q). Playwright: all full marks. Builders in docs/templates/build_*_samples.py. Old orange-design templates removed.
