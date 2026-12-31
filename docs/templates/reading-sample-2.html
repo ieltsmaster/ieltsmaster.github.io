@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IELTS Reading</title>
+<style>:root{--pr:#F26A12;--pl:#FFE9D6;--bg:#FFF8F2;--cd:#fff;--tx:#1B2440;--mu:#6B7280;--ln:#F0D9C6;--ok:#15803D;--okb:#DCFCE7;--bad:#B91C1C;--badb:#FEE2E2}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--ln)}
+header h1{flex:1;min-width:0;margin:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tm{font-variant-numeric:tabular-nums;font-weight:800;background:var(--pl);color:var(--pr);padding:6px 12px;border-radius:99px;font-size:15px}#tm.low{background:var(--badb);color:var(--bad)}
+button{font:inherit;cursor:pointer}.btn{border:0;background:var(--pr);color:#fff;font-weight:800;padding:10px 18px;border-radius:12px}.btn:disabled{opacity:.45}
+main{padding:14px;max-width:1200px;margin:0 auto}.col{min-width:0}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:14px;margin:0 0 14px}
+h2{font-size:19px;margin:2px 0 10px}h3{font-size:15px;margin:18px 0 4px;color:var(--pr)}.ins{margin:0 0 10px;color:var(--mu);font-size:14px}
+.pl{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:8px;background:var(--pr);color:#fff;font-size:13px;margin-right:8px}
+.psg p{margin:0 0 12px}.ans-hl{background:#fecaca;border-radius:3px}
+.q{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--ln)}.q:first-of-type{border-top:0}.qn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pl);color:var(--pr);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.qb{flex:1;min-width:0}.qt{margin:0 0 8px}.opts{display:flex;flex-wrap:wrap;gap:8px}.opts.col1{flex-direction:column}
+.opt{border:1.5px solid var(--ln);background:#fff;border-radius:12px;padding:8px 12px;text-align:left;color:var(--tx)}.opt.on{border-color:var(--pr);background:var(--pl);font-weight:700}
+input[type=text],select{font:inherit;border:1.5px solid var(--ln);border-radius:10px;padding:8px 10px;max-width:100%;background:#fff;color:var(--tx)}input[type=text]{width:170px}input:focus,select:focus{outline:2px solid var(--pr);outline-offset:1px}
+.q.ok .qn{background:var(--okb);color:var(--ok)}.q.bad .qn{background:var(--badb);color:var(--bad)}
+.fb{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:14px;background:#F8FAFC;display:none}.q.ok .fb,.q.bad .fb{display:block}.q.ok .fb b{color:var(--ok)}.q.bad .fb b{color:var(--bad)}
+.hbox{background:var(--pl);border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:15px}.hbox div{margin:2px 0}
+#res{display:none;text-align:center}#res.show{display:block}#res .sc{font-size:44px;font-weight:900;color:var(--pr);line-height:1.1}#res .bd{color:var(--mu)}
+.warn{background:#FEF3C7;color:#92400E;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}
+@media(min-width:900px){body.split main{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}body.split .col{max-height:calc(100vh - 80px);overflow:auto;padding-right:4px}}
+</style></head>
+<body class="split">
+<header><h1 id="ttl"></h1><span id="tm">20:00</span><button class="btn" id="sub" type="button">Submit</button></header>
+<main><div class="col"><div class="card psg" id="psg"></div></div><div class="col"><div class="card" id="res"></div><div id="qs"></div></div></main>
+<script>
+/* ===== DATA: the ONLY part that changes for a new test ===== */
+const DATA={
+ "title": "Bringing Wetlands Back",
+ "minutes": 20,
+ "passage": [
+  {
+   "id": "A",
+   "text": "Wetlands were once seen as useless land, and for centuries communities drained them to create farms and building plots. In Europe alone, more than half of the original wetland area disappeared during the twentieth century."
+  },
+  {
+   "id": "B",
+   "text": "Attitudes began to change when scientists showed how much work wetlands do for free. Their dense plants slow floodwater, giving rivers more time to spread out, and the soil beneath acts like a sponge that releases water slowly during dry weather."
+  },
+  {
+   "id": "C",
+   "text": "Wetlands also clean water. As it passes through reeds and mud, harmful chemicals from fertilisers are absorbed by plant roots or broken down by bacteria. Several towns have built artificial wetlands for this purpose, and they cost far less to run than conventional treatment plants."
+  },
+  {
+   "id": "D",
+   "text": "Restoring a wetland is rarely simple. Engineers must first discover how water originally moved across the land, and old drainage channels have to be blocked in the right places. Even then, plants may take a decade to establish, and rare birds do not always return."
+  },
+  {
+   "id": "E",
+   "text": "Nevertheless, results from the first large projects are encouraging. Within five years of restoration at one site, the number of breeding bird species rose from nine to twenty-three, and local farmers reported fewer losses from flooding."
+  }
+ ],
+ "groups": [
+  {
+   "type": "tfng",
+   "instruction": "Do the following statements agree with the information in the passage? Choose TRUE if the statement agrees, FALSE if it contradicts, NOT GIVEN if there is no information.",
+   "questions": [
+    {
+     "n": 1,
+     "text": "More than half of Europe's wetland area was lost in the twentieth century.",
+     "answer": "TRUE",
+     "evidence": "In Europe alone, more than half of the original wetland area disappeared during the twentieth century.",
+     "explain": "Stated in paragraph A."
+    },
+    {
+     "n": 2,
+     "text": "Wetland soil releases stored water quickly during dry weather.",
+     "answer": "FALSE",
+     "evidence": "the soil beneath acts like a sponge that releases water slowly during dry weather",
+     "explain": "The passage says slowly, not quickly."
+    },
+    {
+     "n": 3,
+     "text": "Artificial wetlands clean water more effectively than conventional plants.",
+     "answer": "NOT GIVEN",
+     "evidence": null,
+     "explain": "Only cost is compared, not effectiveness."
+    },
+    {
+     "n": 4,
+     "text": "Rare birds always return once a wetland is restored.",
+     "answer": "FALSE",
+     "evidence": "rare birds do not always return",
+     "explain": "The passage says they do not always return."
+    }
+   ]
+  },
+  {
+   "type": "mcq",
+   "instruction": "Choose the correct letter, A, B, C or D.",
+   "questions": [
+    {
+     "n": 5,
+     "text": "How do dense wetland plants help reduce flooding?",
+     "options": [
+      "They store rainwater in their leaves.",
+      "They slow floodwater so rivers can spread out.",
+      "They raise the level of the river bed.",
+      "They absorb all of the rain."
+     ],
+     "answer": "B",
+     "evidence": "Their dense plants slow floodwater, giving rivers more time to spread out",
+     "explain": "Paragraph B."
+    },
+    {
+     "n": 6,
+     "text": "What must engineers do first when restoring a wetland?",
+     "options": [
+      "Plant reeds",
+      "Build new channels",
+      "Find out how water originally moved",
+      "Introduce rare birds"
+     ],
+     "answer": "C",
+     "evidence": "Engineers must first discover how water originally moved across the land",
+     "explain": "Paragraph D, first steps."
+    },
+    {
+     "n": 7,
+     "text": "What happened at one site within five years?",
+     "options": [
+      "Farmers stopped farming.",
+      "More bird species bred there.",
+      "Flooding ended completely.",
+      "A new town was built."
+     ],
+     "answer": "B",
+     "evidence": "the number of breeding bird species rose from nine to twenty-three",
+     "explain": "Paragraph E."
+    }
+   ]
+  },
+  {
+   "type": "headings",
+   "instruction": "The passage has paragraphs A–E. Choose the correct heading for the paragraphs below.",
+   "headings": [
+    {
+     "k": "i",
+     "t": "Water that is cleaned naturally"
+    },
+    {
+     "k": "ii",
+     "t": "A difficult and slow process"
+    },
+    {
+     "k": "iii",
+     "t": "Why scientists changed their view"
+    },
+    {
+     "k": "iv",
+     "t": "Early signs of success"
+    },
+    {
+     "k": "v",
+     "t": "Land that people wanted to remove"
+    },
+    {
+     "k": "vi",
+     "t": "A new use for old farms"
+    }
+   ],
+   "questions": [
+    {
+     "n": 8,
+     "text": "Paragraph B",
+     "answer": "iii",
+     "evidence": "Attitudes began to change when scientists showed how much work wetlands do for free.",
+     "explain": "Scientists showed the value of wetlands."
+    },
+    {
+     "n": 9,
+     "text": "Paragraph C",
+     "answer": "i",
+     "evidence": "Wetlands also clean water.",
+     "explain": "Paragraph C: wetlands clean water."
+    },
+    {
+     "n": 10,
+     "text": "Paragraph D",
+     "answer": "ii",
+     "evidence": "Restoring a wetland is rarely simple.",
+     "explain": "Paragraph D: restoration is hard and slow."
+    }
+   ]
+  },
+  {
+   "type": "gap",
+   "instruction": "Complete the sentences. Write NO MORE THAN TWO WORDS from the passage for each answer.",
+   "questions": [
+    {
+     "n": 11,
+     "text": "Plant roots absorb harmful ____ from fertilisers.",
+     "answer": "chemicals",
+     "evidence": "harmful chemicals from fertilisers are absorbed by plant roots",
+     "explain": "Paragraph C."
+    },
+    {
+     "n": 12,
+     "text": "Old ____ channels have to be blocked in the right places.",
+     "answer": "drainage",
+     "evidence": "old drainage channels have to be blocked in the right places",
+     "explain": "Paragraph D."
+    },
+    {
+     "n": 13,
+     "text": "Breeding bird species rose from nine to ____.",
+     "answer": "twenty-three",
+     "evidence": "rose from nine to twenty-three",
+     "explain": "Paragraph E. Number written as words in the passage."
+    }
+   ]
+  }
+ ]
+};
+/* ===== CODE: do not change below ===== */
+const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s==null?'':s).toLowerCase().replace(/[-–]/g,' ').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+const ALL=[];DATA.groups.forEach(g=>g.questions.forEach(q=>ALL.push({g,q})));
+let done=false,left=DATA.minutes*60,tmr,armed=false;
+function band(s,n){const x=Math.round(s/n*40);return x>=39?9:x>=37?8.5:x>=35?8:x>=33?7.5:x>=30?7:x>=27?6.5:x>=23?6:x>=19?5.5:x>=15?5:x>=13?4.5:x>=10?4:'below 4'}
+function hl(text,ev){const i=ev?text.indexOf(ev):-1;return i<0?esc(text):esc(text.slice(0,i))+'<span class="ans-hl">'+esc(ev)+'</span>'+esc(text.slice(i+ev.length))}
+function qHTML(g,q){
+ let b='<p class="qt">'+(g.type==='gap'?'':esc(q.text||''))+'</p>';
+ if(g.type==='tfng'||g.type==='mcq'){const o=g.type==='tfng'?['TRUE','FALSE','NOT GIVEN']:q.options;
+  b+='<div class="opts'+(g.type==='mcq'?' col1':'')+'">'+o.map((t,i)=>{const v=g.type==='tfng'?t:'ABCDEFGH'[i];return '<button type="button" class="opt" data-v="'+v+'">'+(g.type==='mcq'?'<b>'+v+'</b> ':'')+esc(t)+'</button>'}).join('')+'</div>'}
+ else if(g.type==='headings'){b+='<select><option value="">Choose…</option>'+g.headings.map(h=>'<option value="'+esc(h.k)+'">'+esc(h.k)+'. '+esc(h.t)+'</option>').join('')+'</select>'}
+ else if(g.type==='match'){b+='<select><option value="">Choose…</option>'+g.options.map((t,i)=>'<option value="'+'ABCDEFGH'[i]+'">'+'ABCDEFGH'[i]+'. '+esc(t)+'</option>').join('')+'</select>'}
+ else if(g.type==='gap'){b='<p class="qt">'+esc(q.text).replace('____','<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+q.n+'">')+'</p>'}
+ return '<div class="q" id="q'+q.n+'"><div class="qn">'+q.n+'</div><div class="qb">'+b+'<div class="fb"></div></div></div>'}
+function renderGroups(){return DATA.groups.map(g=>{const f=g.questions[0].n,l=g.questions[g.questions.length-1].n;
+ return '<div class="card"><h3>Questions '+(f===l?f:f+'–'+l)+'</h3><p class="ins">'+esc(g.instruction||'')+'</p>'+(g.type==='headings'?'<div class="hbox">'+g.headings.map(h=>'<div><b>'+esc(h.k)+'</b> '+esc(h.t)+'</div>').join('')+'</div>':'')+(g.type==='match'&&g.boxTitle?'<div class="hbox"><b>'+esc(g.boxTitle)+'</b>'+g.options.map((t,i)=>'<div><b>'+'ABCDEFGH'[i]+'</b> '+esc(t)+'</div>').join('')+'</div>':'')+g.questions.map(q=>qHTML(g,q)).join('')+'</div>'}).join('')}
+function wire(){document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||done)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b))})}
+function val(q){const el=$('#q'+q.n);const on=$('.opt.on',el);if(on)return on.dataset.v;const s=$('select',el);if(s)return s.value;const i=$('input',el);return i?i.value:''}
+function finish(extra){
+ if(done)return;const un=ALL.filter(x=>!val(x.q).trim()).length;
+ if(un&&!armed&&left>0){armed=true;$('#sub').textContent=un+' unanswered · tap again to submit';return}
+ done=true;clearInterval(tmr);let sc=0;
+ ALL.forEach(({g,q})=>{const el=$('#q'+q.n),v=val(q),ok=[].concat(q.answer).map(norm).includes(norm(v));if(ok)sc++;el.classList.add(ok?'ok':'bad');
+  $$('input,select',el).forEach(x=>x.disabled=true);
+  $('.fb',el).innerHTML='<b>'+(ok?'Correct':'Wrong')+'</b> · Answer: <b>'+esc([].concat(q.answer)[0])+'</b>'+(ok?'':' · You: '+esc(v||'—'))+(q.explain?'<br>'+esc(q.explain):'')});
+ $('#sub').style.display='none';const r=$('#res');r.classList.add('show');
+ r.innerHTML='<div class="sc">'+sc+' / '+ALL.length+'</div><div class="bd">Estimated band (full-test scale): <b>'+band(sc,ALL.length)+'</b></div><p class="ins">Scroll down to see correct answers and explanations.</p>';
+ if(extra)extra();r.scrollIntoView({behavior:'smooth'})}
+function $$(s,r=document){return [...r.querySelectorAll(s)]}
+function show(){$('#tm').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');$('#tm').classList.toggle('low',left<=60)}
+function tick(){left=Math.max(0,left-1);show();if(left<=0)finish(window.EXTRA)}
+function start(extra){document.title=DATA.title;$('#ttl').textContent=DATA.title;wire();window.EXTRA=extra;show();tmr=setInterval(tick,1000);$('#sub').onclick=()=>finish(extra)}
+
+$('#psg').innerHTML='<h2>'+esc(DATA.title)+'</h2>'+DATA.passage.map(p=>'<p id="p'+p.id+'"><span class="pl">'+esc(p.id)+'</span><span class="pt">'+esc(p.text)+'</span></p>').join('');
+$('#qs').innerHTML=renderGroups();
+function showEvidence(){
+ DATA.passage.forEach(p=>{const evs=ALL.map(x=>x.q.evidence).filter(e=>e&&p.text.indexOf(e)>=0).sort((a,b)=>p.text.indexOf(a)-p.text.indexOf(b));if(!evs.length)return;
+  let out='',pos=0;evs.forEach(e=>{const i=p.text.indexOf(e);if(i<pos)return;out+=esc(p.text.slice(pos,i))+'<span class="ans-hl">'+esc(e)+'</span>';pos=i+e.length});
+  out+=esc(p.text.slice(pos));$('#p'+p.id+' .pt').innerHTML=out})}
+start(showEvidence);
+</script></body></html>

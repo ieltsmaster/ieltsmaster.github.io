@@ -383,3 +383,9 @@ www/index.html now ships the FINAL new-design markup of #app (designs/baked-app.
 - 4 agents checked every question's evidence vs passage+key. Fixed 28 evidences: t1 Q8; t5 Q14,15,18,21,22; t6 Q29,35; t9 Q5,11,13; t10 Q6,12; t11 Q1,6,11; t12 Q15,20,23; t13 Q1,5; t14 Q28,33,40; t15 Q27,28,30; t17 Q19.
 - Not changed (doubts for user): t10 Q1/Q3 key C and Q2 key G are the OFFICIAL letters, but our file splits official C into C+D and G into G+H, so evidence sits in D/H. t13 Q3 key NOT GIVEN but passage says toads had successful records in French gardens (looks FALSE). t9 Q1 FALSE vs NG; t7 Q10 options A/B same person. Old checker FAILs unchanged: 11,14,15.
 - Next: tests 21-40, then 41-60, ... (20 per batch)
+
+## Dec 31 – templates for the GitHub test-agent
+- `docs/templates/`: reading.html, listening.html (+ sample-2 files) and AGENT-GUIDE.md. Self-contained, <40 KB, DATA object only. Listening audio must be the owner's ORIGINAL mp3 (agent never makes audio). Source pieces in /home/claude/tpl (build.py) are not in the repo.
+## PENDING (user said: do later, keep in memory)
+- Evidence audit tests 1-20 again ONLINE (user wants proof from online answer keys, not only my reading), then 21-40, 41-60 ... (20 per batch). The first pass (by reading only) is already pushed (f01b153). The 4 online-check agents hit the usage limit; rerun after reset.
+- Open decisions: test 10 Q1-3 paragraph merge; test 13 Q3 FALSE?; 15 doc-less tests redo from docs?; full-test explanations; mock 16-27 Writing Task 1; watermark removal on 2026 writing images; Placebos Q24 / Ferret Q25 / Barcode Q11 answers.
