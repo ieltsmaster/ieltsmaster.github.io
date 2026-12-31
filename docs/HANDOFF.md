@@ -378,3 +378,8 @@ www/index.html now ships the FINAL new-design markup of #app (designs/baked-app.
 
 ## Dec 31 – explanation audit (singles)
 - All 254 single reading tests have an explanation for every question. Fixed the 3 weak ones (test 11 Q11, 57 Q5, 62 Q36). The 108-doc zip: all docs applied; 15 docs (44,49,52,55,57,65,78,81,84,87,88,90,91,95,100 → tests 7,47,61,28,8,64,29,4,23,35,36,184,20,30,25) were incomplete/odd, so those tests carry explanations written by hand from the passage (Dec 28).
+
+## Dec 31 – evidence audit, tests 1-20 (batch 1)
+- 4 agents checked every question's evidence vs passage+key. Fixed 28 evidences: t1 Q8; t5 Q14,15,18,21,22; t6 Q29,35; t9 Q5,11,13; t10 Q6,12; t11 Q1,6,11; t12 Q15,20,23; t13 Q1,5; t14 Q28,33,40; t15 Q27,28,30; t17 Q19.
+- Not changed (doubts for user): t10 Q1/Q3 key C and Q2 key G are the OFFICIAL letters, but our file splits official C into C+D and G into G+H, so evidence sits in D/H. t13 Q3 key NOT GIVEN but passage says toads had successful records in French gardens (looks FALSE). t9 Q1 FALSE vs NG; t7 Q10 options A/B same person. Old checker FAILs unchanged: 11,14,15.
+- Next: tests 21-40, then 41-60, ... (20 per batch)
