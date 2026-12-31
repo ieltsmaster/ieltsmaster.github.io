@@ -375,3 +375,6 @@ www/index.html now ships the FINAL new-design markup of #app (designs/baked-app.
 - Writing cards: all 4 have progress (2026=310 tests, Recent Exam=100, Mock=27, Practice=96); "2026 Recent Writing Test" is first.
 - Reading 245-254 added from user's files (Carnegie, Grapefruit, Healthy buildings, Jethro Tull, Orientation of birds, Steam across the water, Internal body clock, Easter Island, Pixar, Translating) via import_reading.py; all PASS; single.js/meta/cards done.
 - v226: resume-from-background flash: Android WebView sends no visibility event, so app.js has a requestAnimationFrame gap detector (gap>6 s => cover instantly, then back(): away>=45 s => full reload, else version check). Cover is opaque logo splash.
+
+## Dec 31 – explanation audit (singles)
+- All 254 single reading tests have an explanation for every question. Fixed the 3 weak ones (test 11 Q11, 57 Q5, 62 Q36). The 108-doc zip: all docs applied; 15 docs (44,49,52,55,57,65,78,81,84,87,88,90,91,95,100 → tests 7,47,61,28,8,64,29,4,23,35,36,184,20,30,25) were incomplete/odd, so those tests carry explanations written by hand from the passage (Dec 28).
