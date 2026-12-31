@@ -3,7 +3,7 @@
 These templates ARE copies of the live site's own Reading / Listening pages (same design, same Start screen, timer, Submit, score, Detailed Report, red evidence highlight, 💡 explanations). Never restyle them. Never edit engine code. Only replace the test DATA.
 
 ## Reading  (`reading.html`, `reading-sample-2.html`)
-- Place the new file in `www/reading/` as `test-NNN.html` (it uses `theme.css`, `theme.js`, icons in that folder).
+- Place the new file in `www/reading/` as `test-NNN.html` (it is now fully self-contained (theme.css+theme.js inlined)).
 - Change ONLY: (1) `const TESTS = [ {...} ]` (one test object), (2) `window.EXPLAIN_DATA = {...}` (optional, Bengali 💡), (3) the `<title>` and the id in the last line `chooseTestTime("<id>")` (must equal `TESTS[0].id`).
 - Test object: `id, source, title, durationMinutes, passage[] (paragraph strings; headings/paragraph tests start paragraphs with "A. ", "B. "...), questions[], groups[]`.
 - Question: `number, text, options, type, answer, ngNote, evidence`. `evidence` = a sentence copied VERBATIM from the passage (NOT GIVEN → `null`, `ngNote:true`). Reading answers use passage wording.
