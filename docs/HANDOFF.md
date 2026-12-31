@@ -393,3 +393,12 @@ www/index.html now ships the FINAL new-design markup of #app (designs/baked-app.
 
 ## Templates v2 (Dec 31)
 `docs/templates/*` rebuilt from the REAL site pages (test-245 reading shell, test-401 listening shell) — same design/engine. Reading: 2 samples (13 q, 7 q), Listening: 2 samples (40 q). Playwright: all full marks. Builders in docs/templates/build_*_samples.py. Old orange-design templates removed.
+
+## PENDING — Speaking practice bugs (user reported Jan 1; DO NOT fix until user gives the new design)
+1. Part 1 cue card stays on screen while Part 3 questions are asked (clear it per part).
+2. Part 2: cue card is given twice — examiner reads it aloud AND the box shows. Keep ONLY the box; the examiner should say it from there (no separate spoken repeat). Make the box nicely designed.
+3. Too slow: "examiner thinking… / preparing" delays between questions. Make question flow fast.
+4. A "ঝিরঝিরি" (hiss/static) sound at the END of every spoken question (practice, mock, AND agent chat text-to-speech read-out). Remove.
+5. Full test: Part 2 shows the cue card twice; when moving to Part 3 the upper one disappears and the lower stays.
+6. Reading templates: explanation edit for sample EXPLAIN_DATA FAILED (script crashed, nothing committed). Redo: explanations for every question + AGENT-GUIDE explanation rules, then push.
+Next: user will describe a new "Practice Speaking" design.
