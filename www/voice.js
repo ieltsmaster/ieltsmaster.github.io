@@ -21,7 +21,10 @@ function enabled(){var C=window.IMCfg||{};if(C.ttsGemini===false)return false;tr
 var ctx=null,src=null,tok=0,cache={};
 function pcm(b64){var bin=atob(b64),n=bin.length>>1,f=new Float32Array(n);for(var i=0;i<n;i++){var v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v&32768)v-=65536;f[i]=v/32768}
   /* trim near-silent tail, soft fade in/out so there is no click or pop, add 120 ms of silence */
-  var e=n;while(e>2400&&Math.abs(f[e-1])<.004)e--;e=Math.min(n,e+1200);var o=new Float32Array(e+2880),fi=Math.min(360,e>>1),fo=Math.min(1440,e>>1);
+  /* cut the hiss/noise tail: keep up to the last 20 ms window that is louder than ~6% of the loudest window, then fade out over 100 ms */
+  var W=480,pk=0,rs=[];for(var w=0;w+W<=n;w+=W){var sq=0;for(var j=0;j<W;j++)sq+=f[w+j]*f[w+j];var r=Math.sqrt(sq/W);rs.push(r);if(r>pk)pk=r}
+  var th=Math.max(.004,pk*.06),le=0;for(var k=rs.length-1;k>=0;k--){if(rs[k]>th){le=(k+1)*W;break}}
+  var e=Math.min(n,Math.max(2400,le+1200)),o=new Float32Array(e+1440),fi=Math.min(360,e>>1),fo=Math.min(2400,e>>1);
   for(i=0;i<e;i++){var g=1;if(i<fi)g=i/fi;else if(i>e-fo)g=(e-i)/fo;o[i]=f[i]*g}
   return o}
 /* ---- model discovery (names change over time: read the list from the server, never hard-code) ---- */

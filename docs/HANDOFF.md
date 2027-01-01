@@ -402,3 +402,10 @@ www/index.html now ships the FINAL new-design markup of #app (designs/baked-app.
 5. Full test: Part 2 shows the cue card twice; when moving to Part 3 the upper one disappears and the lower stays.
 6. Reading templates: explanation edit for sample EXPLAIN_DATA FAILED (script crashed, nothing committed). Redo: explanations for every question + AGENT-GUIDE explanation rules, then push.
 Next: user will describe a new "Practice Speaking" design.
+
+## Speaking redesign (Jan 1) — DONE, sw v229
+- app.js `rSpeaking`: voice pick (Continue) -> part cards (Part 1/2/3/Full/Teacher, choice remembered) -> full-screen iframe `data/speaking.html?mode=p1|p2|p3|full|coach`; Cancel posts `speakclose` -> back to part cards.
+- speaking.html `CALL` mode (only when `?mode=`; Mock untouched): orange call screen (cancel top, photo, status+time pills, scrolling examiner box, Repeat / Finish / Feedback). User speech NOT shown except Teacher mode. Part 2: single cue card, examiner says only "Part 2. Here is your topic…", prep 60 s starts automatically + Skip, then says "Your time is up. Please start speaking now.", recording auto-starts, auto-submits at 2 min (or Submit). Pause auto-submit unchanged (5.5–6.5 s). Faster: voice gap 450→220 ms, examiner reply max tokens 800.
+- voice.js `pcm()`: adaptive tail trim (RMS window < 6 % of peak) + 100 ms fade-out to remove end-of-speech hiss (also agent read-aloud).
+- Settings -> AI -> "API setup" (`rApiSetup`): own keys (same storage as Agent settings: im_gkeys), Test (✓/✕), tokens per key (`im_gtok`, counted in auth.js), own keys first then fall back to admin key; own keys also used when daily free limit is over.
+- TODO: 200 cue cards from the user's PDF (CARDS array in speaking.html; `pick()` already avoids repeats per device). Reading templates: explanations for every sample question + guide rules (earlier script failed).

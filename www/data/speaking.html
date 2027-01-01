@@ -100,6 +100,44 @@ body.pr #exp{display:flex;order:0;padding:0}body.pr .tag{display:none}body.pr .c
 body.pr .wvc.l,body.pr .wvc.r{display:flex}body.pr #mkq{padding:10px 14px;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:16px}body.pr #mkqt{font-size:19px;font-weight:700;color:var(--fg)}body.pr #mkcue{color:var(--mut)}
 body.pr #log .m:not(.tip):not(.card):not(.keep){display:none}body.pr #log{min-height:0;margin-bottom:6px}
 @media(min-width:820px) and (max-height:760px){#youp{aspect-ratio:16/9}}
+
+/* ===== call-style practice screen (?mode=...) ===== */
+body.call{margin:0;padding:0;max-width:none;zoom:1;background:#B83A0A;overflow:hidden}
+body.call>*:not(#cl):not(script){display:none!important}
+#cl{position:fixed;inset:0;z-index:50;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 30%,#E8650F,#B83A0A 70%,#8a2a08);padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(14px + env(safe-area-inset-bottom,0px));font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+#cl .xt{width:100%;display:flex;align-items:center;justify-content:space-between;flex:none}
+#cl .xc{background:rgba(255,255,255,.22);border:0;color:#fff;border-radius:99px;padding:8px 16px;font-weight:700;font-size:13px;cursor:pointer}
+#cl .top{font-size:11px;letter-spacing:.12em;font-weight:800;text-transform:uppercase;opacity:.92}
+#cl .orb{width:112px;height:112px;border-radius:50%;padding:5px;background:rgba(255,255,255,.28);box-shadow:0 0 0 8px rgba(255,255,255,.10),0 0 0 18px rgba(255,255,255,.05);margin-top:8px;flex:none}
+#cl .orb.sp{animation:orbp 1.3s ease-in-out infinite}@keyframes orbp{50%{box-shadow:0 0 0 12px rgba(255,255,255,.16),0 0 0 26px rgba(255,255,255,.06)}}
+#cl .orb img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #fff;box-sizing:border-box}
+#cl .nm{font-weight:800;font-size:21px;margin-top:10px;flex:none}#cl .who{font-size:12.5px;opacity:.8;flex:none}
+#cl .pl{display:flex;gap:8px;margin:10px 0 8px;flex:none;align-items:center;justify-content:center;flex-wrap:wrap;max-width:100%}
+#cl .pp{background:rgba(255,255,255,.22);border-radius:99px;padding:5px 13px;font-size:13px;font-weight:700;max-width:100%}
+#cl .pp.t{background:#fff;color:#c2410c;font-variant-numeric:tabular-nums}#cl .pp.t:empty{display:none}
+#cl .xm{flex:1;min-height:0;width:100%;max-width:560px;overflow-y:auto;text-align:left;display:flex;flex-direction:column;gap:9px;background:rgba(0,0,0,.14);border-radius:18px;padding:12px;scroll-behavior:smooth}
+#cl #log{display:flex;flex-direction:column;gap:9px;min-height:0;margin:0}
+body.call #log .m{display:block!important;font-size:15px;line-height:1.45;max-width:92%;align-self:flex-start;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:15px;border-bottom-left-radius:5px;padding:9px 13px;margin:0}
+body.call #log .m>b{display:block;font-size:10.5px;opacity:.7;margin-bottom:2px;text-transform:uppercase;letter-spacing:.07em}
+body.call #log .m.you{display:none!important}
+body.coach.call #log .m.you{display:block!important;align-self:flex-end;background:#fff;color:#1B2440;border-bottom-left-radius:15px;border-bottom-right-radius:5px}
+body.call #log .m.tip,body.call #log .m.keep{background:#fff;color:#1B2440}
+body.call #log .m.card{background:#fff;color:#1B2440;border:2px dashed #F26A12;align-self:stretch;max-width:100%;border-radius:16px;padding:14px 16px}
+body.call #log .m.card>div:first-of-type{font-weight:800;font-size:16px;margin-bottom:6px}
+body.call #log .m.card ul{margin:0;padding-left:20px}
+body.call #log .m.card>b{color:#c2410c;opacity:1}
+body.call .rpm{color:inherit}
+#cl .pr2{display:flex;gap:10px;align-items:center;margin-top:12px}#cl .pr2 .bar{flex:1;height:7px;border-radius:9px;background:#fde7d3;overflow:hidden}#cl .pr2 .bar i{display:block;height:100%;background:#F26A12;width:100%;transition:width 1s linear}
+#cl .pr2 button{background:#F26A12;color:#fff;border:0;border-radius:99px;padding:7px 16px;font-weight:700;font-size:13px;cursor:pointer}
+#cl #live{display:none}body.coach #cl #live{display:block;color:#fff;opacity:.85;font-size:14px;margin:0}
+#cl #rep{background:#fff;color:#1B2440;border-radius:16px;padding:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;margin:0}#cl #rep:empty{display:none}
+#cl #setup{background:#fff;color:#1B2440;border-radius:14px;padding:12px;margin:0}
+#cl .xa2{display:flex;gap:8px;flex:none;width:100%;max-width:560px;margin-top:8px}#cl .xa2 button{flex:1;background:rgba(255,255,255,.22);color:#fff;border:0;border-radius:14px;padding:10px;font-weight:700;font-size:13px}#cl .xa2:empty{display:none}
+#cl .xa{flex:none;width:100%;max-width:560px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px}
+#cl .xa button{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer}
+#cl .xa i{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.2);font-style:normal}
+#cl .xa svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#cl .xa .main i{background:#fff}#cl .xa .main svg{stroke:#c2410c}#cl .xa .main.rec svg{stroke:#dc2626}
 </style></head><body>
 <div id="mk"><div class="mkh"><div class="tt"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg><div><h2><span class="m1">IELTS AI Speaking Practice</span><span class="lv">● LIVE</span></h2><span class="pq" id="mkpq">Part 1 • Question 1 of 5</span></div></div>
 <div class="mkt"><div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="mkclk">00:00</span></div><div class="mkp"><i id="mkbar"></i></div></div></div>
@@ -261,7 +299,7 @@ const P3Q={"0": ["What are the advantages and disadvantages of living in tall bu
 const P3IDX=Object.keys(P3Q).map(Number);
 let CUR=null,CURI=-1;
 function cardStr(c){return c.t+' | '+c.p.join(' | ')}
-const MOCKP=new URLSearchParams(location.search);const MOCKI=MOCKP.has('mock')?parseInt(MOCKP.get('mock'),10):-1;const ISMOCK=MOCKI>=0;
+const MOCKP=new URLSearchParams(location.search);const MOCKI=MOCKP.has('mock')?parseInt(MOCKP.get('mock'),10):-1;const ISMOCK=MOCKI>=0;const PM=MOCKP.get('mode');const CALL=!ISMOCK&&!!PM;
 /* fixed Part 1 topics per mock (key = cue card index) so every mock has different topics */
 const MOCKP1={5:["hometown", "shopping"],22:["work", "family"],39:["daily routine", "sports and exercise"],54:["food and cooking", "movies"],72:["friends", "technology"],85:["hobbies", "travel"],98:["music", "festivals and holidays"],111:["reading", "neighbours"],124:["social media", "sleep"],137:["transport", "home and accommodation"],150:["clothes", "studies"],163:["health", "weather"],8:['food and cooking','sports and exercise'],36:['music','pets'],26:['weather','photography'],69:['friends','clothes'],61:['hometown','technology']};
 function pickCard(p3){if(ISMOCK){CUR=CARDS[MOCKI];CURI=MOCKI;return CUR}const idx=p3?P3IDX:CARDS.map((_,i)=>i);const i=pick(idx,p3?'ielts_cards_p3':'ielts_cards_all',1)[0];CUR=CARDS[i];CURI=i;return CUR}
@@ -287,7 +325,7 @@ function add(cls,who,txt){const d=document.createElement('div');d.className='m '
 function reset(){gen++;pendingNext=null;lastQ='';try{$('#rt').hidden=true;$('#nx').hidden=true}catch(e){}lastSay='';try{$('#rp').disabled=true}catch(e){}stopL();stopSpeak();clearInterval(tI);$('#tm').textContent='';$('#log').innerHTML='';$('#rep').textContent='';msgs=[];tr=[];buf='';over=false;phase='';busy=false;$('#prep').hidden=true;$('#live').textContent=''}
 function start(k,btn){
  if(!KEY&&!AION){$('#setup').hidden=false;st('আগে API key দিন।');return}
- reset();mode=k;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===btn));if(k==='coach'){$('#rt').hidden=false;$('#nx').hidden=false}
+ reset();mode=k;document.body.classList.toggle('coach',k==='coach');document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===btn));if(k==='coach'){$('#rt').hidden=false;$('#nx').hidden=false}
  $('#mic').disabled=false;$('#done').disabled=false;$('#fb').disabled=false;
  msgs=[{role:'user',content:'Begin the session now. '+seed(k)}];turn()}
 $('#rs').onclick=()=>{reset();mode=null;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));$('#mic').disabled=true;$('#done').disabled=true;st('কল শেষ। নতুন মোড বেছে নিন।')};
@@ -339,19 +377,20 @@ async function api(model,system,messages,max){
 async function turn(){
  busy=true;const g=gen;st('এক্সামিনার ভাবছেন…');
  try{
-  const txt=await api(FAST_MODEL,mode==='coach'?MODES.coach[1]:BASE+'\n\nMODE: '+MODES[mode][1],msgs,1500);
+  const txt=await api(FAST_MODEL,mode==='coach'?MODES.coach[1]:BASE+'\n\nMODE: '+MODES[mode][1],msgs,mode==='coach'?1500:800);
   if(g!==gen)return;
   if(mode==='coach'&&/MARKED:|CORRECT:|NEXT:/.test(txt)){coachFB(txt,g);return}
   let txt0=txt;
   if((mode==='p2'||mode==='full'||mode==='coach')&&/CARD:/.test(txt0)){if(!CUR)pickCard();txt0=txt0.replace(/CARD:[\s\S]*?(?=\n\s*(?:SAY|TIP):|$)/,'CARD: '+cardStr(CUR)+'\n')}
   msgs.push({role:'assistant',content:txt0});
-  const say=(txt0.match(/SAY:\s*([\s\S]*?)(?=\n\s*(?:CARD|TIP):|$)/)||[])[1]?.trim()||txt0.replace(/^(SAY|CARD|TIP):/gm,'').trim();
+  let say=(txt0.match(/SAY:\s*([\s\S]*?)(?=\n\s*(?:CARD|TIP):|$)/)||[])[1]?.trim()||txt0.replace(/^(SAY|CARD|TIP):/gm,'').trim();
   const card=(txt0.match(/CARD:\s*([\s\S]*?)(?=\n\s*(?:SAY|TIP):|$)/)||[])[1]?.trim();
   const tip=(txt0.match(/TIP:\s*([\s\S]*?)(?=\n\s*(?:SAY|CARD):|$)/)||[])[1]?.trim();
+  if(CALL&&card&&mode!=='coach')say='Part 2. Here is your topic. You have one minute to prepare.';
   st('এক্সামিনার প্রস্তুত হচ্ছেন…');await warm(say);if(g!==gen)return;
   if(tip)add('tip','💡 টিপস',tip);
-  if(card){const parts=card.split('|').map(s=>s.trim());const d=add('card','📝 Cue Card','');const h=document.createElement('div');h.textContent=parts[0];const ul=document.createElement('ul');parts.slice(1).forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li)});d.appendChild(h);d.appendChild(ul);if(mode==='coach')CUR=null;phase='prepwait';if(ISMOCK)mockPart=2;$('#prep').hidden=false}
-  window.mkExam&&mkExam(say,card);tr.push('Examiner: '+say+(card?' [cue card: '+card+']':''));addReplay(add('','Examiner',say),say);
+  if(card){const parts=card.split('|').map(s=>s.trim());const d=add('card','📝 Cue Card','');const h=document.createElement('div');h.textContent=parts[0];const ul=document.createElement('ul');parts.slice(1).forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li)});d.appendChild(h);d.appendChild(ul);if(CALL&&mode!=='coach'){window.__lc=d;const pr=document.createElement('div');pr.className='pr2';pr.innerHTML='<div class="bar"><i id="pbar"></i></div><button type="button" id="skp">Skip</button>';d.appendChild(pr);pr.querySelector('#skp').onclick=()=>{if(phase==='prepwait')$('#prep').click();else window.__skip&&window.__skip()}}if(mode==='coach')CUR=null;phase='prepwait';if(ISMOCK)mockPart=2;$('#prep').hidden=false}
+  window.mkExam&&mkExam(say,card);tr.push('Examiner: '+say+(card?' [cue card: '+card+']':''));addReplay(add('','Examiner',say),say);if(CALL&&window.__lc){$('#log').appendChild(window.__lc);window.__lc=null}
   over=/that is the end of the (speaking )?test|that is the end of (the )?part (three|3)|test is over|we have finished the (speaking )?test|that is the end of the speaking/i.test(say)&&(!ISMOCK||mockPart>=3);
   if(mode==='coach')lastQ=say;busy=false;speak(say,g);
  }catch(e){busy=false;st(AION&&(e.status===401||e.status===403)?'লগ ইন করা নেই বা সেশন শেষ। অ্যাপ আবার খুলে লগ ইন করুন।':(e.status===400||e.status===401||e.status===403)?'API key কাজ করছে না ('+e.message.slice(0,80)+')। Settings-এ ঠিক Gemini key দিন।':e.status===429?(/daily|limit/i.test(e.message)?e.message:'Gemini এখন ব্যস্ত বা আজকের ফ্রি কোটা শেষ। কিছুক্ষণ পরে আবার চেষ্টা করুন।'):'সমস্যা: '+e.message)}}
@@ -414,7 +453,7 @@ function voiceOld(t,done){
  const vs=TTS.getVoices();const MALE_RX=/(^|[^a-z])male|daniel|george|james|alex|fred|david|mark|ryan|oliver|arthur|thomas|rishi|guy|paul|richard|ralph/i;let v=vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(ISMOCK&&!window.mkMale){const fe=vs.filter(x=>/^en/i.test(x.lang)&&(!MALE_RX.test(x.name)||/female/i.test(x.name)));v=fe.find(x=>/en[-_]GB/i.test(x.lang))||fe[0]||v}if(v)u.voice=v;window.mkGender&&mkGender(/(^|[^a-z])male|daniel|george|james|alex|fred|david|mark|ryan|oliver|arthur|thomas|rishi|guy|paul|richard|ralph/i.test((v&&v.name)||'')&&!/female/i.test((v&&v.name)||'')?'m':'f');
  u.onend=end;u.onerror=end;TTS.speak(u)}
 const _voice=voice;
-voice=function(t,d){const my=++VT;EXAM=true;window.mkSpk&&mkSpk(true,t);_voice(t,()=>{window.mkSpk&&my===VT&&mkSpk(false);if(my!==VT)return;setTimeout(()=>{if(my!==VT)return;EXAM=false;d&&d()},450)})};
+voice=function(t,d){const my=++VT;EXAM=true;window.mkSpk&&mkSpk(true,t);_voice(t,()=>{window.mkSpk&&my===VT&&mkSpk(false);if(my!==VT)return;setTimeout(()=>{if(my!==VT)return;EXAM=false;d&&d()},220)})};
 function speak(t,g){
  if(!t){after(g);return}
  lastSay=t;$('#rp').disabled=false;st('🔊 এক্সামিনার বলছেন…');
@@ -432,7 +471,7 @@ function addReplay(d,text){const b=document.createElement('button');b.type='butt
 function p3Timer(g){let s=40;LOCK=true;clearInterval(tI);const tk=()=>{$('#tm').textContent='Answer time 0:'+String(s).padStart(2,'0')};tk();tI=setInterval(()=>{if(g!==gen)return clearInterval(tI);s--;tk();if(s<=0){clearInterval(tI);FORCE=true;finishAndSend()}},1000)}
 function after(g){if(g!==gen)return;
  if(over){if(ISMOCK){mockFinish();return}st('✅ শেষ। এখন “ফিডব্যাক” বাটনে চাপ দিন।');return}
- if(phase==='prepwait'){if(ISMOCK){setTimeout(()=>{if(phase==='prepwait')$('#prep').click()},800);st('Preparation time is starting…');return}st('কার্ডটি পড়ুন, তারপর “প্রস্তুতি শুরু” চাপুন।');return}
+ if(phase==='prepwait'){if(ISMOCK||CALL){setTimeout(()=>{if(phase==='prepwait')$('#prep').click()},800);st('Preparation time is starting…');return}st('কার্ডটি পড়ুন, তারপর “প্রস্তুতি শুরু” চাপুন।');return}
  startL();if(ISMOCK&&mockPart>=3&&!over)p3Timer(g)}
 function startL(){
  if(!SR){st('এই ব্রাউজারে স্পিচ রিকগনিশন সাপোর্ট নেই। Chrome ব্যবহার করুন।');try{$('#txt').focus()}catch(e){}return}
@@ -509,13 +548,13 @@ $('#mic').onclick=()=>{if(!mode||busy)return;stopSpeak();listening?stopMic():sta
 $('#rp').onclick=()=>replay();$('#rt').onclick=retryQ;$('#nx').onclick=askNext;
 $('#done').onclick=()=>{if(ISMOCK&&(phase==='prep'||phase==='p2say'||phase==='prepwait'))return;USERFIN=true;finishAndSend()};$('#snd').onclick=()=>{stopSpeak();finishAndSend()};
 $('#txt').addEventListener('keydown',e=>{if(e.key==='Enter')$('#snd').click()});
-$('#prep').onclick=()=>{$('#prep').hidden=true;stopL();phase='prep';let s=60;const g=gen;
- const tick=()=>{$('#tm').textContent=(ISMOCK?(phase==='prep'?'Preparation time ':'Speaking time '):(phase==='prep'?'প্রস্তুতি ':'বলুন '))+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
- const speakPhase=()=>{phase='p2speak';LOCK=true;s=120;st('এখন ২ মিনিট বলুন।');startL();tick();clearInterval(tI);
+$('#prep').onclick=()=>{$('#prep').hidden=true;stopL();phase='prep';let s=60;const g=gen;window.__skip=()=>{if(phase==='prep')s=0};
+ const tick=()=>{const pb=document.getElementById('pbar');if(pb)pb.style.width=(phase==='prep'?s/60*100:0)+'%';$('#tm').textContent=((ISMOCK||CALL)?(phase==='prep'?'Preparation time ':'Speaking time '):(phase==='prep'?'প্রস্তুতি ':'বলুন '))+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+ const speakPhase=()=>{const sb=document.querySelector('.pr2');if(sb)sb.remove();phase='p2speak';LOCK=true;s=120;st('এখন ২ মিনিট বলুন।');startL();tick();clearInterval(tI);
   tI=setInterval(()=>{if(g!==gen)return clearInterval(tI);s--;tick();if(s<=0){clearInterval(tI);FORCE=true;send()}},1000)};
  st('প্রস্তুতি নিন… নোট করতে পারেন।');tick();clearInterval(tI);
  tI=setInterval(()=>{if(g!==gen)return clearInterval(tI);s--;tick();if(s<=0){clearInterval(tI);
-  if(ISMOCK){phase='p2say';$('#tm').textContent='';voice('Your preparation time is over. Now please start speaking.',()=>{if(g===gen&&phase==='p2say')speakPhase()})}
+  if(ISMOCK||CALL){phase='p2say';$('#tm').textContent='';voice(CALL?'Your time is up. Please start speaking now.':'Your preparation time is over. Now please start speaking.',()=>{if(g===gen&&phase==='p2say')speakPhase()})}
   else speakPhase()}},1000)};
 $('#fb').onclick=async()=>{
  if(tr.length<2)return st('আগে কিছু কথা বলুন।');
@@ -615,7 +654,7 @@ if(ISMOCK){
  function prog(){const done=(part>1?tot[1]:0)+(part>2?tot[2]:0)+(part===1||part===3?qn-1:0);const all=tot[1]+tot[2]+tot[3];q('#mkbar').style.width=Math.min(100,Math.max(4,done/all*100))+'%';
   q('#mkpq').textContent='Part '+part+' • Question '+Math.max(1,Math.min(qn,tot[part]))+' of '+tot[part]}
  window.mkQ=say=>{const t=String(say||'').trim().replace(/^["“]+|["”]+$/g,'');q('#mkqt').textContent='“'+t+'”';q('#mkcue').innerHTML=''};
- window.mkExam=(say,card)=>{
+ window.mkExam=(say,card)=>{if(!card&&part===2)document.querySelectorAll('#log .m.card').forEach(e=>e.remove());
   if(card){part=2;qn=1}else if(part===2){part=3;qn=1}else{qn++}
   if(qn>tot[part])tot[part]=qn;
   mkQ(say);const c=q('#mkcue');
@@ -636,6 +675,30 @@ if(ISMOCK){
  window.addEventListener('pagehide',()=>{try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}});
  prog();
 })();
+
+/* ===== call-style practice screen ===== */
+if(CALL){(function(){
+ const q=s=>document.querySelector(s);document.body.classList.add('call');
+ const LBL={p1:'Part 1',p2:'Part 2',p3:'Part 3',full:'Full test',coach:'Teacher mode'}[PM]||'Practice';
+ const svg=p=>'<svg viewBox="0 0 24 24">'+p+'</svg>';
+ const cl=document.createElement('div');cl.id='cl';
+ cl.innerHTML='<div class="xt"><button class="xc" id="xcan" type="button">✕ Cancel</button><span class="top">'+LBL+'</span><span style="width:84px"></span></div><div class="orb" id="orb"><img id="oimg" alt=""></div><div class="nm" id="onm"></div><div class="who">IELTS Master AI examiner</div><div class="pl"><span class="pp" id="pst">…</span><span class="pp t" id="ptm"></span></div><div class="xm" id="xm"></div><div class="xa2" id="xa2"></div><div class="xa"><button type="button" id="ca1"><i>'+svg('<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>')+'</i>Repeat question</button><button type="button" class="main" id="ca2"><i>'+svg('<path d="M5 13l4 4L19 7"/>')+'</i><span id="ca2t">Finish answer</span></button><button type="button" id="ca3"><i>'+svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')+'</i>Feedback</button></div>';
+ document.body.appendChild(cl);
+ const xm=q('#xm');['#setup','#log','#live','#rep'].forEach(s=>xm.appendChild(q(s)));
+ if(mode!=='coach'){}
+ const vn=VNAME();q('#onm').textContent=vn;q('#oimg').src='../v/'+vn+'.jpg';
+ const mir=(a,b)=>{const f=()=>{q(b).textContent=q(a).textContent};f();new MutationObserver(f).observe(q(a),{childList:true,characterData:true,subtree:true})};
+ mir('#st','#pst');mir('#tm','#ptm');
+ const sc=()=>{xm.scrollTop=xm.scrollHeight};new MutationObserver(sc).observe(xm,{childList:true,subtree:true,characterData:true});
+ const om=window.mkSpk;window.mkSpk=(v,t)=>{om&&om(v,t);q('#orb').classList.toggle('sp',!!v)};
+ q('#ca1').onclick=()=>q('#rp').click();
+ q('#ca3').onclick=()=>q('#fb').click();
+ q('#ca2').onclick=()=>{if(phase==='prepwait')q('#prep').click();else if(phase==='prep')window.__skip&&window.__skip();else q('#done').click()};
+ setInterval(()=>{const t=phase==='prep'||phase==='prepwait'?'Skip preparation':phase==='p2speak'?'Submit answer':'Finish answer';q('#ca2t').textContent=t;q('#ca2').classList.toggle('rec',phase==='p2speak')},300);
+ if(PM==='coach'){const a=q('#xa2');a.appendChild(q('#rt'));a.appendChild(q('#nx'))}
+ q('#xcan').onclick=()=>{try{q('#rs').click()}catch(e){}try{stopL();stopSpeak()}catch(e){}try{parent.postMessage({imaster:'speakclose'},'*')}catch(e){}};
+ setTimeout(()=>start(PM,null),350);
+})()}
 if(TTS)TTS.getVoices();
 window.addEventListener('pagehide',()=>{try{stopL();stopSpeak()}catch(e){}});
 </script></body></html>

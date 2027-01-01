@@ -229,6 +229,7 @@ function openResume(e){openViewer((/^listening\//.test(e.file)?e.file:'reading/'
 window.addEventListener('message',function(e){var d=e.data;if(!d||!d.imaster)return;if(window.__mockRun)return;
  if(d.imaster==='home'){var _go=function(){PROG.snap();closeViewer();stack=[];show('home',false)};if(testRunning()){dlg('<b>Leave this test?</b><div class="note">Your progress is saved. You can continue it later from Home or My Results.</div>',_go,'Leave')}else _go()}
  else if(d.imaster==='closeviewer'){goBack()}
+ else if(d.imaster==='speakclose'){if(window.__spkParts)window.__spkParts()}
  else if(d.imaster==='rptready'){var _x=$('#rptcv');if(_x)_x.remove()}
  else if(d.imaster==='attempt'){if(window.__rptView)return;PROG.del(d.file);var a=LS.get('hist',[]),x=a[0];if(x&&x.file===d.file){x.sec=d.sec;x.pm=d.pm;if(d.ua)x.ua=d.ua;LS.set('hist',a)}}
  else if(d.imaster==='result'){if(window.__rptView)return;addHist({mod:d.mod==='Listening'?'Listening':'Reading',title:d.title,sub:d.mod==='Listening'?('Listening · '+(d.mode==='exam'?'Exam':'Practice')):'Reading',band:Number(d.band)||null,correct:d.correct,total:d.total,wrong:d.total-d.correct,file:d.file,items:d.items||null,ts:Date.now()});toast('Result saved: Band '+(Number(d.band)||0).toFixed(1))}
@@ -586,11 +587,23 @@ function fbHTML(j,essay){
 function rSpeaking(){
  if(gl(['f:speaking']))return;
  var s=$('#s-speaking');
- function build(){
- s.innerHTML='<div class="tb"><button class="ib" data-back type="button" aria-label="Back" style="width:38px;height:38px">'+BACKSVG+'</button><b>Speaking · AI examiner</b></div><iframe id="spf" src="data/speaking.html" allow="microphone; autoplay" style="display:block;width:100%;max-width:520px;margin:0 auto;border:0;height:calc(100dvh/var(--z,1) - 150px)"></iframe>';
- wireBack(s);
- }
- if(window.IMVoice){s.innerHTML='<div class="tb"><button class="ib" data-back type="button" aria-label="Back" style="width:38px;height:38px">'+BACKSVG+'</button><b>Speaking · AI examiner</b></div>';wireBack(s);IMVoice.pick('prac',{list:IMVoice.PRAC,title:'Choose your examiner',sub:'Pick the voice of your Speaking examiner. Tap ▶ to hear it, then start.',cta:'Start practice',onDone:build,onCancel:function(){var b=$('[data-back]',s);if(b)b.click()}})}else build();
+ var hd='<div class="tb"><button class="ib" data-back type="button" aria-label="Back" style="width:38px;height:38px">'+BACKSVG+'</button><b>Speaking · AI examiner</b></div>';
+ var PT=[['p1','Part 1','Interview about you, home, work and hobbies','#E3EDFF','#2563EB','Intro','<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'],['p2','Part 2','Cue card: 1 minute to prepare, then talk','#FDF0D5','#B45309','Long turn','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'],['p3','Part 3','Discussion with deeper questions','#DDF5F1','#0F766E','Discussion','<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'],['full','Full test','Part 1, 2 and 3 together','#FCE4F0','#BE185D','All parts','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['coach','Teacher mode','The examiner guides and corrects you','#EDE9FE','#6D28D9','Guided','<path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-5.5"/>']];
+ var selM=LS.get('spkPart','p1');
+ function cssP(){if(document.getElementById('spcss'))return;var c=document.createElement('style');c.id='spcss';c.textContent='.imvp .vc .pic{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;margin-top:6px}.imvp .vc .pic svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.imvp .vc small{min-height:32px}';document.head.appendChild(c)}
+ function call(m){s.innerHTML='<iframe id="spf" src="data/speaking.html?mode='+m+'" allow="microphone; autoplay" style="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:300;background:#B83A0A"></iframe>'}
+ function vp(){IMVoice.pick('prac',{list:IMVoice.PRAC,title:'Choose your examiner',sub:'Pick the voice of your Speaking examiner. Tap ▶ to hear it, then continue.',cta:'Continue',onDone:parts,onCancel:function(){var b=$('[data-back]',s);if(b)b.click()}})}
+ function parts(){
+  cssP();var ov=document.createElement('div');ov.className='imvp';
+  ov.innerHTML='<div class="vh"><button class="vb" type="button" aria-label="Back">‹</button><b>Choose a part</b></div><p class="vs">The examiner talks only about the part you pick. Every mode ends with feedback, saved in My Results.</p><div class="vg">'+PT.map(function(p){return'<div class="vc" data-m="'+p[0]+'"><span class="gt" style="background:'+p[3]+';color:'+p[4]+'">'+p[5]+'</span><span class="ck">✓</span><div class="pic" style="background:'+p[3]+';color:'+p[4]+'"><svg viewBox="0 0 24 24">'+p[6]+'</svg></div><b>'+p[1]+'</b><small>'+p[2]+'</small></div>'}).join('')+'</div><div class="vf"><button type="button" class="go">Continue</button></div>';
+  document.body.appendChild(ov);
+  function paint(){[].forEach.call(ov.querySelectorAll('.vc'),function(c){c.classList.toggle('sel',c.dataset.m===selM)})}paint();
+  [].forEach.call(ov.querySelectorAll('.vc'),function(c){c.onclick=function(){selM=c.dataset.m;paint()}});
+  ov.querySelector('.vb').onclick=function(){ov.remove();if(window.IMVoice)vp();else{var b=$('[data-back]',s);if(b)b.click()}};
+  ov.querySelector('.go').onclick=function(){LS.set('spkPart',selM);ov.remove();call(selM)}}
+ window.__spkParts=function(){s.innerHTML=hd;wireBack(s);parts()};
+ s.innerHTML=hd;wireBack(s);
+ if(window.IMVoice)vp();else parts();
 }
 
 /* ---------- Learn ---------- */
@@ -958,8 +971,33 @@ function rSettings(){
  x.innerHTML=h;inn.appendChild(x);
  var pe=$('#explan');if(pe){$('#sxplan',x).appendChild(pe);pe.style.display=''}
  paintAv($('#sxav',x),nm||'S');
+ var _ai=$$('.sxw',x).filter(function(w){var l=$('.sxl',w);return l&&l.textContent==='AI'})[0];
+ if(_ai){var _c=$('.sxc',_ai),_rw=document.createElement('div');_rw.className='sxr';_rw.innerHTML='<div class="sxi" style="background:#FDF0D5">🔑</div><div class="sxt">API setup</div><span class="sxv"></span><i>›</i>';_rw.onclick=function(){sub(rApiSetup,5)};_c.appendChild(_rw)}
  $$('[data-r]',x).forEach(function(e){e.onclick=function(){var k=e.dataset.r;if(k==='#prime'){if(window.IMExtras)IMExtras.prime();return}if(k==='#refer'){if(window.IMExtras)IMExtras.refer();return}var r=k.charAt(0)==='#'?$(k,inn):R(k);if(r&&r.onclick)r.onclick()}});
  var ap=$('#sxav',x);ap.onclick=function(ev){ev.stopPropagation()};var eb=$('.sxe',x);eb.onclick=function(ev){ev.stopPropagation();sub(editProfile,3)};
+}
+/* ---------- Settings: API setup (own Gemini keys, test, token use) ---------- */
+function rApiSetup(){
+ var s=$('#s-sub'),RS={},busy=false;
+ if(!document.getElementById('apicss')){var c=document.createElement('style');c.id='apicss';c.textContent='.apik{display:flex;flex-direction:column;gap:6px}.apik .h{display:flex;justify-content:space-between;align-items:center;gap:8px}.apik .mk{font-family:ui-monospace,monospace;font-size:13px;color:var(--mu)}.apik .rs{font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px}.apik .rs.ok{color:#16a34a}.apik .rs.bad{color:#dc2626}.apik .rs.w{color:var(--mu)}.apik .sp{width:13px;height:13px;border:2px solid #e4d6c8;border-top-color:#F26A12;border-radius:50%;animation:apisp .7s linear infinite}@keyframes apisp{to{transform:rotate(360deg)}}.apik .tk{height:6px;background:#f3e6d8;border-radius:9px;overflow:hidden}.apik .tk i{display:block;height:100%;background:#F26A12}.apik .sm{font-size:12.5px;padding:7px 14px;border-radius:99px;background:#F26A12;color:#fff;border:0;font-weight:700;cursor:pointer}.apik .rm{font-size:12.5px;color:var(--mu);background:none;border:0;padding:6px;cursor:pointer}';document.head.appendChild(c)}
+ function keys(){var k=[];try{k=JSON.parse(localStorage.getItem('im_gkeys')||'[]')}catch(e){}var o=localStorage.getItem('ielts_gkey');if(o&&k.indexOf(o)<0)k.unshift(o);return k}
+ function save(k){try{localStorage.setItem('im_gkeys',JSON.stringify(k));if(k[0])localStorage.setItem('ielts_gkey',k[0]);else localStorage.removeItem('ielts_gkey');if(k.length)localStorage.setItem('im_ai_own','1');else localStorage.removeItem('im_ai_own')}catch(e){}}
+ function tok(){try{return JSON.parse(localStorage.getItem('im_gtok')||'{}')}catch(e){return {}}}
+ function test(k){RS[k]='w';paint();return fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1',{headers:{'x-goog-api-key':k}}).then(function(r){RS[k]=r.ok?'ok':(r.status===400||r.status===403||r.status===401)?'bad':'net'}).catch(function(){RS[k]='net'}).then(paint)}
+ function paint(){
+  var ks=keys(),T=tok(),tot=0;ks.forEach(function(k){tot+=T[k.slice(-6)]||0});
+  s.innerHTML='<div class="in">'+head('API setup','Use your own Gemini key')+
+  '<div class="cd note" style="line-height:1.6">Add your own free Gemini key (aistudio.google.com). Your keys are used first. If one runs out, the next key is used. If all your keys fail, the app continues with the IELTS Master AI key, so practice never stops. Keys stay only on this device.</div>'+
+  '<div class="cd apik"><div class="h"><b>Tokens used by your keys</b><b>'+tot.toLocaleString()+'</b></div><span class="note">Counted on this device from the time you add a key.</span></div>'+
+  ks.map(function(k,i){var r=RS[k],t=T[k.slice(-6)]||0;return '<div class="cd apik"><div class="h"><div><b>Key '+(i+1)+'</b><div class="mk">'+esc(k.slice(0,4))+'••••••••'+esc(k.slice(-4))+'</div></div><div><button type="button" class="sm" data-t="'+i+'">Test key</button><button type="button" class="rm" data-d="'+i+'">Remove</button></div></div>'+
+   (r==='w'?'<div class="rs w"><span class="sp"></span>Checking…</div>':r==='ok'?'<div class="rs ok">✓ Key works</div>':r==='bad'?'<div class="rs bad">✕ Key is not valid</div>':r==='net'?'<div class="rs bad">✕ Could not check. Check your internet.</div>':'')+
+   '<div class="note">Tokens used by this key: <b>'+t.toLocaleString()+'</b></div></div>'}).join('')+
+  '<div class="cd"><b>Add a key</b><div class="note" style="margin:4px 0 10px">You can add more than one key.</div><input class="ki" id="apk" type="password" placeholder="Paste key (AIza…)" autocomplete="off"><button type="button" class="btn" id="apa" style="margin-top:10px;width:100%">Add and test</button></div></div>';
+  wireBack(s);
+  $$('[data-t]',s).forEach(function(b){b.onclick=function(){test(keys()[+b.dataset.t])}});
+  $$('[data-d]',s).forEach(function(b){b.onclick=function(){var k=keys();k.splice(+b.dataset.d,1);save(k);paint()}});
+  var a=$('#apa',s);if(a)a.onclick=function(){var v=($('#apk',s).value||'').trim();if(v.length<20){toast('Please paste a full key');return}var k=keys();if(k.indexOf(v)<0)k.push(v);save(k);test(v)}}
+ paint();
 }
 function editProfile(){
  var s=$('#s-sub'),P=LS.get('profile',{}),em=(window.IMAuth&&IMAuth.email())||'';
