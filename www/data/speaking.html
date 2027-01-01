@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8">
+<html lang="bn"><head><script>try{if(new URLSearchParams(location.search).get('mode'))document.documentElement.className='pre'}catch(e){}</script><style>html.pre,html.pre body{background:#B83A0A!important}html.pre body>*:not(#cl):not(#fbo):not(script){display:none!important}html.pre body:after{content:'';position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;animation:prs .8s linear infinite}@keyframes prs{to{transform:rotate(360deg)}}html.pre:has(#cl) body:after{display:none}</style><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IELTS Speaking লাইভ</title>
 <style>
@@ -103,7 +103,7 @@ body.pr #log .m:not(.tip):not(.card):not(.keep){display:none}body.pr #log{min-he
 
 /* ===== call-style practice screen (?mode=...) ===== */
 body.call{margin:0;padding:0;max-width:none;zoom:1;background:#B83A0A;overflow:hidden}
-body.call>*:not(#cl):not(script){display:none!important}
+body.call>*:not(#cl):not(#fbo):not(script){display:none!important}
 #cl{position:fixed;inset:0;z-index:50;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 30%,#E8650F,#B83A0A 70%,#8a2a08);padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(14px + env(safe-area-inset-bottom,0px));font-family:"Plus Jakarta Sans",system-ui,sans-serif}
 #cl .xt{width:100%;display:flex;align-items:center;justify-content:space-between;flex:none}
 #cl .xc{background:rgba(255,255,255,.22);border:0;color:#fff;border-radius:99px;padding:8px 16px;font-weight:700;font-size:13px;cursor:pointer}
@@ -135,16 +135,16 @@ body.call:not(.coach) .rpm{display:none}
 body.call .rpm{background:rgba(255,255,255,.25);color:#fff}
 #cl .pr2{display:flex;gap:10px;align-items:center;margin-top:12px}#cl .pr2 .bar{flex:1;height:7px;border-radius:9px;background:#fde7d3;overflow:hidden}#cl .pr2 .bar i{display:block;height:100%;background:#F26A12;width:100%;transition:width 1s linear}
 #cl .pr2 button{background:#F26A12;color:#fff;border:0;border-radius:99px;padding:7px 16px;font-weight:700;font-size:13px;cursor:pointer}
-#fbo{position:fixed;inset:0;z-index:80;background:#f3f5fa;color:#111827;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));font-family:"Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column;gap:14px;align-items:center}
-#fbo .fc{width:100%;max-width:520px;background:#fff;border-radius:26px;box-shadow:0 12px 34px rgba(17,24,39,.1);padding:20px;position:relative}
+#fbo{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at 50% 0%,#F59E0B,#E8650F 45%,#B83A0A);color:#111827;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));font-family:"Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column;gap:14px;align-items:center}
+#fbo .fc{width:100%;max-width:520px;background:#FFF8EC;border-radius:26px;box-shadow:0 12px 34px rgba(17,24,39,.1);padding:20px;position:relative}
 #fbo .dt{position:absolute;right:14px;top:14px;border:0;background:#fff1e6;color:#c2410c;border-radius:99px;padding:8px 16px;font-weight:800;font-size:13px;cursor:pointer}
 #fbo .ov{text-align:center;padding:8px 0 16px}#fbo .ov small{display:block;font-size:12px;letter-spacing:.12em;font-weight:800;color:#6b7280}
-#fbo .ov b{display:block;font-size:64px;line-height:1.05;font-weight:800;background:linear-gradient(135deg,#ea580c,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+#fbo .ov b{display:block;font-size:64px;line-height:1.05;font-weight:800;background:linear-gradient(135deg,#F59E0B,#ea580c);-webkit-background-clip:text;background-clip:text;color:transparent}
 #fbo .cr{margin:12px 0}#fbo .cr div{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:5px}
-#fbo .bar{height:9px;border-radius:9px;background:#eef0f5;overflow:hidden}#fbo .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ea580c,#db2777)}
+#fbo .bar{height:9px;border-radius:9px;background:#fde7c8;overflow:hidden}#fbo .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#F59E0B,#ea580c)}
 #fbo .sm{margin:14px 0 0;color:#374151;font-size:14.5px;line-height:1.55}
 #fbo .bt{width:100%;max-width:520px;border:0;border-radius:16px;padding:14px;font-weight:800;font-size:15px;cursor:pointer;background:#111827;color:#fff}
-#fbo .bt.g{background:#fff;color:#111827;box-shadow:0 2px 10px rgba(17,24,39,.1)}
+#fbo .bt.g{background:rgba(255,255,255,.95);color:#111827;box-shadow:0 2px 10px rgba(17,24,39,.1)}
 #fbo .dd{white-space:pre-wrap;font-size:14.5px;line-height:1.65}
 #fbo .ld{text-align:center;padding:30px 10px;font-weight:700;color:#6b7280}
 #cl #live{display:none}body.coach #cl #live{display:block;color:#fff;opacity:.85;font-size:14px;margin:0}
@@ -702,7 +702,7 @@ if(CALL){(function(){
  const svg=p=>'<svg viewBox="0 0 24 24">'+p+'</svg>';
  const cl=document.createElement('div');cl.id='cl';
  cl.innerHTML='<div class="xt"><button class="xc" id="xcan" type="button">✕ Cancel</button><span class="top">'+LBL+'</span><span style="width:84px"></span></div><div class="orb" id="orb"><img id="oimg" alt=""></div><div class="nm" id="onm"></div><div class="who">IELTS Master AI examiner</div><div class="pl"><span class="pp" id="pst">…</span><span class="pp t" id="ptm"></span></div><div class="xm" id="xm"></div><div class="xa2" id="xa2"></div><div class="xa"><button type="button" id="ca1"><i>'+svg('<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>')+'</i>Repeat question</button><button type="button" class="main" id="ca2"><i>'+svg('<path d="M5 13l4 4L19 7"/>')+'</i><span id="ca2t">Finish answer</span></button><button type="button" id="ca3"><i>'+svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')+'</i>Feedback</button></div>';
- document.body.appendChild(cl);
+ document.body.appendChild(cl);try{document.documentElement.className=''}catch(e){}
  const xm=q('#xm');['#setup','#log','#live','#rep'].forEach(s=>xm.appendChild(q(s)));
  if(mode!=='coach'){}
  const vn=VNAME();q('#onm').textContent=vn;q('#oimg').src='../v/'+vn+'.jpg';
@@ -729,7 +729,7 @@ if(CALL){(function(){
   function stopOut(){srcs.forEach(x=>{try{x.stop()}catch(e){}});srcs=[];outT=0;q('#orb').classList.remove('sp')}
   function play(b64){try{const bin=atob(b64),n=bin.length>>1;if(!n)return;octx=octx||new (window.AudioContext||window.webkitAudioContext)();if(octx.state==='suspended')octx.resume();
    const buf=octx.createBuffer(1,n,24000),ch=buf.getChannelData(0);for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v&32768)v-=65536;ch[i]=v/32768}
-   const s2=octx.createBufferSource();s2.buffer=buf;s2.connect(octx.destination);const at=Math.max(octx.currentTime+.03,outT);s2.start(at);outT=at+buf.duration;srcs.push(s2);
+   const s2=octx.createBufferSource();s2.buffer=buf;s2.connect(octx.destination);const now=octx.currentTime,at=outT>now+.02?outT:now+.3;s2.start(at);outT=at+buf.duration;srcs.push(s2);
    s2.onended=()=>{srcs=srcs.filter(x=>x!==s2);if(!srcs.length){q('#orb').classList.remove('sp');if(alive&&!over)st(sending?'Listening…':'Preparing…')}};q('#orb').classList.add('sp');st('Examiner speaking…')}catch(e){}}
   function tx(o){try{ws&&ws.readyState===1&&ws.send(JSON.stringify(o))}catch(e){}}
   function say(t){tx({realtimeInput:{text:t}})}
@@ -801,7 +801,7 @@ if(CALL){(function(){
   st('Starting…');
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.WebSocket){fallback();return}
   micOpen().then(m=>{if(!alive){m.close();return}mic=m;
-   return Promise.all([endpoints(),parent.IMVoice&&parent.IMVoice.models?parent.IMVoice.models():Promise.resolve({})]).then(r=>{eps=r[0];const L=r[1]&&r[1].live;mods=L&&L.length?L:['gemini-2.5-flash-native-audio-preview-12-2025'];if(!eps.length){fallback();return}open()})
+   return Promise.all([endpoints(),(parent.IMVoice&&parent.IMVoice.models?Promise.race([parent.IMVoice.models(),new Promise(r=>setTimeout(()=>r({}),1500))]):Promise.resolve({}))]).then(r=>{eps=r[0];const L=r[1]&&r[1].live;mods=L&&L.length?L:['gemini-2.5-flash-native-audio-preview-12-2025'];if(!eps.length){fallback();return}open()})
   }).catch(e=>{if(!alive)return;st(e&&e.name==='NotAllowedError'?'Please allow the microphone, then try again.':'Microphone could not start.');fallbackNoMic()});
   function fallbackNoMic(){fallback()}
  }

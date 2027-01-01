@@ -434,3 +434,6 @@ Next: user will describe a new "Practice Speaking" design.
 
 ## Old-design flash on resume FIXED (Jan 1, sw v236)
 - Cause: resume check only compared sw.js text (can be stale on CDN right after a deploy), so it uncovered the OLD page; then the new service worker installed, controllerchange reloaded 1s later. Now the resume check also awaits `registration.update()` (updatefound/installing/waiting => treated as new, reload under the logo cover), and controllerchange reloads under the cover too.
+
+## Speaking screen fixes (Jan 1, sw v237)
+- Feedback card was hidden by `body.call>*` rule; now shown over the call screen (orange/yellow). Early `html.pre` cover stops the old speaking UI flashing while the iframe loads. Live audio uses 0.3s jitter buffer (no stutter); models lookup capped at 1.5s (faster start). Parts screen button renamed Start.
