@@ -424,3 +424,6 @@ Next: user will describe a new "Practice Speaking" design.
 ## Auto-refresh during practice FIXED (Jan 1, sw v233)
 - Cause: `controllerchange` (new service worker after a deploy) reloaded the page unconditionally -> user thrown Home mid-Speaking; `imauth` event also forced Home. Now reload is deferred while any visible iframe/viewer/long textarea is open (done later when idle); `imauth` ignores when on a sub screen/iframe.
 - User asked for a full-site redesign "to stop old design/refresh"; NOT needed for this bug. Not done.
+
+## Speaking feedback card (Jan 1, sw v234)
+- Feedback button now shows a band card (overall + Fluency/Lexical/Grammar/Pronunciation bars + short summary) with a Details button (full text + transcript). Saved to My Results (text = scores line + details). Code: `runFeedback()` in speaking.html CALL block. Teacher mode keeps old feedback.

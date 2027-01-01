@@ -135,6 +135,18 @@ body.call:not(.coach) .rpm{display:none}
 body.call .rpm{background:rgba(255,255,255,.25);color:#fff}
 #cl .pr2{display:flex;gap:10px;align-items:center;margin-top:12px}#cl .pr2 .bar{flex:1;height:7px;border-radius:9px;background:#fde7d3;overflow:hidden}#cl .pr2 .bar i{display:block;height:100%;background:#F26A12;width:100%;transition:width 1s linear}
 #cl .pr2 button{background:#F26A12;color:#fff;border:0;border-radius:99px;padding:7px 16px;font-weight:700;font-size:13px;cursor:pointer}
+#fbo{position:fixed;inset:0;z-index:80;background:#f3f5fa;color:#111827;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));font-family:"Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column;gap:14px;align-items:center}
+#fbo .fc{width:100%;max-width:520px;background:#fff;border-radius:26px;box-shadow:0 12px 34px rgba(17,24,39,.1);padding:20px;position:relative}
+#fbo .dt{position:absolute;right:14px;top:14px;border:0;background:#fff1e6;color:#c2410c;border-radius:99px;padding:8px 16px;font-weight:800;font-size:13px;cursor:pointer}
+#fbo .ov{text-align:center;padding:8px 0 16px}#fbo .ov small{display:block;font-size:12px;letter-spacing:.12em;font-weight:800;color:#6b7280}
+#fbo .ov b{display:block;font-size:64px;line-height:1.05;font-weight:800;background:linear-gradient(135deg,#ea580c,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+#fbo .cr{margin:12px 0}#fbo .cr div{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:5px}
+#fbo .bar{height:9px;border-radius:9px;background:#eef0f5;overflow:hidden}#fbo .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ea580c,#db2777)}
+#fbo .sm{margin:14px 0 0;color:#374151;font-size:14.5px;line-height:1.55}
+#fbo .bt{width:100%;max-width:520px;border:0;border-radius:16px;padding:14px;font-weight:800;font-size:15px;cursor:pointer;background:#111827;color:#fff}
+#fbo .bt.g{background:#fff;color:#111827;box-shadow:0 2px 10px rgba(17,24,39,.1)}
+#fbo .dd{white-space:pre-wrap;font-size:14.5px;line-height:1.65}
+#fbo .ld{text-align:center;padding:30px 10px;font-weight:700;color:#6b7280}
 #cl #live{display:none}body.coach #cl #live{display:block;color:#fff;opacity:.85;font-size:14px;margin:0}
 #cl #rep{background:#fff;color:#1B2440;border-radius:16px;padding:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;margin:0}#cl #rep:empty{display:none}
 #cl #setup{background:#fff;color:#1B2440;border-radius:14px;padding:12px;margin:0}
@@ -699,7 +711,7 @@ if(CALL){(function(){
  const sc=()=>{xm.scrollTop=xm.scrollHeight};new MutationObserver(sc).observe(xm,{childList:true,subtree:true,characterData:true});
  const om=window.mkSpk;window.mkSpk=(v,t)=>{om&&om(v,t);q('#orb').classList.toggle('sp',!!v)};
  q('#ca1').onclick=()=>q('#rp').click();
- q('#ca3').onclick=()=>q('#fb').click();
+ q('#ca3').onclick=()=>{if(PM==='coach')q('#fb').click();else runFeedback()};
  q('#ca2').onclick=()=>{if(phase==='prepwait')q('#prep').click();else if(phase==='prep')window.__skip&&window.__skip();else q('#done').click()};
  setInterval(()=>{const t=phase==='prep'||phase==='prepwait'?'Skip preparation':phase==='p2speak'?'Submit answer':'Finish answer';q('#ca2t').textContent=t;q('#ca2').classList.toggle('rec',phase==='p2speak')},300);
  if(PM==='coach'){const a=q('#xa2');a.appendChild(q('#rt'));a.appendChild(q('#nx'))}
@@ -781,7 +793,8 @@ if(CALL){(function(){
   /* controls */
   q('#ca1').onclick=()=>{if(!LV)return o1&&o1();if(ready&&!over){stopOut();say('[REPEAT] Please repeat your last question once, clearly.')}};
   q('#ca2').onclick=()=>{if(!LV)return o2&&o2();if(phase==='prep'){window.__skip&&window.__skip()}else if(phase==='p2speak')done2();else if(!over){st('Examiner is responding…');if(uT.trim())flushU();say('[CANDIDATE_FINISHED] The candidate has finished answering. Respond now.')}};
-  q('#ca3').onclick=()=>{if(LV){over=true;endAll();}o3&&o3()};
+  q('#ca3').onclick=()=>{if(LV){over=true;endAll();}runFeedback()};
+  window.__lflush=()=>{flushU();flushA()};
   const oc=q('#xcan').onclick;q('#xcan').onclick=()=>{endAll();oc&&oc()};
   LV=true;if(mode!=='p1')pickCard(mode==='p3'||mode==='full');
   st('Starting…');
@@ -790,6 +803,34 @@ if(CALL){(function(){
    return Promise.all([endpoints(),parent.IMVoice&&parent.IMVoice.models?parent.IMVoice.models():Promise.resolve({})]).then(r=>{eps=r[0];const L=r[1]&&r[1].live;mods=L&&L.length?L:['gemini-2.5-flash-native-audio-preview-12-2025'];if(!eps.length){fallback();return}open()})
   }).catch(e=>{if(!alive)return;st(e&&e.name==='NotAllowedError'?'Please allow the microphone, then try again.':'Microphone could not start.');fallbackNoMic()});
   function fallbackNoMic(){fallback()}
+ }
+
+ /* ===== Feedback card (band scores) + Details ===== */
+ async function runFeedback(){
+  try{window.__lflush&&window.__lflush()}catch(e){}
+  try{stopL();stopSpeak()}catch(e){}
+  let o=document.getElementById('fbo');if(o)o.remove();
+  o=document.createElement('div');o.id='fbo';document.body.appendChild(o);
+  const back=()=>{o.remove()};
+  if(tr.filter(x=>/^Candidate:/.test(x)).length<1){o.innerHTML='<div class="fc"><div class="ld">No answer was recorded, so there is nothing to mark yet. Speak first, then tap Feedback.</div></div><button class="bt" id="fbx">Back</button>';o.querySelector('#fbx').onclick=back;return}
+  o.innerHTML='<div class="fc"><div class="ld">Preparing your feedback…</div></div>';
+  const sys='You are an expert IELTS Speaking examiner. Using ONLY the transcript (speech-to-text, so pronunciation is a rough estimate), reply with ONE JSON object and nothing else: {"fluency":number,"lexical":number,"grammar":number,"pronunciation":number,"overall":number,"summary":"one or two short sentences in simple Bengali","details":"plain text in simple Bengali with English examples, no markdown symbols: 1) Strengths 2) Top 5 mistakes quoted from the candidate with corrections 3) Better words and phrases 4) Three practice tasks for next time"}. All bands are 0 to 9 in steps of 0.5; overall is the average rounded to the nearest 0.5.';
+  let j=null,raw='';
+  try{raw=await api(SMART_MODEL,sys,[{role:'user',content:'TRANSCRIPT:\n'+tr.join('\n')}],3500);const m=raw.match(/\{[\s\S]*\}/);j=JSON.parse(m[0])}catch(e){
+   if(!raw){o.innerHTML='<div class="fc"><div class="ld">Could not create feedback: '+String(e.message||e).replace(/</g,'&lt;')+'</div></div><button class="bt" id="fbr">Try again</button><button class="bt g" id="fbx">Back</button>';o.querySelector('#fbx').onclick=back;o.querySelector('#fbr').onclick=runFeedback;return}
+  }
+  const n=v=>{v=parseFloat(v);return isFinite(v)?Math.max(0,Math.min(9,Math.round(v*2)/2)):null};
+  const sc=j?{f:n(j.fluency),l:n(j.lexical),g:n(j.grammar),p:n(j.pronunciation),o:n(j.overall)}:{f:null,l:null,g:null,p:null,o:null};
+  const det=(j&&j.details?String(j.details):raw).trim(),sum=j&&j.summary?String(j.summary):'';
+  const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const row=(t,v)=>v==null?'':'<div class="cr"><div><span>'+t+'</span><span>'+v.toFixed(1)+'</span></div><div class="bar"><i style="width:'+(v/9*100)+'%"></i></div></div>';
+  const card='<div class="fc"><button class="dt" id="fbd" type="button">Details</button><div class="ov"><small>OVERALL BAND</small><b>'+(sc.o==null?'–':sc.o.toFixed(1))+'</b></div>'+row('Fluency &amp; Coherence',sc.f)+row('Lexical Resource',sc.l)+row('Grammar',sc.g)+row('Pronunciation',sc.p)+(sum?'<p class="sm">'+esc(sum)+'</p>':'')+'</div><button class="bt" id="fbx">Done</button>';
+  const done=()=>{back();try{q('#xcan').click()}catch(e){}};
+  const showCard=()=>{o.innerHTML=card;o.querySelector('#fbx').onclick=done;o.querySelector('#fbd').onclick=showDet;o.scrollTop=0};
+  const showDet=()=>{o.innerHTML='<div class="fc"><b>Details</b><div class="dd" id="fbe" style="margin-top:8px"></div></div><div class="fc"><b>What you said</b><div class="dd" id="fbt" style="margin-top:8px"></div></div><button class="bt g" id="fbb">Back to scores</button>';o.querySelector('#fbe').textContent=det;o.querySelector('#fbt').textContent=tr.join('\n');o.querySelector('#fbb').onclick=showCard;o.scrollTop=0};
+  showCard();
+  const head='Fluency '+(sc.f??'-')+' · Lexical '+(sc.l??'-')+' · Grammar '+(sc.g??'-')+' · Pronunciation '+(sc.p??'-')+' · Overall '+(sc.o??'-')+'\n\n'+(sum?sum+'\n\n':'');
+  try{if(PAR)PAR.postMessage({imaster:'speaking',mode:mode,transcript:tr.slice(),text:head+det,band:sc.o,scores:sc},'*')}catch(e){}
  }
  if(PM==='coach')setTimeout(()=>start(PM,null),350);else{mode=PM;setTimeout(liveStart,250)}
 })()}
