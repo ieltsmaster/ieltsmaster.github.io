@@ -431,3 +431,6 @@ Next: user will describe a new "Practice Speaking" design.
 ## Speaking natural examiner + Part 2 timer (Jan 1, sw v235)
 - Part 1/Full (live + old engine/mock BASE): asks full name -> what to call you -> work or study + follow-up; natural varied reactions, not "Thank you" each turn. Part 2: the 2-minute speaking timer now starts only after the examiner finishes saying "time is up, start speaking" (live: awaitP2/drainThen).
 - NEXT: old-design flash when returning from background in Chrome PWA (user uses Chrome "Install" PWA, not APK). Investigate app.js resume/cover logic + sw.js caching.
+
+## Old-design flash on resume FIXED (Jan 1, sw v236)
+- Cause: resume check only compared sw.js text (can be stale on CDN right after a deploy), so it uncovered the OLD page; then the new service worker installed, controllerchange reloaded 1s later. Now the resume check also awaits `registration.update()` (updatefound/installing/waiting => treated as new, reload under the logo cover), and controllerchange reloads under the cover too.
