@@ -427,3 +427,7 @@ Next: user will describe a new "Practice Speaking" design.
 
 ## Speaking feedback card (Jan 1, sw v234)
 - Feedback button now shows a band card (overall + Fluency/Lexical/Grammar/Pronunciation bars + short summary) with a Details button (full text + transcript). Saved to My Results (text = scores line + details). Code: `runFeedback()` in speaking.html CALL block. Teacher mode keeps old feedback.
+
+## Speaking natural examiner + Part 2 timer (Jan 1, sw v235)
+- Part 1/Full (live + old engine/mock BASE): asks full name -> what to call you -> work or study + follow-up; natural varied reactions, not "Thank you" each turn. Part 2: the 2-minute speaking timer now starts only after the examiner finishes saying "time is up, start speaking" (live: awaitP2/drainThen).
+- NEXT: old-design flash when returning from background in Chrome PWA (user uses Chrome "Install" PWA, not APK). Investigate app.js resume/cover logic + sw.js caching.
