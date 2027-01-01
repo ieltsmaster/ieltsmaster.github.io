@@ -704,7 +704,94 @@ if(CALL){(function(){
  setInterval(()=>{const t=phase==='prep'||phase==='prepwait'?'Skip preparation':phase==='p2speak'?'Submit answer':'Finish answer';q('#ca2t').textContent=t;q('#ca2').classList.toggle('rec',phase==='p2speak')},300);
  if(PM==='coach'){const a=q('#xa2');a.appendChild(q('#rt'));a.appendChild(q('#nx'))}
  q('#xcan').onclick=()=>{try{q('#rs').click()}catch(e){}try{stopL();stopSpeak()}catch(e){}try{parent.postMessage({imaster:'speakclose'},'*')}catch(e){}};
- setTimeout(()=>start(PM,null),350);
+
+ /* ===== LIVE examiner (Gemini Live, real-time voice both ways). Falls back to the old engine if it cannot connect. ===== */
+ const LIVEWS='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
+ let LV=false;const o1=q('#ca1').onclick,o2=q('#ca2').onclick,o3=q('#ca3').onclick;
+ function liveStart(){
+  const vn=VNAME();let alive=true,ws=null,ready=false,mic=null,octx=null,outT=0,srcs=[],uT='',aT='',tried=0,eps=[],mods=[],sending=true,over=false,pTi=null,qEl=null,cardEl=null,p2done=false,gotAudio=false;
+  const lg=()=>$('#log');
+  function showQ(t){if(!qEl||!qEl.isConnected){qEl=document.createElement('div');qEl.className='m';lg().insertBefore(qEl,lg().firstChild)}qEl.textContent=t}
+  function flushU(){const u=uT.trim();uT='';if(u)tr.push('Candidate: '+u)}
+  function flushA(){const a=aT.trim();aT='';if(a)tr.push('Examiner: '+a)}
+  function stopOut(){srcs.forEach(x=>{try{x.stop()}catch(e){}});srcs=[];outT=0;q('#orb').classList.remove('sp')}
+  function play(b64){try{const bin=atob(b64),n=bin.length>>1;if(!n)return;octx=octx||new (window.AudioContext||window.webkitAudioContext)();if(octx.state==='suspended')octx.resume();
+   const buf=octx.createBuffer(1,n,24000),ch=buf.getChannelData(0);for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v&32768)v-=65536;ch[i]=v/32768}
+   const s2=octx.createBufferSource();s2.buffer=buf;s2.connect(octx.destination);const at=Math.max(octx.currentTime+.03,outT);s2.start(at);outT=at+buf.duration;srcs.push(s2);
+   s2.onended=()=>{srcs=srcs.filter(x=>x!==s2);if(!srcs.length){q('#orb').classList.remove('sp');if(alive&&!over)st(sending?'Listening…':'Preparing…')}};q('#orb').classList.add('sp');st('Examiner speaking…')}catch(e){}}
+  function tx(o){try{ws&&ws.readyState===1&&ws.send(JSON.stringify(o))}catch(e){}}
+  function say(t){tx({realtimeInput:{text:t}})}
+  function endAll(keep){alive=false;LV=false;try{ws&&(ws.onclose=null,ws.close())}catch(e){}try{mic&&mic.close()}catch(e){}clearInterval(pTi);if(!keep){stopOut()}}
+  function fallback(){if(!alive)return;endAll();lg().innerHTML='';tr.length=0;st('Switching to standard mode…');start(PM,null)}
+  function finish(){over=true;sending=false;clearInterval(pTi);$('#tm').textContent='';st('✅ Finished. Tap Feedback.');setTimeout(()=>{try{mic&&mic.close()}catch(e){}},1500)}
+  function startPrep(){
+   if(p2done||!CUR)return;p2done=true;sending=false;phase='prep';
+   const c=document.createElement('div');c.className='m card';c.innerHTML='<div></div><ul></ul><div class="pr2"><div class="bar"><i id="pbar"></i></div><button type="button" id="skp">Skip</button></div>';
+   c.firstChild.textContent=CUR.t;CUR.p.forEach(x=>{const li=document.createElement('li');li.textContent=x;c.querySelector('ul').appendChild(li)});lg().appendChild(c);cardEl=c;
+   let t=60;const tick=()=>{$('#tm').textContent='Preparation 0:'+String(t).padStart(2,'0');const b=c.querySelector('#pbar');if(b)b.style.width=(t/60*100)+'%'};tick();st('Preparation time…');
+   const go=()=>{clearInterval(pTi);const sb=c.querySelector('.pr2');if(sb)sb.remove();phase='p2speak';sending=true;say('[PREP_OVER]');let s=120;const tk=()=>{$('#tm').textContent='Speaking '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};tk();st('Your turn. Speak now.');
+    pTi=setInterval(()=>{s--;tk();if(s<=0)done2()},1000)};
+   window.__skip=go;c.querySelector('#skp').onclick=go;
+   pTi=setInterval(()=>{t--;tick();if(t<=0)go()},1000)}
+  function done2(){if(phase!=='p2speak')return;clearInterval(pTi);phase='';$('#tm').textContent='';flushU();say('[ANSWER_DONE]');st('Examiner is responding…')}
+  function onMsg(d){
+   if(d.setupComplete){ready=true;st('Listening…');say('[START]');return}
+   const sc=d.serverContent;if(!sc)return;
+   if(sc.interrupted){stopOut()}
+   if(sc.inputTranscription&&sc.inputTranscription.text)uT+=sc.inputTranscription.text;
+   if(sc.outputTranscription&&sc.outputTranscription.text){if(!aT){flushU();if(cardEl&&phase===''&&p2done&&!over&&mode==='full'){cardEl.remove();cardEl=null}}aT+=sc.outputTranscription.text;showQ(aT.trim())}
+   ((sc.modelTurn&&sc.modelTurn.parts)||[]).forEach(p=>{if(p.inlineData&&p.inlineData.data){gotAudio=true;play(p.inlineData.data)}});
+   if(sc.turnComplete){const a=aT;flushA();
+    if(/one minute to prepare|1 minute to prepare|minute to prepare/i.test(a)&&(mode==='p2'||mode==='full'))startPrep();
+    else if(/end of (the )?(speaking test|part (three|3))|end of part (two|2)|end of part (one|1)/i.test(a)&&(/speaking test|part (three|3)/i.test(a)||mode==='p1'||mode==='p2'))finish()}
+  }
+  function mkPrompt(){
+   const base='You are '+vn+', a certified IELTS Speaking examiner running a LIVE spoken test with a candidate by voice. Speak only English, in a calm, neutral, polite British examiner tone. Keep every turn very short. One question at a time. Never give feedback, praise, corrections or scores during the test. Acknowledge at most with "Okay", "Thank you" or "I see". Never mention AI, Google, models or technology. Never read symbols, markdown or lists. Messages in square brackets like [START] come from the test system, not the candidate: never read them aloud, just act on them. ';
+   const a=()=>pick(P1,'ielts_p1',2).join(' and ');
+   if(mode==='p1')return base+'Run Part 1 only. On [START] say: "Hello, I am '+vn+'. This is the IELTS Speaking test, Part 1. Let us talk about '+'" then name the first topic and ask the first question. Topics in order: '+a()+'. Ask 4 fresh, specific, short questions per topic. When finished say exactly: "Thank you. That is the end of Part 1." and then say nothing more.';
+   const cue=()=>'Cue card topic: "'+CUR.t+'".';
+   const p2='On [START] say exactly: "Now Part 2. I am going to give you a topic. You have one minute to prepare. You can make notes. Here is your topic: '+CUR.t.replace(/"/g,"'")+'" and then stay completely silent. Stay silent while the candidate prepares. When you receive [PREP_OVER] say exactly: "Your time is up. Please start speaking now." and then stay COMPLETELY silent, even during long pauses, until you receive [ANSWER_DONE]. ';
+   if(mode==='p2')return base+'Run Part 2 only. '+p2+'On [ANSWER_DONE] say "Thank you." and ask ONE short rounding-off question about the topic; after the candidate answers say exactly: "Thank you. That is the end of Part 2." and then say nothing more.';
+   if(mode==='p3')return base+'Run Part 3 only, a discussion on the theme "'+CUR.t+'". On [START] say: "Hello, I am '+vn+'. Now Part 3. Let us talk more about this topic." and ask the first question. '+p3Seed()+' After 5 questions say exactly: "Thank you. That is the end of the speaking test." and then say nothing more.';
+   return base+'Run the full test. Part 1: on [START] greet briefly ("Hello, I am '+vn+'. This is the IELTS Speaking test.") then ask 3 short questions on each of these two topics: '+a()+'. Part 2: '+p2+'On [ANSWER_DONE] say "Thank you." and ask ONE rounding-off question, then go straight to Part 3 saying "Now Part 3." '+p3Seed()+' After 5 questions say exactly: "Thank you. That is the end of the speaking test." and then say nothing more.'}
+  function micOpen(){const ctx=new (window.AudioContext||window.webkitAudioContext)();
+   return navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(stream=>ctx.resume().then(()=>{
+    const src=ctx.createMediaStreamSource(stream),proc=ctx.createScriptProcessor(4096,1,1),mute=ctx.createGain();mute.gain.value=0;
+    proc.onaudioprocess=ev=>{if(!alive||!sending||!ready||!ws||ws.readyState!==1)return;const x=ev.inputBuffer.getChannelData(0),ratio=ctx.sampleRate/16000,n=Math.floor(x.length/ratio),out=new Int16Array(n);
+     for(let i=0;i<n;i++){const a=Math.floor(i*ratio),b=Math.max(a+1,Math.floor((i+1)*ratio));let sum=0;for(let j=a;j<b&&j<x.length;j++)sum+=x[j];out[i]=Math.max(-1,Math.min(1,sum/(b-a)))*32767}
+     const u8=new Uint8Array(out.buffer);let bs='';for(let k=0;k<u8.length;k+=8192)bs+=String.fromCharCode.apply(null,u8.subarray(k,k+8192));
+     tx({realtimeInput:{audio:{mimeType:'audio/pcm;rate=16000',data:btoa(bs)}}})};
+    src.connect(proc);proc.connect(mute);mute.connect(ctx.destination);
+    return {close(){proc.onaudioprocess=null;try{src.disconnect();proc.disconnect()}catch(e){}stream.getTracks().forEach(t=>t.stop());ctx.close().catch(()=>{})}}}))}
+  function endpoints(){const out=[];let ks=[];try{ks=JSON.parse(localStorage.getItem('im_gkeys')||'[]')}catch(e){}const o=localStorage.getItem('ielts_gkey');if(o&&ks.indexOf(o)<0)ks.unshift(o);
+   const own=localStorage.getItem('im_ai_own')==='1',keyed=ks.map(k=>({u:LIVEWS+'?key='+encodeURIComponent(k)}));
+   if(own&&keyed.length)return Promise.resolve(keyed);
+   let px=Promise.resolve([]);try{const PX=parent.IM_AI_PROXY;if(PX&&parent.IMAuth&&parent.IMAuth.token)px=parent.IMAuth.token().then(tk=>tk?[{u:PX.replace(/^http/,'ws')+'/live?t='+encodeURIComponent(tk)}]:[],()=>[])}catch(e){}
+   return px.then(p=>p.concat(keyed))}
+  function open(){
+   if(!alive)return;if(tried>=Math.min(6,eps.length*mods.length)){fallback();return}
+   const e=eps[tried%eps.length],m=mods[Math.floor(tried/eps.length)%mods.length];tried++;ready=false;st('Connecting…');
+   let w;try{w=ws=new WebSocket(e.u)}catch(x){open();return}
+   const to=setTimeout(()=>{if(ws===w&&!ready){w.onclose=null;try{w.close()}catch(x){}open()}},9000);
+   w.binaryType='arraybuffer';
+   w.onopen=()=>{w.send(JSON.stringify({setup:{model:'models/'+m,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:vn}}}},systemInstruction:{parts:[{text:mkPrompt()}]},realtimeInputConfig:{automaticActivityDetection:{endOfSpeechSensitivity:'END_SENSITIVITY_LOW',silenceDurationMs:mode==='p2'||mode==='full'?1800:1500}},inputAudioTranscription:{},outputAudioTranscription:{}}}))};
+   w.onmessage=ev=>{if(ws!==w)return;let d;try{d=JSON.parse(typeof ev.data==='string'?ev.data:new TextDecoder().decode(ev.data))}catch(x){return}if(d.setupComplete)clearTimeout(to);onMsg(d)};
+   w.onclose=()=>{clearTimeout(to);if(ws!==w||!alive)return;if(ready){if(!over){endAll(true);st('Connection lost. Tap Feedback to see your result.')}}else open()};
+   w.onerror=()=>{}}
+  /* controls */
+  q('#ca1').onclick=()=>{if(!LV)return o1&&o1();if(ready&&!over){stopOut();say('[REPEAT] Please repeat your last question once, clearly.')}};
+  q('#ca2').onclick=()=>{if(!LV)return o2&&o2();if(phase==='prep'){window.__skip&&window.__skip()}else if(phase==='p2speak')done2();else if(!over){st('Examiner is responding…');if(uT.trim())flushU();say('[CANDIDATE_FINISHED] The candidate has finished answering. Respond now.')}};
+  q('#ca3').onclick=()=>{if(LV){over=true;endAll();}o3&&o3()};
+  const oc=q('#xcan').onclick;q('#xcan').onclick=()=>{endAll();oc&&oc()};
+  LV=true;if(mode!=='p1')pickCard(mode==='p3'||mode==='full');
+  st('Starting…');
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.WebSocket){fallback();return}
+  micOpen().then(m=>{if(!alive){m.close();return}mic=m;
+   return Promise.all([endpoints(),parent.IMVoice&&parent.IMVoice.models?parent.IMVoice.models():Promise.resolve({})]).then(r=>{eps=r[0];const L=r[1]&&r[1].live;mods=L&&L.length?L:['gemini-2.5-flash-native-audio-preview-12-2025'];if(!eps.length){fallback();return}open()})
+  }).catch(e=>{if(!alive)return;st(e&&e.name==='NotAllowedError'?'Please allow the microphone, then try again.':'Microphone could not start.');fallbackNoMic()});
+  function fallbackNoMic(){fallback()}
+ }
+ if(PM==='coach')setTimeout(()=>start(PM,null),350);else{mode=PM;setTimeout(liveStart,250)}
 })()}
 if(TTS)TTS.getVoices();
 window.addEventListener('pagehide',()=>{try{stopL();stopSpeak()}catch(e){}});

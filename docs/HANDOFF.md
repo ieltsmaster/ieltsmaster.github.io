@@ -412,3 +412,7 @@ Next: user will describe a new "Practice Speaking" design.
 
 ## Speaking fix batch (Jan 1, sw v230)
 - Part1/2/3/Full: only current examiner question shown large (log cleared each turn); box only in Teacher mode. Repeat icon = SVG. Hiss: 300ms silence tail on buffer + mic starts 700ms after audio end (CALL). API setup: step guide + Google AI Studio links.
+
+## Speaking LIVE engine (Jan 1, sw v231)
+- Part1/2/3/Full now use Gemini Live (WebSocket, like Agent Live): `liveStart()` at end of speaking.html CALL block. Client markers [START]/[PREP_OVER]/[ANSWER_DONE]/[REPEAT]. Falls back to old engine if connect fails. Teacher mode unchanged. NOT tested against real API (sandbox blocked).
+- NEXT (user request 2): redesign "Learn Speaking" full-screen, 3 cards (Part1/2/3), own design, same data/system; tap-to-hear must use AI voice instantly (pre-cache/prefetch); also fix site over-refresh/old design flash.
