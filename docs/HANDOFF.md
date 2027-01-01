@@ -437,3 +437,6 @@ Next: user will describe a new "Practice Speaking" design.
 
 ## Speaking screen fixes (Jan 1, sw v237)
 - Feedback card was hidden by `body.call>*` rule; now shown over the call screen (orange/yellow). Early `html.pre` cover stops the old speaking UI flashing while the iframe loads. Live audio uses 0.3s jitter buffer (no stutter); models lookup capped at 1.5s (faster start). Parts screen button renamed Start.
+
+## Feedback Details v2 (Jan 1, sw v238)
+- Feedback: band card + black long "Details" button (expands below; full script with red/green corrections per candidate line, correct version under each, Copy script button). Model JSON keys: summary,intro,mistakes,tasks,turns. Saved to My Results as plain text. Examiner asks "what should I call you" only if candidate hasn't already said it.
