@@ -416,3 +416,7 @@ Next: user will describe a new "Practice Speaking" design.
 ## Speaking LIVE engine (Jan 1, sw v231)
 - Part1/2/3/Full now use Gemini Live (WebSocket, like Agent Live): `liveStart()` at end of speaking.html CALL block. Client markers [START]/[PREP_OVER]/[ANSWER_DONE]/[REPEAT]. Falls back to old engine if connect fails. Teacher mode unchanged. NOT tested against real API (sandbox blocked).
 - NEXT (user request 2): redesign "Learn Speaking" full-screen, 3 cards (Part1/2/3), own design, same data/system; tap-to-hear must use AI voice instantly (pre-cache/prefetch); also fix site over-refresh/old design flash.
+
+## Learn Speaking redesign (Jan 1, sw v232)
+- `www/data/hub.html`: CSS fully rewritten (new cards/topbar), home = 3 big part cards + Full Tests bar, full-screen iframe (`rHubScreen` fixed overlay, Back -> postMessage `hubclose`). Tap-to-hear = AI voice via `IMVoice.pcm` with memory+IndexedDB cache and prefetch of visible questions; old voice only if AI fails.
+- OPEN: user complains site refreshes too often / old design flashes on re-entry (cover/fresh logic in app.js ~1050-1076 + sw cache). Not yet addressed; ask for screenshot/steps.

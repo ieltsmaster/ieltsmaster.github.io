@@ -221,7 +221,7 @@ function testRunning(){try{var f=$('#vf');if($('#viewer').hidden||!f)return 0;va
 $('#vback').onclick=function(){goBack()};
 try{new MutationObserver(function(){document.body.classList.toggle('vopen',!$('#viewer').hidden)}).observe($('#viewer'),{attributes:true,attributeFilter:['hidden']})}catch(e){}
 function openHub(){sub(rHubScreen,1)}
-function rHubScreen(){if(gl(['f:learnspeaking']))return;var s=$('#s-sub');s.innerHTML='<div class="in hubw">'+head('Learn Speaking','')+'<div class="hubf"><div class="sk" style="height:100%;margin:0"></div><iframe src="data/hub.html" title="Learn Speaking"></iframe></div></div>';wireBack(s);var f=$('iframe',s);f.onload=function(){var k=$('.sk',s);if(k)k.remove()}}
+function rHubScreen(){if(gl(['f:learnspeaking']))return;var s=$('#s-sub');s.innerHTML='<iframe id="hubfs" src="data/hub.html" title="Learn Speaking" allow="autoplay" style="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:300;background:#eef1f7"></iframe>'}
 setTimeout(function(){try{fetch('data/hub.html',{cache:'force-cache'})}catch(e){}},4000);
 function openReport(file,title,id){var u=(/^listening\//.test(file)?file:'reading/'+file)+'?report='+encodeURIComponent(id);openViewer(u,title);window.__rptView=true;var v=$('#viewer'),c=document.createElement('div');c.id='rptcv';c.style.cssText='position:absolute;inset:0;z-index:5;background:#fff;display:flex;align-items:center;justify-content:center;color:#64748B;font:600 15px system-ui';c.textContent='Loading report…';v.appendChild(c);var db0=document.createElement('div');db0.id='rptdel';db0.style.cssText='flex:none;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #E5E7EB;display:flex;justify-content:center';db0.innerHTML='<button type="button" style="background:#FEE2E2;color:#B91C1C;border:0;border-radius:12px;padding:10px 22px;font:700 14px system-ui">🗑 Delete this report</button>';v.appendChild(db0);db0.firstChild.onclick=function(){dlg('<b>Delete this report?</b><div class="note">This cannot be undone.</div>',function(){LS.set('hist',LS.get('hist',[]).filter(function(x){return x.id!==id}));closeViewer();if(cur.id==='history')rHistory()},'Delete')};setTimeout(function(){var x=$('#rptcv');if(x)x.remove()},5000)}
 function openTest(file,title){openViewer(/^listening\//.test(file)?file:'reading/'+file,title)}
@@ -229,6 +229,7 @@ function openResume(e){openViewer((/^listening\//.test(e.file)?e.file:'reading/'
 window.addEventListener('message',function(e){var d=e.data;if(!d||!d.imaster)return;if(window.__mockRun)return;
  if(d.imaster==='home'){var _go=function(){PROG.snap();closeViewer();stack=[];show('home',false)};if(testRunning()){dlg('<b>Leave this test?</b><div class="note">Your progress is saved. You can continue it later from Home or My Results.</div>',_go,'Leave')}else _go()}
  else if(d.imaster==='closeviewer'){goBack()}
+ else if(d.imaster==='hubclose'){back()}
  else if(d.imaster==='speakclose'){if(window.__spkParts)window.__spkParts()}
  else if(d.imaster==='rptready'){var _x=$('#rptcv');if(_x)_x.remove()}
  else if(d.imaster==='attempt'){if(window.__rptView)return;PROG.del(d.file);var a=LS.get('hist',[]),x=a[0];if(x&&x.file===d.file){x.sec=d.sec;x.pm=d.pm;if(d.ua)x.ua=d.ua;LS.set('hist',a)}}
