@@ -420,3 +420,7 @@ Next: user will describe a new "Practice Speaking" design.
 ## Learn Speaking redesign (Jan 1, sw v232)
 - `www/data/hub.html`: CSS fully rewritten (new cards/topbar), home = 3 big part cards + Full Tests bar, full-screen iframe (`rHubScreen` fixed overlay, Back -> postMessage `hubclose`). Tap-to-hear = AI voice via `IMVoice.pcm` with memory+IndexedDB cache and prefetch of visible questions; old voice only if AI fails.
 - OPEN: user complains site refreshes too often / old design flashes on re-entry (cover/fresh logic in app.js ~1050-1076 + sw cache). Not yet addressed; ask for screenshot/steps.
+
+## Auto-refresh during practice FIXED (Jan 1, sw v233)
+- Cause: `controllerchange` (new service worker after a deploy) reloaded the page unconditionally -> user thrown Home mid-Speaking; `imauth` event also forced Home. Now reload is deferred while any visible iframe/viewer/long textarea is open (done later when idle); `imauth` ignores when on a sub screen/iframe.
+- User asked for a full-site redesign "to stop old design/refresh"; NOT needed for this bug. Not done.

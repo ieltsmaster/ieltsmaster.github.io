@@ -1046,7 +1046,7 @@ window.addEventListener('popstate',function(){if(goBack()){try{history.pushState
 document.addEventListener('keydown',function(e){if(e.key==='Escape')goBack()});
 document.addEventListener('backbutton',function(){if(!goBack()){if(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App)Capacitor.Plugins.App.exitApp()}});
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){try{r.update()}catch(e){}}).catch(function(){});
-if('serviceWorker' in navigator&&navigator.serviceWorker.controller){var _rl=0;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_rl)return;_rl=1;location.reload()})}
+if('serviceWorker' in navigator&&navigator.serviceWorker.controller){var _rl=0,_pd=0;var _busy=function(){var f=document.querySelectorAll('iframe');for(var i=0;i<f.length;i++)if(f[i].offsetWidth>40&&f[i].offsetHeight>40)return true;if(document.getElementById('mkx')||document.getElementById('viewer')&&!document.getElementById('viewer').hidden&&document.getElementById('viewer').offsetHeight>40)return true;var t=document.querySelectorAll('textarea');for(var j=0;j<t.length;j++)if(t[j].value&&t[j].value.length>20)return true;return false};navigator.serviceWorker.addEventListener('controllerchange',function(){if(_rl)return;if(_busy()){_pd=1;return}_rl=1;location.reload()});setInterval(function(){if(_pd&&!_rl&&!document.hidden&&!_busy()){_rl=1;location.reload()}},4000)}
 /* Resume check: a page left in the background keeps the OLD version in memory. When the app comes back, cover it, look for a newer version and reload before the old design is seen. */
 (function(){var V0=null,hid=0,busy=0;
  function ver(){return fetch('sw.js?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var C='(im-v\d+)'/);return m?m[1]:null})}
@@ -1077,6 +1077,6 @@ if('serviceWorker' in navigator&&navigator.serviceWorker.controller){var _rl=0;n
  var lf=Date.now();(function raf(){var n=Date.now(),g=n-lf;lf=n;if(g>6000&&!busy&&!live()&&!typing()){hid=n-g;cover();back()}requestAnimationFrame(raf)})();
 })();
 show('home',false);
-window.addEventListener('imauth',function(){show('home',false);});window.addEventListener('imsynced',function(){if(cur.id!=='sub'&&!inEdit())show(cur.id,false,cur.fn,cur.tab,true)});window.addEventListener('imcfg',function(){if(cur.fn===rReading||cur.id==='home')show(cur.id,false,cur.fn,cur.tab,true)});
+window.addEventListener('imauth',function(){if(cur.id==='sub'||document.querySelector('iframe'))return;show('home',false)});window.addEventListener('imsynced',function(){if(cur.id!=='sub'&&!inEdit())show(cur.id,false,cur.fn,cur.tab,true)});window.addEventListener('imcfg',function(){if(cur.fn===rReading||cur.id==='home')show(cur.id,false,cur.fn,cur.tab,true)});
 function inEdit(){var a=document.activeElement;return a&&/TEXTAREA|INPUT/.test(a.tagName)}
 })();
