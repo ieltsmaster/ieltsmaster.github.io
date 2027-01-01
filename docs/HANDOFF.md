@@ -409,3 +409,6 @@ Next: user will describe a new "Practice Speaking" design.
 - voice.js `pcm()`: adaptive tail trim (RMS window < 6 % of peak) + 100 ms fade-out to remove end-of-speech hiss (also agent read-aloud).
 - Settings -> AI -> "API setup" (`rApiSetup`): own keys (same storage as Agent settings: im_gkeys), Test (✓/✕), tokens per key (`im_gtok`, counted in auth.js), own keys first then fall back to admin key; own keys also used when daily free limit is over.
 - TODO: 200 cue cards from the user's PDF (CARDS array in speaking.html; `pick()` already avoids repeats per device). Reading templates: explanations for every sample question + guide rules (earlier script failed).
+
+## Speaking fix batch (Jan 1, sw v230)
+- Part1/2/3/Full: only current examiner question shown large (log cleared each turn); box only in Teacher mode. Repeat icon = SVG. Hiss: 300ms silence tail on buffer + mic starts 700ms after audio end (CALL). API setup: step guide + Google AI Studio links.
