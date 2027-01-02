@@ -440,3 +440,6 @@ Next: user will describe a new "Practice Speaking" design.
 
 ## Feedback Details v2 (Jan 1, sw v238)
 - Feedback: band card + black long "Details" button (expands below; full script with red/green corrections per candidate line, correct version under each, Copy script button). Model JSON keys: summary,intro,mistakes,tasks,turns. Saved to My Results as plain text. Examiner asks "what should I call you" only if candidate hasn't already said it.
+
+## Startup/resume reload audit (Jan 2, sw v239)
+- Verified in Chromium: cold start = 1 load, logo cover until new skin, baked #skhero always present (no base-design frame). First visit/warm start = no extra reload. New SW `controllerchange` now reloads ONLY if the running page's IM_V differs from sw.js version (then once, under logo cover); same-version SW takeover never reloads. Resume check also awaits registration.update(). Not testable here: real Android PWA.
